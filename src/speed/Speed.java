@@ -25,6 +25,7 @@ public class Speed {
 	public Speed(int pause) {
 
 		this.pause = pause;
+		this.currentPause = this.pause;
 	}
 
 	/**
@@ -34,18 +35,8 @@ public class Speed {
 	 *         before the piece had to go down
 	 */
 	public int getPause() {
-
-		return this.pause;
-	}
-
-	/**
-	 * this method sets the quantity of milliseconds
-	 * 
-	 * @param pause, the new quantity of milliseconds
-	 */
-	private void setCurrentPause(int pause) {
-
-		this.currentPause = pause;
+		System.out.println("pause=>" +this.currentPause);
+		return this.currentPause;
 	}
 
 	/**
@@ -54,7 +45,9 @@ public class Speed {
 	 */
 	public void acceleratedSpeed() {
 
-		this.setCurrentPause(Speed.ACCELERATED_PAUSE);
+		System.out.println("fast");
+		this.currentPause = ACCELERATED_PAUSE;
+		System.out.println("speed=>" + this.currentPause);
 	}
 
 	/**
@@ -65,7 +58,7 @@ public class Speed {
 	 */
 	private boolean canLowerSpeed() {
 
-		if (this.pause <= Speed.LOWER_BOUND)
+		if (this.pause <= LOWER_BOUND)
 			return false;
 		return true;
 
@@ -76,8 +69,10 @@ public class Speed {
 	 * the game levels up
 	 */
 	public void levelUp() {
-		if (this.canLowerSpeed())
-			this.pause = this.pause - Speed.DECREASE;
+		if (this.canLowerSpeed()) {
+			this.pause = this.pause - DECREASE;
+			this.currentPause = this.pause;
+		}
 	}
 
 	/**
@@ -85,8 +80,9 @@ public class Speed {
 	 * positioning)
 	 */
 	public void istantPositioning() {
-
-		this.currentPause = Speed.ISTANT_POSITIONING;
+		System.out.println("now");
+		this.currentPause = ISTANT_POSITIONING;
+		System.out.println("speed=>" + this.currentPause);
 	}
 
 	/**
