@@ -3,6 +3,7 @@ package GameLogic;
 import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.awt.Color;
 
@@ -12,9 +13,10 @@ public class BlockImpl implements Block {
 	private final Set<Pair<Integer, Integer>> piece = new HashSet<>();
 	private Color color;
 	private Pair<Integer, Integer> center;
-	private Pair<Integer, Integer> adapter = new Pair<Integer, Integer> (0, fieldX / 2);
+	private int left = fieldX /2;
+	private int top = 0;
 	
-	public BlockImpl(Type type) {
+	public BlockImpl(Type type, Optional<Set<Pair<Integer, Integer>>> form, Optional<Color> color, Optional<Pair<Integer, Integer>> center) {
 		switch(type) {
 		case I:
 			this.color = Color.cyan;
@@ -72,10 +74,12 @@ public class BlockImpl implements Block {
 			this.piece.add(new Pair<Integer, Integer>(1, 1));
 			this.piece.add(new Pair<Integer, Integer>(1, 2));
 			break;
-//		case CUSTOM:
-//			this.piece.addAll();
-//			this.color = color;
-//			this.center = center;
+		case CUSTOM:
+			this.color = color.get();
+			this.center = center.get();
+			this.piece.addAll(form.get());
+		default:
+			break;
 		}
 	}
 
@@ -91,6 +95,26 @@ public class BlockImpl implements Block {
 	@Override
 	public Set<Pair<Integer, Integer>> getPosition() {
 		return this.piece;
+	}
+	
+	@Override
+	public void setLeft(int left) {
+		this.left = left;
+	}
+	
+	@Override
+	public void setTop(int top) {
+		this.top = top;
+	}
+	
+	@Override
+	public int getLeft() {
+		return this.left;
+	}
+	
+	@Override
+	public int getTop() {
+		return this.top;
 	}
 
 }

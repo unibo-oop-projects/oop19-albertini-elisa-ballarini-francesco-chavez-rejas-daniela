@@ -6,6 +6,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Stream;
 import java.awt.Color;
@@ -26,7 +27,7 @@ public class GameImpl implements Game {
 		/*for (var i : Type.values()) {
 		this.pieceList.add(new BlockImpl(i));
 		}*/
-		Stream.of(Type.values()).forEach(i-> this.pieceList.add((new BlockImpl(i))));
+		Stream.of(Type.values()).forEach(i-> this.pieceList.add((new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()))));
 		this.shuffleBlocks();
 		this.current = this.pieceList.get(this.counter);
 		this.next = this.pieceList.get(this.counter + 1);

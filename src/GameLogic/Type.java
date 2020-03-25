@@ -7,5 +7,6 @@ public enum Type {
 	O,
 	S,
 	T,
-	Z
+	Z,
+	CUSTOM
 }
