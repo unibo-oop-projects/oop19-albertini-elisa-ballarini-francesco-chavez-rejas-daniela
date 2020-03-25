@@ -1,0 +1,136 @@
+package GameLogic;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.stream.Stream;
+import java.awt.Color;
+
+public class GameImpl implements Game {
+
+	private final int standardPieces = 7;
+	private final int lineLength = 10;
+	private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
+	private final Set<Integer> lastLines = new HashSet<>();
+	private int score = 0;
+	private final List<Block> pieceList = new ArrayList<>();
+	private int counter = 0;
+	private Block current;
+	private Block next;
+
+	public GameImpl() {
+		/*for (var i : Type.values()) {
+		this.pieceList.add(new BlockImpl(i));
+		}*/
+		Stream.of(Type.values()).forEach(i-> this.pieceList.add((new BlockImpl(i))));
+		this.shuffleBlocks();
+		this.current = this.pieceList.get(this.counter);
+		this.next = this.pieceList.get(this.counter + 1);
+		if (this.counter == this.standardPieces) {
+			this.shuffleBlocks();
+		}
+	}
+	
+	public void addPiece(Block piece) {
+		this.pieceList.add(piece);
+		this.shuffleBlocks();
+	}
+	
+	public Block getCurrent() {
+		return this.current;
+	}
+	
+	public Block getNext() {
+		return this.next;
+	}
+
+	private void shuffleBlocks() {
+		Collections.shuffle(pieceList);
+		this.counter = 0;
+	}
+
+	public boolean isLegalPosition(Set<Pair<Integer, Integer>> currentPiece) {
+		for (Pair<Integer, Integer> i : currentPiece) {
+			if (this.board.containsKey(i) || i.getX() >= this.lineLength || i.getX() < 0 || i.getY() < 0) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	@Override
+	public Map<Pair<Integer, Integer>, Color> getBoard() {
+		return this.board;
+	}
+
+	@Override
+	public void addBlocks() {
+		this.board.putAll(this.pieceList.get(this.counter).getPiece());
+		this.linesCompleted(this.pieceList.get(this.counter).getPiece());
+		if (this.lastLines.size() > 0) {
+			this.cancelLines(this.lastLines);
+			this.updateField();
+			this.score = this.score + this.points();
+		}
+	}
+
+	public void linesCompleted(Map<Pair<Integer, Integer>, Color> newBlocks) {
+		this.lastLines.clear();
+		for (var i : newBlocks.entrySet()) {
+			int count = 0;
+			for (var blocks : this.board.entrySet()) {
+				if (blocks.getKey().getY().equals(i.getKey().getY())) {
+					count++;
+				}
+			}
+			if (count == this.lineLength) {
+				this.lastLines.add(i.getKey().getY());
+			}
+		}
+	}
+
+	private void cancelLines(Set<Integer> lines) {
+		for (var block : this.board.entrySet()) {
+			for (int i : this.lastLines) {
+				if (block.getKey().getY() == i) {
+					this.board.remove(block.getKey(), block.getValue());
+				}
+			}
+		}
+	}
+
+	private void updateField() {
+		final Map<Pair<Integer, Integer>, Color> update = new HashMap<>();
+		int shift = 0;
+		for (var block : this.board.entrySet()) {
+			shift = 0;
+			for (int i : this.lastLines) {
+				if (block.getKey().getY() > i) {
+					shift++;
+				}
+			}
+			update.put(new Pair<Integer, Integer>(block.getKey().getX(), block.getKey().getY() - shift),
+					block.getValue());
+		}
+		this.board.clear();
+		this.board.putAll(update);
+	}
+
+	private int points() {
+		int points = 0;
+		for (int i = 0; i < this.lastLines.size(); i++) {
+			points += (this.lastLines.size() - i) * 10;
+		}
+		return points;
+	}
+
+	@Override
+	public int getLines() {
+		return this.lastLines.size();
+	}
+
+}
