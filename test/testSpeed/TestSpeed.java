@@ -2,7 +2,7 @@ package testSpeed;
 
 import static org.junit.Assert.assertEquals;
 
-import speed.Speed;
+import speed.*;
 
 public class TestSpeed {
 
@@ -11,7 +11,7 @@ public class TestSpeed {
 	private final static int DECREASE = 5;
 	private final static int ACCELERATED_PAUSE = 200;
 	private final int pause = 1500;
-	private final Speed speed = new Speed(pause);
+	private final Speed speed = new SpeedImpl(pause);
 
 	/**
 	 * Test the method to initialize the quantity of milliseconds (pause)
@@ -51,16 +51,17 @@ public class TestSpeed {
 		assertEquals(this.pause - DECREASE, this.speed.getPause());
 		this.speed.initPause();
 	}
-	
+
 	/**
-	 * Test the control of the method levelUp (pause can't be lower then a certain lower bound)
+	 * Test the control of the method levelUp (pause can't be lower then a certain
+	 * lower bound)
 	 */
 	@org.junit.Test
 	public void testCannotLevelUp() {
 		int testPause = this.pause;
-		while(this.speed.getPause() > LOWER_BOUND) {
+		while (this.speed.getPause() > LOWER_BOUND) {
 			this.speed.levelUp();
-			testPause = testPause-DECREASE;
+			testPause = testPause - DECREASE;
 		}
 		this.speed.levelUp();
 		this.speed.levelUp();
