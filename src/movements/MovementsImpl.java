@@ -11,7 +11,8 @@ import GameLogic.Game;
  */
 public class MovementsImpl extends MovementsLogic implements Movements {
 
-	MovementsImpl(Block piece, Game game) {
+	public MovementsImpl(Block piece, Game game) {
+		
 		super(piece, game);
 	}
 

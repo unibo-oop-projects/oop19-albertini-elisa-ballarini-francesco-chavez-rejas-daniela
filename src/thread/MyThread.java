@@ -1,49 +1,44 @@
 package thread;
 
+import movements.*;
 import speed.*;
 
-/*
- * this class is supposed to manage the thread of the current piece on the playground
+/**
+ * this class is supposed to manage the thread of the current piece on the
+ * playground
+ * 
+ * @author Elisa Albertini
  */
-public class MyThread extends Thread {
+public class MyThread implements Runnable {
 
 	private final Speed speed;
-	private Thread thread = new Thread();
-	private boolean finished = false;
-	
-	//////////////////////////////////////////////////////////////////////////////////////////////////////
-	//private // TODO mi serve il pezzo (il current piece)												//
-	//																									//
-	//MyThread( /* TODO passagli il current piece */, Speed speed) {	//								
-	//	/* TODO qui assegni al campo "pezzo" il current piece che gli è stato passato */				//
-	//	this.speed = speed;														//
-	//}																									//
-	//////////////////////////////////////////////////////////////////////////////////////////////////////
+	private final Movements movements;
+	private boolean isTerminated;
 
-	public MyThread(Speed speed){ //gli passo speed in modo che l'oggetto velocità possa essergli passato da remoto e MODIFICATO 
-		
+	public MyThread(Speed speed, Movements movements) {
+
 		this.speed = speed;
+		this.movements = movements;
+		this.isTerminated = false;
 	}
-	
+
 	/**
-	 * this method defines the body of the specific thread (that for us represent a
-	 * piece)
+	 * this method defines the body of the specific thread. The current piece stays
+	 * in a position for a number of milliseconds (sleeps) and after that it goes
+	 * down (and in that moment the piece is redrawn). When it can't go down the thread dies.
 	 */
 	public void run() {
 
-		this.finished = false;
-		while (this.finished) {
+		while (this.isTerminated) {
 			try {
 				Thread.sleep(this.speed.getPause());
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
-			
-			///////////////////////////////
-			// TODO/*oggetto.goDown();*/ //
-            ///////////////////////////////
-			this.finished = true;
+
+			this.isTerminated = this.movements.dropDown();
+			// TODO//function to draw the new position of the piece;
 		}
 	}
-	
+
 }
