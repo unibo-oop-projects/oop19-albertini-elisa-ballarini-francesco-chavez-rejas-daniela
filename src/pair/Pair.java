@@ -2,51 +2,58 @@ package pair;
 
 public class Pair<X,Y> {
 	
-	private final X fst;
-	private final Y snd;
-	public Pair(X fst, Y snd) {
+	private final X x;
+	private final Y y;
+	
+	public Pair(X x, Y y) {
 		super();
-		this.fst = fst;
-		this.snd = snd;
+		this.x = x;
+		this.y = y;
 	}
-	public X getFst() {
-		return fst;
+
+	public X getX() {
+		return x;
 	}
-	public Y getSnd() {
-		return snd;
+
+	public Y getY() {
+		return y;
 	}
+
 	@Override
 	public int hashCode() {
 		final int prime = 31;
 		int result = 1;
-		result = prime * result + ((fst == null) ? 0 : fst.hashCode());
-		result = prime * result + ((snd == null) ? 0 : snd.hashCode());
+		result = prime * result + ((x == null) ? 0 : x.hashCode());
+		result = prime * result + ((y == null) ? 0 : y.hashCode());
 		return result;
 	}
+
+	@SuppressWarnings("rawtypes")
 	@Override
 	public boolean equals(Object obj) {
 		if (this == obj)
 			return true;
 		if (obj == null)
 			return false;
-		if (!(obj instanceof Pair))
+		if (getClass() != obj.getClass())
 			return false;
 		Pair other = (Pair) obj;
-		if (fst == null) {
-			if (other.fst != null)
+		if (x == null) {
+			if (other.x != null)
 				return false;
-		} else if (!fst.equals(other.fst))
+		} else if (!x.equals(other.x))
 			return false;
-		if (snd == null) {
-			if (other.snd != null)
+		if (y == null) {
+			if (other.y != null)
 				return false;
-		} else if (!snd.equals(other.snd))
+		} else if (!y.equals(other.y))
 			return false;
 		return true;
 	}
+
 	@Override
 	public String toString() {
-		return "[" + fst + ";" + snd + "]";
+		return "Pair [x=" + x + ", y=" + y + "]";
 	}
 	
 	

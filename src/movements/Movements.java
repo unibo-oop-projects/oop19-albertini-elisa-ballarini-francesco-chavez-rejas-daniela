@@ -1,9 +1,5 @@
 package movements;
 
-import java.util.*;
-
-import pair.*;
-
 /**
  * @author Elisa Albertini This interface models the various movements of the
  *         pieces (regardless of which pieces it is) without operating on the
@@ -33,22 +29,9 @@ public interface Movements {
 
 	/**
 	 * It adds +1 to the top of the piece
+	 * 
+	 * @return true if the operation is successful, else it returns false.
 	 */
-	void dropDown();
-
-	/**
-	 * @return the set of coordinates of the piece
-	 */
-	Set<Pair<Integer, Integer>> getCoordinates();
-
-	/**
-	 * @return the left of the piece
-	 */
-	int getLeft();
-
-	/**
-	 * @return the top of the piece
-	 */
-	int getTop();
+	boolean dropDown();
 
 }
