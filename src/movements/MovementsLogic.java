@@ -2,7 +2,9 @@ package movements;
 
 import java.util.*;
 
-import pair.*;
+import GameLogic.Block;
+import GameLogic.Game;
+import pair.Pair;
 
 /**
  * @author Elisa Albertini
@@ -12,113 +14,138 @@ import pair.*;
  */
 public class MovementsLogic {
 
-	// TODO PASS THE OBJECT ITSELF IN THE CONSTRUCTOR
 	protected final static int WIDTH_PLAYGROUND = 10;
-	private Pair<Integer, Integer> centre;
-	private Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
-	private int left = 0;
-	private int top = 0;
+	private final Block piece;
+	private final Game game;
 
-	MovementsLogic(Pair<Integer, Integer> centre, Set<Pair<Integer, Integer>> coordinates) {
+	MovementsLogic(Block piece, Game game) {
 
-		this.centre = centre;
-		this.coordinates = coordinates;
+		this.piece = piece;
+		this.game = game;
 	}
 
 	/**
+	 * The algorithm used to rotate counterclockwise is: new_x= old_y + center_x -
+	 * center_y; new_y = center_x + center_y - old_x. The algorithm used to rotate
+	 * counterclockwise is: new_x = centre_x + centre_y - old_y; new_y = old_x +
+	 * center_y - centre_x. The program control also the coordinates (x and y)
+	 * doesn't became negative (in that case it fixes that). the program control
+	 * piece doesn't move out of the right wall all the playground (in that case it
+	 * fixes that).It sets the new coordinates only if it is possible in the
+	 * playground.
+	 * 
 	 * @param isClockwise the program choose, according to the boolean, if rotates
-	 *                    clockwise or counterclockwise. The algorithm used to
-	 *                    rotate counterclockwise is: new_x= old_y + center_x -
-	 *                    center_y; new_y = center_x + center_y - old_x. The
-	 *                    algorithm used to rotate counterclockwise is: new_x =
-	 *                    centre_x + centre_y - old_y; new_y = old_x + center_y -
-	 *                    centre_x. The program control also the coordinates (x and
-	 *                    y) doesn't became negative (in that case it fixes that).
-	 *                    the program control piece doesn't move out of the right
-	 *                    wall all the playground (in that case it fixes that).
+	 *                    clockwise or counterclockwise.
 	 */
 	public void rotate(boolean isClockwise) {
 
 		Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 
 		if (isClockwise)
-			this.coordinates.forEach(
-					brick -> newCoordinates.add(new Pair<>(brick.getSnd() + this.centre.getFst() - this.centre.getSnd(),
-							this.centre.getFst() + this.centre.getSnd() - brick.getFst())));
+			this.piece.getPosition()
+					.forEach(coord -> newCoordinates.add(
+							new Pair<>(coord.getY() + this.piece.getCenter().getX() - this.piece.getCenter().getY(),
+									this.piece.getCenter().getX() + this.piece.getCenter().getY() - coord.getX())));
 		else
-			this.coordinates.forEach(
-					brick -> newCoordinates.add(new Pair<>(this.centre.getFst() + this.centre.getSnd() - brick.getSnd(),
-							brick.getFst() + this.centre.getSnd() - this.centre.getFst())));
-
-		this.coordinates.clear();
-		this.coordinates.addAll(newCoordinates);
+			this.piece.getPosition()
+					.forEach(coord -> newCoordinates.add(
+							new Pair<>(this.piece.getCenter().getX() + this.piece.getCenter().getY() - coord.getY(),
+									coord.getX() + this.piece.getCenter().getY() - this.piece.getCenter().getX())));
 
 		this.fixCoordinatesIfNecessary();
+		this.fixIfRotateOutOfThePlayground();
+		if (this.game.isLegalPosition(newCoordinates))
+			this.piece.setPosition(newCoordinates);
+	}
+
+	/**
+	 * this method fix coordinates under zero. it also fix the left and the center
+	 * of the piece if it is necessary.
+	 */
+	private void fixUnderZero() {
+
+		int minX = this.piece.getPosition().stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
+		int minY = this.piece.getPosition().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
+		int fixX;
+		int fixY;
+
+		Set<Pair<Integer, Integer>> newFixedCoordinates = new HashSet<>();
+
+		if (minX < 0) {
+			this.piece.setLeft(this.piece.getLeft() + minY);
+			if (this.piece.getLeft() < 0) {
+				this.piece.setLeft(0);
+			}
+			fixX = Math.abs(minX);
+		} else
+			fixX = 0;
+		if (minY < 0)
+			fixY = Math.abs(minY);
+		else
+			fixY = 0;
+
+		if (fixX != 0 || fixY != 0) {
+
+			this.piece.setCenter(
+					new Pair<>(this.piece.getCenter().getX() + fixX, this.piece.getCenter().getY() + Math.abs(fixY)));
+
+			this.piece.getPosition()
+					.forEach(coord -> newFixedCoordinates.add(new Pair<>(coord.getX() + fixX, coord.getY() + fixY)));
+
+			this.piece.setPosition(newFixedCoordinates);
+		}
+
+	}
+
+	/**
+	 * this method translate to left the piece in its imaginary creation square if
+	 * there are some empty columns on the left
+	 */
+	private void fixEmptyColumns() {
+
+		int minY = this.piece.getPosition().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
+
+		if (minY > 0) {
+
+			Set<Pair<Integer, Integer>> newFixedCoordinates = new HashSet<>();
+
+			this.piece.setCenter(new Pair<>(this.piece.getCenter().getX(), this.piece.getCenter().getY() - minY));
+
+			this.piece.setLeft(this.piece.getLeft() + minY);
+
+			this.piece.getPosition()
+					.forEach(coord -> newFixedCoordinates.add(new Pair<>(coord.getX(), coord.getY() - minY)));
+
+			this.piece.setPosition(newFixedCoordinates);
+		}
+	}
+
+	/**
+	 * this method fix the left only if when the piece rotate it goes out of the
+	 * playground.
+	 */
+	private void fixIfRotateOutOfThePlayground() {
+
+		int maxY = this.piece.getPosition().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get();
+
+		if (maxY + this.piece.getLeft() >= WIDTH_PLAYGROUND) {
+
+			int fix = maxY + this.piece.getLeft() - WIDTH_PLAYGROUND + 1;
+			this.piece.setLeft(this.piece.getLeft() - fix);
+		}
 	}
 
 	/**
 	 * this method fixes all problems the piece could have rotating, such as
 	 * coordinates become negatives, or the piece is out from the playground. It
-	 * traslate all the coordinates of the pieces to the left in case the min Y of
+	 * translate all the coordinates of the pieces to the left in case the min Y of
 	 * the coordinates is not 0 (to ensure a perfect movement)
 	 */
-//TODO va refattorizzato ancora un po ma va benino :/
 	private void fixCoordinatesIfNecessary() {
 
-		Set<Pair<Integer, Integer>> newFixedCoordinates = new HashSet<>();
-
-		if (this.coordinates.stream().map(x -> x.getSnd()).min(Comparator.naturalOrder()).get() < 0) {
-			int minY = this.coordinates.stream().map(x -> x.getSnd()).min(Comparator.naturalOrder()).get();
-			this.centre = new Pair<>(this.centre.getFst(), this.centre.getSnd() + Math.abs(minY));
-
-			this.left = this.left + minY;
-			if (this.left < 0) {
-				this.left = 0;
-			}
-
-			this.coordinates.forEach(
-					brick -> newFixedCoordinates.add(new Pair<>(brick.getFst(), brick.getSnd() + Math.abs(minY))));
-			this.coordinates.clear();
-			this.coordinates.addAll(newFixedCoordinates);
-
-			newFixedCoordinates.clear();
-		}
-
-		if (this.coordinates.stream().map(x -> x.getFst()).min(Comparator.naturalOrder()).get() < 0) {
-			int minX = this.coordinates.stream().map(x -> x.getFst()).min(Comparator.naturalOrder()).get();
-
-			this.centre = new Pair<>(this.centre.getFst() + Math.abs(minX), this.centre.getSnd());
-
-			this.coordinates.forEach(
-					brick -> newFixedCoordinates.add(new Pair<>(brick.getFst() + Math.abs(minX), brick.getSnd())));
-			this.coordinates.clear();
-			this.coordinates.addAll(newFixedCoordinates);
-
-			newFixedCoordinates.clear();
-		}
-
-		if (this.coordinates.stream().map(x -> x.getSnd()).min(Comparator.naturalOrder()).get() > 0) {
-			int minY = this.coordinates.stream().map(x -> x.getSnd()).min(Comparator.naturalOrder()).get();
-
-			this.centre = new Pair<>(this.centre.getFst(), this.centre.getSnd() - minY);
-
-			this.left = this.left + minY;
-
-			this.coordinates
-					.forEach(brick -> newFixedCoordinates.add(new Pair<>(brick.getFst(), brick.getSnd() - minY)));
-			this.coordinates.clear();
-			this.coordinates.addAll(newFixedCoordinates);
-
-			newFixedCoordinates.clear();
-		}
-
-		if (this.coordinates.stream().map(x -> x.getSnd()).max(Comparator.naturalOrder()).get()
-				+ this.left >= WIDTH_PLAYGROUND) {
-			int maxY = this.coordinates.stream().map(x -> x.getSnd()).max(Comparator.naturalOrder()).get() + this.left;
-
-			this.left = this.left - (maxY - WIDTH_PLAYGROUND + 1);
-		}
-
+		this.fixUnderZero();
+		this.fixEmptyColumns();
+		// this.fixIfRotateOutOfThePlayground();
 	}
 
 	/**
@@ -127,9 +154,9 @@ public class MovementsLogic {
 	 */
 	private boolean canMove(int direction) {
 
-		if (this.left + direction < 0
-				|| this.left + this.coordinates.stream().map(x -> x.getSnd()).max(Comparator.naturalOrder()).get()
-						+ direction >= WIDTH_PLAYGROUND) {
+		if (this.piece.getLeft() + direction < 0 || this.piece.getLeft()
+				+ this.piece.getPosition().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get()
+				+ direction >= WIDTH_PLAYGROUND) {
 			return false;
 		}
 		return true;
@@ -140,38 +167,24 @@ public class MovementsLogic {
 	 */
 	protected void move(int direction) {
 		if (this.canMove(direction))
-			this.left = this.left + direction;
+			this.piece.setLeft(this.piece.getLeft() + direction);
 	}
 
 	/**
-	 * This method drop down of one position the piece
+	 * This method drop down of one position the piece.It sets the new top only if
+	 * it is possible in the playground.
+	 * 
+	 * @return if the drop down is made.
 	 */
-	protected void dropDown() {
-		this.top = this.top + 1;
-	}
+	protected boolean dropDown() {
 
-	/**
-	 * this method get the coordinates
-	 */
-	protected Set<Pair<Integer, Integer>> getCoordinates() {
-
-		return this.coordinates;
-	}
-
-	/**
-	 * this method get the top
-	 */
-	protected int getTop() {
-
-		return this.top;
-	}
-
-	/**
-	 * this method get the left
-	 */
-	protected int getLeft() {
-
-		return this.left;
+		this.piece.setTop(this.piece.getTop() + 1);
+		if (this.game.isLegalPosition(this.piece.getPosition()))
+			return true;
+		else {
+			this.piece.setTop(this.piece.getTop() - 1);
+			return false;
+		}
 	}
 
 }

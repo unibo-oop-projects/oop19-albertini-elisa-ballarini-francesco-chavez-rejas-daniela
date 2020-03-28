@@ -1,8 +1,7 @@
 package movements;
 
-import java.util.*;
-
-import pair.*;
+import GameLogic.Block;
+import GameLogic.Game;
 
 /**
  * @author Elisa Albertini
@@ -12,16 +11,8 @@ import pair.*;
  */
 public class MovementsImpl extends MovementsLogic implements Movements {
 
-	/*
-	 * private Set<Pair<Integer, Integer>> coordinates;
-	 * 
-	 * ComplexMovementsImpl(Set<Pair<Integer, Integer>> coordinates) {
-	 * 
-	 * super.setCoordinates(coordinates); }
-	 */// TODO non credo che questo serva!!!
-
-	MovementsImpl(Pair<Integer, Integer> centre, Set<Pair<Integer, Integer>> coordinates) {
-		super(centre, coordinates);
+	MovementsImpl(Block piece, Game game) {
+		super(piece, game);
 	}
 
 	@Override
@@ -49,26 +40,9 @@ public class MovementsImpl extends MovementsLogic implements Movements {
 	}
 
 	@Override
-	public void dropDown() {
+	public boolean dropDown() {
 
-		super.dropDown();
-	}
-
-	public Set<Pair<Integer, Integer>> getCoordinates() {
-
-		return super.getCoordinates();
-	}
-
-	@Override
-	public int getLeft() {
-
-		return super.getLeft();
-	}
-
-	@Override
-	public int getTop() {
-
-		return super.getTop();
+		return super.dropDown();
 	}
 
 }
