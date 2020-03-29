@@ -6,7 +6,7 @@ import java.awt.Color;
 
 public interface Game {
 
-	public void addBlocks();
+	public void placePiece();
 
 	public boolean isLegalPosition(Set<Pair<Integer, Integer>> currentPiece);
 
@@ -17,5 +17,15 @@ public interface Game {
 	public Block getCurrent();
 	
 	public Block getNext();
+	
+	public void holdPiece();
+	
+	public int getXSize();
+	
+	public int getYSize();
+	
+	public int getScore();
+	
+	public boolean isOver();
 
 }

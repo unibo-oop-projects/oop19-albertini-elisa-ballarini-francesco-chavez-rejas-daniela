@@ -8,13 +8,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Stream;
+//import java.util.stream.Stream;
 import java.awt.Color;
 
 public class GameImpl implements Game {
 
 	private final int standardPieces = 7;
 	private final int lineLength = 10;
+	private final int colLength = 20;
 	private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
 	private final Set<Integer> lastLines = new HashSet<>();
 	private int score = 0;
@@ -22,18 +23,50 @@ public class GameImpl implements Game {
 	private int counter = 0;
 	private Block current;
 	private Block next;
+	private Block hold = null;
 
 	public GameImpl() {
-		/*for (var i : Type.values()) {
-		this.pieceList.add(new BlockImpl(i));
-		}*/
-		Stream.of(Type.values()).forEach(i-> this.pieceList.add((new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()))));
+		for (var i : Type.values()) {
+			if (i != Type.CUSTOM) {
+				this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
+			}
+		}
+//		Stream.of(Type.values()).forEach(i-> this.pieceList.add((new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()))));
 		this.shuffleBlocks();
 		this.current = this.pieceList.get(this.counter);
 		this.next = this.pieceList.get(this.counter + 1);
 		if (this.counter == this.standardPieces) {
 			this.shuffleBlocks();
 		}
+	}
+	
+	@Override
+	public void holdPiece() {
+		if (this.hold.equals(null)) {
+			this.setHold();
+			this.changePiece();
+		} else {
+			Block tmp = this.hold;
+			this.setHold();
+			this.current = tmp;
+		}
+	}
+	
+	private void setHold() {
+		this.hold = this.current;
+		this.hold.setLeft(this.lineLength / 2);
+		this.hold.setTop(0);
+	}
+	
+	private void changePiece() {
+		this.current = this.next;
+		if (this.counter + 1 == this.pieceList.size()) {
+			this.shuffleBlocks();
+			this.counter = 0;
+		} else {
+			this.counter = this.counter + 1;
+		}
+		this.next = this.pieceList.get(this.counter);
 	}
 	
 	public void addPiece(Block piece) {
@@ -67,8 +100,15 @@ public class GameImpl implements Game {
 	public Map<Pair<Integer, Integer>, Color> getBoard() {
 		return this.board;
 	}
-
+	
 	@Override
+	public void placePiece() {
+		this.board.putAll(this.current.getPiece());
+		this.linesCompleted(this.current.getPiece());
+		this.changePiece();
+	}
+
+/*	@Override
 	public void addBlocks() {
 		this.board.putAll(this.pieceList.get(this.counter).getPiece());
 		this.linesCompleted(this.pieceList.get(this.counter).getPiece());
@@ -78,7 +118,7 @@ public class GameImpl implements Game {
 			this.score = this.score + this.points();
 		}
 	}
-
+*/
 	public void linesCompleted(Map<Pair<Integer, Integer>, Color> newBlocks) {
 		this.lastLines.clear();
 		for (var i : newBlocks.entrySet()) {
@@ -92,9 +132,14 @@ public class GameImpl implements Game {
 				this.lastLines.add(i.getKey().getY());
 			}
 		}
+		if (this.lastLines.size() > 0) {
+			this.cancelLines();
+			this.updateField();
+			this.addPoints();
+		}
 	}
 
-	private void cancelLines(Set<Integer> lines) {
+	private void cancelLines() {
 		for (var block : this.board.entrySet()) {
 			for (int i : this.lastLines) {
 				if (block.getKey().getY() == i) {
@@ -121,17 +166,42 @@ public class GameImpl implements Game {
 		this.board.putAll(update);
 	}
 
-	private int points() {
+	private void addPoints() {
 		int points = 0;
 		for (int i = 0; i < this.lastLines.size(); i++) {
 			points += (this.lastLines.size() - i) * 10;
 		}
-		return points;
+		this.score = this.score + points;
 	}
 
 	@Override
 	public int getLines() {
 		return this.lastLines.size();
+	}
+
+	@Override
+	public int getXSize() {
+		return this.colLength;
+	}
+
+	@Override
+	public int getYSize() {
+		return this.lineLength;
+	}
+	
+	@Override
+	public int getScore() {
+		return this.score;
+	}
+
+	@Override
+	public boolean isOver() {
+		for (var i : this.current.getPiece().entrySet()) {
+			if (this.board.containsKey(i.getKey())) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 }
