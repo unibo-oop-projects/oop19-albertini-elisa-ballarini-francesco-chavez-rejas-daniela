@@ -1,6 +1,8 @@
 package movements;
 
 /**
+ * This class implements all the methods to move safety all the kind of
+ *         pieces (the classic ones and the custom ones)
  * @author Elisa Albertini This interface models the various movements of the
  *         pieces (regardless of which pieces it is) without operating on the
  *         specific coordinates of the pieces.
