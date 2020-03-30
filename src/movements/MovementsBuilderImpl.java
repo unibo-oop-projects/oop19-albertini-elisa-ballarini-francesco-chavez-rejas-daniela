@@ -55,8 +55,9 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 		check(!this.isBuilt);
 		return new Movements() {
 
-			private int oldLeft = piece.getLeft();
-			private Pair<Integer, Integer> oldCenter = piece.getCenter();
+			private int oldLeft;
+			private int oldTop;
+			private Pair<Integer, Integer> oldCenter;
 
 			@Override
 			public void rotateClockwise() {
@@ -102,6 +103,9 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 *                    clockwise or counterclockwise.
 			 */
 			private void rotate(boolean isClockwise) {
+
+				this.oldLeft = piece.getLeft();
+				this.oldCenter = piece.getCenter();
 
 				Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 				Set<Pair<Integer, Integer>> controlCoordinates = new HashSet<>();
@@ -221,7 +225,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 * @param direction
 			 * @return if a piece can be translated to the left or to the right
 			 */
-			private boolean canMove(int direction) {
+			private boolean isOut(int direction) {
 
 				if (piece.getLeft() + direction < 0 || piece.getLeft()
 						+ piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get()
@@ -236,8 +240,13 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 */
 			private void move(int direction) {
 
-				if (this.canMove(direction))
+				this.oldLeft = piece.getLeft();
+
+				if (this.isOut(direction))
 					piece.setLeft(piece.getLeft() + direction);
+
+				if (!game.isLegalPosition(piece.getCoordinates()))
+					piece.setLeft(oldLeft);
 			}
 
 			/**
@@ -248,11 +257,12 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 */
 			private boolean dropDownWithControl() {
 
+				this.oldTop = piece.getTop();
 				piece.setTop(piece.getTop() + 1);
 				if (game.isLegalPosition(piece.getCoordinates()))
 					return true;
 				else {
-					piece.setTop(piece.getTop() - 1);
+					piece.setTop(this.oldTop);
 					return false;
 				}
 			}
