@@ -1,7 +1,14 @@
 package controller;
 
-public class MainMenuImpl implements ControllerMainMenu {
+import controllerManager.ControllerManager;
 
+public class MainMenuImpl extends AbstractController implements ControllerMainMenu {
+	
+	public MainMenuImpl(ControllerManager controllerManager) {
+		super(controllerManager);
+		// TODO Auto-generated constructor stub
+	}
+	
 	@Override
 	public void createView() {
 		// TODO Auto-generated method stub

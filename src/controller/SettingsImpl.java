@@ -1,6 +1,13 @@
 package controller;
 
-public class SettingsImpl implements ControllerSettings {
+import controllerManager.ControllerManager;
+
+public class SettingsImpl extends AbstractController implements ControllerSettings {
+
+	public SettingsImpl(ControllerManager manager) {
+		super(manager);
+		// TODO Auto-generated constructor stub
+	}
 
 	@Override
 	public void createView() {
