@@ -7,7 +7,10 @@ package thread;
  * @author Elisa Albertini
  *
  */
-public interface threadGestion {
+public interface ThreadManager {
 
+	/**
+	 * this methods start the loop of pieces.
+	 */
 	public void startPlay();
 }
