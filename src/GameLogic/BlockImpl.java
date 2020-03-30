@@ -12,7 +12,7 @@ public class BlockImpl implements Block {
 
 	private final static int fieldX = 10;
 	private final Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
-	private Color color;
+	private final Color color;
 	private Pair<Integer, Integer> center;
 	private int left = fieldX /2;
 	private int top = 0;
@@ -77,20 +77,19 @@ public class BlockImpl implements Block {
 			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 2));
 			break;
-		case CUSTOM:
+			default:
 			this.color = color.get();
 			this.center = center.get();
 			this.coordinates.addAll(form.get());
-		default:
 			break;
 		}
 	}
 
 	@Override
-	public Map<Pair<Integer, Integer>, Color> getPiece() {
-		final Map<Pair<Integer, Integer>, Color> copy = new HashMap<>();
+	public Set<Pair<Integer, Integer>> getPiece() {
+		final Set<Pair<Integer, Integer>> copy = new HashSet<>();
 		for (Pair<Integer, Integer> i : this.coordinates) {
-			copy.put(new Pair<Integer, Integer> (i.getX() * this.top, i.getY() * this.left), this.color);
+			copy.add(new Pair<Integer, Integer> (i.getX() * this.top, i.getY() * this.left));
 		}
 		return copy;
 	}
@@ -138,6 +137,11 @@ public class BlockImpl implements Block {
 	
 	public Type getType() {
 		return this.type;
+	}
+
+	@Override
+	public Color getColor() {
+		return this.color;
 	}
 	
 

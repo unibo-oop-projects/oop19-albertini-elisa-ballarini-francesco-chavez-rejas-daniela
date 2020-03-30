@@ -106,7 +106,9 @@ public class GameImpl implements Game {
 	
 	@Override
 	public void placePiece() {
-		this.board.putAll(this.current.getPiece());
+		for (var i : this.current.getPiece()) {
+			this.board.put(i, this.current.getColor());
+		}
 		this.linesCompleted(this.current.getPiece());
 		this.changePiece();
 	}
@@ -122,17 +124,19 @@ public class GameImpl implements Game {
 		}
 	}
 */
-	public void linesCompleted(Map<Pair<Integer, Integer>, Color> newBlocks) {
+	
+	@Override
+	public void linesCompleted(Set<Pair<Integer, Integer>> newBlocks) {
 		this.lastLines.clear();
-		for (var i : newBlocks.entrySet()) {
+		for (var i : newBlocks) {
 			int count = 0;
 			for (var blocks : this.board.entrySet()) {
-				if (blocks.getKey().getY().equals(i.getKey().getY())) {
+				if (blocks.getKey().getY().equals(i.getY())) {
 					count++;
 				}
 			}
 			if (count == this.lineLength) {
-				this.lastLines.add(i.getKey().getY());
+				this.lastLines.add(i.getY());
 			}
 		}
 		if (this.lastLines.size() > 0) {
@@ -199,8 +203,8 @@ public class GameImpl implements Game {
 
 	@Override
 	public boolean isOver() {
-		for (var i : this.current.getPiece().entrySet()) {
-			if (this.board.containsKey(i.getKey())) {
+		for (var i : this.current.getPiece()) {
+			if (this.board.containsKey(i)) {
 				return true;
 			}
 		}

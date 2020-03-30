@@ -31,4 +31,6 @@ public interface Game {
 	
 	public boolean isOver();
 
+	public void linesCompleted(Set<Pair<Integer, Integer>> newBlocks);
+
 }

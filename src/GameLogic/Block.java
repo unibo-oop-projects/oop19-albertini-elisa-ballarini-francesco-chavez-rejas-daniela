@@ -1,17 +1,14 @@
 package GameLogic;
 
-import java.util.Map;
 import java.util.Set;
-
 import pair.Pair;
-
 import java.awt.Color;
 
 public interface Block {
 
 	public Set<Pair<Integer, Integer>> getCoordinates();
 
-	public Map<Pair<Integer, Integer>, Color> getPiece();
+	public Set<Pair<Integer, Integer>> getPiece();
 	
 	public void setTop(int top);
 	
@@ -26,6 +23,8 @@ public interface Block {
 	public int getTop();
 	
 	public int getLeft();
+	
+	public Color getColor();
 
 //	public void setPosition();
 
