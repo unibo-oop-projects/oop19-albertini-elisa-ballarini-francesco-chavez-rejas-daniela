@@ -11,7 +11,7 @@ public class GameGUI{
 		//final int screenWidth = screenSize.width;
 		
 		//Creates the Panel of the main grid
-		final GridPanel tetrisPanel = new TetrisPanel(screenHeight/2, screenHeight,20,10);		//width, height, rows, columns
+		final JPanel tetrisPanel = new TetrisPanel(screenHeight/2, screenHeight,20,10);		//width, height, rows, columns
 		tetrisPanel.setPreferredSize(new Dimension(screenHeight/2, screenHeight));
 		
 		//Creates the Panel that will contain all the sidebar's elements
@@ -20,13 +20,13 @@ public class GameGUI{
 		sidebar.setPreferredSize(new Dimension(screenHeight/3, screenHeight));
 		
 		//Creates the Panel for the preview box
-		final GridPanel preview = new BoxPanel(screenHeight/4, screenHeight/4,4,4);		//width, height, rows, columns
+		final JPanel preview = new BoxPanel(screenHeight/4, screenHeight/4,4,4);		//width, height, rows, columns
 		preview.setPreferredSize(new Dimension(screenHeight/4, screenHeight/4));
 		//preview.setBorder(new TitledBorder("Next Piece"));
 		sidebar.add(preview);
 		
 		//Creates the Panel for the holdbox
-		final GridPanel holdbox = new BoxPanel(screenHeight/4, screenHeight/4,4,4);		//width, height, rows, columns
+		final JPanel holdbox = new BoxPanel(screenHeight/4, screenHeight/4,4,4);		//width, height, rows, columns
 		holdbox.setPreferredSize(new Dimension(screenHeight/4, screenHeight/4));
 		//holdbox.setBorder(new TitledBorder("HoldBox"));
 		sidebar.add(holdbox);	
