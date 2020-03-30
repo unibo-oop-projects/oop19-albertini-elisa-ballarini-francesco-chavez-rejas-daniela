@@ -19,13 +19,13 @@ public class ControllerManagerImpl implements ControllerManager {
 	
 	public ControllerManagerImpl() {
 		this.viewManager = new ViewManagerImpl();
-		this.currentController = FactoryController.createController(Utils.getDefaultController());
+		this.currentController = FactoryController.createController(Utils.getDefaultController(), this);
 		this.currentController.createView();
 	}
 	
 	@Override
 	public void setController(EnumFactory typeController) {
-		this.currentController = FactoryController.createController(typeController);
+		this.currentController = FactoryController.createController(typeController, this);
 	}
 
 	@Override
