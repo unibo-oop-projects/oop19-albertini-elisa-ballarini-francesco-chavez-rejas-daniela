@@ -11,7 +11,8 @@ public class TestSpeed {
 	private final static int DECREASE = 5;
 	private final static int ACCELERATED_PAUSE = 200;
 	private final int pause = 1500;
-	private final Speed speed = new SpeedImpl(pause);
+	private final SpeedBuilder Initspeed = new SpeedBuilderImpl();
+	private final Speed speed = this.Initspeed.setPause(this.pause).build();
 
 	/**
 	 * Test the method to initialize the quantity of milliseconds (pause)
@@ -19,7 +20,7 @@ public class TestSpeed {
 	@org.junit.Test
 	public void testInitPause() {
 		this.speed.initPause();
-		assertEquals(this.pause, this.speed.getPause());
+		assertEquals(this.pause, speed.getPause());
 	}
 
 	/**
