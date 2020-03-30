@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
+import pair.Pair;
 import java.awt.Color;
 
 public class BlockImpl implements Block {
@@ -24,9 +25,9 @@ public class BlockImpl implements Block {
 			this.color = Color.cyan;
 			this.center = new Pair<Integer, Integer> (0, 1);
 			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
-			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
-			this.coordinates.add(new Pair<Integer, Integer>(2, 0));
-			this.coordinates.add(new Pair<Integer, Integer>(3, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 2));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 3));
 			break;
 		case J:
 			this.color = Color.blue;

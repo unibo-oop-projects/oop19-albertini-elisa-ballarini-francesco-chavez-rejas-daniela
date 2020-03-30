@@ -2,6 +2,9 @@ package GameLogic;
 
 import java.util.Map;
 import java.util.Set;
+
+import pair.Pair;
+
 import java.awt.Color;
 
 public interface Game {
