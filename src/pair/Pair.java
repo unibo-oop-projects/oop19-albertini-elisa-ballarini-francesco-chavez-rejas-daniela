@@ -1,6 +1,13 @@
 package pair;
 
-public class Pair<X,Y> {
+import java.io.Serializable;
+
+public class Pair<X,Y> implements Serializable{
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = -2128312219893351425L;
 	
 	private final X x;
 	private final Y y;
