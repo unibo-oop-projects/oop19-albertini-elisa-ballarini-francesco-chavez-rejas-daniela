@@ -1,8 +1,6 @@
 package GameLogic;
 
-import java.util.HashMap;
 import java.util.HashSet;
-import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import pair.Pair;
@@ -14,16 +12,17 @@ public class BlockImpl implements Block {
 	private final Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
 	private final Color color;
 	private Pair<Integer, Integer> center;
-	private int left = fieldX /2;
+	private int left = fieldX / 2;
 	private int top = 0;
 	private Type type;
-	
-	public BlockImpl(Type type, Optional<Set<Pair<Integer, Integer>>> form, Optional<Color> color, Optional<Pair<Integer, Integer>> center) {
+
+	public BlockImpl(Type type, Optional<Set<Pair<Integer, Integer>>> form, Optional<Color> color,
+			Optional<Pair<Integer, Integer>> center) {
 		this.type = type;
-		switch(type) {
+		switch (type) {
 		case I:
 			this.color = Color.cyan;
-			this.center = new Pair<Integer, Integer> (0, 1);
+			this.center = new Pair<Integer, Integer>(0, 1);
 			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
 			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
 			this.coordinates.add(new Pair<Integer, Integer>(0, 2));
@@ -31,7 +30,7 @@ public class BlockImpl implements Block {
 			break;
 		case J:
 			this.color = Color.blue;
-			this.center = new Pair<Integer, Integer> (1, 1);
+			this.center = new Pair<Integer, Integer>(1, 1);
 			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
@@ -39,7 +38,7 @@ public class BlockImpl implements Block {
 			break;
 		case L:
 			this.color = Color.orange;
-			this.center = new Pair<Integer, Integer> (1, 1);
+			this.center = new Pair<Integer, Integer>(1, 1);
 			this.coordinates.add(new Pair<Integer, Integer>(0, 2));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
@@ -47,7 +46,7 @@ public class BlockImpl implements Block {
 			break;
 		case O:
 			this.color = Color.yellow;
-			this.center = new Pair<Integer, Integer> (1, 0);
+			this.center = new Pair<Integer, Integer>(1, 0);
 			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
 			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
@@ -55,7 +54,7 @@ public class BlockImpl implements Block {
 			break;
 		case S:
 			this.color = Color.green;
-			this.center = new Pair<Integer, Integer> (1, 1);
+			this.center = new Pair<Integer, Integer>(1, 1);
 			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
 			this.coordinates.add(new Pair<Integer, Integer>(0, 2));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
@@ -63,7 +62,7 @@ public class BlockImpl implements Block {
 			break;
 		case T:
 			this.color = Color.pink;
-			this.center = new Pair<Integer, Integer> (1, 1);
+			this.center = new Pair<Integer, Integer>(1, 1);
 			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
@@ -71,13 +70,13 @@ public class BlockImpl implements Block {
 			break;
 		case Z:
 			this.color = Color.red;
-			this.center = new Pair<Integer, Integer> (1, 1);
+			this.center = new Pair<Integer, Integer>(1, 1);
 			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
 			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
 			this.coordinates.add(new Pair<Integer, Integer>(1, 2));
 			break;
-			default:
+		default:
 			this.color = color.get();
 			this.center = center.get();
 			this.coordinates.addAll(form.get());
@@ -89,7 +88,7 @@ public class BlockImpl implements Block {
 	public Set<Pair<Integer, Integer>> getPiece() {
 		final Set<Pair<Integer, Integer>> copy = new HashSet<>();
 		for (Pair<Integer, Integer> i : this.coordinates) {
-			copy.add(new Pair<Integer, Integer> (i.getX() * this.top, i.getY() * this.left));
+			copy.add(new Pair<Integer, Integer>(i.getX() * this.top, i.getY() * this.left));
 		}
 		return copy;
 	}
@@ -98,22 +97,22 @@ public class BlockImpl implements Block {
 	public Set<Pair<Integer, Integer>> getCoordinates() {
 		return this.coordinates;
 	}
-	
+
 	@Override
 	public void setLeft(int left) {
 		this.left = left;
 	}
-	
+
 	@Override
 	public void setTop(int top) {
 		this.top = top;
 	}
-	
+
 	@Override
 	public int getLeft() {
 		return this.left;
 	}
-	
+
 	@Override
 	public int getTop() {
 		return this.top;
@@ -134,7 +133,7 @@ public class BlockImpl implements Block {
 		this.coordinates.clear();
 		this.coordinates.addAll(coordinates);
 	}
-	
+
 	public Type getType() {
 		return this.type;
 	}
@@ -143,6 +142,5 @@ public class BlockImpl implements Block {
 	public Color getColor() {
 		return this.color;
 	}
-	
 
 }

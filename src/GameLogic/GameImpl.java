@@ -16,7 +16,7 @@ import java.awt.Color;
 
 public class GameImpl implements Game {
 
-	private final int standardPieces = 7;
+//	private final int standardPieces = 7;
 	private final int lineLength = 10;
 	private final int colLength = 20;
 	private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
@@ -34,53 +34,50 @@ public class GameImpl implements Game {
 				this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
 			}
 		}
-//		Stream.of(Type.values()).forEach(i-> this.pieceList.add((new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()))));
 		this.shuffleBlocks();
 		this.current = this.pieceList.get(this.counter);
 		this.next = this.pieceList.get(this.counter + 1);
-		if (this.counter == this.standardPieces) {
-			this.shuffleBlocks();
-		}
 	}
-	
+
 	@Override
-	public void holdPiece() {
+	public void hold() {
 		if (this.hold.equals(null)) {
 			this.setHold();
-			this.changePiece();
+			this.nextPiece();
 		} else {
 			Block tmp = this.hold;
 			this.setHold();
 			this.current = tmp;
 		}
 	}
-	
+
 	private void setHold() {
 		this.hold = this.current;
 		this.hold.setLeft(this.lineLength / 2);
 		this.hold.setTop(0);
 	}
-	
-	private void changePiece() {
+
+	private void nextPiece() {
 		this.current = this.next;
 		if (this.counter + 1 == this.pieceList.size()) {
 			this.shuffleBlocks();
-			this.counter = 0;
 		} else {
 			this.counter = this.counter + 1;
 		}
 		this.next = this.pieceList.get(this.counter);
 	}
-	
-	public void addPiece(Block piece) {
-		this.pieceList.add(piece);
-		this.shuffleBlocks();
-	}
-	
+
+//	public void addPiece(Block piece) {
+//		this.pieceList.add(piece);
+//		this.shuffleBlocks();
+//	}
+
+	@Override
 	public Block getCurrent() {
 		return this.current;
 	}
-	
+
+	@Override
 	public Block getNext() {
 		return this.next;
 	}
@@ -90,9 +87,11 @@ public class GameImpl implements Game {
 		this.counter = 0;
 	}
 
-	public boolean isLegalPosition(Set<Pair<Integer, Integer>> currentPiece) {
-		for (Pair<Integer, Integer> i : currentPiece) {
-			if (this.board.containsKey(i) || i.getX() >= this.lineLength || i.getX() < 0 || i.getY() < 0) {
+	@Override
+	public boolean isLegalPosition() {
+		for (Pair<Integer, Integer> i : this.current.getPiece()) {
+			if (this.board.containsKey(i) || i.getX() >= this.lineLength || i.getX() < 0 || i.getY() < 0
+					|| i.getY() >= this.colLength) {
 				return false;
 			}
 		}
@@ -103,30 +102,25 @@ public class GameImpl implements Game {
 	public Map<Pair<Integer, Integer>, Color> getBoard() {
 		return this.board;
 	}
-	
+
 	@Override
 	public void placePiece() {
 		for (var i : this.current.getPiece()) {
 			this.board.put(i, this.current.getColor());
 		}
 		this.linesCompleted(this.current.getPiece());
-		this.changePiece();
+		this.nextPiece();
 	}
 
-/*	@Override
-	public void addBlocks() {
-		this.board.putAll(this.pieceList.get(this.counter).getPiece());
-		this.linesCompleted(this.pieceList.get(this.counter).getPiece());
-		if (this.lastLines.size() > 0) {
-			this.cancelLines(this.lastLines);
-			this.updateField();
-			this.score = this.score + this.points();
-		}
-	}
-*/
-	
-	@Override
-	public void linesCompleted(Set<Pair<Integer, Integer>> newBlocks) {
+	/*
+	 * @Override public void addBlocks() {
+	 * this.board.putAll(this.pieceList.get(this.counter).getPiece());
+	 * this.linesCompleted(this.pieceList.get(this.counter).getPiece()); if
+	 * (this.lastLines.size() > 0) { this.cancelLines(this.lastLines);
+	 * this.updateField(); this.score = this.score + this.points(); } }
+	 */
+
+	private void linesCompleted(Set<Pair<Integer, Integer>> newBlocks) {
 		this.lastLines.clear();
 		for (var i : newBlocks) {
 			int count = 0;
@@ -181,10 +175,10 @@ public class GameImpl implements Game {
 		this.score = this.score + points;
 	}
 
-	@Override
-	public int getLines() {
-		return this.lastLines.size();
-	}
+//	@Override
+//	public int getLines() {
+//		return this.lastLines.size();
+//	}
 
 	@Override
 	public int getXSize() {
@@ -195,7 +189,7 @@ public class GameImpl implements Game {
 	public int getYSize() {
 		return this.lineLength;
 	}
-	
+
 	@Override
 	public int getScore() {
 		return this.score;
