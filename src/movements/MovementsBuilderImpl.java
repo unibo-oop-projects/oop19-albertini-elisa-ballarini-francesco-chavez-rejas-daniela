@@ -58,6 +58,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			private int oldLeft;
 			private int oldTop;
 			private Pair<Integer, Integer> oldCenter;
+			private Set<Pair<Integer, Integer>> oldCoordinates;
 
 			@Override
 			public void rotateClockwise() {
@@ -104,8 +105,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 */
 			private void rotate(boolean isClockwise) {
 
-				this.oldLeft = piece.getLeft();
-				this.oldCenter = piece.getCenter();
+				this.saveOldPieceFields();
 
 				Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 				Set<Pair<Integer, Integer>> controlCoordinates = new HashSet<>();
@@ -122,12 +122,10 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 											coord.getX() + piece.getCenter().getY() - piece.getCenter().getX())));
 
 				controlCoordinates = this.fixCoordinatesIfNecessary(newCoordinates);
-				if (game.isLegalPosition(controlCoordinates))
+				if (game.isLegalPosition())
 					piece.setCoordinates(controlCoordinates);
-				else {
-					piece.setLeft(oldLeft);
-					piece.setCenter(oldCenter);
-				}
+				else
+					this.rollBack();
 			}
 
 			/**
@@ -240,13 +238,13 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 */
 			private void move(int direction) {
 
-				this.oldLeft = piece.getLeft();
+				this.saveOldPieceFields();
 
 				if (this.isOut(direction))
 					piece.setLeft(piece.getLeft() + direction);
 
-				if (!game.isLegalPosition(piece.getCoordinates()))
-					piece.setLeft(oldLeft);
+				if (!game.isLegalPosition())
+					this.rollBack();
 			}
 
 			/**
@@ -257,14 +255,31 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 */
 			private boolean dropDownWithControl() {
 
-				this.oldTop = piece.getTop();
+				this.saveOldPieceFields();
+
 				piece.setTop(piece.getTop() + 1);
-				if (game.isLegalPosition(piece.getCoordinates()))
+				if (game.isLegalPosition())
 					return true;
 				else {
-					piece.setTop(this.oldTop);
+					this.rollBack();
 					return false;
 				}
+			}
+
+			private void saveOldPieceFields() {
+
+				this.oldLeft = piece.getLeft();
+				this.oldTop = piece.getTop();
+				this.oldCenter = piece.getCenter();
+				this.oldCoordinates = piece.getCoordinates();
+			}
+
+			private void rollBack() {
+
+				piece.setLeft(this.oldLeft);
+				piece.setTop(this.oldTop);
+				piece.setCenter(this.oldCenter);
+				piece.setCoordinates(this.oldCoordinates);
 			}
 		};
 	}
