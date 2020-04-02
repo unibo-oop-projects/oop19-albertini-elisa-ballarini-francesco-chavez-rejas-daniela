@@ -89,8 +89,17 @@ public class ViewManagerImpl implements ViewManager {
 
 	@Override
 	public void setView(View view) {
+		//TODO resize view before change this JPanel
 		this.background.setContentPane((Container) view);
 //		this.currentView = view;
+	}
+	
+	private View resizePanel(View view) {
+		
+		//TODO setSize;
+		
+		return view;
+		
 	}
 
 }
