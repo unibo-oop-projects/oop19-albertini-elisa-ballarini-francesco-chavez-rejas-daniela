@@ -15,7 +15,7 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 	private final static int ACCELERATED_PAUSE = 200;
 	private int pause;
 	private int currentPause;
-	private boolean isInitialized = false;
+	private boolean isPause = false;
 	private boolean isBuilt = false;
 
 	public static void check(boolean bool) {
@@ -25,33 +25,30 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 
 	@Override
 	public SpeedBuilder setPause(int pause) {
-
 		check(!this.isBuilt);
 		this.pause = pause;
 		this.currentPause = this.pause;
-		this.isInitialized = true;
+		this.isPause = true;
 		return this;
 	}
 
 	@Override
 	public Speed build() {
-		check(this.isInitialized);
+		check(this.isPause);
 		check(!this.isBuilt);
 		this.isBuilt = true;
+		
 		return new Speed() {
 
 			public void initPause() {
-
 				currentPause = pause;
 			}
 
 			public int getPause() {
-
 				return currentPause;
 			}
 
 			public void acceleratedSpeed() {
-
 				currentPause = ACCELERATED_PAUSE;
 			}
 
@@ -62,7 +59,6 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 			 *         fall below 100 ms)
 			 */
 			private boolean canLowerSpeed() {
-
 				if (pause <= LOWER_BOUND)
 					return false;
 				return true;
@@ -70,15 +66,13 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 			}
 
 			public void istantPositioning() {
-
 				currentPause = ISTANT_POSITIONING;
 			}
 
 			public void levelUp() {
-
-				if (canLowerSpeed()) {
+				if (this.canLowerSpeed()) {
 					pause = pause - DECREASE;
-					currentPause = pause;
+					this.initPause();
 				}
 			}
 		};

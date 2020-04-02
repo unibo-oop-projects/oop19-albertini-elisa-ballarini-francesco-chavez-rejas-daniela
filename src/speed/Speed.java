@@ -17,7 +17,7 @@ public interface Speed {
 	/**
 	 * this method initializes currentPause
 	 */
-	public void initPause();
+	void initPause();
 
 	/**
 	 * this method
@@ -25,23 +25,23 @@ public interface Speed {
 	 * @return currentPause, the quantity of milliseconds to sleep before the piece
 	 *         before the piece had to go down
 	 */
-	public int getPause();
+	int getPause();
 
 	/**
 	 * this methods sets the quantity of milliseconds equal to the quantity of
 	 * milliseconds for the accelerated speed
 	 */
-	public void acceleratedSpeed();
+	void acceleratedSpeed();
 
 	/**
 	 * this method sets the quantity of milliseconds to zero (to create the instant
 	 * positioning)
 	 */
-	public void istantPositioning();
+	void istantPositioning();
 
 	/**
 	 * this method lowers pause of a certain amount of milliseconds (decrease) when
 	 * the game levels up
 	 */
-	public void levelUp();
+	void levelUp();
 }
