@@ -73,6 +73,7 @@ public class ThreadManagerImpl implements ThreadManagerBuilder {
 				} catch (InterruptedException e) {
 					e.printStackTrace();
 				}
+				speed.initPause(); //the piece must have the "normal" speed when it starts running
 				movement = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
 				// TODO//anything needs to be done after the death of the threads
 				// dovrò passare a frank il nuovo oggetto movimento ogni volta che ne faccio

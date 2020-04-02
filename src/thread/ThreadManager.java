@@ -12,5 +12,5 @@ public interface ThreadManager {
 	/**
 	 * this methods start the loop of pieces.
 	 */
-	public void startPlay();
+	void startPlay();
 }
