@@ -6,7 +6,8 @@ import view.View;
 
 public abstract class AbstractController implements Controller{
 	
-	protected final ControllerManager controllerManager;
+	//TODO private or protected? I need to see this on subclasses?
+	private final ControllerManager controllerManager;
 	
 	public AbstractController(final ControllerManager controllerManager) {
 		this.controllerManager = controllerManager;

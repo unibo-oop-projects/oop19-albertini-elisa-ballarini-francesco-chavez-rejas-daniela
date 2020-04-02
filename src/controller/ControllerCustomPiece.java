@@ -1,6 +1,7 @@
 package controller;
 
 import java.awt.Color;
+import java.util.Set;
 
 import pair.Pair;
 
@@ -20,5 +21,21 @@ public interface ControllerCustomPiece extends Controller {
 	 * @param hitSquare: the pair that has been hit by the user.
 	 */
 	void hit(Pair<Integer,Integer> hitSquare);
+	
+	/**
+	 * Method that controls that the squares hit by the user respect certain rules, 
+	 * before to save them as a new custom piece in a file.
+	 */
+	void saveAttempt();
+	
+	/**
+	 * Method that call the model method to set the data to the default values. 
+	 */
+	void clearData();
+	
+	/**
+	 * @return the set of squares that have been hit.
+	 */
+	Set<Pair<Integer,Integer>> getSquares();
 	
 }
