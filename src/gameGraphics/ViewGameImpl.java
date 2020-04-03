@@ -1,0 +1,119 @@
+package gameGraphics;
+
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Toolkit;
+import java.util.Map;
+import java.util.Set;
+
+import javax.swing.JButton;
+import javax.swing.JPanel;
+import pair.Pair;
+
+public class ViewGameImpl implements ViewGame {
+	private TetrisPanel tetrisPanel;
+	private BoxPanel preview;
+	private BoxPanel holdbox;
+	
+	@Override
+	public void backMainMenu() {
+		// TODO Auto-generated method stub
+
+	}
+
+	@Override
+	public void createGUI() {
+		//Gets the monitor's height and width, in order to have the same size across all monitors
+		final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
+		final int screenHeight = (screenSize.height/5)*4;		//screenHeight is 4/5 of the real Height in order to prevent the game from being obscured by the application bar
+		//final int screenWidth = screenSize.width;
+		
+		//Creates the Panel of the main grid
+		this.tetrisPanel = new TetrisPanel(screenHeight/2, screenHeight,20,10);		//width, height, rows, columns
+		this.tetrisPanel.setPreferredSize(new Dimension(screenHeight/2, screenHeight));
+		
+		//Creates the Panel that will contain all the sidebar's elements
+		final JPanel sidebar = new JPanel();
+		sidebar.setLayout(new FlowLayout(FlowLayout.CENTER, 0, screenHeight/15));		//screenHeight/15 is the vertical span between components in the sidebar
+		sidebar.setPreferredSize(new Dimension(screenHeight/3, screenHeight));
+		
+		//Creates the Panel for the preview box
+		this.preview = new BoxPanel(screenHeight/4, screenHeight/4,4,4);		//width, height, rows, columns
+		this.preview.setPreferredSize(new Dimension(screenHeight/4, screenHeight/4));
+		//preview.setBorder(new TitledBorder("Next Piece"));
+		sidebar.add(this.preview);
+		
+		//Creates the Panel for the holdbox
+		this.holdbox = new BoxPanel(screenHeight/4, screenHeight/4,4,4);		//width, height, rows, columns
+		this.holdbox.setPreferredSize(new Dimension(screenHeight/4, screenHeight/4));
+		//holdbox.setBorder(new TitledBorder("HoldBox"));
+		sidebar.add(this.holdbox);	
+		
+		//Creates the main buttons (Pause, Restart, Quit)
+		sidebar.add(new JButton("PAUSE"));
+		sidebar.add(new JButton("RESTART"));
+		sidebar.add(new JButton("BACK TO MENU"));
+		
+		//Creates the Panel that will contain both the main grid and the sidebar
+		JPanel gamePanel = new JPanel();
+		gamePanel.setLayout(new BorderLayout(0,0));
+		gamePanel.add(this.tetrisPanel, BorderLayout.CENTER);
+		gamePanel.add(sidebar, BorderLayout.EAST);
+        
+        //Creates the main frame that will contain the game grid and the sidebar using BorderLayout
+      	final MyFrame frame = new MyFrame("Tetris2020",new BorderLayout(0,0));	
+      	//frame.getMainPanel().setBorder(new TitledBorder("BorderLayout"));
+		frame.add(gamePanel,BorderLayout.CENTER);
+		frame.setSize(screenHeight-(screenHeight/6),screenHeight);		//TODO: Resize the frame
+		frame.setResizable(false);
+		frame.setVisible(true);
+	}
+	
+	@Override
+	public void drawPiece(Set<Pair<Integer, Integer>> piece, Color color) {
+		this.tetrisPanel.getLogics().setPiece(piece);
+		this.tetrisPanel.getLogics().setColor(color);
+		
+		this.tetrisPanel.repaint();
+	}
+
+	@Override
+	public void drawBoard(Map<Pair<Integer, Integer>, Color> board) {
+		this.tetrisPanel.getLogics().setBoard(board);
+		
+		this.tetrisPanel.repaint();
+	}
+
+	@Override
+	public void drawHoldbox(Set<Pair<Integer, Integer>> piece, Color color) {
+		this.holdbox.getLogics().setPiece(piece);
+		this.holdbox.getLogics().setColor(color);
+		
+		this.holdbox.repaint();
+	}
+
+	@Override
+	public void drawPreview(Set<Pair<Integer, Integer>> piece, Color color) {
+		this.preview.getLogics().setPiece(piece);
+		this.preview.getLogics().setColor(color);
+		
+		this.preview.repaint();
+	}
+
+	@Override
+	public TetrisPanel getTetrisPanel() {
+		return this.tetrisPanel;
+	}
+
+	@Override
+	public BoxPanel getHoldbox() {
+		return this.holdbox;
+	}
+
+	@Override
+	public BoxPanel getPreview() {
+		return this.preview;
+	}
+}
