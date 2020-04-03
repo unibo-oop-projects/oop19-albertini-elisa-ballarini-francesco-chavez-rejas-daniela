@@ -2,6 +2,9 @@ package gameGraphics;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.util.Set;
+
+import pair.Pair;
 
 public interface GridPanelLogics {
 	/**
@@ -35,4 +38,39 @@ public interface GridPanelLogics {
      * @param g (Graphics)
      */
 	public void paintLines(Graphics g);
+	
+	/**
+     * Gets the Color of the current piece (null if no piece)
+     * 
+     * @return Color
+     */
+	public Color getColor();
+	
+	/**
+     * Sets the Color of the current piece (null if no piece)
+     * 
+     * @param Color color
+     */
+	public void setColor(Color color);
+	
+	/**
+     * Gets the Set of the current piece (empty if no piece)
+     * 
+     * @return Set<Pair<Integer,Integer>>
+     */
+	public Set<Pair<Integer,Integer>> getPiece();
+	
+	/**
+     * Sets the Set of the current piece (empty if no piece)
+     * 
+     * @param Set<Pair<Integer,Integer>> piece
+     */
+	public void setPiece(Set<Pair<Integer,Integer>> piece);
+	
+	/**
+     * Draws the saved Piece
+     * 
+     * @param g (Graphics)
+     */
+	public void drawPiece(Graphics g);
 }

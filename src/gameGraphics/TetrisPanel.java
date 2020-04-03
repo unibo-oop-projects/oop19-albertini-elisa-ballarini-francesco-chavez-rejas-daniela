@@ -12,12 +12,16 @@ public class TetrisPanel extends JPanel {
 		this.logics = new TetrisPanelLogicsImpl(width, height, rows, cols); 
 	}
 	
-	public void paint(Graphics g) {			//Creates all the lines
+	public void paint(Graphics g) {			//Paint Method that gets called with repaint()
     	super.paint(g);
+    	
     	this.logics.paintLines(g);
+    	
+    	this.logics.drawPiece(g);		//Draws the falling piece, then the rest of the board
+    	this.logics.drawBoard(g);
 	}
 	
-	public GridPanelLogics getLogics() {
+	public TetrisPanelLogics getLogics() {
 		return this.logics;
 	}
 	

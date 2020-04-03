@@ -2,11 +2,17 @@ package gameGraphics;
 
 import java.awt.Color;
 import java.awt.Graphics;
+import java.util.HashSet;
+import java.util.Set;
+
+import pair.Pair;
 
 public class GridPanelLogicsImpl implements GridPanelLogics {
-	int height, width;
-	int rows, cols;
-	int boxHeight, boxWidth;
+	protected int height, width;
+	protected int rows, cols;
+	protected int boxHeight, boxWidth;
+	protected Set<Pair<Integer,Integer>> piece;
+	protected Color color;
 	
 	public GridPanelLogicsImpl(int width, int height, int rows, int cols) {
 		this.width=width;
@@ -15,6 +21,9 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
 	    this.cols=cols;
 	    this.boxHeight = this.height / this.rows;
 	    this.boxWidth = this.width / this.cols; 
+	    
+	    this.piece=new HashSet<Pair<Integer,Integer>>();
+	    this.color=null;
 	    
 	    this.cancelProtrusion();
 	}
@@ -60,5 +69,32 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
   	      g.drawLine(i * this.boxWidth, 0, i * this.boxWidth, this.height);
 		}
 	}
+	
+	@Override
+	public void drawPiece(Graphics g) {		
+		//It draws the piece
+		for (Pair<Integer,Integer> coordinate : this.getPiece()) {
+			this.fillBlock(coordinate.getX(), coordinate.getY(), this.getColor(), g);
+		}
+	}
+	
+	@Override
+	public Color getColor() {
+		return this.color;
+	}
 
+	@Override
+	public void setColor(Color color) {
+		this.color=color;
+	}
+
+	@Override
+	public Set<Pair<Integer, Integer>> getPiece() {
+		return this.piece;
+	}
+
+	@Override
+	public void setPiece(Set<Pair<Integer, Integer>> piece) {
+		this.piece=piece;
+	}
 }

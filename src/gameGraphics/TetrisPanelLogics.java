@@ -3,32 +3,27 @@ package gameGraphics;
 import java.awt.Color;
 import java.awt.Graphics;
 import java.util.Map;
-import java.util.Set;
 import pair.Pair;
 
 public interface TetrisPanelLogics extends GridPanelLogics {
 	/**
-     * To be used when a line gets deleted, redraws all the game grid from a map
+     * Draws the Board (the Map containing all the already fallen pieces)
      * 
-     * @param drawGrid (Map of Pair<int,int> and Color, for each coordinate in associates its respective color)
      * @param g (Graphics)
      */
-	public void drawFromMap(Map<Pair<Integer,Integer>,Color> drawGrid, Graphics g);
+	public void drawBoard(Graphics g);
 	
 	/**
-     * Draws the falling block
+     * Gets the Board (the Map containing all the already fallen pieces)
      * 
-     * @param coordinates (Set of Pair<int,int> containing the coordinates to draw)
-     * @param color
-     * @param g (Graphics)
+     * @return board (Map of Pair<Integer,Integer> as keys and Color as values)
      */
-	public void drawBlock(Set<Pair<Integer,Integer>> coordinates, Color c, Graphics g);
-
+	public Map<Pair<Integer,Integer>,Color> getBoard();
+	
 	/**
-     * Erases the current block
+     * Sets the Board (the Map containing all the already fallen pieces)
      * 
-     * @param g (Graphics)
+     * @param board (Map of Pair<Integer,Integer> as keys and Color as values)
      */
-	public void erase(Graphics g);
-
+	public void setBoard(Map<Pair<Integer,Integer>,Color> board);
 }

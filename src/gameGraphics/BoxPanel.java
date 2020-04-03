@@ -9,15 +9,18 @@ public class BoxPanel extends JPanel{
 	private BoxPanelLogics logics;
 	
 	public BoxPanel(int width, int height, int rows, int cols) {
-		this.logics = new BoxPanelLogicsImpl(width, height, rows, cols); 
+		this.logics = new BoxPanelLogicsImpl(width, height, rows, cols);
 	}
 	
-	public void paint(Graphics g) {			//Creates all the lines
-    	super.paint(g);
-    	this.logics.paintLines(g);
+	@Override
+	public void paintComponent(Graphics g) {			//Paint Method that gets called with repaint()
+    	super.paintComponent(g);
+    	
+    	this.logics.paintLines(g); 
+    	this.logics.drawPiece(g);
 	}
 	
-	public GridPanelLogics getLogics() {
+	public BoxPanelLogics getLogics() {
 		return this.logics;
 	}
 	
