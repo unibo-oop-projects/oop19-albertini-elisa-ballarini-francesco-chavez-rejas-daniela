@@ -1,5 +1,7 @@
 package thread;
 
+import GameLogic.*;
+import gameGraphics.*;
 import movements.*;
 import speed.*;
 
@@ -13,32 +15,48 @@ public class MyThread implements Runnable {
 
 	private final Speed speed;
 	private final Movements movements;
-	private boolean isTerminated;
+	private final Game game;
+	private final ViewGame view;
+	private boolean isRunning = false;
+	private boolean isDroppedDown = false;
 
-	public MyThread(Speed speed, Movements movements) {
+	public MyThread(Speed speed, Movements movements, Game game, ViewGame view) {
 
 		this.speed = speed;
 		this.movements = movements;
-		this.isTerminated = false;
+		this.game = game;
+		this.view = view;
 	}
 
 	/**
 	 * this method defines the body of the specific thread. The current piece stays
 	 * in a position for a number of milliseconds (sleeps) and after that it goes
-	 * down (and in that moment the piece is redrawn). When it can't go down the thread dies.
+	 * down (and in that moment the piece is redrawn). When it can't go down the
+	 * thread dies.
 	 */
 	public void run() {
 
-		while (this.isTerminated) {
+		while (this.isRunning && this.isDroppedDown) {
 			try {
 				Thread.sleep(this.speed.getPause());
 			} catch (InterruptedException e) {
 				e.printStackTrace();
 			}
 
-			this.isTerminated = this.movements.dropDown();
-			// TODO//function to draw the new position of the piece;
+			// TODO //call the function to controll the hold case
+			if (true/* TODO */) {
+				// TODO// set the boolean for holding piece to disable
+				this.isRunning = false;
+			}
+
+			this.isDroppedDown = this.movements.dropDown();
+			this.view.drawPiece(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
 		}
+		if (this.isRunning)
+			this.game.placePiece();// notify the death of the piece to the game
+		else
+			this.game.hold();// notify the piece is hold
+
 	}
 
 }
