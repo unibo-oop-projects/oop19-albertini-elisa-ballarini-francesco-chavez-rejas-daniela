@@ -36,7 +36,6 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 
 	@Override
 	public ThreadManagerBuilder setSpeed(Speed speed) {
-
 		check(!this.isBuilt);
 		this.speed = speed;
 		this.isSpeed = true;
@@ -45,7 +44,6 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 
 	@Override
 	public ThreadManagerBuilder setGame(Game game) {
-
 		check(!this.isBuilt);
 		this.game = game;
 		this.isGame = true;
@@ -70,7 +68,6 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 
 	@Override
 	public ThreadManager build() {
-
 		check(this.isSpeed);
 		check(this.isGame);
 		check(this.isView);
@@ -79,7 +76,6 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 		this.isBuilt = true;
 
 		return new ThreadManager() {
-
 			private boolean needToChange = false;
 			private boolean isGameOver = false;
 
@@ -115,7 +111,6 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 			 */
 			@Override
 			public void startPlay() {
-
 				while (!this.isGameOver) {
 					this.threadRunAndDeath();
 					this.isGameOver = game.isOver();
