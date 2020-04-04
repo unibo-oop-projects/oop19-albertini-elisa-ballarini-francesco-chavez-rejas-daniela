@@ -1,0 +1,109 @@
+package thread;
+
+import GameLogic.*;
+import gameGraphics.*;
+import holdbox.*;
+import movements.*;
+import speed.*;
+
+public class MyThreadBuilderImpl implements MyThreadBuilder {
+
+	private Speed speed;
+	private Movements movements;
+	private Game game;
+	private ViewGame view;
+	private Holdbox holdbox;
+	private boolean isSpeed = false;
+	private boolean isMovements = false;
+	private boolean isGame = false;
+	private boolean isView = false;
+	private boolean isHoldbox = false;
+	private boolean isBuilt = false;
+
+	private static void check(boolean bool) {
+		if (!bool)
+			throw new IllegalStateException();
+	}
+
+	@Override
+	public MyThreadBuilder setSpeed(Speed speed) {
+		check(!this.isBuilt);
+		this.speed = speed;
+		this.isSpeed = true;
+		return this;
+	}
+
+	@Override
+	public MyThreadBuilder setMoviments(Movements movements) {
+		check(!this.isBuilt);
+		this.movements = movements;
+		this.isMovements = true;
+		return this;
+	}
+
+	@Override
+	public MyThreadBuilder setGame(Game game) {
+		check(!this.isBuilt);
+		this.game = game;
+		this.isGame = true;
+		return this;
+	}
+
+	@Override
+	public MyThreadBuilder setView(ViewGame view) {
+		check(!this.isBuilt);
+		this.view = view;
+		this.isView = true;
+		return this;
+	}
+
+	@Override
+	public MyThreadBuilder setHoldbox(Holdbox holdbox) {
+		check(!this.isBuilt);
+		this.holdbox = holdbox;
+		this.isHoldbox = true;
+		return this;
+	}
+
+	@Override
+	public Runnable build() {
+		check(this.isSpeed);
+		check(this.isMovements);
+		check(this.isGame);
+		check(this.isView);
+		check(this.isHoldbox);
+		check(!this.isBuilt);
+		this.isBuilt = true;
+
+		return new Runnable() {
+
+			private boolean isRunning = false;
+			private boolean isDroppedDown = false;
+
+			@Override
+			public void run() {
+				while (this.isRunning && this.isDroppedDown) {
+					try {
+						Thread.sleep(speed.getPause());
+					} catch (InterruptedException e) {
+						e.printStackTrace();
+					}
+
+					// TODO //call the function to controll the hold case
+					if (holdbox.isActivated()) {
+						holdbox.deactivate();
+						this.isRunning = false;
+					}
+
+					this.isDroppedDown = movements.dropDown();
+					view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor());
+				}
+				if (this.isRunning)
+					game.placePiece();// notify the death of the piece to the game
+				else
+					game.hold();// notify the piece is hold
+			}
+
+		};
+	}
+}

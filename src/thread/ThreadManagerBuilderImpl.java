@@ -20,7 +20,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 	private Game game;
 	private ViewGame view;
 	private Thread thread;
-	private Movements movement;
+	private Movements movements;
 	private Holdbox holdbox;
 	private boolean isSpeed = false;
 	private boolean isGame = false;
@@ -36,6 +36,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 
 	@Override
 	public ThreadManagerBuilder setSpeed(Speed speed) {
+
 		check(!this.isBuilt);
 		this.speed = speed;
 		this.isSpeed = true;
@@ -44,6 +45,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 
 	@Override
 	public ThreadManagerBuilder setGame(Game game) {
+
 		check(!this.isBuilt);
 		this.game = game;
 		this.isGame = true;
@@ -57,7 +59,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 		this.isView = true;
 		return this;
 	}
-	
+
 	@Override
 	public ThreadManagerBuilder setHoldbox(Holdbox holdbox) {
 		check(!this.isBuilt);
@@ -68,6 +70,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 
 	@Override
 	public ThreadManager build() {
+
 		check(this.isSpeed);
 		check(this.isGame);
 		check(this.isView);
@@ -76,8 +79,10 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 		this.isBuilt = true;
 
 		return new ThreadManager() {
+
 			private boolean needToChange = false;
 			private boolean isGameOver = false;
+			private MyThreadBuilder myThread = new MyThreadBuilderImpl();
 
 			/**
 			 * this method creates a thread of type MyThread and runs it. It wait for its
@@ -86,16 +91,17 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 			 */
 			private void threadRunAndDeath() {
 				speed.initPause(); // the piece must have the "normal" speed when it starts running
-				movement = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
+				movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
 				// TODO //set it in COMANDI's class
-				thread = new Thread(new MyThread(speed, movement, game, view, holdbox));
+				thread = new Thread(this.myThread.setSpeed(speed).setMoviments(movements).setGame(game).setView(view)
+						.setHoldbox(holdbox).build());
 				thread.run();
 				try {
 					thread.join();
 				} catch (InterruptedException e) {
 					e.printStackTrace();
 				}
-				//this controll if the piece can be hold or not
+				// this controll if the piece can be hold or not
 				if (!holdbox.isActivated()) {
 					if (this.needToChange) {
 						holdbox.activate();
@@ -111,6 +117,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 			 */
 			@Override
 			public void startPlay() {
+
 				while (!this.isGameOver) {
 					this.threadRunAndDeath();
 					this.isGameOver = game.isOver();
