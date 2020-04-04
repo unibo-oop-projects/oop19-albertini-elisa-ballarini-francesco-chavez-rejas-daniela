@@ -173,7 +173,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 */
 			private void fixIfRotateOutOfThePlayground(/* Set<Pair<Integer, Integer>> coordinates */) {
 				int maxY = piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get();
-				
+
 				if (maxY + piece.getLeft() >= game.getYSize()) {
 					int fix = maxY + piece.getLeft() - game.getYSize() + 1;
 					piece.setLeft(piece.getLeft() - fix);
@@ -193,26 +193,11 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			}
 
 			/**
-			 * @param direction
-			 * @return if a piece can be translated to the left or to the right
-			 */
-			private boolean isOut(int direction) {
-				if (piece.getLeft() + direction < 0 || piece.getLeft()
-						+ piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get()
-						+ direction >= game.getYSize()) {
-					return false;
-				}
-				return true;
-			}
-
-			/**
 			 * @param direction this method translates the piece of a factor "direction"
 			 */
 			private void move(int direction) {
 				this.saveOldPieceFields();
-
-				if (this.isOut(direction))
-					piece.setLeft(piece.getLeft() + direction);
+				piece.setLeft(piece.getLeft() + direction);
 
 				if (!game.isLegalPosition())
 					this.rollBack();
