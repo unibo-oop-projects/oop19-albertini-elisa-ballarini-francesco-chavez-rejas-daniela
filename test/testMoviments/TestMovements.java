@@ -63,14 +63,6 @@ public class TestMovements {
 	}
 
 	@org.junit.Test
-	public void testCannotMoveRight() {
-
-		this.piece.setLeft(0);
-		this.movement.moveLeft();
-		assertEquals(0, this.piece.getLeft());
-	}
-
-	@org.junit.Test
 	public void testRotateClockwise() {
 
 		assertEquals(COORDINATES, this.piece.getCoordinates());

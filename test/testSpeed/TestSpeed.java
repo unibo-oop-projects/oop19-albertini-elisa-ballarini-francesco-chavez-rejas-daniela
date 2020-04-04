@@ -49,6 +49,7 @@ public class TestSpeed {
 	@org.junit.Test
 	public void testLevelUp() {
 		this.speed.levelUp();
+		this.speed.initPause();
 		assertEquals(this.pause - DECREASE, this.speed.getPause());
 		this.speed.initPause();
 	}
@@ -60,13 +61,17 @@ public class TestSpeed {
 	@org.junit.Test
 	public void testCannotLevelUp() {
 		int testPause = this.pause;
+		
 		while (this.speed.getPause() > LOWER_BOUND) {
 			this.speed.levelUp();
 			testPause = testPause - DECREASE;
+			this.speed.initPause();
 		}
+		
 		this.speed.levelUp();
 		this.speed.levelUp();
 		this.speed.levelUp();
+		this.speed.initPause();
 		assertEquals(testPause, this.speed.getPause());
 		this.speed.initPause();
 	}
