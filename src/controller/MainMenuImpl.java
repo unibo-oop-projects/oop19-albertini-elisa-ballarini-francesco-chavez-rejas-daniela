@@ -1,24 +1,35 @@
 package controller;
 
 import controllerManager.ControllerManager;
+import factories.EnumFactory;
+import view.ViewMainMenu;
+import view.ViewMainMenuImpl;
 
 public class MainMenuImpl extends AbstractController implements ControllerMainMenu {
 	
+	private ViewMainMenu view;
+	private ControllerManager manager;
+	
 	public MainMenuImpl(ControllerManager controllerManager) {
 		super(controllerManager);
-		// TODO Auto-generated constructor stub
+		this.manager = controllerManager;
+		this.createView();
 	}
 	
 	@Override
 	public void createView() {
-		// TODO Auto-generated method stub
-
+		this.view = new ViewMainMenuImpl(this);
+		updateViewManager(this.view);
 	}
 
+//	@Override
+//	public void backToMainMenu() {
+//		
+//	}
+
 	@Override
-	public void backToMainMenu() {
-		// TODO Auto-generated method stub
-		
+	public void changeController(EnumFactory typeController) {
+		this.manager.setController(typeController);
 	}
 
 }

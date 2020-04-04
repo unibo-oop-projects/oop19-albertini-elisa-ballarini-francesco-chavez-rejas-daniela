@@ -5,6 +5,10 @@ import java.util.Set;
 
 import pair.Pair;
 
+/**
+ * Specific interface for the controller of the custom piece part.
+ *
+ */
 public interface ControllerCustomPiece extends Controller {
 
 	/**
