@@ -72,7 +72,6 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 			public void levelUp() {
 				if (this.canLowerSpeed()) {
 					pause = pause - DECREASE;
-					this.initPause();
 				}
 			}
 		};
