@@ -14,17 +14,19 @@ public final class FactoryController {
 		switch (type) {
 
 			case MainMenu:
-				chosen = new MainMenuImpl(manager);
+				chosen = new MainMenuImpl(manager);				
+				break;
 			case Settings:
 				chosen = new SettingsImpl(manager);
+				break;
 			case CustomPiece:
 				chosen = new CustomPieceImpl(manager);
+				break;
 //			case Game:
 //				chosen = new GameImpl(); //TODO set the impl of GameController
 			default:
 				chosen = new MainMenuImpl(manager); 
 		}
-
 		return chosen;
 	}
 
