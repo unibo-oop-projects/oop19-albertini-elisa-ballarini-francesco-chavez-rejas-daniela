@@ -4,6 +4,7 @@ import GameLogic.*;
 import controller.*;
 import controllerManager.*;
 import gameGraphics.*;
+import holdbox.*;
 import speed.*;
 import thread.*;
 
@@ -17,13 +18,15 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 
 	private final Game game = new GameImpl();
 	private final ViewGame view = new ViewGameImpl();
+	private final Holdbox holdbox = new HoldboxImpl();
+	private final ControllerManager controllerManager;
 	private Speed speed;
 	private ThreadManager threadManager;
 	//TODO //private final //comandi
-	//TODO //private final //hold
 	
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
+		this.controllerManager = controllerManager;
 	}
 	
 	@Override
@@ -47,12 +50,12 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	
 	private void initSpeed() {
 		SpeedBuilder speedBuilder = new SpeedBuilderImpl();
-		this.speed = speedBuilder.setPause(0).build();//TODO//i need the pause!!!!
+		this.speed = speedBuilder.setPause(this.controllerManager.getSpeed()).build();
 	}
 	
 	private void initThreadManager() {
 		ThreadManagerBuilder threadManagerBuilder = new ThreadManagerBuilderImpl();
-		this.threadManager = threadManagerBuilder.setSpeed(this.speed).setGame(this.game).setView(this.view).build();
+		this.threadManager = threadManagerBuilder.setSpeed(this.speed).setGame(this.game).setView(this.view).setHoldbox(this.holdbox).build();
 		
 	}
 

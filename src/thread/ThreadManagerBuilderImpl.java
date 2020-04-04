@@ -1,7 +1,8 @@
 package thread;
 
 import GameLogic.*;
-import gameGraphics.ViewGame;
+import gameGraphics.*;
+import holdbox.*;
 import movements.*;
 import speed.*;
 
@@ -20,9 +21,11 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 	private ViewGame view;
 	private Thread thread;
 	private Movements movement;
+	private Holdbox holdbox;
 	private boolean isSpeed = false;
 	private boolean isGame = false;
 	private boolean isView = false;
+	private boolean isHoldbox = false;
 	private boolean isBuilt = false;
 
 	private static void check(boolean bool) {
@@ -56,6 +59,14 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 		this.isView = true;
 		return this;
 	}
+	
+	@Override
+	public ThreadManagerBuilder setHoldbox(Holdbox holdbox) {
+		check(!this.isBuilt);
+		this.holdbox = holdbox;
+		this.isHoldbox = true;
+		return this;
+	}
 
 	@Override
 	public ThreadManager build() {
@@ -63,6 +74,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 		check(this.isSpeed);
 		check(this.isGame);
 		check(this.isView);
+		check(this.isHoldbox);
 		check(!this.isBuilt);
 		this.isBuilt = true;
 
@@ -79,8 +91,8 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 			private void threadRunAndDeath() {
 				speed.initPause(); // the piece must have the "normal" speed when it starts running
 				movement = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
-				// TODO //set it in Hold's class
-				thread = new Thread(new MyThread(speed, movement, game, view));
+				// TODO //set it in COMANDI's class
+				thread = new Thread(new MyThread(speed, movement, game, view, holdbox));
 				thread.run();
 				try {
 					thread.join();
@@ -88,9 +100,9 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 					e.printStackTrace();
 				}
 				//this controll if the piece can be hold or not
-				if (true/* //TODO control if the hold boolean is DISABLED */) {
+				if (!holdbox.isActivated()) {
 					if (this.needToChange) {
-						// in that case set it able
+						holdbox.activate();
 					} else
 						this.needToChange = !this.needToChange;
 				}

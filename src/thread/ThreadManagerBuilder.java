@@ -1,7 +1,8 @@
 package thread;
 
 import GameLogic.*;
-import gameGraphics.ViewGame;
+import gameGraphics.*;
+import holdbox.*;
 import speed.*;
 
 /**
@@ -26,6 +27,11 @@ public interface ThreadManagerBuilder {
 	 * Sets the view, which is mandatory
 	 */
 	ThreadManagerBuilder setView(ViewGame view);
+	
+	/**
+	 * Sets the holdbox, which is mandatory
+	 */
+	ThreadManagerBuilder setHoldbox(Holdbox holdbox);
 
 	/**
 	 * If everything is set, it build the object ThreadManager

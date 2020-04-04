@@ -2,6 +2,7 @@ package thread;
 
 import GameLogic.*;
 import gameGraphics.*;
+import holdbox.*;
 import movements.*;
 import speed.*;
 
@@ -17,15 +18,17 @@ public class MyThread implements Runnable {
 	private final Movements movements;
 	private final Game game;
 	private final ViewGame view;
+	private final Holdbox holdbox;
 	private boolean isRunning = false;
 	private boolean isDroppedDown = false;
 
-	public MyThread(Speed speed, Movements movements, Game game, ViewGame view) {
+	public MyThread(Speed speed, Movements movements, Game game, ViewGame view, Holdbox holdbox) {
 
 		this.speed = speed;
 		this.movements = movements;
 		this.game = game;
 		this.view = view;
+		this.holdbox = holdbox;
 	}
 
 	/**
@@ -44,8 +47,8 @@ public class MyThread implements Runnable {
 			}
 
 			// TODO //call the function to controll the hold case
-			if (true/* TODO */) {
-				// TODO// set the boolean for holding piece to disable
+			if (this.holdbox.isActivated()) {
+				this.holdbox.deactivate();
 				this.isRunning = false;
 			}
 
