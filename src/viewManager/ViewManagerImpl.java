@@ -1,7 +1,6 @@
 package viewManager;
 
 import java.awt.BorderLayout;
-import java.awt.Container;
 import java.awt.Graphics;
 import java.awt.Image;
 import java.awt.Toolkit;
@@ -15,7 +14,6 @@ import javax.swing.plaf.basic.BasicInternalFrameUI;
 
 import utility.Utils;
 import view.View;
-import view.ViewMainMenuImpl;
 
 class panel extends JPanel{
 	
@@ -54,7 +52,6 @@ public class ViewManagerImpl implements ViewManager {
 	private JFrame frame;
 	private JDesktopPane desktop;
 	private JInternalFrame background;
-//	private View currentView;
 	
 	public ViewManagerImpl() {
 		this.frame = new JFrame();
@@ -70,7 +67,7 @@ public class ViewManagerImpl implements ViewManager {
         try {
 			this.background.setMaximum(true);
 		} catch (PropertyVetoException e) {
-			// TODO Auto-generated catch block
+			System.out.println("JInterna Frame have to be the same size of the JFrame.");
 			e.printStackTrace();
 		}
         this.background.setEnabled(false);
@@ -78,28 +75,21 @@ public class ViewManagerImpl implements ViewManager {
         basicInternalFrameUI.setNorthPane(null);
         this.background.setBorder(null);
         this.background.setVisible(true);
-        final View main = new ViewMainMenuImpl();
-        setView(main);
-        this.frame.setVisible(true);
-//		this.frame.setContentPane((Container) this.currentView);
-//		this.frame.add(this.background, BorderLayout.CENTER);
-//		
-		
+        this.frame.setVisible(true);		
 	}
 
 	@Override
-	public void setView(View view) {
+	public void setView(final View view) {
 		//TODO resize view before change this JPanel
-		this.background.setContentPane((Container) view);
-//		this.currentView = view;
+		this.background.setContentPane((JPanel)view);
 	}
 	
-	private View resizePanel(View view) {
-		
-		//TODO setSize;
-		
-		return view;
-		
-	}
+//	private View resizePanel(View view) {
+//		
+//		//TODO setSize;
+//		
+//		return view;
+//		
+//	}
 
 }
