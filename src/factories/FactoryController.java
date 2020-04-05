@@ -5,6 +5,7 @@ import controller.CustomPieceImpl;
 import controller.MainMenuImpl;
 import controller.SettingsImpl;
 import controllerManager.ControllerManager;
+import playController.PlayControllerImpl;
 
 public final class FactoryController {
 
@@ -22,8 +23,8 @@ public final class FactoryController {
 			case CustomPiece:
 				chosen = new CustomPieceImpl(manager);
 				break;
-//			case Game:
-//				chosen = new GameImpl(); //TODO set the impl of GameController
+			case Game:
+				chosen = new PlayControllerImpl(manager);
 			default:
 				chosen = new MainMenuImpl(manager); 
 		}
