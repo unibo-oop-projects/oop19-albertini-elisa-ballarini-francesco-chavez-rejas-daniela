@@ -1,6 +1,7 @@
 package thread;
 
 import GameLogic.*;
+import controls.TetrisKeyListener;
 import gameGraphics.*;
 import holdbox.*;
 import speed.*;
@@ -32,6 +33,11 @@ public interface ThreadManagerBuilder {
 	 * Sets the holdbox, which is mandatory
 	 */
 	ThreadManagerBuilder setHoldbox(Holdbox holdbox);
+	
+	/**
+	 * Sets the controls, which is mandatory
+	 */
+	ThreadManagerBuilder setControls(TetrisKeyListener controls);
 
 	/**
 	 * If everything is set, it build the object ThreadManager

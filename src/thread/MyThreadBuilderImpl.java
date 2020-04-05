@@ -90,8 +90,7 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 					} catch (InterruptedException e) {
 						e.printStackTrace();
 					}
-
-					// TODO //call the function to controll the hold case
+					
 					if (holdbox.isActivated()) {
 						holdbox.deactivate();
 						this.isRunning = false;
@@ -99,7 +98,7 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 
 					this.isDroppedDown = movements.dropDown();
 					//TODO//the view must operate in this way with thead. Will it work?
-					SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor()));
+					SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
 					//view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor());
 				}
 				if (this.isRunning)
