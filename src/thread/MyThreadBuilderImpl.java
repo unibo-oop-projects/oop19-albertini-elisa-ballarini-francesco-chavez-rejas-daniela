@@ -1,5 +1,7 @@
 package thread;
 
+import javax.swing.SwingUtilities;
+
 import GameLogic.*;
 import gameGraphics.*;
 import holdbox.*;
@@ -96,7 +98,9 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 					}
 
 					this.isDroppedDown = movements.dropDown();
-					view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor());
+					//TODO//the view must operate in this way with thead. Will it work?
+					SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor()));
+					//view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor());
 				}
 				if (this.isRunning)
 					game.placePiece();// notify the death of the piece to the game
