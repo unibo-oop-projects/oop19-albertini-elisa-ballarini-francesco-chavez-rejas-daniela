@@ -15,8 +15,7 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 	private ViewGame view;
 	private Speed speed;
 	
-	public TetrisKeyListenerImpl(Movements movements, Holdbox holdbox, Game game, ViewGame view, Speed speed) {
-		this.movements = movements;
+	public TetrisKeyListenerImpl(Holdbox holdbox, Game game, ViewGame view, Speed speed) {
 		this.holdbox = holdbox;
 		this.game = game;
 		this.view = view;
