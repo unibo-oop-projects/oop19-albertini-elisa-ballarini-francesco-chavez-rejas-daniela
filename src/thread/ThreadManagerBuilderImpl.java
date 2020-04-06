@@ -16,7 +16,7 @@ import speed.*;
  */
 public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 
-	private final MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
+	//TODO //private final MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
 	private Speed speed;
 	private Game game;
 	private ViewGame view;
@@ -88,9 +88,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 		this.isBuilt = true;
 
 		return new ThreadManager() {
-			private boolean needToChange = false;
 			private boolean isGameOver = false;
-			//TODO leva//private MyThreadBuilder myThread = new MyThreadBuilderImpl();
 
 			/**
 			 * this method creates a thread of type MyThread and runs it. It wait for its
@@ -100,6 +98,8 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 			private void threadRunAndDeath() {
 				System.out.println("==> threadManager");
 				speed.initPause(); // the piece must have the "normal" speed when it starts running
+				//TODO//prova
+				MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
 				movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
 				controls.setMovements(movements);//I set the new object movement to the controls
 				//TODO this two calls are not permanently here, just if it's right
@@ -115,14 +115,9 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 				} catch (InterruptedException e) {
 					e.printStackTrace();
 				}
-				// this controls if the piece can be hold or not
-				if (!holdbox.isActivated()) {
-					if (this.needToChange) {
-						holdbox.activate();
-					} else
-						this.needToChange = !this.needToChange;
-				}
-				System.out.println("================================> bool holdbox" + holdbox.isActivated());
+				
+				holdbox.activateAccess();//this is for holdbox gestion
+				System.out.println("================================> bool holdbox =>" + holdbox.isActivated());
 				//TODO// i tried to put this two calls at the beginning of the function, if they work well delete this
 				//view.drawPreview(game.getNext().getPiece(), game.getCurrent().getColor());// redraw the preview
 				//view.drawBoard(game.getBoard());// redraw the board
