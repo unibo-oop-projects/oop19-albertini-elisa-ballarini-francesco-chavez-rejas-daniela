@@ -96,8 +96,7 @@ public class GameImpl implements Game {
 	@Override
 	public boolean isLegalPosition() {
 		for (Pair<Integer, Integer> i : this.current.getPiece()) {
-			if (this.board.containsKey(i) || i.getX() >= this.lineLength || i.getX() < 0 || i.getY() < 0
-					|| i.getY() >= this.colLength) {
+			if (this.board.containsKey(i) || i.getX() >= this.colLength || i.getY() < 0 || i.getY() >= this.lineLength) {
 				return false;
 			}
 		}
