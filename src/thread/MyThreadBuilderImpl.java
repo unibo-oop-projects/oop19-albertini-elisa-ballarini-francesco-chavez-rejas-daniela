@@ -113,9 +113,12 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 					//view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor());
 				}
 				System.out.println("===> PEZZO MORTO");
-				if (this.isRunning)
+				
+				if (this.isRunning) {
 					game.placePiece();// notify the death of the piece to the game
-				else
+					System.out.println("========> placePiece");
+					System.out.println("cimitero =>" + game.getBoard().isEmpty());
+				}else
 					game.hold();// notify the piece is hold
 			}
 
