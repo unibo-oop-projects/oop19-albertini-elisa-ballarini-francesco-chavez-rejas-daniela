@@ -1,5 +1,7 @@
 package playController;
 
+import javax.swing.SwingUtilities;
+
 import GameLogic.*;
 import controller.*;
 import controllerManager.*;
@@ -11,11 +13,10 @@ import thread.*;
 
 /**
  * This class Implements PlayController and extends AbstractCOntroller
- * 
+ *
  * @author Elisa ALbertini
  */
 public class PlayControllerImpl extends AbstractController implements PlayController {
-
 
 	private final Game game = new GameImpl();
 	private final ViewGame view;
@@ -24,7 +25,7 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	private final ControllerManager controllerManager;
 	private Speed speed;
 	private ThreadManager threadManager;
-	
+
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
@@ -32,15 +33,19 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 		this.view = new ViewGameImpl(controls);
 		this.controls.setView(view);
 		System.out.println("costruito!");
-		this.createView();
-		System.out.println("view");
-		this.start();
-		System.out.println("start");
+		
+		/*Ho tolto il richiamo a createView() da qui
+		 * perchè richiamo dal controllerManager tale metodo per settare la view esternamente;
+		 * ed ho spostato this.start() in this.createView()*/
+		
 	}
-	
+
 	@Override
 	public void createView() {
 		updateViewManager(this.view);
+		SwingUtilities.invokeLater(() -> {
+			this.start();
+        });
 	}
 
 	@Override
@@ -56,16 +61,17 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 		this.threadManager.startPlay();
 
 	}
-	
+
 	private void initSpeed() {
 		SpeedBuilder speedBuilder = new SpeedBuilderImpl();
 		this.speed = speedBuilder.setPause(this.controllerManager.getSpeed()).build();
 	}
-	
+
 	private void initThreadManager() {
 		ThreadManagerBuilder threadManagerBuilder = new ThreadManagerBuilderImpl();
-		this.threadManager = threadManagerBuilder.setSpeed(this.speed).setGame(this.game).setView(this.view).setHoldbox(this.holdbox).setControls(controls).build();
-		
+		this.threadManager = threadManagerBuilder.setSpeed(this.speed).setGame(this.game).setView(this.view)
+				.setHoldbox(this.holdbox).setControls(controls).build();
+
 	}
 
 }
