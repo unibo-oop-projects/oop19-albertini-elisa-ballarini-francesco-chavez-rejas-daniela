@@ -79,7 +79,7 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 
 		return new Runnable() {
 
-			private boolean isRunning = false;
+			private boolean isRunning = true;
 			private boolean isDroppedDown = false;
 
 			@Override
