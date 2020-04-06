@@ -18,7 +18,7 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 
 
 	private final Game game = new GameImpl();
-	private final ViewGame view = new ViewGameImpl();
+	private final ViewGame view;
 	private final Holdbox holdbox = new HoldboxImpl();
 	private final TetrisKeyListener controls;
 	private final ControllerManager controllerManager;
@@ -28,7 +28,9 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
-		this.controls = new TetrisKeyListenerImpl(this.holdbox, this.game, this.view, this.speed);
+		this.controls = new TetrisKeyListenerImpl(this.holdbox, this.game, this.speed);
+		this.view = new ViewGameImpl(controls);
+		this.controls.setView(view);
 		System.out.println("costruito!");
 		this.createView();
 		System.out.println("view");
@@ -38,7 +40,6 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	
 	@Override
 	public void createView() {
-		this.view.createGUI();
 		updateViewManager(this.view);
 	}
 
