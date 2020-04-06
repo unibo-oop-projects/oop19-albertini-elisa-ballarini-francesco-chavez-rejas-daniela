@@ -90,7 +90,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 		return new ThreadManager() {
 			private boolean needToChange = false;
 			private boolean isGameOver = false;
-			private MyThreadBuilder myThread = new MyThreadBuilderImpl();
+			//TODO leva//private MyThreadBuilder myThread = new MyThreadBuilderImpl();
 
 			/**
 			 * this method creates a thread of type MyThread and runs it. It wait for its
@@ -98,6 +98,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 			 * piece.
 			 */
 			private void threadRunAndDeath() {
+				System.out.println("==> threadManager");
 				speed.initPause(); // the piece must have the "normal" speed when it starts running
 				movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
 				controls.setMovements(movements);//I set the new object movement to the controls
@@ -105,8 +106,9 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 				view.drawPreview(game.getNext().getPiece(), game.getCurrent().getColor());// redraw the preview
 				view.drawBoard(game.getBoard());// redraw the board
 				
-				thread = new Thread(this.myThread.setSpeed(speed).setMoviments(movements).setGame(game).setView(view)
-						.setHoldbox(holdbox).build());
+				MyThreadBuilder myThread = new MyThreadBuilderImpl();
+				thread = new Thread(myThread.setSpeed(speed).setMoviments(movements).setGame(game).setView(view)
+						.setHoldbox(holdbox).build()); 
 				thread.run();
 				try {
 					thread.join();
@@ -120,6 +122,7 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 					} else
 						this.needToChange = !this.needToChange;
 				}
+				System.out.println("================================> bool holdbox" + holdbox.isActivated());
 				//TODO// i tried to put this two calls at the beginning of the function, if they work well delete this
 				//view.drawPreview(game.getNext().getPiece(), game.getCurrent().getColor());// redraw the preview
 				//view.drawBoard(game.getBoard());// redraw the board
@@ -133,7 +136,9 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 				while (!this.isGameOver) {
 					this.threadRunAndDeath();
 					this.isGameOver = game.isOver();
+					System.out.println("isGameOver=>" + this.isGameOver);
 				}
+				System.out.println("========> GAME OVER");
 			}
 		};
 	}

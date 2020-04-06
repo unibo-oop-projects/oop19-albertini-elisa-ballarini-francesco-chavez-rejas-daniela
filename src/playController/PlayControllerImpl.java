@@ -29,8 +29,11 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 		super(controllerManager);
 		this.controllerManager = controllerManager;
 		this.controls = new TetrisKeyListenerImpl(this.holdbox, this.game, this.view, this.speed);
+		System.out.println("costruito!");
 		this.createView();
+		System.out.println("view");
 		this.start();
+		System.out.println("start");
 	}
 	
 	@Override

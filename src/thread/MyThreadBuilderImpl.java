@@ -80,29 +80,37 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 		return new Runnable() {
 
 			private boolean isRunning = true;
-			private boolean isDroppedDown = false;
+			private boolean isDroppedDown = true;
 
 			@Override
 			public void run() {
+				System.out.println("=> NUOVO PEZZO");
 				while (this.isRunning && this.isDroppedDown) {
 					//TODO//the view must operate in this way with thead. Will it work?
+					System.out.println("disegno il pezzo");
 					SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));//TODO
+					System.out.println("sleep =>"+ speed.getPause());
 					try {
 						Thread.sleep(speed.getPause());
 					} catch (InterruptedException e) {
 						e.printStackTrace();
 					}
+					System.out.println("==> fuori dalla sleep");
 					
 					if (holdbox.isActivated()) {
+						System.out.println(" ==> holdbox attivata");
 						holdbox.deactivate();
 						this.isRunning = false;
 					}
 
+					System.out.println("caduto =>" + game.getCurrent().getTop());
 					this.isDroppedDown = movements.dropDown();
+					
 					//TODO// i tried to put this two calls at the beginning of the function, if they work well delete this
 					//SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
 					//view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor());
 				}
+				System.out.println("===> PEZZO MORTO");
 				if (this.isRunning)
 					game.placePiece();// notify the death of the piece to the game
 				else
