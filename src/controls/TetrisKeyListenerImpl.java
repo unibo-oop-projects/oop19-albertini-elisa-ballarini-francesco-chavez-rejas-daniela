@@ -15,10 +15,9 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 	private ViewGame view;
 	private Speed speed;
 	
-	public TetrisKeyListenerImpl(Holdbox holdbox, Game game, ViewGame view, Speed speed) {
+	public TetrisKeyListenerImpl(Holdbox holdbox, Game game, Speed speed) {
 		this.holdbox = holdbox;
 		this.game = game;
-		this.view = view;
 		this.speed = speed;
 	}
 	
@@ -29,6 +28,8 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 
 	@Override
 	public void keyPressed(KeyEvent e) {
+		//TODO: Add controls for null movements and view
+		
 		//LEFT MOVEMENT
 		if (e.getKeyCode()==KeyEvent.VK_A || e.getKeyCode()==KeyEvent.VK_LEFT) {
 			this.movements.moveLeft();
@@ -84,6 +85,11 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 	public void setMovements(Movements movements) {
 		this.movements=movements;
 	}
+	
+	@Override
+	public void setView(ViewGame view) {
+		this.view=view;
+	}
 
 	@Override
 	public void setHoldbox(Holdbox holdbox) {
@@ -94,14 +100,4 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 	public void setSpeed(Speed speed) {
 		this.speed=speed;
 	}
-	
-	/*
-	public static void main(String[] args) {				//For Testing
-        JFrame frame = new JFrame("KeyListener Demo");
-        frame.addKeyListener(new TetrisKeyListenerImpl());
-        frame.setSize(500,500);
-        frame.pack();
-        frame.setVisible(true);
-    }
-	*/
 }

@@ -1,9 +1,11 @@
 package controls;
 
+
 import java.awt.event.KeyListener;
 import holdbox.Holdbox;
 import movements.Movements;
 import speed.Speed;
+import gameGraphics.ViewGame;
 
 public interface TetrisKeyListener extends KeyListener {
 	/**
@@ -29,4 +31,12 @@ public interface TetrisKeyListener extends KeyListener {
      * 
      */
 	public void setSpeed(Speed speed);
+	
+	/**
+     * Sets the ViewGame in the KeyListener
+     * 
+     * @param view
+     * 
+     */
+	public void setView(ViewGame view);
 }
