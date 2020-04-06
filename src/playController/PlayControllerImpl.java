@@ -27,11 +27,14 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
+		this.createView();
+		this.start();
 	}
 	
 	@Override
 	public void createView() {
 		this.view.createGUI();
+		updateViewManager(this.view);
 	}
 
 	@Override
