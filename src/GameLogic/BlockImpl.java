@@ -95,7 +95,7 @@ public class BlockImpl implements Block, Serializable {
 	public Set<Pair<Integer, Integer>> getPiece() {
 		final Set<Pair<Integer, Integer>> copy = new HashSet<>();
 		for (Pair<Integer, Integer> i : this.coordinates) {
-			copy.add(new Pair<Integer, Integer>(i.getX() * this.top, i.getY() * this.left));
+			copy.add(new Pair<Integer, Integer>(i.getX() + this.top, i.getY() + this.left));
 		}
 		return copy;
 	}
