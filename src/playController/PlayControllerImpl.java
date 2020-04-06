@@ -3,6 +3,7 @@ package playController;
 import GameLogic.*;
 import controller.*;
 import controllerManager.*;
+import controls.*;
 import gameGraphics.*;
 import holdbox.*;
 import speed.*;
@@ -19,14 +20,15 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	private final Game game = new GameImpl();
 	private final ViewGame view = new ViewGameImpl();
 	private final Holdbox holdbox = new HoldboxImpl();
+	private final TetrisKeyListener controls;
 	private final ControllerManager controllerManager;
 	private Speed speed;
 	private ThreadManager threadManager;
-	//TODO //private final //comandi
 	
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
+		this.controls = new TetrisKeyListenerImpl(this.holdbox, this.game, this.view, this.speed);
 		this.createView();
 		this.start();
 	}
@@ -58,7 +60,7 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	
 	private void initThreadManager() {
 		ThreadManagerBuilder threadManagerBuilder = new ThreadManagerBuilderImpl();
-		this.threadManager = threadManagerBuilder.setSpeed(this.speed).setGame(this.game).setView(this.view).setHoldbox(this.holdbox).build();
+		this.threadManager = threadManagerBuilder.setSpeed(this.speed).setGame(this.game).setView(this.view).setHoldbox(this.holdbox).setControls(controls).build();
 		
 	}
 
