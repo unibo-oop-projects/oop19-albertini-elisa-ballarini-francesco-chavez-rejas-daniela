@@ -101,6 +101,10 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 				speed.initPause(); // the piece must have the "normal" speed when it starts running
 				movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
 				controls.setMovements(movements);//I set the new object movement to the controls
+				//TODO this two calls are not permanently here, just if it's right
+				view.drawPreview(game.getNext().getPiece(), game.getCurrent().getColor());// redraw the preview
+				view.drawBoard(game.getBoard());// redraw the board
+				
 				thread = new Thread(this.myThread.setSpeed(speed).setMoviments(movements).setGame(game).setView(view)
 						.setHoldbox(holdbox).build());
 				thread.run();
@@ -116,8 +120,9 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 					} else
 						this.needToChange = !this.needToChange;
 				}
-				view.drawPreview(game.getNext().getPiece(), game.getCurrent().getColor());// redraw the preview
-				view.drawBoard(game.getBoard());// redraw the board
+				//TODO// i tried to put this two calls at the beginning of the function, if they work well delete this
+				//view.drawPreview(game.getNext().getPiece(), game.getCurrent().getColor());// redraw the preview
+				//view.drawBoard(game.getBoard());// redraw the board
 			}
 
 			/**

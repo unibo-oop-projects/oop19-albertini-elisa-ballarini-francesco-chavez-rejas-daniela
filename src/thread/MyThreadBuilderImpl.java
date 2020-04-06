@@ -85,6 +85,8 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 			@Override
 			public void run() {
 				while (this.isRunning && this.isDroppedDown) {
+					//TODO//the view must operate in this way with thead. Will it work?
+					SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));//TODO
 					try {
 						Thread.sleep(speed.getPause());
 					} catch (InterruptedException e) {
@@ -97,8 +99,8 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 					}
 
 					this.isDroppedDown = movements.dropDown();
-					//TODO//the view must operate in this way with thead. Will it work?
-					SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
+					//TODO// i tried to put this two calls at the beginning of the function, if they work well delete this
+					//SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
 					//view.drawPiece(game.getCurrent().getCoordinates(), game.getCurrent().getColor());
 				}
 				if (this.isRunning)
