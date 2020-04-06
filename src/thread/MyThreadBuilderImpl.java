@@ -104,6 +104,8 @@ public class MyThreadBuilderImpl implements MyThreadBuilder {
 					}
 
 					System.out.println("caduto =>" + game.getCurrent().getTop());
+					System.out.println("=> " + game.getCurrent().getTop());
+					System.out.println("=> " + game.getCurrent().getCoordinates());
 					this.isDroppedDown = movements.dropDown();
 					
 					//TODO// i tried to put this two calls at the beginning of the function, if they work well delete this
