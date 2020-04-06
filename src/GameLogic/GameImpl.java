@@ -110,11 +110,18 @@ public class GameImpl implements Game {
 
 	@Override
 	public void placePiece() {
+		System.out.println("HAI CHIAMATO PLACEPIECE!!!");
+		System.out.println("pezzo=> "+this.current.getPiece()+ this.current.getPiece().isEmpty());
 		for (var i : this.current.getPiece()) {
+			System.out.println("foreach");
+			System.out.println("=>" + i);
 			this.board.put(i, this.current.getColor());
 		}
+		System.out.println("1) ora la board è => " + this.board + "bool " + this.board.isEmpty());
 		this.linesCompleted(this.current.getPiece());
+		System.out.println("2) ora la board è => " + this.board + "bool " + this.board.isEmpty());
 		this.nextPiece();
+		System.out.println("3) ora la board è => " + this.board + "bool " + this.board.isEmpty());
 	}
 
 	/*
