@@ -12,7 +12,9 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import pair.Pair;
 
-public class ViewGameImpl implements ViewGame {
+public class ViewGameImpl extends JPanel implements ViewGame {
+	private static final long serialVersionUID = -3718466613697295844L;
+	
 	private TetrisPanel tetrisPanel;
 	private BoxPanel preview;
 	private BoxPanel holdbox;
@@ -20,7 +22,6 @@ public class ViewGameImpl implements ViewGame {
 	@Override
 	public void backMainMenu() {
 		// TODO Auto-generated method stub
-
 	}
 
 	@Override
@@ -56,12 +57,13 @@ public class ViewGameImpl implements ViewGame {
 		sidebar.add(new JButton("RESTART"));
 		sidebar.add(new JButton("BACK TO MENU"));
 		
-		//Creates the Panel that will contain both the main grid and the sidebar
-		JPanel gamePanel = new JPanel();
-		gamePanel.setLayout(new BorderLayout(0,0));
-		gamePanel.add(this.tetrisPanel, BorderLayout.CENTER);
-		gamePanel.add(sidebar, BorderLayout.EAST);
-        
+		//The View is the Panel that will contain both the main grid and the sidebar
+		this.setLayout(new BorderLayout(0,0));
+		this.add(this.tetrisPanel, BorderLayout.CENTER);
+		this.add(sidebar, BorderLayout.EAST);
+		
+		//For Testing Only
+		/*
         //Creates the main frame that will contain the game grid and the sidebar using BorderLayout
       	final MyFrame frame = new MyFrame("Tetris2020",new BorderLayout(0,0));	
       	//frame.getMainPanel().setBorder(new TitledBorder("BorderLayout"));
@@ -69,6 +71,7 @@ public class ViewGameImpl implements ViewGame {
 		frame.setSize(screenHeight-(screenHeight/6),screenHeight);		//TODO: Resize the frame
 		frame.setResizable(false);
 		frame.setVisible(true);
+		*/
 	}
 	
 	@Override
