@@ -25,6 +25,10 @@ public interface Block {
 	public int getLeft();
 
 	public Color getColor();
+	
+	public Type getType();
+	
+	public void resetPiece();
 
 //	public void setPosition();
 

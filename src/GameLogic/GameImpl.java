@@ -16,7 +16,6 @@ import java.awt.Color;
 
 public class GameImpl implements Game {
 
-//	private final int standardPieces = 7;
 	private final int lineLength = 10;
 	private final int colLength = 20;
 	private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
@@ -34,27 +33,34 @@ public class GameImpl implements Game {
 				this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
 			}
 		}
+		//TODO addAll pezzi dani
 		this.shuffleBlocks();
 		this.current = this.pieceList.get(this.counter);
 		this.next = this.pieceList.get(this.counter + 1);
+	}
+	
+	private Block clonePiece(Block block) {
+		Block clone;
+		if (block.getType() != Type.CUSTOM) {
+			clone = new BlockImpl(block.getType(), Optional.empty(), Optional.empty(), Optional.empty());
+		} else {
+			clone = new BlockImpl(block.getType(), Optional.of(block.getPiece()), Optional.of(block.getColor()), Optional.of(block.getCenter()));
+		}
+		return clone;
 	}
 
 	@Override
 	public void hold() {
 		if (this.hold.equals(null)) {
-			this.setHold();
+			this.hold = this.clonePiece(this.current);
+			this.hold.resetPiece();
 			this.nextPiece();
 		} else {
 			Block tmp = this.hold;
-			this.setHold();
+			this.hold = this.current;
+			this.hold.resetPiece();
 			this.current = tmp;
 		}
-	}
-
-	private void setHold() {
-		this.hold = this.current;
-		this.hold.setLeft(this.lineLength / 2);
-		this.hold.setTop(0);
 	}
 
 	private void nextPiece() {
@@ -64,7 +70,7 @@ public class GameImpl implements Game {
 		} else {
 			this.counter = this.counter + 1;
 		}
-		this.next = this.pieceList.get(this.counter);
+		this.next = this.clonePiece(this.pieceList.get(this.counter));
 	}
 
 //	public void addPiece(Block piece) {
@@ -76,7 +82,7 @@ public class GameImpl implements Game {
 	public Block getCurrent() {
 		return this.current;
 	}
-
+	
 	@Override
 	public Block getNext() {
 		return this.next;

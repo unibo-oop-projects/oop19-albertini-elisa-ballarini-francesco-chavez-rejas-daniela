@@ -5,9 +5,14 @@ import java.util.Optional;
 import java.util.Set;
 import pair.Pair;
 import java.awt.Color;
+import java.io.Serializable;
 
-public class BlockImpl implements Block {
+public class BlockImpl implements Block, Serializable {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 6126742313682778126L;
 	private final static int fieldX = 10;
 	private final Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
 	private final Color color;
@@ -15,6 +20,7 @@ public class BlockImpl implements Block {
 	private int left = fieldX / 2;
 	private int top = 0;
 	private Type type;
+	private final Set<Pair<Integer, Integer>> standardPosition = new HashSet<>();
 
 	public BlockImpl(Type type, Optional<Set<Pair<Integer, Integer>>> form, Optional<Color> color,
 			Optional<Pair<Integer, Integer>> center) {
@@ -82,6 +88,7 @@ public class BlockImpl implements Block {
 			this.coordinates.addAll(form.get());
 			break;
 		}
+		this.standardPosition.addAll(this.coordinates);
 	}
 
 	@Override
@@ -134,6 +141,7 @@ public class BlockImpl implements Block {
 		this.coordinates.addAll(coordinates);
 	}
 
+	@Override
 	public Type getType() {
 		return this.type;
 	}
@@ -141,6 +149,14 @@ public class BlockImpl implements Block {
 	@Override
 	public Color getColor() {
 		return this.color;
+	}
+
+	@Override
+	public void resetPiece() {
+		this.top = 0;
+		this.left = fieldX / 2;
+		this.coordinates.clear();
+		this.coordinates.addAll(this.standardPosition);
 	}
 
 }
