@@ -3,17 +3,10 @@ package gameGraphics;
 import java.awt.Color;
 import java.util.Map;
 import java.util.Set;
-
 import pair.Pair;
 import view.View;
 
 public interface ViewGame extends View {
-	/**
-     * Creates the GUI by generating all the JPanels
-     * 
-     */
-	public void createGUI();
-	
 	/**
      * Gets the TetrisPanel Panel
      * 

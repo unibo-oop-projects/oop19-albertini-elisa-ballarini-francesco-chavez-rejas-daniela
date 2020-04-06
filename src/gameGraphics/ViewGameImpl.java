@@ -7,9 +7,9 @@ import java.awt.FlowLayout;
 import java.awt.Toolkit;
 import java.util.Map;
 import java.util.Set;
-
 import javax.swing.JButton;
 import javax.swing.JPanel;
+import controls.TetrisKeyListener;
 import pair.Pair;
 
 public class ViewGameImpl extends JPanel implements ViewGame {
@@ -24,8 +24,7 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 		// TODO Auto-generated method stub
 	}
 
-	@Override
-	public void createGUI() {
+	public ViewGameImpl(TetrisKeyListener keyListener) {
 		//Gets the monitor's height and width, in order to have the same size across all monitors
 		final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		final int screenHeight = (screenSize.height/5)*4;		//screenHeight is 4/5 of the real Height in order to prevent the game from being obscured by the application bar
@@ -61,14 +60,21 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 		this.setLayout(new BorderLayout(0,0));
 		this.add(this.tetrisPanel, BorderLayout.CENTER);
 		this.add(sidebar, BorderLayout.EAST);
+
+		this.setFocusable(true);
+		this.requestFocusInWindow();
 		
+		this.addKeyListener(keyListener);
+		
+		/*//TODO: Remove this comment
+		 * 
 		//For Testing Only
-		/*
         //Creates the main frame that will contain the game grid and the sidebar using BorderLayout
-      	final MyFrame frame = new MyFrame("Tetris2020",new BorderLayout(0,0));	
+      	final JFrame frame = new JFrame("Tetris2020");	
+      	frame.setLayout(new BorderLayout(0,0));
       	//frame.getMainPanel().setBorder(new TitledBorder("BorderLayout"));
-		frame.add(gamePanel,BorderLayout.CENTER);
-		frame.setSize(screenHeight-(screenHeight/6),screenHeight);		//TODO: Resize the frame
+		frame.add(this,BorderLayout.CENTER);
+		frame.setSize(screenHeight-(screenHeight/6),screenHeight);		
 		frame.setResizable(false);
 		frame.setVisible(true);
 		*/
