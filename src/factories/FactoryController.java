@@ -25,8 +25,10 @@ public final class FactoryController {
 				break;
 			case Game:
 				chosen = new PlayControllerImpl(manager);
+				break;
 			default:
 				chosen = new MainMenuImpl(manager); 
+				break;
 		}
 		return chosen;
 	}
