@@ -57,6 +57,8 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			private Pair<Integer, Integer> oldCenter;
 			private Set<Pair<Integer, Integer>> oldCoordinates;
 			private Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
+			private int fixIfEmptyCol;
+			private boolean isFixIfEmptyCol;
 
 			@Override
 			public void rotateClockwise() {
@@ -97,7 +99,6 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 *                    clockwise or counterclockwise.
 			 */
 			private void rotate(boolean isClockwise) {
-				System.out.println("1) oggetto"+ piece.getCoordinates());
 				this.saveOldPieceFields();
 
 				if (isClockwise)
@@ -110,9 +111,11 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 							.forEach(coord -> this.newCoordinates
 									.add(new Pair<>(piece.getCenter().getX() + piece.getCenter().getY() - coord.getY(),
 											coord.getX() + piece.getCenter().getY() - piece.getCenter().getX())));
+				if (this.isFixIfEmptyCol) {
+					piece.setLeft(piece.getLeft() - this.fixIfEmptyCol);
+				}
 
 				piece.setCoordinates(this.newCoordinates);
-				System.out.println("2) oggetto"+ piece.getCoordinates());
 				this.newCoordinates.clear();
 				this.fixCoordinatesIfNecessary();
 
@@ -125,7 +128,6 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 * of the piece if it is necessary.
 			 */
 			private void fixUnderZero() {
-				System.out.println("3) oggetto"+ piece.getCoordinates());
 				int minX = piece.getCoordinates().stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
 				int minY = piece.getCoordinates().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
 				int fixX;
@@ -161,20 +163,23 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 				int minY = piece.getCoordinates().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
 
 				if (minY > 0) {
+					this.isFixIfEmptyCol = true;//if this correction change the left it must return to the old one at the second rotation
+					this.fixIfEmptyCol = minY;
 					piece.setCenter(new Pair<>(piece.getCenter().getX(), piece.getCenter().getY() - minY));
 					piece.setLeft(piece.getLeft() + minY);
 					piece.getCoordinates()
 							.forEach(coord -> this.newCoordinates.add(new Pair<>(coord.getX(), coord.getY() - minY)));
 					piece.setCoordinates(this.newCoordinates);
 					this.newCoordinates.clear();
-				}
+				}else
+					this.isFixIfEmptyCol = false;
 			}
 
 			/**
 			 * this method fix the left only if when the piece rotate it goes out of the
 			 * playground.
 			 */
-			private void fixIfRotateOutOfThePlayground(/* Set<Pair<Integer, Integer>> coordinates */) {
+			private void fixIfRotateOutOfThePlayground() {
 				int maxY = piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get();
 
 				if (maxY + piece.getLeft() >= game.getYSize()) {
