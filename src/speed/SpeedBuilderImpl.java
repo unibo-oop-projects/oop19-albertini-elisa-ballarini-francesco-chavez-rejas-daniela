@@ -74,6 +74,16 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 					pause = pause - DECREASE;
 				}
 			}
+
+			@Override
+			public int getIstantPositioning() {
+				return ISTANT_POSITIONING;
+			}
+
+			@Override
+			public int getAcceleratedSpeed() {
+				return ACCELERATED_PAUSE;
+			}
 		};
 
 	}

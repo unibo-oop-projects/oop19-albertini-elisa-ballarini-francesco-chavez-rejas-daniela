@@ -44,4 +44,8 @@ public interface Speed {
 	 * the game levels up
 	 */
 	void levelUp();
+	
+	int getIstantPositioning();
+	
+	int getAcceleratedSpeed();
 }
