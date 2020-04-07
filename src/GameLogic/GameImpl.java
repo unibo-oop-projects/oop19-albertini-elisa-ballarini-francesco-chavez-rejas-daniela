@@ -25,7 +25,9 @@ public class GameImpl implements Game {
 	private int counter = 0;
 	private Block current;
 	private Block next;
-	private Block hold = null;
+	private Block hold;
+	private boolean isHoldVoid = true;
+	private boolean isHoldable = true;
 
 	public GameImpl() {
 		for (var i : Type.values()) {
@@ -59,16 +61,18 @@ public class GameImpl implements Game {
 
 	@Override
 	public void hold() {
-		if (this.hold.equals(null)) {
+		if (this.isHoldVoid) {
 			this.hold = this.clonePiece(this.current);
 			this.hold.resetPiece();
 			this.nextPiece();
-		} else {
+			this.isHoldVoid = false;
+		} else if (this.isHoldable) {
 			Block tmp = this.hold;
 			this.hold = this.current;
 			this.hold.resetPiece();
 			this.current = tmp;
 		}
+		this.isHoldable = false;
 	}
 
 	private void nextPiece() {
@@ -122,6 +126,7 @@ public class GameImpl implements Game {
 		for (var i : this.current.getPiece()) {
 			this.board.put(i, this.current.getColor());
 		}
+		this.isHoldable = true;
 		this.linesCompleted(this.current.getPiece());
 		this.nextPiece();
 	}
