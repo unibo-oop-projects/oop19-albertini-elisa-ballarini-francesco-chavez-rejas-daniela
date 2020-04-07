@@ -57,7 +57,8 @@ public class UtilsCustom {
     	FileInputStream fileIn = new FileInputStream(TEMPFILE);
         ObjectInputStream objectIn = new ObjectInputStream(fileIn);
 
-        List<Block> obj = (List<Block>) objectIn.readObject();
+        @SuppressWarnings("unchecked")
+		List<Block> obj = (List<Block>) objectIn.readObject();
         System.out.println("The Object has been read from the file");
         objectIn.close();
 		return obj;
