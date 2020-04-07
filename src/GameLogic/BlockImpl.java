@@ -14,7 +14,7 @@ public class BlockImpl implements Block, Serializable {
 	 */
 	private static final long serialVersionUID = 6126742313682778126L;
 	private final static int fieldX = 10;
-	private final Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
+	private Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
 	private final Color color;
 	private Pair<Integer, Integer> center;
 	private int left = fieldX / 2;
@@ -136,9 +136,8 @@ public class BlockImpl implements Block, Serializable {
 	}
 
 	@Override
-	public void setCoordinates(Set<Pair<Integer, Integer>> coordinates) {
-		this.coordinates.clear();
-		this.coordinates.addAll(coordinates);
+	public void setCoordinates(Set<Pair<Integer, Integer>> update) {
+		this.coordinates = update;
 	}
 
 	@Override

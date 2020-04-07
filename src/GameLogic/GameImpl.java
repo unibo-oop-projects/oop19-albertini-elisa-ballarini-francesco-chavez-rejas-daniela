@@ -35,8 +35,10 @@ public class GameImpl implements Game {
 		}
 		//TODO addAll pezzi dani
 		this.shuffleBlocks();
-		this.current = this.pieceList.get(this.counter);
-		this.next = this.pieceList.get(this.counter + 1);
+		this.current = this.clonePiece(this.pieceList.get(this.counter));
+		System.out.println("Il current è vuoto?" + this.current.getPiece() + this.current.getPiece().isEmpty());
+		System.out.println("Il pezzo è di tipo "+ this.current.getType());
+		this.next = this.clonePiece(this.pieceList.get(this.counter + 1));
 	}
 	
 	private Block clonePiece(Block block) {
@@ -52,10 +54,12 @@ public class GameImpl implements Game {
 	@Override
 	public void hold() {
 		if (this.hold.equals(null)) {
+			System.out.println("Hai chiamato la hold");
 			this.hold = this.clonePiece(this.current);
 			this.hold.resetPiece();
 			this.nextPiece();
 		} else {
+			System.out.println("Hai chiamato la hold");
 			Block tmp = this.hold;
 			this.hold = this.current;
 			this.hold.resetPiece();
@@ -110,18 +114,11 @@ public class GameImpl implements Game {
 
 	@Override
 	public void placePiece() {
-		System.out.println("HAI CHIAMATO PLACEPIECE!!!");
-		System.out.println("pezzo=> "+this.current.getPiece()+ this.current.getPiece().isEmpty());
 		for (var i : this.current.getPiece()) {
-			System.out.println("foreach");
-			System.out.println("=>" + i);
 			this.board.put(i, this.current.getColor());
 		}
-		System.out.println("1) ora la board Ã¨ => " + this.board + "bool " + this.board.isEmpty());
 		this.linesCompleted(this.current.getPiece());
-		System.out.println("2) ora la board Ã¨ => " + this.board + "bool " + this.board.isEmpty());
 		this.nextPiece();
-		System.out.println("3) ora la board Ã¨ => " + this.board + "bool " + this.board.isEmpty());
 	}
 
 	/*
