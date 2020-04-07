@@ -96,7 +96,7 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 			@Override
 			public void start() {
 				this.initActionListener();
-				this.timer = new Timer(speed.getPause() ,taskPerformer);
+				this.timer = new Timer(speed.getPause(),taskPerformer);
 				this.timer.start();
 			}
 			
@@ -129,21 +129,19 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 			private void initActionListener() {
 				this.taskPerformer = new ActionListener() {
 		            public void actionPerformed(ActionEvent evt) {
-		            	view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor());
-						//System.out.println("sleep =>"+ speed.getPause());
-						
+		            	
+		            	timer.setDelay(speed.getPause());
+		            	SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
+												
 						if (holdbox.isActivated()) {
 							//System.out.println(" ==> holdbox attivata");
 							holdbox.deactivate();
 							timerDeathAndCreation(true);
 						}
-
-						//System.out.println("caduto =>");
-						//System.out.println("=> " + game.getCurrent().getTop() + " " + game.getCurrent().getLeft());
-						//System.out.println("=> " + game.getCurrent().getCoordinates());
 						if(!movements.dropDown()) {
 							timerDeathAndCreation(false);
 						}
+						timer.setDelay(speed.getPause());
 		            }
 		        };
 			}

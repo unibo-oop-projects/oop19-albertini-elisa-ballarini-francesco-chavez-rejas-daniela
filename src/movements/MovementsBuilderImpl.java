@@ -97,6 +97,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 *                    clockwise or counterclockwise.
 			 */
 			private void rotate(boolean isClockwise) {
+				System.out.println("1) oggetto"+ piece.getCoordinates());
 				this.saveOldPieceFields();
 
 				if (isClockwise)
@@ -111,6 +112,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 											coord.getX() + piece.getCenter().getY() - piece.getCenter().getX())));
 
 				piece.setCoordinates(this.newCoordinates);
+				System.out.println("2) oggetto"+ piece.getCoordinates());
 				this.newCoordinates.clear();
 				this.fixCoordinatesIfNecessary();
 
@@ -123,6 +125,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 * of the piece if it is necessary.
 			 */
 			private void fixUnderZero() {
+				System.out.println("3) oggetto"+ piece.getCoordinates());
 				int minX = piece.getCoordinates().stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
 				int minY = piece.getCoordinates().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
 				int fixX;

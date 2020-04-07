@@ -24,11 +24,12 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	private final TetrisKeyListener controls;
 	private final ControllerManager controllerManager;
 	private Speed speed;
-	private TimerManager threadManager;
+	private TimerManager timerManager;
 
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
+		this.initSpeed();
 		this.controls = new TetrisKeyListenerImpl(this.holdbox, this.game, this.speed);
 		this.view = new ViewGameImpl(controls);
 		this.controls.setView(view);
@@ -56,10 +57,8 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 
 	@Override
 	public void start() {
-		this.initSpeed();
-		this.initThreadManager();
-		this.threadManager.startPlay();
-
+		this.initTimerManager();
+		this.timerManager.startPlay();
 	}
 
 	private void initSpeed() {
@@ -67,9 +66,9 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 		this.speed = speedBuilder.setPause(this.controllerManager.getSpeed()).build();
 	}
 
-	private void initThreadManager() {
-		TimerManagerBuilder threadManagerBuilder = new TimerManagerBuilderImpl();
-		this.threadManager = threadManagerBuilder.setSpeed(this.speed).setGame(this.game).setView(this.view)
+	private void initTimerManager() {
+		TimerManagerBuilder timerManagerBuilder = new TimerManagerBuilderImpl();
+		this.timerManager = timerManagerBuilder.setSpeed(this.speed).setGame(this.game).setView(this.view)
 				.setHoldbox(this.holdbox).setControls(controls).build();
 
 	}
