@@ -140,11 +140,11 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 			private void initActionListener() {
 				this.taskPerformer = new ActionListener() {
 					public void actionPerformed(ActionEvent evt) {
-						if (speed.getPause() != timer.getDelay() && speed.getPause() == speed.getIstantPositioning() || speed.getPause() == speed.getAcceleratedSpeed())
+						if (speed.getPause() != timer.getDelay() && speed.getPause() == speed.getIstantPositioning()
+								|| speed.getPause() == speed.getAcceleratedSpeed()
+								|| speed.getPause() == speed.getAbsolutePause())
 							timerDeathAndCreation(1);
-						if(speed.getPause() != timer.getDelay() && speed.getPause() == speed.getAbsolutePause())
-							timerDeathAndCreation(1);
-						
+
 						SwingUtilities.invokeLater(
 								() -> view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
 
