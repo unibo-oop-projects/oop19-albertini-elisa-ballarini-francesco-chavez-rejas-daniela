@@ -108,16 +108,13 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 				case 1:// instantPositioning
 					this.timer.stop();
 					break;
-				case 2:// acceleratedSpeed
-					this.timer.stop();
-					break;
-				case 3:// normal death
+				case 2:// normal death
 					speed.initPause(); // the piece must have the "normal" speed when it starts running
 					game.placePiece();// notify the death of the piece to the game
 					this.timer.stop();
 					this.isDead = true;
 					break;
-				case 4:// hold death
+				case 3:// hold death
 					game.hold();// notify the piece is hold
 					this.timer.stop();
 					this.isDead = true;
@@ -143,22 +140,21 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 			private void initActionListener() {
 				this.taskPerformer = new ActionListener() {
 					public void actionPerformed(ActionEvent evt) {
-						if (speed.getPause() != timer.getDelay() && speed.getPause() == speed.getIstantPositioning())
+						if (speed.getPause() != timer.getDelay() && speed.getPause() == speed.getIstantPositioning() || speed.getPause() == speed.getAcceleratedSpeed())
 							timerDeathAndCreation(1);
-						else if (speed.getPause() != timer.getDelay()
-								&& speed.getPause() == speed.getAcceleratedSpeed())
-							timerDeathAndCreation(2);
-
+						if(speed.getPause() != timer.getDelay() && speed.getPause() == speed.getAbsolutePause())
+							timerDeathAndCreation(1);
+						
 						SwingUtilities.invokeLater(
 								() -> view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
 
 						if (holdbox.isActivated()) {
 							holdbox.deactivate();
-							timerDeathAndCreation(4);
+							timerDeathAndCreation(3);
 						}
 
 						if (!movements.dropDown())
-							timerDeathAndCreation(3);
+							timerDeathAndCreation(2);
 					}
 				};
 			}

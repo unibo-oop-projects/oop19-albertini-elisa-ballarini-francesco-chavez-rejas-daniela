@@ -48,4 +48,6 @@ public interface Speed {
 	int getIstantPositioning();
 	
 	int getAcceleratedSpeed();
+	
+	int getAbsolutePause();
 }

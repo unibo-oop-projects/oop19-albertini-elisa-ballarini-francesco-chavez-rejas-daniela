@@ -84,6 +84,11 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 			public int getAcceleratedSpeed() {
 				return ACCELERATED_PAUSE;
 			}
+
+			@Override
+			public int getAbsolutePause() {
+				return pause;
+			}
 		};
 
 	}
