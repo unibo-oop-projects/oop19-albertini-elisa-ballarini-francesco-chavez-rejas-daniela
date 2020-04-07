@@ -1,7 +1,13 @@
 package thread;
 
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
+
+import javax.swing.SwingUtilities;
+import javax.swing.Timer;
+
 import GameLogic.*;
-import controls.TetrisKeyListener;
+import controls.*;
 import gameGraphics.*;
 import holdbox.*;
 import movements.*;
@@ -88,7 +94,8 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 		this.isBuilt = true;
 
 		return new ThreadManager() {
-			private boolean isGameOver = false;
+			private volatile boolean isGameOver = false;
+			Thread thread;
 
 			/**
 			 * this method creates a thread of type MyThread and runs it. It wait for its
@@ -97,43 +104,29 @@ public class ThreadManagerBuilderImpl implements ThreadManagerBuilder {
 			 */
 			private void threadRunAndDeath() {
 				System.out.println("==> threadManager");
+				holdbox.activateAccess();//this is for holdbox gestion
+				System.out.println("================================> bool holdbox =>" + holdbox.isActivated());
 				speed.initPause(); // the piece must have the "normal" speed when it starts running
 				//TODO//prova
 				MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
 				movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
 				controls.setMovements(movements);//I set the new object movement to the controls
 				//TODO this two calls are not permanently here, just if it's right
-				view.drawPreview(game.getNext().getPiece(), game.getCurrent().getColor());// redraw the preview
+				view.drawPreview(game.getNext().getCoordinates(), game.getNext().getColor());// redraw the preview
 				view.drawBoard(game.getBoard());// redraw the board
-				
-				MyThreadBuilder myThread = new MyThreadBuilderImpl();
-				thread = new Thread(myThread.setSpeed(speed).setMoviments(movements).setGame(game).setView(view)
-						.setHoldbox(holdbox).build()); 
-				thread.run();
-				try {
-					thread.join();
-				} catch (InterruptedException e) {
-					e.printStackTrace();
-				}
-				
-				holdbox.activateAccess();//this is for holdbox gestion
-				System.out.println("================================> bool holdbox =>" + holdbox.isActivated());
-				//TODO// i tried to put this two calls at the beginning of the function, if they work well delete this
-				//view.drawPreview(game.getNext().getPiece(), game.getCurrent().getColor());// redraw the preview
-				//view.drawBoard(game.getBoard());// redraw the board
+				MyTimerBuilder timer = new MyTimerBuilderImpl();
+				MyTimer tim = timer.setGame(game).setHoldbox(holdbox).setMoviments(movements).setSpeed(speed).setView(view).setControls(controls).build();
+				tim.start();
 			}
+			
 
 			/**
 			 * this methods loop the threads until the end of the play (game over)
 			 */
 			@Override
-			public void startPlay() {
-				while (!this.isGameOver) {
-					this.threadRunAndDeath();
-					this.isGameOver = game.isOver();
-					System.out.println("isGameOver=>" + this.isGameOver);
-				}
-				System.out.println("========> GAME OVER");
+			public void startPlay() {  
+				this.threadRunAndDeath();
+							
 			}
 		};
 	}

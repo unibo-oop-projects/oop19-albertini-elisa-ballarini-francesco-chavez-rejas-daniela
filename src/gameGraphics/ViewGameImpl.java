@@ -105,6 +105,7 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 
 	@Override
 	public void drawPreview(Set<Pair<Integer, Integer>> piece, Color color) {
+		System.out.println("CHIAMATA");
 		this.preview.getLogics().setPiece(piece);
 		this.preview.getLogics().setColor(color);
 		
