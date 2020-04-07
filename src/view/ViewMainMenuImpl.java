@@ -15,7 +15,6 @@ import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
-import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import controller.ControllerMainMenu;
@@ -52,8 +51,6 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         final JButton customPiece = new JButton("CUSTOM PIECE BUILDER");
         setBackgroundAndBorder(customPiece);
         customPiece.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE));
-//        sandbox.setPreferredSize(
-//                new Dimension(mainGUI.getCurrentWidth() / BUTTON_RATIO_X, mainGUI.getCurrentHeight() / BUTTON_RATIO_Y));
         customPiece.addActionListener(e -> {
         	System.out.println("Loading CUSTOM PIECE BUILDER...");
         	this.controller.changeController(EnumFactory.CustomPiece);
@@ -65,7 +62,6 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 //            	this.controller.changeController(EnumFactory.CustomPiece);
 //            });
         });
-//        sandbox.setToolTipText(ResourceLoader.loadString("main.tooltip.sandbox"));
         customPiece.setFocusPainted(false);
         final JButton play = new JButton("PLAY");
         setBackgroundAndBorder(play);
@@ -74,19 +70,15 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 //                new Dimension(mainGUI.getCurrentWidth() / BUTTON_RATIO_X, mainGUI.getCurrentHeight() / BUTTON_RATIO_Y));
         play.addActionListener(e -> {
         	System.out.println("Loading PLAY...");
-//            mainGUI.setView(new LoadingScreen());
-            SwingUtilities.invokeLater(() -> {
             	this.controller.changeController(EnumFactory.Game);
-            });
         });
-//        play.setToolTipText(ResourceLoader.loadString("main.tooltip.levels"));
         play.setFocusPainted(false);
         final JButton demo = new JButton("DEMO");
         setBackgroundAndBorder(demo);
         final Dimension bottomCoupleDimension = new Dimension(40,40);
         demo.setPreferredSize(bottomCoupleDimension);
         demo.addActionListener(e -> {
-//            desktop.close();
+        	//TODO PopUp JInternalFrame
         });
         demo.setFocusPainted(false);
         demo.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
@@ -134,24 +126,9 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         exit.addActionListener(e ->{
         	System.exit(0);
         });
-//        final JLabel version = new JLabel(ResourceLoader.loadString("main.version"));
-//        final JLabel author = new JLabel(ResourceLoader.loadString("main.author"));
-//        version.setFont(
-//                new Font(version.getFont().getFontName(), version.getFont().getStyle(), MenuSettings.getFontSize()));
-//        author.setFont(
-//                new Font(author.getFont().getFontName(), author.getFont().getStyle(), MenuSettings.getFontSize()));
         lowerPanel.add(exit, BorderLayout.EAST);
-//        lowerPanel.add(author, BorderLayout.WEST);
         this.add(lowerPanel, BorderLayout.SOUTH);
     }
-	
-//	@Override
-//    protected void paintComponent(final Graphics g) {
-//        super.paintComponent(g);
-//        int x = (this.desk.getCurrentHeight() - image.getIconWidth()) / 2;
-//        int y = (this.desk.getCurrentHeight() - image.getIconHeight()) / 2;
-//        g.drawImage(image.getImage(), x, y, this);
-//    }
 
     @Override
     public void paintComponent(final Graphics g) {
