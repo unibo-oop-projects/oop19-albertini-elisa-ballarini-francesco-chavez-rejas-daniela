@@ -33,20 +33,21 @@ public class GameImpl implements Game {
 				this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
 			}
 		}
-		//TODO addAll pezzi dani
 		this.shuffleBlocks();
+		// TODO addAll pezzi dani
 		this.current = this.clonePiece(this.pieceList.get(this.counter));
-		System.out.println("Il current è vuoto?" + this.current.getPiece() + this.current.getPiece().isEmpty());
-		System.out.println("Il pezzo è di tipo "+ this.current.getType());
-		this.next = this.clonePiece(this.pieceList.get(this.counter + 1));
+		this.counter = this.counter + 1;
+		this.next = this.clonePiece(this.pieceList.get(this.counter));
+		this.counter = this.counter + 1;
 	}
-	
+
 	private Block clonePiece(Block block) {
 		Block clone;
 		if (block.getType() != Type.CUSTOM) {
 			clone = new BlockImpl(block.getType(), Optional.empty(), Optional.empty(), Optional.empty());
 		} else {
-			clone = new BlockImpl(block.getType(), Optional.of(block.getPiece()), Optional.of(block.getColor()), Optional.of(block.getCenter()));
+			clone = new BlockImpl(block.getType(), Optional.of(block.getPiece()), Optional.of(block.getColor()),
+					Optional.of(block.getCenter()));
 		}
 		return clone;
 	}
@@ -69,12 +70,13 @@ public class GameImpl implements Game {
 
 	private void nextPiece() {
 		this.current = this.next;
-		if (this.counter + 1 == this.pieceList.size()) {
-			this.shuffleBlocks();
-		} else {
-			this.counter = this.counter + 1;
-		}
+		System.out.println("Prendo il pezzo con indice " + this.counter);
 		this.next = this.clonePiece(this.pieceList.get(this.counter));
+		this.counter = this.counter + 1;
+		if (this.counter == (this.pieceList.size())) {
+			this.shuffleBlocks();
+			this.counter = 0;
+		}
 	}
 
 //	public void addPiece(Block piece) {
@@ -86,7 +88,7 @@ public class GameImpl implements Game {
 	public Block getCurrent() {
 		return this.current;
 	}
-	
+
 	@Override
 	public Block getNext() {
 		return this.next;
@@ -95,12 +97,17 @@ public class GameImpl implements Game {
 	private void shuffleBlocks() {
 		Collections.shuffle(pieceList);
 		this.counter = 0;
+		System.out.println("0: " + this.pieceList.get(0).getType() + " 1: " + this.pieceList.get(1).getType() + " 2: "
+				+ this.pieceList.get(2).getType() + " 3: " + this.pieceList.get(3).getType() + " 4: "
+				+ this.pieceList.get(4).getType() + " 5: " + this.pieceList.get(5).getType() + " 6: "
+				+ this.pieceList.get(6).getType());
 	}
 
 	@Override
 	public boolean isLegalPosition() {
 		for (Pair<Integer, Integer> i : this.current.getPiece()) {
-			if (this.board.containsKey(i) || i.getX() >= this.colLength || i.getY() < 0 || i.getY() >= this.lineLength) {
+			if (this.board.containsKey(i) || i.getX() >= this.colLength || i.getY() < 0
+					|| i.getY() >= this.lineLength) {
 				return false;
 			}
 		}
@@ -134,12 +141,12 @@ public class GameImpl implements Game {
 		for (var i : newBlocks) {
 			int count = 0;
 			for (var blocks : this.board.entrySet()) {
-				if (blocks.getKey().getY().equals(i.getY())) {
+				if (blocks.getKey().getX().equals(i.getX())) {
 					count++;
 				}
 			}
 			if (count == this.lineLength) {
-				this.lastLines.add(i.getY());
+				this.lastLines.add(i.getX());
 			}
 		}
 		if (this.lastLines.size() > 0) {
@@ -150,11 +157,9 @@ public class GameImpl implements Game {
 	}
 
 	private void cancelLines() {
-		for (var block : this.board.entrySet()) {
-			for (int i : this.lastLines) {
-				if (block.getKey().getY() == i) {
-					this.board.remove(block.getKey(), block.getValue());
-				}
+		for (var line : this.lastLines) {
+			for (int i = 0; i < this.lineLength; i++) {
+				this.board.remove(new Pair<Integer, Integer> (i, line));
 			}
 		}
 	}
@@ -165,11 +170,11 @@ public class GameImpl implements Game {
 		for (var block : this.board.entrySet()) {
 			shift = 0;
 			for (int i : this.lastLines) {
-				if (block.getKey().getY() > i) {
+				if (block.getKey().getX() > i) {
 					shift++;
 				}
 			}
-			update.put(new Pair<Integer, Integer>(block.getKey().getX(), block.getKey().getY() - shift),
+			update.put(new Pair<Integer, Integer>(block.getKey().getX() - shift, block.getKey().getY()),
 					block.getValue());
 		}
 		this.board.clear();
@@ -183,11 +188,6 @@ public class GameImpl implements Game {
 		}
 		this.score = this.score + points;
 	}
-
-//	@Override
-//	public int getLines() {
-//		return this.lastLines.size();
-//	}
 
 	@Override
 	public int getXSize() {

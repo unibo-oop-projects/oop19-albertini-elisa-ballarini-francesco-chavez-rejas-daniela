@@ -17,7 +17,7 @@ public class BlockImpl implements Block, Serializable {
 	private Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
 	private final Color color;
 	private Pair<Integer, Integer> center;
-	private int left = fieldX / 2;
+	private int left = (fieldX / 2) - 2;
 	private int top = 0;
 	private Type type;
 	private final Set<Pair<Integer, Integer>> standardPosition = new HashSet<>();
