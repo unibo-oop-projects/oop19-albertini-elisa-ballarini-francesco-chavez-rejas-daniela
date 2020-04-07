@@ -102,7 +102,9 @@ public class BlockImpl implements Block, Serializable {
 
 	@Override
 	public Set<Pair<Integer, Integer>> getCoordinates() {
-		return this.coordinates;
+		final Set<Pair<Integer, Integer>> copy = new HashSet<>();
+		copy.addAll(this.coordinates);
+		return copy;
 	}
 
 	@Override
@@ -137,7 +139,8 @@ public class BlockImpl implements Block, Serializable {
 
 	@Override
 	public void setCoordinates(Set<Pair<Integer, Integer>> update) {
-		this.coordinates = update;
+		this.coordinates.clear();
+		this.coordinates.addAll(update);
 	}
 
 	@Override
