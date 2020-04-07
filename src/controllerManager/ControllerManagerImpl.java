@@ -1,6 +1,6 @@
 package controllerManager;
 
-//import java.io.File;
+import javax.swing.SwingUtilities;
 
 import controller.Controller;
 import factories.EnumFactory;
@@ -13,7 +13,6 @@ import viewManager.ViewManagerImpl;
 public class ControllerManagerImpl implements ControllerManager {
 	
 	private int speed = Utils.defaultSpeed();
-//	private File fileCustomPiece = Utils.getCustomFile();
 	private Controller currentController;
 	private ViewManager viewManager;
 	
@@ -21,14 +20,17 @@ public class ControllerManagerImpl implements ControllerManager {
 		this.viewManager = new ViewManagerImpl();
 		System.out.println("Setto dal controlManager il controller di default");
 		this.currentController = FactoryController.createController(Utils.getDefaultController(), this);
-//		this.currentController.createView();
+		this.currentController.createView();
 	}
 	
 	@Override
 	public void setController(EnumFactory typeController) {
-		System.out.println("Setto nuovo controller");
+		System.out.println("-->Cambio controller");
 		this.currentController = FactoryController.createController(typeController, this);
-		this.currentController.createView();
+		SwingUtilities.invokeLater(() -> {
+			this.currentController.createView();
+        });
+		System.out.println("-->creo view associata");
 	}
 
 	@Override
@@ -45,10 +47,4 @@ public class ControllerManagerImpl implements ControllerManager {
 	public void setSpeed(int speed) {
 		this.speed = speed;
 	}
-
-//	@Override
-//	public File getFileCustomPiece() {
-//		return fileCustomPiece;
-//	}
-
 }
