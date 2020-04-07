@@ -1,47 +1,15 @@
 package viewManager;
 
 import java.awt.BorderLayout;
-import java.awt.Graphics;
-import java.awt.Image;
 import java.awt.Toolkit;
 import java.beans.PropertyVetoException;
-import javax.swing.ImageIcon;
 import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
 import javax.swing.JPanel;
 import javax.swing.plaf.basic.BasicInternalFrameUI;
 
-import utility.Utils;
 import view.View;
-
-class panel extends JPanel{
-	
-	/**
-	 * 
-	 */
-	private static final long serialVersionUID = 1L;
-
-
-	public void paintComponent(final Graphics g) {
-    	
-		Image img = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "backgroundStartGUI1.jpg")).getImage();
-//		Image imgTitle = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "TetrisLogo.png")).getImage();
-		g.drawImage(img, 0, 0, this.getWidth(), this.getHeight(), this);
-
-//		g.drawImage(imgTitle, this.getWidth() / HORIZONTAL_TITLE_RATIO, this.getHeight() / UPPER_TITLE_SPACE_RATIO,
-//				this.getWidth() * (HORIZONTAL_TITLE_RATIO - 2) / HORIZONTAL_TITLE_RATIO,
-//				this.getHeight() / TITLE_HEIGHT_RATIO, this);
-	}
-
-//
-//    private void setBackgroundAndBorder(final JButton button) {
-//        button.setBackground(Color.CYAN);
-//        button.setBorder(BorderFactory.createLineBorder(Color.BLACK, 2, true));
-//        button.setForeground(Color.WHITE);
-//    }
-	
-}
 
 public class ViewManagerImpl implements ViewManager {
 	
@@ -83,7 +51,7 @@ public class ViewManagerImpl implements ViewManager {
 		//TODO resize view before change this JPanel
 		this.background.setContentPane((JPanel)view);
 	}
-	
+
 //	private View resizePanel(View view) {
 //		
 //		//TODO setSize;
