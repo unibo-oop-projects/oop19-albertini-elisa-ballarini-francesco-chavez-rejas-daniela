@@ -1,7 +1,6 @@
 package controller;
 
 import java.awt.Color;
-import java.io.IOException;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -11,25 +10,22 @@ import view.ViewCustomPieceImpl;
 import model.CostumPieceModel;
 import model.CustomPieceModelImpl;
 import pair.Pair;
-import utility.Utils;
 
 public class CustomPieceImpl extends AbstractController implements ControllerCustomPiece {
 
 	private ViewCustomPiece customView;
 	private CostumPieceModel customModel;
-//	private ControllerManager controllerManager;
 	
 	public CustomPieceImpl(ControllerManager controllerManager) {
 		super(controllerManager);
-//		this.controllerManager = controllerManager; 
 		this.customModel = new CustomPieceModelImpl();
-		this.createView();
+		this.customView = new ViewCustomPieceImpl(this);
 	}
 
 	@Override
 	public void createView() {
-		this.customView = new ViewCustomPieceImpl(this);
-		updateViewManager(this.customView);
+		System.out.println("update: sostituisco con custom view");
+		super.updateViewManager(this.customView);
 	}
 
 	@Override
@@ -73,21 +69,14 @@ public class CustomPieceImpl extends AbstractController implements ControllerCus
 		if(!correctType) {
 			this.customView.incorrectTypePiece();
 		}else {
-			try {
-				if(!(Utils.getCustomPieceList().isEmpty())) {
-					if(Utils.getCustomPieceList().contains(this.customModel.getBlockCostumPiece())) {
-						this.customView.alreayOnCustomPieceList();
-					}
-				}else {
-					this.customModel.savePiece();
-					this.customModel.refresh();
-					this.customView.savedPiece();
-					this.customView.start();
-				}
-			} catch (ClassNotFoundException | IOException e) {
-				// TODO Auto-generated catch block
-				e.printStackTrace();
-			}
+//			if (!this.customModel.isUnique()) {
+//				this.customView.alreayOnCustomPieceList();
+//			} else {
+				this.customModel.savePiece();
+				this.customModel.refresh();
+				this.customView.savedPiece();
+				this.customView.start();
+//			}
 		}
 	
 	}

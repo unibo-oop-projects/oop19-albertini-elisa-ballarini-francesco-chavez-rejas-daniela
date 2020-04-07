@@ -13,13 +13,12 @@ public class MainMenuImpl extends AbstractController implements ControllerMainMe
 	public MainMenuImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.manager = controllerManager;
-		this.createView();
+		this.view = new ViewMainMenuImpl(this);
 	}
 	
 	@Override
 	public void createView() {
-		this.view = new ViewMainMenuImpl(this);
-		updateViewManager(this.view);
+		super.updateViewManager(this.view);
 	}
 
 //	@Override
