@@ -100,55 +100,49 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 				this.timer.start();
 			}
 			
-			private void stop(boolean bool) {//TODO refactoring
-				//se passo true è la hold box
+			private void timerDeathAndCreation(boolean bool) {//TODO refactoring
 				if(bool) {
 					game.hold();// notify the piece is hold
 					this.timer.stop();
 				}else {
 					game.placePiece();// notify the death of the piece to the game
-					System.out.println("========> placePiece");
-					System.out.println("cimitero =>" + game.getBoard().isEmpty());
+					//System.out.println("========> placePiece");
+					//System.out.println("cimitero =>" + game.getBoard().isEmpty());
 					this.timer.stop();
 				}
-				System.out.println("==> threadManager");
-				holdbox.activateAccess();//this is for holdbox gestion
-				System.out.println("================================> bool holdbox =>" + holdbox.isActivated());
-				speed.initPause(); // the piece must have the "normal" speed when it starts running
-				//TODO//prova
-				MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
-				movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
-				
-				controls.setMovements(movements);//I set the new object movement to the controls
-			
-				//view.drawPreview(game.getNext().getCoordinates(), game.getNext().getColor());// redraw the preview
-				//view.drawBoard(game.getBoard());// redraw the board
-				MyTimerBuilder timer = new MyTimerBuilderImpl();
-				MyTimer tim = timer.setGame(game).setHoldbox(holdbox).setMoviments(movements).setSpeed(speed).setView(view).setControls(controls).build();
-				
-				tim.start();
-				//view.drawPreview(game.getNext().getCoordinates(), game.getNext().getColor());// redraw the preview
-				view.drawBoard(game.getBoard());// redraw the board
+				if(!game.isOver()) {
+					//System.out.println("==> threadManager");
+					holdbox.activateAccess();//this is for holdbox gestion
+					//System.out.println("================================> bool holdbox =>" + holdbox.isActivated());
+					speed.initPause(); // the piece must have the "normal" speed when it starts running
+					MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
+					movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
+					controls.setMovements(movements);//I set the new object movement to the controls
+					MyTimerBuilder timer = new MyTimerBuilderImpl();
+					MyTimer tim = timer.setGame(game).setHoldbox(holdbox).setMoviments(movements).setSpeed(speed).setView(view).setControls(controls).build();
+					tim.start();
+					view.drawBoard(game.getBoard());// redraw the board
+					view.drawPreview(game.getNext().getCoordinates(), game.getNext().getColor());// redraw the preview
+				}
 			}
 			
 			private void initActionListener() {
 				this.taskPerformer = new ActionListener() {
 		            public void actionPerformed(ActionEvent evt) {
 		            	view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor());
-						//SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));//TODO
-						System.out.println("sleep =>"+ speed.getPause());
+						//System.out.println("sleep =>"+ speed.getPause());
 						
 						if (holdbox.isActivated()) {
-							System.out.println(" ==> holdbox attivata");
+							//System.out.println(" ==> holdbox attivata");
 							holdbox.deactivate();
-							stop(true);
+							timerDeathAndCreation(true);
 						}
 
-						System.out.println("caduto =>");
-						System.out.println("=> " + game.getCurrent().getTop() + " " + game.getCurrent().getLeft());
-						System.out.println("=> " + game.getCurrent().getCoordinates());
+						//System.out.println("caduto =>");
+						//System.out.println("=> " + game.getCurrent().getTop() + " " + game.getCurrent().getLeft());
+						//System.out.println("=> " + game.getCurrent().getCoordinates());
 						if(!movements.dropDown()) {
-							stop(false);
+							timerDeathAndCreation(false);
 						}
 		            }
 		        };

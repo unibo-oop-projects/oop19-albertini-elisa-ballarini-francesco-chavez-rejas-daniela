@@ -7,7 +7,7 @@ package thread;
  * @author Elisa Albertini
  *
  */
-public interface ThreadManager {
+public interface TimerManager {
 
 	/**
 	 * this methods start the loop of pieces.

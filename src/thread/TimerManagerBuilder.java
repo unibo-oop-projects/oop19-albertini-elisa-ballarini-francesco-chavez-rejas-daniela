@@ -12,35 +12,35 @@ import speed.*;
  * @author Elisa Albertini
  *
  */
-public interface ThreadManagerBuilder {
+public interface TimerManagerBuilder {
 
 	/**
 	 * Sets the speed, which is mandatory
 	 */
-	ThreadManagerBuilder setSpeed(Speed speed);
+	TimerManagerBuilder setSpeed(Speed speed);
 
 	/**
 	 * Sets the game, which is mandatory
 	 */
-	ThreadManagerBuilder setGame(Game game);
+	TimerManagerBuilder setGame(Game game);
 
 	/**
 	 * Sets the view, which is mandatory
 	 */
-	ThreadManagerBuilder setView(ViewGame view);
+	TimerManagerBuilder setView(ViewGame view);
 	
 	/**
 	 * Sets the holdbox, which is mandatory
 	 */
-	ThreadManagerBuilder setHoldbox(Holdbox holdbox);
+	TimerManagerBuilder setHoldbox(Holdbox holdbox);
 	
 	/**
 	 * Sets the controls, which is mandatory
 	 */
-	ThreadManagerBuilder setControls(TetrisKeyListener controls);
+	TimerManagerBuilder setControls(TetrisKeyListener controls);
 
 	/**
 	 * If everything is set, it build the object ThreadManager
 	 */
-	ThreadManager build();
+	TimerManager build();
 }
