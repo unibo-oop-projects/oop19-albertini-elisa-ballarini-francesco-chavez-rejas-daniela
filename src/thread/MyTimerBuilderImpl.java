@@ -69,7 +69,7 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 		this.isHoldbox = true;
 		return this;
 	}
-	
+
 	@Override
 	public MyTimerBuilder setControls(TetrisKeyListener controls) {
 		check(!this.isBuilt);
@@ -88,74 +88,81 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 		check(this.isControls);
 		check(!this.isBuilt);
 		this.isBuilt = true;
-		
+
 		return new MyTimer() {
 
 			private Timer timer;
 			private ActionListener taskPerformer;
+			private boolean isDead;
+
 			@Override
 			public void start() {
 				this.initActionListener();
-				System.out.println("sto pre creare il timer "+ speed.getPause());
-				this.timer = new Timer(speed.getPause(),taskPerformer);
+				this.timer = new Timer(speed.getPause(), taskPerformer);
 				this.timer.start();
 			}
+
 			private void timerDeathAndCreation(int stop) {
-				
-				switch(stop) {
-					case 1://instantPositioning
-						this.timer.stop();
-						break;
-					case 2://acceleratedSpeed
-						this.timer.stop();
-						break;
-					case 3://normal death
-						speed.initPause(); // the piece must have the "normal" speed when it starts running
-						game.placePiece();// notify the death of the piece to the game
-						this.timer.stop();
-						break;
-					case 4://hold death
-						game.hold();// notify the piece is hold
-						this.timer.stop();
-						break;
+				this.isDead = false;
+				switch (stop) {
+				case 1:// instantPositioning
+					this.timer.stop();
+					break;
+				case 2:// acceleratedSpeed
+					this.timer.stop();
+					break;
+				case 3:// normal death
+					speed.initPause(); // the piece must have the "normal" speed when it starts running
+					game.placePiece();// notify the death of the piece to the game
+					this.timer.stop();
+					this.isDead = true;
+					break;
+				case 4:// hold death
+					game.hold();// notify the piece is hold
+					this.timer.stop();
+					this.isDead = true;
+					break;
+				}
+				if (!game.isOver()) {
+					if (this.isDead) {
+						holdbox.activateAccess();// this is for holdbox gestion
+						MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
+						movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
+						controls.setMovements(movements);// I set the new object movement to the controls
+						view.drawBoard(game.getBoard());// redraw the board
+						view.drawPreview(game.getNext().getCoordinates(), game.getNext().getColor());// redraw the
+																										// preview
 					}
-				if(!game.isOver()) {
-					holdbox.activateAccess();//this is for holdbox gestion
-					//TODO//non serve in tutti i casi rifare il movimento
-					MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
-					movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
-					controls.setMovements(movements);//I set the new object movement to the controls
 					MyTimerBuilder timer = new MyTimerBuilderImpl();
-					MyTimer tim = timer.setGame(game).setHoldbox(holdbox).setMoviments(movements).setSpeed(speed).setView(view).setControls(controls).build();
+					MyTimer tim = timer.setGame(game).setHoldbox(holdbox).setMoviments(movements).setSpeed(speed)
+							.setView(view).setControls(controls).build();
 					tim.start();
-					view.drawBoard(game.getBoard());// redraw the board
-					view.drawPreview(game.getNext().getCoordinates(), game.getNext().getColor());// redraw the preview
 				}
 			}
-			
+
 			private void initActionListener() {
 				this.taskPerformer = new ActionListener() {
-		            public void actionPerformed(ActionEvent evt) {
-		            	if(speed.getPause()!=timer.getDelay() && speed.getPause()== speed.getIstantPositioning()) 
-		            		timerDeathAndCreation(1);
-		            	else if(speed.getPause()!=timer.getDelay() && speed.getPause()== speed.getAcceleratedSpeed()) 
-		            		timerDeathAndCreation(2);
-		            		
-		            	
-		            	SwingUtilities.invokeLater(() ->view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
-												
+					public void actionPerformed(ActionEvent evt) {
+						if (speed.getPause() != timer.getDelay() && speed.getPause() == speed.getIstantPositioning())
+							timerDeathAndCreation(1);
+						else if (speed.getPause() != timer.getDelay()
+								&& speed.getPause() == speed.getAcceleratedSpeed())
+							timerDeathAndCreation(2);
+
+						SwingUtilities.invokeLater(
+								() -> view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
+
 						if (holdbox.isActivated()) {
-							//System.out.println(" ==> holdbox attivata");
 							holdbox.deactivate();
 							timerDeathAndCreation(4);
 						}
-						if(!movements.dropDown()) {
+
+						if (!movements.dropDown())
 							timerDeathAndCreation(3);
-						}
-		            }
-		        };
+					}
+				};
 			}
-			
+
 		};
 	}
 }
