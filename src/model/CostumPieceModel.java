@@ -46,9 +46,11 @@ public interface CostumPieceModel {
 	 */
 	void savePiece();
 	
-	/**
-	 * @return an object of Block class that has the characteristics of the current Custom Piece class parameters.
-	 */
-	Block getBlockCostumPiece();
+	boolean isUnique();
+	
+//	/**
+//	 * @return an object of Block class that has the characteristics of the current Custom Piece class parameters.
+//	 */
+//	Block getBlockCostumPiece();
 
 }

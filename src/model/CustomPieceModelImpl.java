@@ -1,16 +1,18 @@
 package model;
 
 import java.awt.Color;
+import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
-
 import GameLogic.Block;
 import GameLogic.BlockImpl;
 import GameLogic.Type;
 import pair.Pair;
+import utility.UtilsCustom;
 
 public class CustomPieceModelImpl implements CostumPieceModel {
 
@@ -18,6 +20,7 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 	
 	private Color currentColor;
 	private Set<Pair<Integer,Integer>> hitSquares;
+//	private boolean unique = false;
 	
 	public CustomPieceModelImpl() {
 		this.currentColor = DEFUALT_COLOR;
@@ -57,11 +60,65 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 
 	@Override
 	public void savePiece() {
-		System.out.println("SavedPiece");
-	}
 
+		try {
+			List<Block> tempList = new ArrayList<>();
+			if (UtilsCustom.lenghtOFCustomFile() == 0) {
+				tempList.add(this.getBlockCostumPiece());
+				UtilsCustom.writeOnFile(tempList);
+				System.out.println("Saved one Piece");
+			} else {
+				tempList = UtilsCustom.readFromFile();
+//				if (!this.isPresentInCustomFile()) {
+					tempList.add(getBlockCostumPiece());
+//				}
+				UtilsCustom.writeOnFile(tempList);
+				System.out.println("Saved new list Piece");
+			}
+		} catch (Exception e2) {
+			// TODO
+			System.out.println("exception in CustomPieceModelImpl --> savePiece()");
+		}
+	}
+	
 	@Override
-	public Block getBlockCostumPiece() {
+	public boolean isUnique() { 
+		//TODO CONTROLL UNIQUE IN CUSTOM FILE
+		try {
+			if(UtilsCustom.lenghtOFCustomFile() == 0) {
+				return true;
+			}else {
+//				boolean duplicate = true;
+//				@SuppressWarnings("unchecked")
+//				Set<Pair<Integer, Integer>> tempSet  = (Set<Pair<Integer, Integer>>) UtilsCustom.readFromFile().stream()
+//														.map(block -> block.getCoordinates())
+//														.filter(coordinates -> coordinates.equals(this.hitSquares));
+////														.collect(Collectors.toSet());
+//				duplicate  = UtilsCustom.readFromFile().stream().map(block -> block.).anyMatch(set -> set.equals(this.hitSquares));
+
+				
+				return UtilsCustom.readFromFile().contains(this.getBlockCostumPiece());
+			}
+		} catch (ClassNotFoundException | IOException e) {
+			// TODO Auto-generated catch block
+			e.printStackTrace();
+		}
+		System.out.println("CustomPieceControllerImpl --> isUnique(): ha saltato il controllo");
+		return true; //TODO CHECK THE RETURN STATEMENT
+	}
+	
+//	private boolean isPresentInCustomFile() {
+//		try {
+//			return UtilsCustom.readFromFile().contains(this.getBlockCostumPiece());
+//		} catch (ClassNotFoundException | IOException e) {
+//			// TODO Auto-generated catch block
+//			System.out.println("exception in CustomPieceModelImpl --> isPresent()");
+//			e.printStackTrace();
+//			return false;
+//		}
+//	}
+
+	private Block getBlockCostumPiece() {
 		int xCenter;
 		int yCenter;
 		Pair<Integer, Integer> center;
