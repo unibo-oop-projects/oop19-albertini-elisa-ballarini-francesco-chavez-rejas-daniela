@@ -64,7 +64,8 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 		}
 		//INSTANT POSITIONING
 		if (e.getKeyCode()==KeyEvent.VK_SPACE) {
-			this.speed.istantPositioning();
+			this.speed.istantPositioning(this.movements);
+			this.view.drawPiece(this.game.getCurrent().getPiece(), this.game.getCurrent().getColor());
 		}
 		
 		//ESC
