@@ -50,6 +50,8 @@ public class ViewManagerImpl implements ViewManager {
 	public void setView(final View view) {
 		//TODO resize view before change this JPanel
 		this.background.setContentPane((JPanel)view);
+		this.background.getContentPane().setFocusable(true);
+		this.background.getContentPane().requestFocusInWindow();
 	}
 
 //	private View resizePanel(View view) {
