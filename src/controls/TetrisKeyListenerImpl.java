@@ -53,6 +53,7 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 		//HOLDBOX
 		if (e.getKeyCode()==KeyEvent.VK_W || e.getKeyCode()==KeyEvent.VK_UP) {
 			if (this.holdbox.canBeActivated()) {
+				this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
 				this.holdbox.deactivateAccess();
 				this.holdbox.activate();
 			}
