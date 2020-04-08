@@ -1,5 +1,7 @@
 package speed;
 
+import movements.Movements;
+
 /**
  * This interface models an object of type "Speed" meant to manage the quantity
  * of milliseconds the piece must wait before going down on the playground. This
@@ -37,7 +39,8 @@ public interface Speed {
 	 * this method sets the quantity of milliseconds to zero (to create the instant
 	 * positioning)
 	 */
-	void istantPositioning();
+	//void istantPositioning();
+	void istantPositioning(Movements movement);
 
 	/**
 	 * this method lowers pause of a certain amount of milliseconds (decrease) when
