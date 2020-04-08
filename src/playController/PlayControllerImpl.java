@@ -44,9 +44,9 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	@Override
 	public void createView() {
 		updateViewManager(this.view);//questo funziona se lo chiama invoke anche senza start, ma se poi chiamo start si blocca
-		SwingUtilities.invokeLater(() -> {
+//		SwingUtilities.invokeLater(() -> {
 			this.start();
-        });
+//        });
 	}
 
 	@Override
