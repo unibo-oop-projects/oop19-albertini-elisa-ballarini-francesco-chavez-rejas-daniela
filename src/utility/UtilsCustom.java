@@ -24,6 +24,16 @@ public class UtilsCustom {
     private static final File CUSTOMRECIPEFOLDER = new File(CURRENTPATH + FS + "CustomFile");
 	private static final File TEMPFILE = new File(CUSTOMRECIPEFOLDER.toString()+FS+"CustomPieceList.ser");
 	
+	private static boolean useCustom = false;
+	
+	public static void setCheckUse(boolean tick) {
+		UtilsCustom.useCustom = tick;
+	}
+	
+	public static boolean getCheckUse() {
+		return UtilsCustom.useCustom;
+	}
+	
 	/**
      * Initializes the custom folder.
      * 

@@ -12,6 +12,20 @@ public final class Utils {
 //	private final static String FILES_FOLDER = "files";
 	private final static EnumFactory DEFAULT_CONTROLLER = EnumFactory.MainMenu;
 	
+	private static int selectedSpeed = Utils.DEFAULT_SPEED;
+	
+	public static int getDefaultSpeed() {
+		return Utils.DEFAULT_SPEED;
+	}
+	
+	public static int getStartSpeed() {
+		return Utils.selectedSpeed;
+	}
+	
+	public static void setStartSpeed(final int startSpeed) {
+		Utils.selectedSpeed = startSpeed;
+	}
+	
 	public static EnumFactory getDefaultController() {
 		return DEFAULT_CONTROLLER;
 	}
