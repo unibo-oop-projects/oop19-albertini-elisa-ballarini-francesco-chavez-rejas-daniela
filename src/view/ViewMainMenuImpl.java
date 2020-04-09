@@ -2,6 +2,7 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -9,13 +10,18 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
 //import java.awt.Insets;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 
 import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
+import javax.swing.border.EmptyBorder;
 
 import controller.ControllerMainMenu;
 import factories.EnumFactory;
@@ -27,7 +33,7 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 
 //	private static final int BUTTON_TEXT_PLUS = 25;
 	private static final int MINOR_BUTTON_TEXT_SIZE = 60;
-//	private static final int BUTTON_RATIO_Y = 10;
+	private static final int BUTTON_RATIO_Y = 10;
 //	private static final int BUTTON_RATIO_X = 5;
 //	private static final int MINOR_BUTTON_RATIO_X = 6;
 	private static final int HORIZONTAL_TITLE_RATIO = 10;
@@ -43,9 +49,10 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         final JPanel center = new JPanel(new GridBagLayout());
         center.setOpaque(false);
         this.add(center, BorderLayout.CENTER);
-        final JLabel spaceForTitle = new JLabel();
-//        spaceForTitle.setBorder(new EmptyBorder((mainGUI.getCurrentHeight() * 2) / BUTTON_RATIO_Y, 0, 0, 0));
-        this.add(spaceForTitle, BorderLayout.NORTH);
+        Icon imageTitle = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "TetrisLogo.png"));
+        final JLabel title = new JLabel(imageTitle);
+//        spaceForTitle.setBorder(new EmptyBorder((this.getHeight()) / BUTTON_RATIO_Y, 0, 0, 0));
+        this.add(title, BorderLayout.NORTH);
         final JPanel centralButtons = new JPanel(new GridBagLayout());
         centralButtons.setOpaque(false);
         final JButton customPiece = new JButton("CUSTOM PIECE BUILDER");
@@ -70,9 +77,9 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 //                new Dimension(mainGUI.getCurrentWidth() / BUTTON_RATIO_X, mainGUI.getCurrentHeight() / BUTTON_RATIO_Y));
         play.addActionListener(e -> {
         	System.out.println("Loading PLAY...");
-            	this.controller.changeController(EnumFactory.Game);
+            	this.controller.changeController(EnumFactory.Settings);
         });
-        play.setFocusPainted(false);
+        play.setFocusPainted(false); //TODO if do not make this method there is a border around the PLAY name of the button, why?
         final JButton demo = new JButton("DEMO");
         setBackgroundAndBorder(demo);
         final Dimension bottomCoupleDimension = new Dimension(40,40);
@@ -90,6 +97,18 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         });
         settings.setFocusPainted(false);
         settings.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
+        
+		final Component rigidArea = Box.createRigidArea(new Dimension(bottomCoupleDimension.width, bottomCoupleDimension.height*3));
+        
+        final JButton exit = new JButton("EXIT");
+        setBackgroundAndBorder(exit);
+        exit.setPreferredSize(new Dimension(bottomCoupleDimension.width/2, bottomCoupleDimension.height));
+        exit.addActionListener(e -> {
+        	System.exit(0);
+        });
+        exit.setFocusPainted(false);
+        exit.setFont(this.getDefaultFont());
+        
         final GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;
 //        c.insets = new Insets(desktop.getCurrentHeight() / (BUTTON_RATIO_Y * BUTTON_RATIO_Y), 0, 0, 0);
@@ -117,31 +136,41 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         c.gridx = 1;
         c.gridy = 2;
         centralButtons.add(demo, c);
+        c.anchor = GridBagConstraints.CENTER;
+        c.gridy = 3;
+        centralButtons.add(rigidArea, c);
+        c.anchor = GridBagConstraints.WEST;
+        c.gridy = 4;
+        centralButtons.add(exit, c);
         center.add(centralButtons);
-        final JPanel lowerPanel = new JPanel();
-        lowerPanel.setOpaque(false);
-        lowerPanel.setLayout(new BorderLayout());
-        final JButton exit = new JButton("EXIT");
-        exit.setFont(new Font(Font.SANS_SERIF, Font.ROMAN_BASELINE, 30));
-        exit.addActionListener(e ->{
-        	System.exit(0);
-        });
-        lowerPanel.add(exit, BorderLayout.EAST);
-        this.add(lowerPanel, BorderLayout.SOUTH);
+//        final JPanel lowerPanel = new JPanel();
+//        lowerPanel.setOpaque(false);
+//        lowerPanel.setLayout(new BorderLayout());
+//        final JButton exit = new JButton("EXIT");
+//        exit.setFont(new Font(Font.SANS_SERIF, Font.ROMAN_BASELINE, 30));
+//        exit.addActionListener(e ->{
+//        	System.exit(0);
+//        });
+//        lowerPanel.add(exit, BorderLayout.EAST);
+//        this.add(lowerPanel, BorderLayout.SOUTH);
     }
 
     @Override
     public void paintComponent(final Graphics g) {
     	    	
 		Image img = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "backgroundStartGUI1.jpg")).getImage();
-		Image imgTitle = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "TetrisLogo.png")).getImage();
+//		Image imgTitle = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "TetrisLogo.png")).getImage();
 		g.drawImage(img, 0, 0, this.getWidth(), this.getHeight(), this);
 
-		g.drawImage(imgTitle, this.getWidth() / HORIZONTAL_TITLE_RATIO, this.getHeight() / UPPER_TITLE_SPACE_RATIO,
-				this.getWidth() * (HORIZONTAL_TITLE_RATIO - 2) / HORIZONTAL_TITLE_RATIO,
-				this.getHeight() / TITLE_HEIGHT_RATIO, this);
+//		g.drawImage(imgTitle, this.getWidth() / HORIZONTAL_TITLE_RATIO, this.getHeight() / UPPER_TITLE_SPACE_RATIO,
+//				this.getWidth() * (HORIZONTAL_TITLE_RATIO - 2) / HORIZONTAL_TITLE_RATIO,
+//				this.getHeight() / TITLE_HEIGHT_RATIO, this);
 	}
-
+    
+    //TODO Switch all the newFont() with this method 
+    private Font getDefaultFont() {
+    	return new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10);
+    }
 
     private void setBackgroundAndBorder(final JButton button) {
         button.setBackground(Color.CYAN);
