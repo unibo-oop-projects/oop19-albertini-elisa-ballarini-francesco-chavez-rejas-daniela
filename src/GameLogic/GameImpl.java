@@ -28,7 +28,6 @@ public class GameImpl implements Game {
 	private Block hold;
 	private boolean isHoldVoid = true;
 	private boolean isHoldable = true;
-	private boolean isOver = false;
 
 	public GameImpl() {
 		for (var i : Type.values()) {
@@ -43,7 +42,7 @@ public class GameImpl implements Game {
 		this.next = this.clonePiece(this.pieceList.get(this.counter));
 		this.counter = this.counter + 1;
 	}
-
+	
 	public void setBoard(Map<Pair<Integer, Integer>, Color> field) {
 		this.board.putAll(field);
 		System.out.println(this.board);
@@ -64,24 +63,20 @@ public class GameImpl implements Game {
 	public void hold() {
 		if (this.isHoldVoid) {
 			this.hold = this.clonePiece(this.current);
-			this.hold.startingPosition();
+			this.hold.resetPiece();
 			this.nextPiece();
 			this.isHoldVoid = false;
-		} else if (this.isHoldable) {			
-			Block tmp = this.clonePiece(this.hold);
-			this.hold = this.clonePiece(this.current);
-			this.hold.startingPosition();
-			this.current = this.clonePiece(tmp);
+		} else if (this.isHoldable) {
+			Block tmp = this.hold;
+			this.hold = this.current;
+			this.hold.resetPiece();
+			this.current = tmp;
 		}
 		this.isHoldable = false;
 	}
 
 	private void nextPiece() {
 		this.current = this.next;
-		if (!this.isLegalPosition()) {
-			this.isOver = true;
-			this.current = null;
-		}
 		this.next = this.clonePiece(this.pieceList.get(this.counter));
 		this.counter = this.counter + 1;
 		if (this.counter == (this.pieceList.size())) {
@@ -133,7 +128,6 @@ public class GameImpl implements Game {
 		}
 		this.isHoldable = true;
 		this.linesCompleted(this.current.getPiece());
-		this.current = null;
 		this.nextPiece();
 	}
 
@@ -218,8 +212,12 @@ public class GameImpl implements Game {
 
 	@Override
 	public boolean isOver() {
-//		System.out.println("isOver vale " + this.isOver);
-		return this.isOver;
+		for (var i : this.current.getPiece()) {
+			if (this.board.containsKey(i)) {
+				return true;
+			}
+		}
+		return false;
 	}
 
 }

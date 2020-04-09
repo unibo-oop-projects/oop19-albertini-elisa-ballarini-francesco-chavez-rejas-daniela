@@ -28,7 +28,7 @@ public interface Block {
 	
 	public Type getType();
 	
-	public void startingPosition();
+	public void resetPiece();
 
 //	public void setPosition();
 

@@ -15,12 +15,12 @@ public class BlockImpl implements Block, Serializable {
 	private static final long serialVersionUID = 6126742313682778126L;
 	private final static int fieldX = 10;
 	private Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
-	private final Set<Pair<Integer, Integer>> standardPosition = new HashSet<>();
 	private final Color color;
 	private Pair<Integer, Integer> center;
-	private int left;
-	private int top;
+	private int left = (fieldX / 2) - 2;
+	private int top = 0;
 	private Type type;
+	private final Set<Pair<Integer, Integer>> standardPosition = new HashSet<>();
 
 	public BlockImpl(Type type, Optional<Set<Pair<Integer, Integer>>> form, Optional<Color> color,
 			Optional<Pair<Integer, Integer>> center) {
@@ -29,66 +29,66 @@ public class BlockImpl implements Block, Serializable {
 		case I:
 			this.color = Color.cyan;
 			this.center = new Pair<Integer, Integer>(0, 1);
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 2));
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 3));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 2));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 3));
 			break;
 		case J:
 			this.color = Color.blue;
 			this.center = new Pair<Integer, Integer>(1, 1);
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 2));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 2));
 			break;
 		case L:
 			this.color = Color.orange;
 			this.center = new Pair<Integer, Integer>(1, 1);
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 2));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 2));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 2));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 2));
 			break;
 		case O:
 			this.color = Color.yellow;
 			this.center = new Pair<Integer, Integer>(1, 0);
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
 			break;
 		case S:
 			this.color = Color.green;
 			this.center = new Pair<Integer, Integer>(1, 1);
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 2));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 2));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
 			break;
 		case T:
 			this.color = Color.pink;
 			this.center = new Pair<Integer, Integer>(1, 1);
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 2));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 2));
 			break;
 		case Z:
 			this.color = Color.red;
 			this.center = new Pair<Integer, Integer>(1, 1);
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 0));
-			this.standardPosition.add(new Pair<Integer, Integer>(0, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 1));
-			this.standardPosition.add(new Pair<Integer, Integer>(1, 2));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 0));
+			this.coordinates.add(new Pair<Integer, Integer>(0, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 1));
+			this.coordinates.add(new Pair<Integer, Integer>(1, 2));
 			break;
 		default:
 			this.color = color.get();
 			this.center = center.get();
-			this.standardPosition.addAll(form.get());
+			this.coordinates.addAll(form.get());
 			break;
 		}
-		this.startingPosition();
+		this.standardPosition.addAll(this.coordinates);
 	}
 
 	@Override
@@ -154,9 +154,9 @@ public class BlockImpl implements Block, Serializable {
 	}
 
 	@Override
-	public void startingPosition() {
+	public void resetPiece() {
 		this.top = 0;
-		this.left = (fieldX / 2) - 2;
+		this.left = fieldX / 2;
 		this.coordinates.clear();
 		this.coordinates.addAll(this.standardPosition);
 	}

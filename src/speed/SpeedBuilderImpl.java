@@ -1,7 +1,5 @@
 package speed;
 
-import movements.Movements;
-
 /**
  * this class implements the interface SpeedBuilder and return the
  * implementation of Speed
@@ -42,17 +40,14 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 		
 		return new Speed() {
 
-			@Override
 			public void initPause() {
 				currentPause = pause;
 			}
 
-			@Override
 			public int getPause() {
 				return currentPause;
 			}
 
-			@Override
 			public void acceleratedSpeed() {
 				currentPause = ACCELERATED_PAUSE;
 			}
@@ -69,15 +64,9 @@ public class SpeedBuilderImpl implements SpeedBuilder {
 				return true;
 
 			}
-			
-			//TODO//choose witch one you want to use
-			/*public void istantPositioning() {
-				currentPause = ISTANT_POSITIONING;
-			}*/
 
-			@Override
-			public void istantPositioning(Movements movement) {
-				while(movement.dropDown());
+			public void istantPositioning() {
+				currentPause = ISTANT_POSITIONING;
 			}
 
 			public void levelUp() {
