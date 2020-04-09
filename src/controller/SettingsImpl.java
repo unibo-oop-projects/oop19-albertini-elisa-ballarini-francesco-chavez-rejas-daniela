@@ -1,24 +1,36 @@
 package controller;
 
 import controllerManager.ControllerManager;
+import factories.EnumFactory;
+import utility.Utils;
+import view.ViewSettings;
+import view.ViewSettingsImpl;
 
 public class SettingsImpl extends AbstractController implements ControllerSettings {
+	
+	private final ViewSettings view;
+	private final ControllerManager manager;
 
 	public SettingsImpl(ControllerManager manager) {
 		super(manager);
-		// TODO Auto-generated constructor stub
+		this.manager = manager;
+		this.view = new ViewSettingsImpl(this);
+		Utils.setStartSpeed(Utils.getDefaultSpeed());
 	}
 
 	@Override
 	public void createView() {
-		// TODO Auto-generated method stub
-
+		super.updateViewManager(this.view);
 	}
 
 	@Override
 	public void backToMainMenu() {
-		// TODO Auto-generated method stub
-		
+		super.backToMainMenu();
+	}
+
+	@Override
+	public void chageController(EnumFactory type) {
+		this.manager.setController(type);
 	}
 
 }
