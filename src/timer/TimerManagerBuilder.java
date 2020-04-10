@@ -1,4 +1,4 @@
-package thread;
+package timer;
 
 import GameLogic.*;
 import controls.TetrisKeyListener;

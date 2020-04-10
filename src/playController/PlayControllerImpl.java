@@ -1,7 +1,5 @@
 package playController;
 
-import javax.swing.SwingUtilities;
-
 import GameLogic.*;
 import controller.*;
 import controllerManager.*;
@@ -9,7 +7,7 @@ import controls.*;
 import gameGraphics.*;
 import holdbox.*;
 import speed.*;
-import thread.*;
+import timer.*;
 
 /**
  * This class Implements PlayController and extends AbstractCOntroller
@@ -44,9 +42,10 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	@Override
 	public void createView() {
 		updateViewManager(this.view);//questo funziona se lo chiama invoke anche senza start, ma se poi chiamo start si blocca
-//		SwingUtilities.invokeLater(() -> {
+		/*SwingUtilities.invokeLater(() -> {
 			this.start();
-//        });
+        });*/
+		this.start();
 	}
 
 	@Override

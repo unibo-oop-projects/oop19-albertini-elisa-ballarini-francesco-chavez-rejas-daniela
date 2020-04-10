@@ -1,4 +1,4 @@
-package thread;
+package timer;
 
 /**
  * this interface models the default comportament of the pieces in the

@@ -52,13 +52,15 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 		check(!this.isBuilt);
 
 		return new Movements() {
+			private static final int MAX_SIZE_MATRIX = 3;
 			private int oldLeft;
 			private int oldTop;
 			private Pair<Integer, Integer> oldCenter;
 			private Set<Pair<Integer, Integer>> oldCoordinates;
 			private Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 			private int fixIfEmptyCol;
-			private boolean isFixIfEmptyCol;
+			private int fixIfEmptyColLeft;
+			private boolean isFixIfEmptyCol = false;
 
 			@Override
 			public void rotateClockwise() {
@@ -99,6 +101,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 *                    clockwise or counterclockwise.
 			 */
 			private void rotate(boolean isClockwise) {
+				//System.out.println("ruota");
 				this.saveOldPieceFields();
 
 				if (isClockwise)
@@ -111,16 +114,23 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 							.forEach(coord -> this.newCoordinates
 									.add(new Pair<>(piece.getCenter().getX() + piece.getCenter().getY() - coord.getY(),
 											coord.getX() + piece.getCenter().getY() - piece.getCenter().getX())));
-				if (this.isFixIfEmptyCol) {
-					piece.setLeft(piece.getLeft() - this.fixIfEmptyCol);
-				}
-
+				//System.out.println("1) left e centro " + game.getCurrent().getLeft()+" "+game.getCurrent().getCenter());
 				piece.setCoordinates(this.newCoordinates);
-				this.newCoordinates.clear();
+				this.newCoordinates.clear();	
 				this.fixCoordinatesIfNecessary();
-
-				if (!game.isLegalPosition())
-					this.rollBack();
+				//System.out.println("11) left " + game.getCurrent().getLeft());
+				//System.out.println("11) top " + game.getCurrent().getTop());
+				if (!game.isLegalPosition()) {
+					this.fixRotationToRight();
+					this.fixLongPieceRotationIfPositionIsLegal(isClockwise);
+				//System.out.println("11) left " + game.getCurrent().getLeft());
+					if (!game.isLegalPosition()) {
+						//System.out.println("12) left e centro " + game.getCurrent().getLeft()+" "+game.getCurrent().getCenter());
+						this.rollBack();
+						}
+				}
+				//System.out.println("13) left e centro " + game.getCurrent().getLeft()+" "+game.getCurrent().getCenter()+" "+game.getCurrent().getCoordinates());
+				//System.out.println("13) top e centro " + game.getCurrent().getTop()+" "+game.getCurrent().getCenter()+" "+game.getCurrent().getCoordinates());
 			}
 
 			/**
@@ -128,20 +138,26 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 * of the piece if it is necessary.
 			 */
 			private void fixUnderZero() {
+				//System.out.println("4) left " + game.getCurrent().getLeft());
+				//System.out.println("4) top " + game.getCurrent().getTop());
 				int minX = piece.getCoordinates().stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
 				int minY = piece.getCoordinates().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
 				int fixX;
 				int fixY;
 
 				if (minX < 0) {
-					piece.setLeft(piece.getLeft() + minY);
-					if (piece.getLeft() < 0) {
-						piece.setLeft(0);
-					}
+					//TODO questo da un sacco di fastidio ma non so a cosa serviva
+					/*piece.setTop(piece.getTop()-minX);*/ //TODO logicamete non credo che questa parte serva... le coord sono sistemate nella matrice
+					if(piece.getTop() < 0)
+						piece.setTop(0);
 					fixX = Math.abs(minX);
 				} else
 					fixX = 0;
 				if (minY < 0) {
+					/*piece.setLeft(piece.getLeft() - minY);*///TODO non credo che serva, le coord sono sistemate nella loro matrice
+					if (piece.getLeft() < 0) {
+						piece.setLeft(0);
+					}
 					fixY = Math.abs(minY);
 				} else
 					fixY = 0;
@@ -160,18 +176,19 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 * there are some empty columns on the left
 			 */
 			private void fixEmptyColumns() {
+				//System.out.println("8) left " + game.getCurrent().getLeft());
+				//System.out.println("8) top " + game.getCurrent().getTop());
 				int minY = piece.getCoordinates().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
 
 				if (minY > 0) {
-					this.isFixIfEmptyCol = true;//if this correction change the left it must return to the old one at the second rotation
-					this.fixIfEmptyCol = minY;
+					this.usedFixEmptyCol(minY);
 					piece.setCenter(new Pair<>(piece.getCenter().getX(), piece.getCenter().getY() - minY));
 					piece.setLeft(piece.getLeft() + minY);
 					piece.getCoordinates()
 							.forEach(coord -> this.newCoordinates.add(new Pair<>(coord.getX(), coord.getY() - minY)));
 					piece.setCoordinates(this.newCoordinates);
 					this.newCoordinates.clear();
-				}else
+				} else
 					this.isFixIfEmptyCol = false;
 			}
 
@@ -180,12 +197,111 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 * playground.
 			 */
 			private void fixIfRotateOutOfThePlayground() {
+				//System.out.println("10) left " + game.getCurrent().getLeft());
+				//System.out.println("10) top " + game.getCurrent().getTop());
 				int maxY = piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get();
 
 				if (maxY + piece.getLeft() >= game.getYSize()) {
-					int fix = maxY + piece.getLeft() - game.getYSize() + 1;
+					int fix = (maxY + piece.getLeft()) - game.getYSize() + 1;
 					piece.setLeft(piece.getLeft() - fix);
 				}
+			}
+			
+			/**
+			 * @param minY (the corrective factor used in the fix)
+			 * 
+			 * this methods save all the parametres useful to roll back the fix. 
+			 * If the fix is not rolled back the piece start move feft when he continues rotate
+			 */
+			private void usedFixEmptyCol(int minY) {
+				this.isFixIfEmptyCol = true;// if this correction change the left it must return to the old one at the second rotation
+				this.fixIfEmptyCol = minY;
+				this.fixIfEmptyColLeft = piece.getLeft();
+			}
+
+			/*
+			 * this method, roll back the fix for the empty colum so the piece doesn't translate to left when rotates
+			 */
+			private void rollBackFixEmptyCol() {
+				//System.out.println("2) left" + game.getCurrent().getLeft());
+				//System.out.println("2) top " + game.getCurrent().getTop());
+				if (this.isFixIfEmptyCol) {
+					int fix;
+					if(this.fixIfEmptyColLeft-piece.getLeft()>0) {
+						fix = this.fixIfEmptyCol-(this.fixIfEmptyColLeft-piece.getLeft());
+					}else {
+						fix = this.fixIfEmptyCol;
+					}
+					piece.setLeft(piece.getLeft() - fix);}
+			}
+			
+			/**
+			 * this method fix the rotation if the isLegal method says it can't move, but he actually can.
+			 * In fact, in particular case, the piece has just not enough space to rotate. so this method translate the piece so it
+			 * can move.
+			 * @param isClockwise
+			 */
+			private void fixLongPieceRotationIfPositionIsLegal(boolean isClockwise) {
+				if(isClockwise) {
+					int maxX = piece.getCoordinates().stream().map(x -> x.getX()).max(Comparator.naturalOrder()).get();
+					piece.setTop(piece.getTop()-(maxX-piece.getCenter().getX()));
+				}
+				else {
+					int minX = piece.getCoordinates().stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
+					piece.setTop(piece.getTop()-(piece.getCenter().getX()-minX));
+				}
+			}
+			
+			/* questa funzione non è necessaria. serve a far si che le coordinate non vadano sotto il 3, tuttavia
+			 * da parecchi problemi se usata, in quento il pezzo che ruota inizia a salire, se si vuole usare occorre 
+			 * sistemare questo problema!
+			 */
+			private void fixCoordinatesOverSize() {
+				//System.out.println("6) left " + game.getCurrent().getLeft());
+				//System.out.println("6) top " + game.getCurrent().getTop());
+				int maxX = piece.getCoordinates().stream().map(x -> x.getX()).max(Comparator.naturalOrder()).get();
+				int maxY = piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get();
+				int fixX;
+				int fixY;
+				
+				if(maxX > MAX_SIZE_MATRIX) { 
+					fixX = maxX-MAX_SIZE_MATRIX;
+					piece.setTop(piece.getTop() - fixX);
+					if(piece.getTop() < 0)
+						piece.setTop(0);
+				}else
+					fixX = 0;
+				if(maxY > MAX_SIZE_MATRIX) {
+					fixY = maxY-MAX_SIZE_MATRIX;
+				piece.setLeft(piece.getLeft() - fixX);
+				if(piece.getLeft() < 0)
+					piece.setLeft(0);
+				}else fixY = 0;
+				
+				if(fixX != 0||fixY != 0) {
+					piece.setCenter(new Pair<>(piece.getCenter().getX() - fixX, piece.getCenter().getY() - fixY));
+					piece.getCoordinates().forEach(coord -> this.newCoordinates
+							.add(new Pair<>(coord.getX() - fixX, coord.getY() - Math.abs(fixY))));
+					piece.setCoordinates(this.newCoordinates);
+					this.newCoordinates.clear();
+				}
+				//System.out.println("6) top " + game.getCurrent().getTop());
+				
+			}
+			
+			/**
+			 * sometimes the piece that are adhering to dead piece on the right can't rotate. So this method translate them so they could.
+			 */
+			private void fixRotationToRight() {
+				int maxY = piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get();
+				int minY = piece.getCoordinates().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
+				
+				if(maxY-piece.getCenter().getY() > piece.getCenter().getY() - minY) {
+					piece.setLeft(piece.getLeft()- (maxY-piece.getCenter().getY()));
+				}else {
+					piece.setLeft(piece.getLeft()-(piece.getCenter().getY() - minY));
+				}
+				
 			}
 
 			/**
@@ -195,9 +311,20 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 * the coordinates is not 0 (to ensure a perfect movement)
 			 */
 			private void fixCoordinatesIfNecessary() {
+				this.rollBackFixEmptyCol();
+				//System.out.println("3) left " + game.getCurrent().getLeft());
+				//System.out.println("3) top " + game.getCurrent().getTop());
 				this.fixUnderZero();
+				//System.out.println("5) left " + game.getCurrent().getLeft());
+				//System.out.println("5) top " + game.getCurrent().getTop());
+				////////////////this.fixCoordinatesOverSize();
+				//System.out.println("7) left " + game.getCurrent().getLeft());
+				//System.out.println("7) top " + game.getCurrent().getTop());
 				this.fixEmptyColumns();
+				//System.out.println("9) left " + game.getCurrent().getLeft());
+				//System.out.println("7) top " + game.getCurrent().getTop());
 				this.fixIfRotateOutOfThePlayground();
+				//System.out.println("11) left" + game.getCurrent().getLeft());
 			}
 
 			/**
@@ -242,6 +369,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 				piece.setCenter(this.oldCenter);
 				piece.setCoordinates(this.oldCoordinates);
 			}
+
 		};
 	}
 }

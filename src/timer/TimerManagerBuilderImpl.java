@@ -1,4 +1,4 @@
-package thread;
+package timer;
 
 import GameLogic.*;
 import controls.*;
@@ -16,7 +16,8 @@ import speed.*;
  */
 public class TimerManagerBuilderImpl implements TimerManagerBuilder {
 
-	//TODO //private final MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
+	// TODO //private final MovementsBuilder movementsToBuild = new
+	// MovementsBuilderImpl();
 	private Speed speed;
 	private Game game;
 	private ViewGame view;
@@ -66,7 +67,7 @@ public class TimerManagerBuilderImpl implements TimerManagerBuilder {
 		this.isHoldbox = true;
 		return this;
 	}
-	
+
 	@Override
 	public TimerManagerBuilder setControls(TetrisKeyListener controls) {
 		check(!this.isBuilt);
@@ -87,34 +88,30 @@ public class TimerManagerBuilderImpl implements TimerManagerBuilder {
 		this.isBuilt = true;
 
 		return new TimerManager() {
+
+			private MyTimer timer;
+
 			/**
 			 * this method creates a thread of type MyThread and runs it. It wait for its
 			 * dies and after that the create a new object Movement with the new current
 			 * piece.
 			 */
 			private void initTimer() {
-				//System.out.println("==> threadManager");
-				holdbox.activateAccess();//this is for holdbox gestion
-				//System.out.println("================================> bool holdbox =>" + holdbox.isActivated());
-				speed.initPause(); // the piece must have the "normal" speed when it starts running
-				MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
-				movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
-				controls.setMovements(movements);//I set the new object movement to the controls
-				view.drawPreview(game.getNext().getCoordinates(), game.getNext().getColor());// redraw the preview
-				view.drawBoard(game.getBoard());// redraw the board
-				MyTimerBuilder timer = new MyTimerBuilderImpl();
-				MyTimer tim = timer.setGame(game).setHoldbox(holdbox).setMoviments(movements).setSpeed(speed).setView(view).setControls(controls).build();
-				tim.start();
+				MyTimerBuilder tim = new MyTimerBuilderImpl();
+				this.timer = tim.setGame(game).setHoldbox(holdbox).setMoviments(movements).setSpeed(speed).setView(view)
+						.setControls(controls).build();
+				view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor());
+				this.timer.initPlayGroundAndPlay();
+				this.timer.start();
 			}
-			
 
 			/**
 			 * this methods loop the threads until the end of the play (game over)
 			 */
 			@Override
-			public void startPlay() {  
+			public void startPlay() {
 				this.initTimer();
-							
+
 			}
 		};
 	}
