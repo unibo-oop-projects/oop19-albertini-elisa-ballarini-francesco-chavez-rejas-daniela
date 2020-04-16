@@ -8,8 +8,8 @@ import movements.*;
 import speed.*;
 
 /**
- * this class implements the interface ThreadManagerBuilder and return the
- * implementation of ThreadManager
+ * this class implements the interface TimerManagerBuilder and return the
+ * implementation of TimerManager
  * 
  * @author Elisa Albertini
  *

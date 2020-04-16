@@ -7,6 +7,12 @@ import holdbox.*;
 import movements.*;
 import speed.*;
 
+/**
+ * this interface models the builder for the object MyTimer
+ * 
+ * @author Elisa Albertini
+ *
+ */
 public interface MyTimerBuilder {
 
 	/**

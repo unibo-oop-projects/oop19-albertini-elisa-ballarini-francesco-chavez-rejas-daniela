@@ -9,6 +9,13 @@ import holdbox.*;
 import movements.*;
 import speed.*;
 
+/**
+ * this class implements the interface MyTimerBuilder and return the
+ * implementation of MyTimer
+ * 
+ * @author Elisa Albertini
+ *
+ */
 public class MyTimerBuilderImpl implements MyTimerBuilder {
 
 	private Speed speed;

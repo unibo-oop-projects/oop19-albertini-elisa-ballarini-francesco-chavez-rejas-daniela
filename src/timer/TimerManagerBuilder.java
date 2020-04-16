@@ -7,7 +7,7 @@ import holdbox.*;
 import speed.*;
 
 /**
- * this interface models the builder for the object ThreadManager
+ * this interface models the builder for the object TimerManager
  * 
  * @author Elisa Albertini
  *
