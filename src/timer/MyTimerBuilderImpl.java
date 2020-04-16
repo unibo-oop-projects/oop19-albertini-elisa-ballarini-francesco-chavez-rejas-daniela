@@ -127,14 +127,14 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 					this.timer.stop();
 					break;
 				case 2:// normal death
-					System.out.println("place");
+					//System.out.println("place");
 					speed.initPause(); // the piece must have the "normal" speed when it starts running//TODO non credo serva
 					game.placePiece();// notify the death of the piece to the game
 					this.timer.stop();
 					this.isDead = true;
 					break;
 				case 3:// hold death
-					System.out.println("morto");
+					//System.out.println("morto");
 					speed.initPause();//TODO non credo serva
 					game.hold();// notify the piece is hold
 					this.timer.stop();
@@ -149,7 +149,8 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 				}else {
 					System.out.println("exit");
 					//System.exit(0);//TODO//senza questo sbrocca!!!
-					this.timer.stop();
+					//TODO questo non serve dato che non ne faccio mai il restart
+					//=>//this.timer.stop();
 				}
 			}
 
