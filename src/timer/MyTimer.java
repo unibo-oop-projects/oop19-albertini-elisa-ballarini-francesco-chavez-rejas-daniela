@@ -13,6 +13,11 @@ public interface MyTimer {
 	void stop();
 	
 	/**
+	 * this method restart the timer
+	 */
+	void restart();
+	
+	/**
 	 * this method initializes the playground and the play
 	 */
 	void initPlayGroundAndPlay();

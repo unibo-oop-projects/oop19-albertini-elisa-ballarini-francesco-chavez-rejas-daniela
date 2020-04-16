@@ -94,6 +94,8 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 			private Timer timer;
 			private ActionListener taskPerformer;
 			private boolean isDead;
+			//i use this bool to check the stop and the restart from the playController
+			private boolean isStopped = false;
 			//TODO
 			//int n = 0;
 
@@ -106,7 +108,18 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 			
 			@Override
 			public void stop() {
-				this.timer.stop();
+				if(!this.isStopped) {
+					this.timer.stop();
+					this.isStopped = true;
+				}
+			}
+			
+			@Override
+			public void restart() {
+				if(this.isStopped) {
+				this.timer.restart();
+				this.isStopped = false;
+				}
 			}
 			
 			@Override

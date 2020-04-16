@@ -64,6 +64,11 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 	public void stop() {
 		this.timerManager.stopPlay();
 	}
+	
+	@Override
+	public void restart() {
+		this.timerManager.restartPlay();
+	}
 
 	private void initSpeed() {
 		SpeedBuilder speedBuilder = new SpeedBuilderImpl();

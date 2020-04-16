@@ -18,4 +18,9 @@ public interface TimerManager {
 	 * this method stops the loop of pieces.
 	 */
 	void stopPlay();
+	
+	/**
+	 * this method restarts the loop of pieces.
+	 */
+	void restartPlay();
 }
