@@ -12,7 +12,7 @@ public class TestMovements {
 
 	private final static int size_o = 3;
 	private final static int size_v = 2;
-	private final static int left = 5;
+	private final static int left = 3;
 	private final static int top = 0;
 	private final static Set<Pair<Integer, Integer>> COORDINATES = new HashSet<>();
 	static {
@@ -57,7 +57,7 @@ public class TestMovements {
 	@org.junit.Test
 	public void testMoveLeft() {
 
-		this.piece.setLeft(5);
+		this.piece.setLeft(3);
 		this.movement.moveLeft();
 		assertEquals(left - 1, this.piece.getLeft());
 	}

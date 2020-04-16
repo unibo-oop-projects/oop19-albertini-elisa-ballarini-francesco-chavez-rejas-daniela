@@ -32,7 +32,6 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 	public MovementsBuilder setPiece(Block piece) {
 		check(!this.isBuilt);
 		this.piece = piece;
-
 		this.isPiece = true;
 		return this;
 	}
@@ -50,6 +49,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 		check(this.isPiece);
 		check(this.isGame);
 		check(!this.isBuilt);
+		this.isBuilt = true;
 
 		return new Movements() {
 			private static final int MAX_SIZE_MATRIX = 3;

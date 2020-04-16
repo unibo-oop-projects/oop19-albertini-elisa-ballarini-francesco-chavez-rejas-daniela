@@ -10,7 +10,12 @@ package timer;
 public interface TimerManager {
 
 	/**
-	 * this methods start the loop of pieces.
+	 * this method start the loop of pieces.
 	 */
 	void startPlay();
+	
+	/**
+	 * this method stops the loop of pieces.
+	 */
+	void stopPlay();
 }

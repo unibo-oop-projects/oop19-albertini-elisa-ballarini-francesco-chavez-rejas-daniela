@@ -14,4 +14,9 @@ public interface PlayController extends Controller {
 	 */
 	void start();
 	
+	/**
+	 * This method stops the game
+	 */
+	void stop();
+	
 }

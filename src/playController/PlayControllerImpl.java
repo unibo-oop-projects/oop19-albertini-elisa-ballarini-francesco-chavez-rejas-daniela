@@ -59,6 +59,11 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 		this.initTimerManager();
 		this.timerManager.startPlay();
 	}
+	
+	@Override
+	public void stop() {
+		this.timerManager.stopPlay();
+	}
 
 	private void initSpeed() {
 		SpeedBuilder speedBuilder = new SpeedBuilderImpl();
@@ -71,5 +76,4 @@ public class PlayControllerImpl extends AbstractController implements PlayContro
 				.setHoldbox(this.holdbox).setControls(controls).build();
 
 	}
-
 }

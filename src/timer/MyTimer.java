@@ -2,7 +2,18 @@ package timer;
 
 public interface MyTimer {
 
+	/**
+	 * this method initializes the timer and start it
+	 */
 	void start();
 	
+	/**
+	 * this method stop the timer
+	 */
+	void stop();
+	
+	/**
+	 * this method initializes the playground and the play
+	 */
 	void initPlayGroundAndPlay();
 }

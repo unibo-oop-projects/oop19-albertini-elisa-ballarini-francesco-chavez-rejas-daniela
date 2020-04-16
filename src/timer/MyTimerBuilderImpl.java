@@ -95,12 +95,18 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 			private ActionListener taskPerformer;
 			private boolean isDead;
 			//TODO
+			//int n = 0;
 
 			@Override
 			public void start() {
 				this.initActionListener();
 				this.timer = new Timer(speed.getPause(), taskPerformer);
 				this.timer.start();
+			}
+			
+			@Override
+			public void stop() {
+				this.timer.stop();
 			}
 			
 			@Override
@@ -142,7 +148,8 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 						this.timer.restart();
 				}else {
 					System.out.println("exit");
-				System.exit(0);//TODO//senza questo sbrocca!!!
+					//System.exit(0);//TODO//senza questo sbrocca!!!
+					this.timer.stop();
 				}
 			}
 
@@ -155,6 +162,8 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 			}
 			
 			private void action() {
+				//n++;
+				//System.out.println("vado " + n);
 				if (!movements.dropDown()) 
 					timerDeathAndCreation(2);
 				//TODO this versio has the meccanic implementation of instantPositioning

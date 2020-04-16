@@ -113,6 +113,11 @@ public class TimerManagerBuilderImpl implements TimerManagerBuilder {
 				this.initTimer();
 
 			}
+
+			@Override
+			public void stopPlay() {
+				this.timer.stop();
+			}
 		};
 	}
 }
