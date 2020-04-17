@@ -24,7 +24,7 @@ public class ViewManagerImpl implements ViewManager {
 	public ViewManagerImpl() {
 		this.frame = new JFrame();
 		this.frame.setSize(SCREEN_WIDTH*3/5, SCREEN_HEIGHT*4/5);
-        this.frame.setDefaultCloseOperation(JFrame.HIDE_ON_CLOSE);
+        this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		this.frame.setLocationRelativeTo(null);
 		this.frame.setLayout(new BorderLayout());
 		this.desktop = new JDesktopPane();
