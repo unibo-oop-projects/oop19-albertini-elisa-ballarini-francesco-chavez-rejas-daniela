@@ -2,5 +2,6 @@ bin/
 doc/
 *.log
 *.pdf
+*.ser
 /.metadata/
 
