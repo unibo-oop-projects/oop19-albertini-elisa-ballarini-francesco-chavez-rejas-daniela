@@ -89,14 +89,14 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         });
         demo.setFocusPainted(false);
         demo.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
-        final JButton settings = new JButton("SETTINGS");
-        setBackgroundAndBorder(settings);
-        settings.setPreferredSize(bottomCoupleDimension);
-        settings.addActionListener(e -> {
-            this.controller.changeController(EnumFactory.Settings);
+        final JButton login = new JButton("LOGIN");
+        setBackgroundAndBorder(login);
+        login.setPreferredSize(bottomCoupleDimension);
+        login.addActionListener(e -> {
+            this.controller.changeController(EnumFactory.Login);
         });
-        settings.setFocusPainted(false);
-        settings.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
+        login.setFocusPainted(false);
+        login.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
         
 		final Component rigidArea = Box.createRigidArea(new Dimension(bottomCoupleDimension.width, bottomCoupleDimension.height*3));
         
@@ -130,7 +130,7 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         c.gridx = 0;
         c.gridy = 2;
         c.gridwidth = 1;
-        centralButtons.add(settings, c);
+        centralButtons.add(login, c);
         c.anchor = GridBagConstraints.WEST;
 //        c.insets.set(c.insets.top, desktop.getCurrentHeight() / (BUTTON_RATIO_Y * BUTTON_RATIO_Y), 0, 0);
         c.gridx = 1;
