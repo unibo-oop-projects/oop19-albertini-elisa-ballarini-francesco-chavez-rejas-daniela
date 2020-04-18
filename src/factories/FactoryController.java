@@ -2,6 +2,7 @@ package factories;
 
 import controller.Controller;
 import controller.CustomPieceImpl;
+import controller.LoginImpl;
 import controller.MainMenuImpl;
 import controller.SettingsImpl;
 import controllerManager.ControllerManager;
@@ -25,6 +26,9 @@ public final class FactoryController {
 				break;
 			case Game:
 				chosen = new PlayControllerImpl(manager);
+				break;
+			case Login:
+				chosen = new LoginImpl(manager);
 				break;
 			default:
 				chosen = new MainMenuImpl(manager); 
