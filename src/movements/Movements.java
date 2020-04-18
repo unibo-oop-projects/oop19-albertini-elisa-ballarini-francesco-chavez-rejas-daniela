@@ -1,11 +1,16 @@
 package movements;
 
+import GameLogic.Block;
+
 /**
- * This class implements all the methods to move safety all the kind of
- *         pieces (the classic ones and the custom ones)
- * @author Elisa Albertini This interface models the various movements of the
- *         pieces (regardless of which pieces it is) without operating on the
- *         specific coordinates of the pieces.
+ * This class implements all the methods to move safety all the kind of pieces
+ * (the classic ones and the custom ones)
+ * 
+ * This interface models the various movements of the pieces (regardless of
+ * which pieces it is) without operating on the specific coordinates of the
+ * pieces.
+ * 
+ * @author Elisa Albertini
  */
 public interface Movements {
 
@@ -35,5 +40,12 @@ public interface Movements {
 	 * @return true if the operation is successful, else it returns false.
 	 */
 	boolean dropDown();
+	
+	/**
+	 * this method take
+	 * @param piece
+	 * and set it 
+	 */
+	void setPiece(Block newPiece);
 
 }

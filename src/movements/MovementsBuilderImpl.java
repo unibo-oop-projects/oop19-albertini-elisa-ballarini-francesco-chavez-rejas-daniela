@@ -15,8 +15,9 @@ import pair.Pair;
  * @author Elisa Albertini
  *
  */
-public class MovementsBuilderImpl implements MovementsBuilder {
+public final class MovementsBuilderImpl implements MovementsBuilder {
 
+	private static final int MAX_SIZE_MATRIX = 3;//TODO//questo è parecchio brutto
 	private Block piece;
 	private Game game;
 	private boolean isPiece = false;
@@ -52,15 +53,16 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 		this.isBuilt = true;
 
 		return new Movements() {
-			private static final int MAX_SIZE_MATRIX = 3;
+			//TODO//dovrebbero essere tutti final AHAHAHAHAHA
+			//TODO//potrei fare che quelle per il rollback le creo direttamente dentro al metodo e restano li, poi levo i metodi
 			private int oldLeft;
 			private int oldTop;
 			private Pair<Integer, Integer> oldCenter;
 			private Set<Pair<Integer, Integer>> oldCoordinates;
-			private Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
-			private int fixIfEmptyCol;
-			private int fixIfEmptyColLeft;
-			private boolean isFixIfEmptyCol = false;
+			//TODO//questi credo proprio di non riuscire a toglierli da qui
+			private int emptyColFix;
+			private int emptyColLeft;
+			private boolean isFix = false;
 
 			@Override
 			public void rotateClockwise() {
@@ -102,22 +104,23 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 */
 			private void rotate(boolean isClockwise) {
 				//System.out.println("ruota");
+				Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 				this.saveOldPieceFields();
 
 				if (isClockwise)
 					piece.getCoordinates()
-							.forEach(coord -> this.newCoordinates
+							.forEach(coord -> newCoordinates
 									.add(new Pair<>(coord.getY() + piece.getCenter().getX() - piece.getCenter().getY(),
 											piece.getCenter().getX() + piece.getCenter().getY() - coord.getX())));
 				else
 					piece.getCoordinates()
-							.forEach(coord -> this.newCoordinates
+							.forEach(coord -> newCoordinates
 									.add(new Pair<>(piece.getCenter().getX() + piece.getCenter().getY() - coord.getY(),
 											coord.getX() + piece.getCenter().getY() - piece.getCenter().getX())));
 				//System.out.println("1) left e centro " + game.getCurrent().getLeft()+" "+game.getCurrent().getCenter());
 				//System.out.println("1) centro e coordinate e top " + piece.getCenter()+" "+piece.getCoordinates()+" "+piece.getTop());
-				piece.setCoordinates(this.newCoordinates);
-				this.newCoordinates.clear();	
+				piece.setCoordinates(newCoordinates);
+				//this.newCoordinates.clear();	
 				this.fixCoordinatesIfNecessary();
 				//System.out.println("11) left " + game.getCurrent().getLeft());
 				//System.out.println("11) top " + game.getCurrent().getTop());
@@ -146,6 +149,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 				//System.out.println("4) centro e coordinate e top " + piece.getCenter()+" "+piece.getCoordinates()+" "+piece.getTop());
 				//System.out.println("4) left " + game.getCurrent().getLeft());
 				//System.out.println("4) top " + game.getCurrent().getTop());
+				Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 				int minX = piece.getCoordinates().stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
 				int minY = piece.getCoordinates().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
 				int fixX;
@@ -170,10 +174,10 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 
 				if (fixX != 0 || fixY != 0) {
 					piece.setCenter(new Pair<>(piece.getCenter().getX() + fixX, piece.getCenter().getY() + fixY));
-					piece.getCoordinates().forEach(coord -> this.newCoordinates
+					piece.getCoordinates().forEach(coord -> newCoordinates
 							.add(new Pair<>(coord.getX() + fixX, coord.getY() + Math.abs(fixY))));
-					piece.setCoordinates(this.newCoordinates);
-					this.newCoordinates.clear();
+					piece.setCoordinates(newCoordinates);
+					//this.newCoordinates.clear();
 				}
 			}
 
@@ -185,6 +189,7 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 				//System.out.println("8) centro e coordinate e top " + piece.getCenter()+" "+piece.getCoordinates()+" "+piece.getTop());
 				//System.out.println("8) left " + game.getCurrent().getLeft());
 				//System.out.println("8) top " + game.getCurrent().getTop());
+				Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 				int minY = piece.getCoordinates().stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
 
 				if (minY > 0) {
@@ -192,11 +197,11 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 					piece.setCenter(new Pair<>(piece.getCenter().getX(), piece.getCenter().getY() - minY));
 					piece.setLeft(piece.getLeft() + minY);
 					piece.getCoordinates()
-							.forEach(coord -> this.newCoordinates.add(new Pair<>(coord.getX(), coord.getY() - minY)));
-					piece.setCoordinates(this.newCoordinates);
-					this.newCoordinates.clear();
+							.forEach(coord -> newCoordinates.add(new Pair<>(coord.getX(), coord.getY() - minY)));
+					piece.setCoordinates(newCoordinates);
+					//this.newCoordinates.clear();
 				} else
-					this.isFixIfEmptyCol = false;
+					this.isFix = false;
 			}
 
 			/**
@@ -222,9 +227,9 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			 * If the fix is not rolled back the piece start move feft when he continues rotate
 			 */
 			private void usedFixEmptyCol(int minY) {
-				this.isFixIfEmptyCol = true;// if this correction change the left it must return to the old one at the second rotation
-				this.fixIfEmptyCol = minY;
-				this.fixIfEmptyColLeft = piece.getLeft();
+				this.isFix = true;// if this correction change the left it must return to the old one at the second rotation
+				this.emptyColFix = minY;
+				this.emptyColLeft = piece.getLeft();
 			}
 
 			/*
@@ -234,12 +239,12 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 				//System.out.println("2) centro e coordinate e top " + piece.getCenter()+" "+piece.getCoordinates() +" "+piece.getTop());
 				//System.out.println("2) left" + game.getCurrent().getLeft());
 				//System.out.println("2) top " + game.getCurrent().getTop());
-				if (this.isFixIfEmptyCol) {
+				if (this.isFix) {
 					int fix;
-					if(this.fixIfEmptyColLeft-piece.getLeft()>0) {
-						fix = this.fixIfEmptyCol-(this.fixIfEmptyColLeft-piece.getLeft());
+					if(this.emptyColLeft-piece.getLeft()>0) {
+						fix = this.emptyColFix-(this.emptyColLeft-piece.getLeft());
 					}else {
-						fix = this.fixIfEmptyCol;
+						fix = this.emptyColFix;
 					}
 					piece.setLeft(piece.getLeft() - fix);}
 			}
@@ -269,8 +274,9 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 			private void fixCoordinatesOverSize() {
 				//System.out.println("6) left " + game.getCurrent().getLeft());
 				//System.out.println("6) top " + game.getCurrent().getTop());
+				Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 				int maxX = piece.getCoordinates().stream().map(x -> x.getX()).max(Comparator.naturalOrder()).get();
-				int maxY = piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get();
+				//int maxY = piece.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get();
 				int fixX;
 				//int fixY;
 				
@@ -290,10 +296,10 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 				
 				if(fixX != 0/*||fixY != 0*/) {
 					piece.setCenter(new Pair<>(piece.getCenter().getX() - fixX, piece.getCenter().getY()/* - fixY*/));
-					piece.getCoordinates().forEach(coord -> this.newCoordinates
+					piece.getCoordinates().forEach(coord -> newCoordinates
 							.add(new Pair<>(coord.getX() - fixX, coord.getY() /*- Math.abs(fixY)*/)));
-					piece.setCoordinates(this.newCoordinates);
-					this.newCoordinates.clear();
+					piece.setCoordinates(newCoordinates);
+					//this.newCoordinates.clear();
 				}
 				//System.out.println("6) top " + game.getCurrent().getTop());
 				
@@ -384,6 +390,10 @@ public class MovementsBuilderImpl implements MovementsBuilder {
 				piece.setCoordinates(this.oldCoordinates);
 			}
 
+			@Override
+			public void setPiece(Block newPiece) {
+				piece = newPiece;
+			}
 		};
 	}
 }

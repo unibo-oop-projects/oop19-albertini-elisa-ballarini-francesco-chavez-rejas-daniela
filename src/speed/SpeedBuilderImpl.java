@@ -9,8 +9,8 @@ import movements.Movements;
  * @author Elisa Albertini
  *
  */
-public class SpeedBuilderImpl implements SpeedBuilder {
-
+public final class SpeedBuilderImpl implements SpeedBuilder {
+//TODO// current pause potrebbe anche essere spostato sotto nel return
 	private final static int ISTANT_POSITIONING = 0;
 	private final static int LOWER_BOUND = 100;
 	private final static int DECREASE = 5;

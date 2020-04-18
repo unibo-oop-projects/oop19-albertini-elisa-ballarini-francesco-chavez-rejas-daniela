@@ -1,13 +1,11 @@
 package timer;
 
 import java.awt.event.*;
+import java.util.concurrent.atomic.AtomicBoolean;
+
 import javax.swing.*;
-import GameLogic.*;
-import controls.TetrisKeyListener;
-import gameGraphics.*;
-import holdbox.*;
 import movements.*;
-import speed.*;
+import playController.PlayController;
 
 /**
  * this class implements the interface MyTimerBuilder and return the
@@ -16,21 +14,11 @@ import speed.*;
  * @author Elisa Albertini
  *
  */
-public class MyTimerBuilderImpl implements MyTimerBuilder {
+public final class MyTimerBuilderImpl implements MyTimerBuilder {
 
-	private Speed speed;
-	private Movements movements;
-	private Game game;
-	private ViewGame view;
-	private Holdbox holdbox;
-	private boolean isSpeed = false;
-	private boolean isMovements = false;
-	private boolean isGame = false;
-	private boolean isView = false;
-	private boolean isHoldbox = false;
+	private PlayController playController;
+	private boolean isController;
 	private boolean isBuilt = false;
-	private TetrisKeyListener controls;
-	private boolean isControls;
 
 	private static void check(boolean bool) {
 		if (!bool)
@@ -38,166 +26,123 @@ public class MyTimerBuilderImpl implements MyTimerBuilder {
 	}
 
 	@Override
-	public MyTimerBuilder setSpeed(Speed speed) {
-		check(!this.isBuilt);
-		this.speed = speed;
-		this.isSpeed = true;
-		return this;
-	}
-
-	@Override
-	public MyTimerBuilder setMoviments(Movements movements) {
-		check(!this.isBuilt);
-		this.movements = movements;
-		this.isMovements = true;
-		return this;
-	}
-
-	@Override
-	public MyTimerBuilder setGame(Game game) {
-		check(!this.isBuilt);
-		this.game = game;
-		this.isGame = true;
-		return this;
-	}
-
-	@Override
-	public MyTimerBuilder setView(ViewGame view) {
-		check(!this.isBuilt);
-		this.view = view;
-		this.isView = true;
-		return this;
-	}
-
-	@Override
-	public MyTimerBuilder setHoldbox(Holdbox holdbox) {
-		check(!this.isBuilt);
-		this.holdbox = holdbox;
-		this.isHoldbox = true;
-		return this;
-	}
-
-	@Override
-	public MyTimerBuilder setControls(TetrisKeyListener controls) {
-		check(!this.isBuilt);
-		this.controls = controls;
-		this.isControls = true;
+	public MyTimerBuilder setController(PlayController playController) {
+		check(!this.isController);
+		this.playController = playController;
+		this.isController = true;
 		return this;
 	}
 
 	@Override
 	public MyTimer build() {
-		check(this.isSpeed);
-		check(this.isMovements);
-		check(this.isGame);
-		check(this.isView);
-		check(this.isHoldbox);
-		check(this.isControls);
+		check(this.isController);
 		check(!this.isBuilt);
 		this.isBuilt = true;
 
 		return new MyTimer() {
 
-			private Timer timer;
-			private ActionListener taskPerformer;
-			private boolean isDead;
-			//i use this bool to check the stop and the restart from the playController
-			private boolean isStopped = false;
-			//TODO
-			//int n = 0;
+			private final ActionListener taskPerformer = this.initActionListener();
+			private final Timer timer = new Timer(playController.getSpeed().getPause(), taskPerformer);
+			//TODO// non è final porca zozza
+			private final MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
+			private final Movements movements = movementsToBuild.setPiece(playController.getGame().getCurrent())
+					.setGame(playController.getGame()).build();
+			// i use this bool to check the stop and the restart from the playController
 
 			@Override
 			public void start() {
-				this.initActionListener();
-				this.timer = new Timer(speed.getPause(), taskPerformer);
 				this.timer.start();
 			}
-			
+
 			@Override
 			public void stop() {
-				if(!this.isStopped) {
-					this.timer.stop();
-					this.isStopped = true;
-				}
+				this.timer.stop();
 			}
-			
+
 			@Override
 			public void restart() {
-				if(this.isStopped) {
 				this.timer.restart();
-				this.isStopped = false;
-				}
 			}
-			
+
 			@Override
 			public void initPlayGroundAndPlay() {
-				holdbox.activateAccess();// this is for holdbox gestion
-				MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
-				movements = movementsToBuild.setPiece(game.getCurrent()).setGame(game).build();
-				controls.setMovements(movements);// I set the new object movement to the controls
-				view.drawBoard(game.getBoard());// redraw the board
-				view.drawPreview(game.getNext().getCoordinates(), game.getNext().getColor());// redraw the
-																								// preview
+				playController.getHoldBox().activateAccess();// this is for holdbox gestion
+				/*MovementsBuilder movementsToBuild = new MovementsBuilderImpl();
+				movements = movementsToBuild.setPiece(playController.getGame().getCurrent())
+						.setGame(playController.getGame()).build();*/
+				this.movements.setPiece(playController.getGame().getCurrent());
+				playController.getControls().setMovements(movements);// I set the new object movement to the controls
+				playController.getView().drawBoard(playController.getGame().getBoard());// redraw the board
+				playController.getView().drawPreview(playController.getGame().getNext().getCoordinates(),
+						playController.getGame().getNext().getColor());// redraw the
+				// preview
 			}
 
 			private void timerDeathAndCreation(int stop) {
-				this.isDead = false;
+				AtomicBoolean isDead = new AtomicBoolean();
+				isDead.set(false);
 				switch (stop) {
 				case 1:// instantPositioning//accelerated speed//level up
 					this.timer.stop();
 					break;
 				case 2:// normal death
-					//System.out.println("place");
-					speed.initPause(); // the piece must have the "normal" speed when it starts running//TODO non credo serva
-					game.placePiece();// notify the death of the piece to the game
+						// System.out.println("place");
+					playController.getSpeed().initPause(); // the piece must have the "normal" speed when it starts
+															// running//TODO non credo serva
+					playController.getGame().placePiece();// notify the death of the piece to the game
 					this.timer.stop();
-					this.isDead = true;
+					isDead.set(true);
 					break;
 				case 3:// hold death
-					//System.out.println("morto");
-					speed.initPause();//TODO non credo serva
-					game.hold();// notify the piece is hold
+						// System.out.println("morto");
+						// speed.initPause();//TODO non credo serva
+					playController.getGame().hold();// notify the piece is hold
 					this.timer.stop();
-					this.isDead = true;
+					isDead.set(true);
 					break;
 				}
-				if (!game.isOver()) {
-					if (this.isDead)
+				if (!playController.getGame().isOver()) {
+					if (isDead.get())
 						this.initPlayGroundAndPlay();
-					this.timer.setInitialDelay(speed.getPause());
-						this.timer.restart();
-				}else {
+					this.timer.setInitialDelay(playController.getSpeed().getPause());
+					this.timer.restart();
+				} else {
 					System.out.println("exit");
-					//System.exit(0);//TODO//senza questo sbrocca!!!
-					//TODO questo non serve dato che non ne faccio mai il restart
-					//=>//this.timer.stop();
+					// TODO
 				}
 			}
 
-			private void initActionListener() {
-				this.taskPerformer = new ActionListener() {
+			private ActionListener initActionListener() {
+				return new ActionListener() {
 					public void actionPerformed(ActionEvent evt) {
 						action();
 					}
 				};
 			}
-			
+
 			private void action() {
-				//n++;
-				//System.out.println("vado " + n);
-				if (!movements.dropDown()) 
+				if (!movements.dropDown())
 					timerDeathAndCreation(2);
-				//TODO this versio has the meccanic implementation of instantPositioning
-				if (/*speed.getPause() != timer.getDelay() && speed.getPause() == speed.getIstantPositioning()||*/
-						 speed.getPause() != timer.getDelay() &&speed.getPause() == speed.getAcceleratedSpeed()
-						|| speed.getPause() != timer.getDelay() &&speed.getPause() == speed.getAbsolutePause()) {//TODO//levelUp case would be covered by the last case
+				// TODO this versio has the meccanic implementation of instantPositioning
+				if (/*
+					 * speed.getPause() != timer.getDelay() && speed.getPause() ==
+					 * speed.getIstantPositioning()||
+					 */
+				playController.getSpeed().getPause() != timer.getDelay()
+						&& playController.getSpeed().getPause() == playController.getSpeed().getAcceleratedSpeed()
+						|| playController.getSpeed().getPause() != timer.getDelay() && playController.getSpeed()
+								.getPause() == playController.getSpeed().getAbsolutePause()) {// TODO//levelUp case
+																								// would be covered by
+																								// the last case
 					timerDeathAndCreation(1);
-					}
+				}
+				// TODO//non penso che qua serva invoke later!!
 				SwingUtilities.invokeLater(
-						() -> view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor()));
-				if (holdbox.isActivated()) {
+						() -> playController.getView().drawPiece(playController.getGame().getCurrent().getPiece(),
+								playController.getGame().getCurrent().getColor()));
+				if (playController.getHoldBox().isActivated()) {
 					System.out.println("hold");
-					holdbox.deactivate();
+					playController.getHoldBox().deactivate();
 					timerDeathAndCreation(3);
 				}
 			}

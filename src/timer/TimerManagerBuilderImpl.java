@@ -1,11 +1,6 @@
 package timer;
 
-import GameLogic.*;
-import controls.*;
-import gameGraphics.*;
-import holdbox.*;
-import movements.*;
-import speed.*;
+import playController.PlayController;
 
 /**
  * this class implements the interface TimerManagerBuilder and return the
@@ -14,22 +9,11 @@ import speed.*;
  * @author Elisa Albertini
  *
  */
-public class TimerManagerBuilderImpl implements TimerManagerBuilder {
+public final class TimerManagerBuilderImpl implements TimerManagerBuilder {
 
-	// TODO //private final MovementsBuilder movementsToBuild = new
-	// MovementsBuilderImpl();
-	private Speed speed;
-	private Game game;
-	private ViewGame view;
-	private Movements movements;
-	private Holdbox holdbox;
-	private TetrisKeyListener controls;
-	private boolean isSpeed = false;
-	private boolean isGame = false;
-	private boolean isView = false;
-	private boolean isHoldbox = false;
+	private PlayController playController;
+	private boolean isController = false;
 	private boolean isBuilt = false;
-	private boolean isControls = false;
 
 	private static void check(boolean bool) {
 		if (!bool)
@@ -37,59 +21,22 @@ public class TimerManagerBuilderImpl implements TimerManagerBuilder {
 	}
 
 	@Override
-	public TimerManagerBuilder setSpeed(Speed speed) {
-		check(!this.isBuilt);
-		this.speed = speed;
-		this.isSpeed = true;
-		return this;
-	}
-
-	@Override
-	public TimerManagerBuilder setGame(Game game) {
-		check(!this.isBuilt);
-		this.game = game;
-		this.isGame = true;
-		return this;
-	}
-
-	@Override
-	public TimerManagerBuilder setView(ViewGame view) {
-		check(!this.isBuilt);
-		this.view = view;
-		this.isView = true;
-		return this;
-	}
-
-	@Override
-	public TimerManagerBuilder setHoldbox(Holdbox holdbox) {
-		check(!this.isBuilt);
-		this.holdbox = holdbox;
-		this.isHoldbox = true;
-		return this;
-	}
-
-	@Override
-	public TimerManagerBuilder setControls(TetrisKeyListener controls) {
-		check(!this.isBuilt);
-		this.controls = controls;
-		this.isControls = true;
+	public TimerManagerBuilder setController(PlayController playController) {
+		check(!this.isController);
+		this.playController = playController;
+		this.isController = true;
 		return this;
 	}
 
 	@Override
 	public TimerManager build() {
-
-		check(this.isSpeed);
-		check(this.isGame);
-		check(this.isView);
-		check(this.isHoldbox);
-		check(this.isControls);
+		check(this.isController);
 		check(!this.isBuilt);
 		this.isBuilt = true;
 
 		return new TimerManager() {
-
-			private MyTimer timer;
+			private final MyTimerBuilder tim = new MyTimerBuilderImpl();
+			private final MyTimer timer = tim.setController(playController).build();
 
 			/**
 			 * this method creates a thread of type MyThread and runs it. It wait for its
@@ -97,10 +44,8 @@ public class TimerManagerBuilderImpl implements TimerManagerBuilder {
 			 * piece.
 			 */
 			private void initTimer() {
-				MyTimerBuilder tim = new MyTimerBuilderImpl();
-				this.timer = tim.setGame(game).setHoldbox(holdbox).setMoviments(movements).setSpeed(speed).setView(view)
-						.setControls(controls).build();
-				view.drawPiece(game.getCurrent().getPiece(), game.getCurrent().getColor());
+				playController.getView().drawPiece(playController.getGame().getCurrent().getPiece(),
+						playController.getGame().getCurrent().getColor());
 				this.timer.initPlayGroundAndPlay();
 				this.timer.start();
 			}

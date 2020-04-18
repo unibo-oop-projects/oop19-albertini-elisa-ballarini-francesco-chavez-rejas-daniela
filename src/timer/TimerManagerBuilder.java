@@ -1,10 +1,6 @@
 package timer;
 
-import GameLogic.*;
-import controls.TetrisKeyListener;
-import gameGraphics.*;
-import holdbox.*;
-import speed.*;
+import playController.PlayController;
 
 /**
  * this interface models the builder for the object TimerManager
@@ -14,30 +10,11 @@ import speed.*;
  */
 public interface TimerManagerBuilder {
 
-	/**
-	 * Sets the speed, which is mandatory
-	 */
-	TimerManagerBuilder setSpeed(Speed speed);
 
 	/**
-	 * Sets the game, which is mandatory
+	 * Sets the controller, which is mandatory
 	 */
-	TimerManagerBuilder setGame(Game game);
-
-	/**
-	 * Sets the view, which is mandatory
-	 */
-	TimerManagerBuilder setView(ViewGame view);
-	
-	/**
-	 * Sets the holdbox, which is mandatory
-	 */
-	TimerManagerBuilder setHoldbox(Holdbox holdbox);
-	
-	/**
-	 * Sets the controls, which is mandatory
-	 */
-	TimerManagerBuilder setControls(TetrisKeyListener controls);
+	TimerManagerBuilder setController(PlayController playController);
 
 	/**
 	 * If everything is set, it build the object ThreadManager
