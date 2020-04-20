@@ -26,5 +26,7 @@ public interface MyTimer {
 	/**
 	 * this method initializes the playground and the play
 	 */
-	void initPlayGroundAndPlay();
+	//void initPlayGroundAndPlay();
+	
+	void setSpeed(final int newSpeed);
 }

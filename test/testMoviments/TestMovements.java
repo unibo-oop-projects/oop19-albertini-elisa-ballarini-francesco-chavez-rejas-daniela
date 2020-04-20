@@ -44,7 +44,7 @@ public class TestMovements {
 	}
 	private final Game game = new GameImpl();
 	private final Block piece = new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty());
-	private final MovementsBuilder movementToBuild = new MovementsBuilderImpl();
+	private final MovementsBuilder movementToBuild = new MovementsImpl();
 	private final Movements movement = movementToBuild.setPiece(this.piece).setGame(this.game).build();
 
 	@org.junit.Test

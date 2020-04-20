@@ -10,7 +10,9 @@ import controller.*;
 import controls.TetrisKeyListener;
 import gameGraphics.ViewGame;
 import holdbox.Holdbox;
+import movements.Movements;
 import speed.Speed;
+import timer.TimerManager;
 
 public interface PlayController extends Controller {
 
@@ -58,5 +60,19 @@ public interface PlayController extends Controller {
 	 * @return controls
 	 */
 	TetrisKeyListener getControls();
+	
+	/**
+	 * this method
+	 * 
+	 * @return movements
+	 */
+	Movements getMovements();
+	
+	/**
+	 * this method
+	 * 
+	 * @return timerManager
+	 */
+	TimerManager getTimerManager();
 
 }

@@ -13,7 +13,7 @@ import GameLogic.GameImpl;
 import GameLogic.Type;
 import movements.Movements;
 import movements.MovementsBuilder;
-import movements.MovementsBuilderImpl;
+import movements.MovementsImpl;
 import pair.Pair;
 import speed.*;
 
@@ -33,7 +33,7 @@ public class TestSpeed {
 		aspected_coordinates.add(new Pair<>(0, 2));
 	}
 	private final int pause = 1500;
-	private final SpeedBuilder Initspeed = new SpeedBuilderImpl();
+	private final SpeedBuilder Initspeed = new SpeedImpl();
 	private final Speed speed = this.Initspeed.setPause(this.pause).build();
 	/*private final Game game = new GameImpl();
 	private final Block piece = new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty());

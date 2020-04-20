@@ -1,7 +1,5 @@
 package movements;
 
-import GameLogic.Block;
-
 /**
  * This class implements all the methods to move safety all the kind of pieces
  * (the classic ones and the custom ones)
@@ -40,12 +38,4 @@ public interface Movements {
 	 * @return true if the operation is successful, else it returns false.
 	 */
 	boolean dropDown();
-	
-	/**
-	 * this method take
-	 * @param piece
-	 * and set it 
-	 */
-	void setPiece(Block newPiece);
-
 }

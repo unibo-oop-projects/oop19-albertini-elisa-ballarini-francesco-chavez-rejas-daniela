@@ -40,7 +40,7 @@ public interface Speed {
 	 * positioning)
 	 */
 	//void istantPositioning();
-	void istantPositioning(Movements movement);
+	void istantPositioning(final Movements movement);
 
 	/**
 	 * this method lowers pause of a certain amount of milliseconds (decrease) when
