@@ -110,7 +110,7 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 				Color changeColor = labelColor.getBackground();
 				Color c = JColorChooser.showDialog(null, "Choose your color", DEFAULT_COLOR);
 				if (c != null) {
-					changeColor = c;
+					changeColor = new Color(c.getRGB());
 				} else {
 					JOptionPane.showMessageDialog(buttons, "No color picked...\n" + "Kept the previus color",
 							"No color picked", JOptionPane.ERROR_MESSAGE);
