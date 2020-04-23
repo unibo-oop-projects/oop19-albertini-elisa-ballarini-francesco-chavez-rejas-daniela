@@ -3,6 +3,7 @@ package model;
 import java.awt.Color;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Optional;
@@ -117,20 +118,39 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 //			return false;
 //		}
 //	}
+	
+	private Pair<Integer,Integer> getCenter(Set<Pair<Integer,Integer>> fixedCoords){
+		final int xCenter;
+		final int yCenter;
+		final List<Integer> listX;
+		final List<Integer> listY;
+
+		listX = fixedCoords.stream().map(pair -> pair.getX()).sorted().collect(Collectors.toList());
+		xCenter = listX.get(0) + listX.get(listX.size() - 1) / 2;
+		listY = fixedCoords.stream().map(pair -> pair.getY()).sorted().collect(Collectors.toList());
+		yCenter = listY.get(0) + listY.get(listY.size() - 1) / 2;
+		
+		return new Pair<>(xCenter, yCenter);
+	}
 
 	private Block getBlockCostumPiece() {
-		int xCenter;
-		int yCenter;
-		Pair<Integer, Integer> center;
 		Block customBlock;
+		Set<Pair<Integer, Integer>> fixedCoordinates = new HashSet<>();
+
 		
-		List<Integer> listX = this.hitSquares.stream().map(pair -> pair.getX()).sorted().collect(Collectors.toList());
-		xCenter = listX.get(0) + listX.get(listX.size() - 1) / 2;
-		List<Integer> listY = this.hitSquares.stream().map(pair -> pair.getY()).sorted().collect(Collectors.toList());
-		yCenter = listY.get(0) + listY.get(listY.size() - 1) / 2;
-		center = new Pair<>(xCenter, yCenter);
-		customBlock = new BlockImpl(Type.CUSTOM, Optional.of(this.hitSquares), Optional.of(this.currentColor),
-				Optional.of(center));
+		final int minX = this.hitSquares.stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
+		final int minY = this.hitSquares.stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
+		
+		if (minX > 0 || minY > 0) {
+			final List<Pair<Integer,Integer>> tempList = new ArrayList<>();
+			this.hitSquares.forEach(e -> tempList.add(new Pair<Integer, Integer>(e.getX() - minX, e.getY() - minY)));
+			fixedCoordinates = tempList.stream().collect(Collectors.toSet());
+			
+		}else {
+			fixedCoordinates = this.hitSquares;
+		}
+		customBlock = new BlockImpl(Type.CUSTOM, Optional.of(fixedCoordinates), Optional.of(this.currentColor),
+				Optional.of(this.getCenter(fixedCoordinates)));
 
 		return customBlock;
 	}
