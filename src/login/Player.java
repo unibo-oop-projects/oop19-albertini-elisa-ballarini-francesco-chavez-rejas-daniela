@@ -1,17 +1,16 @@
 package login;
 
-import java.util.List;
-import GameLogic.Block;
+import java.util.Optional;
 
 public interface Player {
 
-	static Player of(String name) {
-		return new PlayerImpl(name);
+	static Player of(String name, String country, int age) {
+		return new PlayerImpl(name, country, age);
 	}
 	
-	void addCustomPiece(Block customPiece);
+//	void addCustomPiece(Custom customPiece);
 	
-	List<Block> getCustomPiece();
+//	Optional<CustomPieces> getCustomPiece();
 
 	Integer getBestScore();
 
@@ -24,5 +23,13 @@ public interface Player {
 	String getCountry();
 	
 	void setCountry(String country);
+	
+	void writeOnFile();
+
+	void setAge(int age);
+
+	int getAge();
+	
+//	void setCustomPiece(Optional<CustomPieces> customList);
 
 }

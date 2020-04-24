@@ -1,66 +1,93 @@
 package login;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
+
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+import utility.UtilsPlayer;
 
 
 //import com.fasterxml.jackson.annotation.JsonCreator;
 //import com.fasterxml.jackson.annotation.JsonProperty;
 
-import GameLogic.Block;
 
 public class PlayerImpl implements Player {
 	
 	private static final Integer START_SCORE = 0;
 	
 	private String name;
-//	@SuppressWarnings("unused") //TODO check why
+//	private String password;
 	private String country;
-	private List<Block> customPiece;
+//	private Optional<CustomPieces> customPiece;
+	private int age;
 	private Integer bestScore;
-//	private Optional<Integer> bestSpeed;
 
-	public PlayerImpl(String name) {
-		this.name = name;
-		this.country = "none";
-		this.customPiece = new ArrayList<>();
-		this.bestScore = START_SCORE;
-	}
-	
-	public PlayerImpl(String name, String country) {
+//	public PlayerImpl(String name) {
+//		this.name = name;
+//		this.country = new String();
+//		this.customPiece = Optional.empty();
+//		this.bestScore = START_SCORE;
+//	}
+//	
+	public PlayerImpl(final String name,final String country,final int age ) {
 		this.name = name;
 		this.country = country;
-		this.customPiece = new ArrayList<>();
+		this.age = age;
+//		this.customPiece = Optional.empty();
 		this.bestScore = START_SCORE;
 	}
 
-//	@JsonCreator
-//    public PlayerImpl(
-//            @JsonProperty("name") String name,
-//            @JsonProperty("customPiece") Optional<List<Block>> customPiece,
-//            @JsonProperty("bestScore") Optional<Integer> bestScore) {
-//        this.name = name;
-//        this.bestScore = bestScore;
+	@JsonCreator
+    public PlayerImpl(
+            @JsonProperty("name") String name,
+            @JsonProperty("country") String country,
+            @JsonProperty("age") int age,
+//            @JsonProperty("customPiece") Optional<CustomPieces> customPiece,
+            @JsonProperty("bestScore") Integer bestScore) {
+        this.name = name;
+        this.country = country;
+        this.age = age;
 //        this.customPiece = customPiece;
-//    }
-	
+        this.bestScore = bestScore;
+    }
 	
 	@Override
-	public List<Block> getCustomPiece() {
-		return this.customPiece;
+	public void setAge(int age) {
+		this.age = age;
 	}
 	
 	@Override
-	public void addCustomPiece(Block customPiece) {
-		if (this.customPiece.isEmpty()) {
-			final List<Block> temp = new ArrayList<>();
-			temp.add(customPiece);
-			this.customPiece = temp;
-		}else {
-			this.customPiece.add(customPiece); //TODO TEST 
-		}
+	public int getAge() {
+		return this.age;
 	}
 	
+	
+//	@Override
+//	public Optional<CustomPieces> getCustomPiece() {
+//		return this.customPiece;
+//	}
+	
+//	@Override
+//	public void setCustomPiece(Optional<CustomPieces> customList) {
+//		if(customList == null) {
+//			this.customPiece = Optional.empty();
+//		}
+//		this.customPiece = customList;
+//		
+//	}
+	
+//	@Override
+//	public void addCustomPiece(Custom customPiece) {
+//		if (this.customPiece.isEmpty()) {
+//			this.customPiece = Optional.of(new CustomPiecesImpl(new HashSet<>()));
+//		}
+//		this.customPiece.get().addPiece(customPiece);
+//	}
+
 	@Override
 	public Integer getBestScore() {
 		return bestScore;
@@ -85,7 +112,7 @@ public class PlayerImpl implements Player {
 
 	@Override
 	public String getCountry() {
-		return this.getCountry();
+		return this.country;
 	}
 
 	@Override
@@ -93,6 +120,24 @@ public class PlayerImpl implements Player {
 //		if(!this.country.equalsIgnoreCase(country)) {//TODO control on controllerUser
 			this.country = country;
 //		}
+	}
+	
+//	@Override
+//	public String toString() {
+//		return "Player [name = " + this.name + ", country = " + this.country + ", customPiece = " + this.customPiece
+//				+ ", bestScore = " + this.bestScore + "]";
+//	}
+	
+	@Override
+	public String toString() {
+		return "Player [name = " + this.name + ", country = " + this.country + ", bestScore = " + this.bestScore + "]";
+	}
+
+	@Override
+	public void writeOnFile() {
+		//TODO Check if the user's name is already in the Players Folder? 
+		UtilsPlayer.writeJSON(this);
+		System.out.println("[PlayerImpl] "+UtilsPlayer.readPlayerFromJSON(this.name));
 	}
 	
 }
