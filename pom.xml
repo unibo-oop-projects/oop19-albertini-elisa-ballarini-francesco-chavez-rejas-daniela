@@ -3,7 +3,8 @@
   <groupId>tetris</groupId>
   <artifactId>tetris</artifactId>
   <version>0.0.1-SNAPSHOT</version>
-  <description>OOP 2019/20 project</description>
+  <name>Testri</name>
+  <description>Tetris OOP 19/20 project </description>
   <build>
     <sourceDirectory>src</sourceDirectory>
     <testSourceDirectory>test</testSourceDirectory>
@@ -25,4 +26,16 @@
       </plugin>
     </plugins>
   </build>
+  <dependencies>
+	<dependency>
+		<groupId>com.fasterxml.jackson.datatype</groupId>
+		<artifactId>jackson-datatype-jdk8</artifactId>
+		<version>2.9.6</version>
+	</dependency>
+	<dependency>
+		<groupId>com.fasterxml.jackson.core</groupId>
+		<artifactId>jackson-core</artifactId>
+		<version>2.9.6</version>
+	</dependency>
+  </dependencies>
 </project>
