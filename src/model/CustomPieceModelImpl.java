@@ -5,27 +5,36 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
+
+
 import GameLogic.Block;
 import GameLogic.BlockImpl;
 import GameLogic.Type;
+import login.Custom;
+import login.CustomImpl;
+import login.CustomPieces;
+import login.CustomPiecesImpl;
+import login.Player;
 import pair.Pair;
 import utility.UtilsCustom;
+import utility.UtilsPlayer;
 
 public class CustomPieceModelImpl implements CostumPieceModel {
 
-private final static Color DEFUALT_COLOR = Color.PINK;
-	
+	private final static Color DEFUALT_COLOR = Color.PINK;
+
 	private Color currentColor;
-	private Set<Pair<Integer,Integer>> hitSquares;
+	private Set<Pair<Integer, Integer>> hitSquares;
 //	private boolean unique = false;
-	
+
 	public CustomPieceModelImpl() {
 		this.currentColor = DEFUALT_COLOR;
-		this.hitSquares = new HashSet<>();
+		this.hitSquares = new LinkedHashSet<>();
 	}
 
 	@Override
@@ -34,7 +43,7 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 	}
 
 	@Override
-	public Set<Pair<Integer, Integer>> getSquares() {
+	public Set<Pair<Integer, Integer>> getHitSquares() {
 		return this.hitSquares;
 	}
 
@@ -71,7 +80,7 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 			} else {
 				tempList = UtilsCustom.readFromFile();
 //				if (!this.isPresentInCustomFile()) {
-					tempList.add(getBlockCostumPiece());
+				tempList.add(getBlockCostumPiece());
 //				}
 				UtilsCustom.writeOnFile(tempList);
 				System.out.println("Saved new list Piece");
@@ -81,14 +90,14 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 			System.out.println("exception in CustomPieceModelImpl --> savePiece()");
 		}
 	}
-	
+
 	@Override
-	public boolean isUnique() { 
-		//TODO CONTROLL UNIQUE IN CUSTOM FILE
+	public boolean isUnique() {
+		// TODO CONTROLL UNIQUE IN CUSTOM FILE
 		try {
-			if(UtilsCustom.lenghtOFCustomFile() == 0) {
+			if (UtilsCustom.lenghtOFCustomFile() == 0) {
 				return true;
-			}else {
+			} else {
 //				boolean duplicate = true;
 //				@SuppressWarnings("unchecked")
 //				Set<Pair<Integer, Integer>> tempSet  = (Set<Pair<Integer, Integer>>) UtilsCustom.readFromFile().stream()
@@ -97,7 +106,6 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 ////														.collect(Collectors.toSet());
 //				duplicate  = UtilsCustom.readFromFile().stream().map(block -> block.).anyMatch(set -> set.equals(this.hitSquares));
 
-				
 				return UtilsCustom.readFromFile().contains(this.getBlockCostumPiece());
 			}
 		} catch (ClassNotFoundException | IOException e) {
@@ -105,20 +113,9 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 			e.printStackTrace();
 		}
 		System.out.println("CustomPieceControllerImpl --> isUnique(): ha saltato il controllo");
-		return true; //TODO CHECK THE RETURN STATEMENT
+		return true; // TODO CHECK THE RETURN STATEMENT
 	}
-	
-//	private boolean isPresentInCustomFile() {
-//		try {
-//			return UtilsCustom.readFromFile().contains(this.getBlockCostumPiece());
-//		} catch (ClassNotFoundException | IOException e) {
-//			// TODO Auto-generated catch block
-//			System.out.println("exception in CustomPieceModelImpl --> isPresent()");
-//			e.printStackTrace();
-//			return false;
-//		}
-//	}
-	
+
 	private Pair<Integer,Integer> getCenter(Set<Pair<Integer,Integer>> fixedCoords){
 		final int xCenter;
 		final int yCenter;
@@ -153,6 +150,58 @@ private final static Color DEFUALT_COLOR = Color.PINK;
 				Optional.of(this.getCenter(fixedCoordinates)));
 
 		return customBlock;
+	}
+
+	@Override
+	public void saveTempPiece(List<Block> tempList) {
+		tempList.add(getBlockCostumPiece());
+	}
+
+	@Override
+	public void savePlayerPiece(Player player) {
+//		player.addCustomPiece(this.getCustom()); //TODO Commented line
+//		player.writeOnFile();
+		CustomPieces temp;
+		
+		if(UtilsPlayer.isFilePresent(UtilsPlayer.getCustomFolder(), UtilsPlayer.getJSONPlayerFile(player.getName()))) {
+			temp = UtilsPlayer.readCustomFromJSON(player.getName());
+			temp.addPiece(getCustom());
+		}else {
+			temp = new CustomPiecesImpl(List.of(this.getCustom()));
+		}
+		UtilsPlayer.writeCustomJSON(player, temp);
+	}
+
+	private Custom getCustom() {
+		
+		Set<Pair<Integer, Integer>> fixedCoordinates = new HashSet<>();
+
+		
+		final int minX = this.hitSquares.stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
+		final int minY = this.hitSquares.stream().map(x -> x.getY()).min(Comparator.naturalOrder()).get();
+		
+		if (minX > 0 || minY > 0) {
+			final List<Pair<Integer,Integer>> tempList = new ArrayList<>();
+			this.hitSquares.forEach(e -> tempList.add(new Pair<Integer, Integer>(e.getX() - minX, e.getY() - minY)));
+			fixedCoordinates = tempList.stream().collect(Collectors.toSet());
+			
+		}else {
+			fixedCoordinates = this.hitSquares;
+		}
+		return new CustomImpl(this.currentColor, fixedCoordinates.stream().collect(Collectors.toList()) ,this.getCenter(fixedCoordinates));
+		
+	}
+
+
+	@Override
+	public void setHitSquares(Set<Pair<Integer, Integer>> hitSquares) {
+		this.hitSquares = hitSquares;
+	}
+	
+	
+	@Override
+	public String toString() {
+		return "CustomPiece [color = " + this.currentColor.getRGB() + ", coordinates = " + this.hitSquares + "]";
 	}
 
 }
