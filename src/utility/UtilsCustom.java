@@ -36,9 +36,6 @@ public class UtilsCustom {
 	
 	/**
      * Initializes the custom folder.
-     * 
-     * @param folder
-     *            to be initialized.
      */
     private static void folderInit() {
 		CUSTOMRECIPEFOLDER.mkdir();

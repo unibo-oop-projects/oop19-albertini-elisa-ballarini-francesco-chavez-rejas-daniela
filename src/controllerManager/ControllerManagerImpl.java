@@ -1,10 +1,14 @@
 package controllerManager;
 
+import java.util.List;
+import java.util.Optional;
 import javax.swing.SwingUtilities;
 
+import GameLogic.Block;
 import controller.Controller;
 import factories.EnumFactory;
 import factories.FactoryController;
+import login.Player;
 import utility.Utils;
 import view.View;
 import viewManager.ViewManager;
@@ -14,13 +18,18 @@ public class ControllerManagerImpl implements ControllerManager {
 	
 	private int speed = Utils.defaultSpeed();
 	private Controller currentController;
-	private ViewManager viewManager;
+	private final ViewManager viewManager;
+	private Optional<Player> player;
+	private Optional<List<Block>> tempCustom;
+//	private Optional<List<Block>> startCustom;
 	
 	public ControllerManagerImpl() {
 		this.viewManager = new ViewManagerImpl();
 		System.out.println("Setto dal controlManager il controller di default");
 		this.currentController = FactoryController.createController(Utils.getDefaultController(), this);
 		this.currentController.createView();
+		this.player = Optional.empty();
+		this.tempCustom = Optional.empty();
 	}
 	
 	@Override
@@ -47,4 +56,44 @@ public class ControllerManagerImpl implements ControllerManager {
 	public void setSpeed(int speed) {
 		this.speed = speed;
 	}
+
+	@Override
+	public void setPlayer(Optional<Player> loggedPlayer) {
+		System.out.println("[ControllerManager.setPlayer]:"+ loggedPlayer.get().toString());
+		this.player = loggedPlayer;
+	}
+
+	@Override
+	public Optional<Player> getPlayer() {
+		return this.player;
+	}
+
+	@Override
+	public void setTempCustom(Block newBlock) {
+		
+		if (this.tempCustom.isEmpty()) {
+//			this.tempCustom = Optional.of(new ArrayList<>());
+			tempCustom.get().add(newBlock);
+//			this.tempCustom = Optional.of(tempList);
+		}else {
+			this.tempCustom.get().add(newBlock);
+		}
+	}
+
+	@Override
+	public Optional<List<Block>> getTempCustom() {
+		return this.tempCustom;
+	}
+	
+	//TODO Decomment if the join option of the 2 list is avaliable
+//	public void merge() {
+//		if (this.startCustom.isEmpty()) {
+//			if(this.player.get().getCustomPiece().size() > 0) {
+//				this.startCustom.get().addAll(this.player.get().getCustomPiece());
+//			}
+//			if (this.tempCustom.isPresent()) {
+//				this.startCustom.get().addAll(this.tempCustom.get());
+//			}
+//		}
+//	}
 }
