@@ -1,6 +1,8 @@
 package pair;
 
 import java.io.Serializable;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class Pair<X,Y> implements Serializable{
 	
@@ -12,11 +14,20 @@ public class Pair<X,Y> implements Serializable{
 	private final X x;
 	private final Y y;
 	
-	public Pair(X x, Y y) {
-		super();
-		this.x = x;
-		this.y = y;
-	}
+	@JsonCreator
+    public Pair(
+            @JsonProperty("x") X x,
+            @JsonProperty("y")Y y) {
+        this.x = x;
+        this.y = y;
+    }
+
+	//TODO Controllare non ci siano problemi avendo solo il costruttore JSON
+//	public Pair(X x, Y y) {
+//		super();
+//		this.x = x;
+//		this.y = y;
+//	}
 
 	public X getX() {
 		return x;
