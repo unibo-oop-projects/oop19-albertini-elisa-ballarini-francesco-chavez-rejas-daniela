@@ -10,6 +10,13 @@ package timer;
 public interface TimerManager {
 
 	/**
+	 * Kind of "death" of a piece
+	 */
+	final static int DEAD_SPEED = 1;
+	final static int DEAD_PLACE = 2;
+	final static int DEAD_HOLD = 3;
+	
+	/**
 	 * this method start the loop of pieces.
 	 */
 	void startPlay();
@@ -36,25 +43,4 @@ public interface TimerManager {
 	 * This method initialize everything is needed to start a new piece
 	 */
 	void initPlayGroundAndPlay();
-
-	/**
-	 * this method
-	 * 
-	 * @return DEAD_SPEED
-	 */
-	int getDEAD_SPEED();
-
-	/**
-	 * this method
-	 * 
-	 * @return DEAD_PLACE
-	 */
-	int getDEAD_PLACE();
-
-	/**
-	 * this method
-	 * 
-	 * @return DEAD_HOLD
-	 */
-	int getDEAD_HOLD();
 }

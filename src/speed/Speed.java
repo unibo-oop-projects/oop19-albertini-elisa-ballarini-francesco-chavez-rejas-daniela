@@ -1,6 +1,6 @@
 package speed;
 
-import movements.Movements;
+import movements.*;
 
 /**
  * This interface models an object of type "Speed" meant to manage the quantity
@@ -16,6 +16,7 @@ import movements.Movements;
  */
 public interface Speed {
 
+	final static int ACCELERATED_SPEED = 200;
 	/**
 	 * this method initializes currentPause
 	 */
@@ -46,11 +47,11 @@ public interface Speed {
 	 * this method lowers pause of a certain amount of milliseconds (decrease) when
 	 * the game levels up
 	 */
-	void levelUp();
+	/*void levelUp();
 	
 	int getIstantPositioning();
 	
-	int getAcceleratedSpeed();
+	int getAcceleratedSpeed();*/
 	
 	int getAbsolutePause();
 }

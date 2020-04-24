@@ -6,8 +6,8 @@ import controllerManager.*;
 import controls.*;
 import gameGraphics.*;
 import holdbox.*;
-import movements.Movements;
-import movements.MovementsImpl;
+import movements.*;
+import projection.*;
 import speed.*;
 import timer.*;
 
@@ -26,11 +26,13 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	private final Speed speed;
 	private final Movements movements;
 	private final TimerManager timerManager;
+	private final Projection projection;
 
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
 		this.game = new GameImpl();
+		//TODO
 		this.holdbox = new HoldboxImpl();
 		this.speed = new SpeedImpl(this.controllerManager.getSpeed());
 		this.controls = new TetrisKeyListenerImpl(this.holdbox, this.game, this.speed);
@@ -39,6 +41,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 		this.controls.setMovements(this.movements);// I set the new object movement to the controls
 		this.controls.setView(view);
 		this.timerManager = new TimerManagerImpl(this);
+		this.projection = new ProjectionImpl(this);
 	}
 
 	@Override
@@ -96,5 +99,10 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	@Override
 	public TimerManager getTimerManager() {
 		return this.timerManager;
+	}
+
+	@Override
+	public Projection getProjection() {
+		return this.projection;
 	}
 }

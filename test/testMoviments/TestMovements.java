@@ -1,18 +1,16 @@
 package testMoviments;
 
-import static org.junit.Assert.assertEquals;
-
+import static org.junit.Assert.*;
 import java.util.*;
-
-import GameLogic.*;
-import movements.*;
-import pair.Pair;
+import controllerManager.*;
+import pair.*;
+import playController.*;
 
 public class TestMovements {
 
 	private final static int size_o = 3;
 	private final static int size_v = 2;
-	private final static int left = 3;
+	private final static int left = 1;
 	private final static int top = 0;
 	private final static Set<Pair<Integer, Integer>> COORDINATES = new HashSet<>();
 	static {
@@ -42,69 +40,74 @@ public class TestMovements {
 		COORDINATES_3.add(new Pair<>(0, 0));
 		COORDINATES_3.add(new Pair<>(0, 1));
 	}
-	private final Game game = new GameImpl();
-	private final Block piece = new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty());
-	private final MovementsBuilder movementToBuild = new MovementsImpl();
-	private final Movements movement = movementToBuild.setPiece(this.piece).setGame(this.game).build();
+	private final ControllerManager controller = new ControllerManagerImpl();
+	private final PlayController play = new PlayControllerImpl(this.controller);
+		
+	/*
+	 * tests are made just on piece J
+	 */
+	public TestMovements(){
+		//select piece J
+		while(!this.play.getGame().getCurrent().getCoordinates().equals(COORDINATES)) 
+			this.play.getGame().placePiece();
+		//set the left to 0 (int the playground ther are some dead piece because of the placePiece)
+		this.play.getGame().getCurrent().setLeft(0);
+	}
 
 	@org.junit.Test
 	public void testMoveRight() {
-
-		this.movement.moveRight();
-		assertEquals(left + 1, this.piece.getLeft());
+		this.play.getGame().getCurrent().setLeft(0);
+		this.play.getMovements().rotateClockwise();
+		this.play.getMovements().moveRight();
+		assertEquals(left + 1, this.play.getGame().getCurrent().getLeft());
 	}
 
 	@org.junit.Test
 	public void testMoveLeft() {
-
-		this.piece.setLeft(3);
-		this.movement.moveLeft();
-		assertEquals(left - 1, this.piece.getLeft());
+		this.play.getMovements().moveLeft();
+		assertEquals(left - 1, this.play.getGame().getCurrent().getLeft());
 	}
 
 	@org.junit.Test
 	public void testRotateClockwise() {
-
-		assertEquals(COORDINATES, this.piece.getCoordinates());
-		this.movement.rotateClockwise();
-		assertEquals(COORDINATES_1, this.piece.getCoordinates());
-		this.movement.rotateClockwise();
-		assertEquals(COORDINATES_2, this.piece.getCoordinates());
-		this.movement.rotateClockwise();
-		assertEquals(COORDINATES_3, this.piece.getCoordinates());
-		this.movement.rotateClockwise();
-		assertEquals(COORDINATES, this.piece.getCoordinates());
+		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateClockwise();
+		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateClockwise();
+		assertEquals(COORDINATES_2, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateClockwise();
+		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateClockwise();
+		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 	}
 
 	@org.junit.Test
 	public void testRotateCounterclockwise() {
-
-		assertEquals(COORDINATES, this.piece.getCoordinates());
-		this.movement.rotateCounterclockwise();
-		assertEquals(COORDINATES_3, this.piece.getCoordinates());
-		this.movement.rotateCounterclockwise();
-		assertEquals(COORDINATES_2, this.piece.getCoordinates());
-		this.movement.rotateCounterclockwise();
-		assertEquals(COORDINATES_1, this.piece.getCoordinates());
-		this.movement.rotateCounterclockwise();
-		assertEquals(COORDINATES, this.piece.getCoordinates());
+		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateCounterclockwise();
+		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateCounterclockwise();
+		assertEquals(COORDINATES_2,this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateCounterclockwise();
+		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateCounterclockwise();
+		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 	}
 
 	@org.junit.Test
 	public void testFixRotationOutOfThePlaygroud() {
-
-		this.piece.setCoordinates(COORDINATES_3);
-		this.piece.setLeft(this.game.getYSize() - size_v);
-		assertEquals(this.game.getYSize() - size_v, this.piece.getLeft());
-		this.movement.rotateClockwise();
-		assertEquals(this.game.getYSize() - size_o, this.piece.getLeft());
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);
+		this.play.getGame().getCurrent().setLeft(this.play.getGame().getYSize() - size_v);
+		assertEquals(this.play.getGame().getYSize() - size_v, this.play.getGame().getCurrent().getLeft());
+		this.play.getMovements().rotateClockwise();
+		assertEquals(this.play.getGame().getYSize() - size_o, this.play.getGame().getCurrent().getLeft());
 	}
 
 	@org.junit.Test
 	public void testDropDown() {
-
-		this.movement.dropDown();
-		assertEquals(top + 1, this.piece.getTop());
+		//I rotate the piece cause the piece can't move because of dead piece
+		this.play.getMovements().dropDown();
+		assertEquals(top + 1, this.play.getGame().getCurrent().getTop());
 	}
 
 }

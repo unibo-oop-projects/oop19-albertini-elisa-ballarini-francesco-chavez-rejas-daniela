@@ -1,6 +1,6 @@
 package speed;
 
-import movements.Movements;
+import movements.*;
 
 /**
  * this class implements the interface SpeedBuilder and return the
@@ -10,12 +10,13 @@ import movements.Movements;
  *
  */
 public final class SpeedImpl implements Speed {
-	private final static int ISTANT_POSITIONING = 0;
-	private final static int LOWER_BOUND = 100;
-	private final static int DECREASE = 5;
-	private final static int ACCELERATED_PAUSE = 200;
-	private int pause;
-	private int currentPause;
+	//private final static int ISTANT_POSITIONING = 0;
+	private int pause;//potrei farlo final e metterlo sempre uguale alla velocità corrispondente al livello
+	//così non serve più level up pechè cambia automaticamente
+	private int currentPause;//in tal caso questo non servirebbe più
+	
+	//bisogna fare un campo in game. tutte e volte che si aggiunge un punto si controlla se va saltato un livello. in caso positivo si cambia
+	//la funzione per tale controllo è in levelModel
 	
 	public SpeedImpl(final int pause){
 		this.pause = pause;
@@ -34,7 +35,7 @@ public final class SpeedImpl implements Speed {
 
 	@Override
 	public void acceleratedSpeed() {
-		this.currentPause = ACCELERATED_PAUSE;
+		this.currentPause = ACCELERATED_SPEED;
 	}
 
 	/**
@@ -43,12 +44,12 @@ public final class SpeedImpl implements Speed {
 	 * @return if it's possible to lower the quantity of milliseconds (pause cannot
 	 *         fall below 100 ms)
 	 */
-	private boolean canLowerSpeed() {
+	/*private boolean canLowerSpeed() {
 		if (this.pause <= LOWER_BOUND)
 			return false;
 		return true;
 
-	}
+	}*/
 
 	// TODO//choose witch one you want to use
 	/*
@@ -57,25 +58,27 @@ public final class SpeedImpl implements Speed {
 
 	@Override
 	public void istantPositioning(final Movements movement) {
-		while (movement.dropDown())
-			;
+		while (movement.dropDown());
 	}
 
-	public void levelUp() {
+	//sarebbe da levale
+	/*public void levelUp() {
 		if (this.canLowerSpeed()) {
 			this.pause = this.pause - DECREASE;
 		}
-	}
+	}*/
 
-	@Override
+	//mai servito
+/*	@Override
 	public int getIstantPositioning() {
 		return ISTANT_POSITIONING;
-	}
+	}*/
 
-	@Override
+	//questo c'è in level
+/*	@Override
 	public int getAcceleratedSpeed() {
 		return ACCELERATED_PAUSE;
-	}
+	}*/
 
 	@Override
 	public int getAbsolutePause() {

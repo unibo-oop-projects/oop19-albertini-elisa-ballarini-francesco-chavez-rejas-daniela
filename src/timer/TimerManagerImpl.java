@@ -1,8 +1,6 @@
 package timer;
 
-import java.util.concurrent.atomic.AtomicBoolean;
-
-import movements.*;
+import java.util.concurrent.atomic.*;
 import playController.*;
 
 /**
@@ -13,9 +11,9 @@ import playController.*;
  *
  */
 public final class TimerManagerImpl implements TimerManager {
-	private final static int DEAD_SPEED = 1;
+	/*private final static int DEAD_SPEED = 1;
 	private final static int DEAD_PLACE = 2;
-	private final static int DEAD_HOLD = 3;
+	private final static int DEAD_HOLD = 3;*/
 	private final PlayController playController;
 	private final MyTimer timer;
 
@@ -54,7 +52,7 @@ public final class TimerManagerImpl implements TimerManager {
 
 	@Override
 	public void timerDeathAndCreation(final int stop) {
-		AtomicBoolean isDead = new AtomicBoolean();
+		final AtomicBoolean isDead = new AtomicBoolean();
 		isDead.set(false);
 		switch (stop) {
 		case DEAD_SPEED:// instantPositioning//accelerated speed//level up
@@ -72,6 +70,9 @@ public final class TimerManagerImpl implements TimerManager {
 			// System.out.println("morto");
 			// speed.initPause();//TODO non credo serva
 			this.playController.getGame().hold();// notify the piece is hold
+			//TODO// non credo che serva fermare il timer e reinizializzarlo in questo caso
+			//basta che qui ridisegni la prev
+			//TODO//va provato
 			this.timer.stop();
 			isDead.set(true);
 			break;
@@ -89,24 +90,10 @@ public final class TimerManagerImpl implements TimerManager {
 
 	@Override
 	public void initPlayGroundAndPlay() {
+		//TODO
 		this.playController.getHoldBox().activateAccess();// this is for holdbox gestion
 		this.playController.getView().drawBoard(this.playController.getGame().getBoard());// redraw the board
 		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
 				this.playController.getGame().getNext().getColor());// redraw the preview
-	}
-
-	@Override
-	public int getDEAD_SPEED() {
-		return DEAD_SPEED;
-	}
-
-	@Override
-	public int getDEAD_PLACE() {
-		return DEAD_PLACE;
-	}
-
-	@Override
-	public int getDEAD_HOLD() {
-		return DEAD_HOLD;
 	}
 }

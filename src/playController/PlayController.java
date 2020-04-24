@@ -1,18 +1,19 @@
 package playController;
 
-import GameLogic.Game;
 /**
- * Interface extends Cntroller to control the start of the main game
+ * Interface extends Controller to control the start of the main game
  * 
  * @author Elisa Albertini
  */
+import GameLogic.*;
 import controller.*;
-import controls.TetrisKeyListener;
-import gameGraphics.ViewGame;
-import holdbox.Holdbox;
-import movements.Movements;
-import speed.Speed;
-import timer.TimerManager;
+import controls.*;
+import gameGraphics.*;
+import holdbox.*;
+import movements.*;
+import projection.*;
+import speed.*;
+import timer.*;
 
 public interface PlayController extends Controller {
 
@@ -74,5 +75,13 @@ public interface PlayController extends Controller {
 	 * @return timerManager
 	 */
 	TimerManager getTimerManager();
+	
+	//TODO non so se servirà
+	/**
+	 * this method
+	 * 
+	 * @return projection
+	 */
+	Projection getProjection();
 
 }

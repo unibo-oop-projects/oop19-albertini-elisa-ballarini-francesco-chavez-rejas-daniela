@@ -1,9 +1,8 @@
-package preview;
+package projection;
 
-import java.awt.Color;
-import java.util.Set;
-
-import pair.Pair;
+import java.awt.*;
+import java.util.*;
+import pair.*;
 
 /**
  * This class implements the methods for the preview of the piece on the
@@ -11,14 +10,14 @@ import pair.Pair;
  * 
  * @author Elisa Albertini
  */
-public interface Preview {
+public interface Projection {
 
 	/**
 	 * this method
 	 * 
-	 * @return the coordinates of the preview of the piece on the playground
+	 * @return the coordinates of the projection of the piece on the playground
 	 */
-	Set<Pair<Integer, Integer>> newPreview();
+	Set<Pair<Integer, Integer>> newProjection();
 
 	/**
 	 * this method

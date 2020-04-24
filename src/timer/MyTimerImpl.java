@@ -2,8 +2,9 @@ package timer;
 
 import java.awt.event.*;
 import javax.swing.*;
-import movements.*;
 import playController.*;
+import speed.Speed;
+
 
 /**
  * this class implements the interface MyTimerBuilder and return the
@@ -26,7 +27,7 @@ public final class MyTimerImpl implements MyTimer {
 				action();
 			}
 		};
-		this.timer = new Timer(playController.getSpeed().getPause(), taskPerformer);
+		this.timer = new Timer(this.playController.getSpeed().getPause(), taskPerformer);
 	}
 
 	@Override
@@ -45,24 +46,30 @@ public final class MyTimerImpl implements MyTimer {
 	}
 
 	private void action() {
-		System.out.println("giù");
+		//System.out.println("giù");
+		//System.out.println("left" + this.playController.getGame().getCurrent().getLeft()+ this.playController.getGame().getCurrent().getCoordinates());
+		//TODO// il fatto che venga controllato prima dropDown potrebbe far si che il pezzo che viene holdato
+		//vada giù prima di holdare e quindi in quel caso andrebbero messi sopra prima gli altri controlli
+		//tuttavia facendo così il pezzo va giù anche quando non dovrebbe!! BISOGNA CONTROLLARE
 		if (!this.playController.getMovements().dropDown())
-			this.playController.getTimerManager().timerDeathAndCreation(this.playController.getTimerManager().getDEAD_PLACE());
+			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_PLACE);
 		// TODO this version has the meccanic implementation of instantPositioning
 		if (this.playController.getSpeed().getPause() != this.timer.getDelay()
-				&& this.playController.getSpeed().getPause() == this.playController.getSpeed().getAcceleratedSpeed()
+				&& this.playController.getSpeed().getPause() == Speed.ACCELERATED_SPEED
 				|| this.playController.getSpeed().getPause() != this.timer.getDelay()
 						&& this.playController.getSpeed().getPause() == this.playController.getSpeed().getAbsolutePause()) {
-			this.playController.getTimerManager().timerDeathAndCreation(this.playController.getTimerManager().getDEAD_SPEED());
+			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_SPEED);
 		}
 		// TODO//non penso che qua serva invoke later!!
+		//TODO NO
+		
 		SwingUtilities
 				.invokeLater(() -> this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPiece(),
 						this.playController.getGame().getCurrent().getColor()));
 		if (this.playController.getHoldBox().isActivated()) {
 			//System.out.println("hold");
 			this.playController.getHoldBox().deactivate();
-			this.playController.getTimerManager().timerDeathAndCreation(playController.getTimerManager().getDEAD_HOLD());
+			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_SPEED);
 		}
 	}
 
