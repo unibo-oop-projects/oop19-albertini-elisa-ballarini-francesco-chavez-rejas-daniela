@@ -1,5 +1,11 @@
 package level;
 
+/**
+ * This class models the levels of the play.
+ * Their parameter is SPEED (there's a different speed for all the levels)
+ * @author Elisa Albertini
+ *
+ */
 public enum Levels {
 
 	LEVEL_1(1000), LEVEL_2(950), LEVEL_3(900), LEVEL_4(850), LEVEL_5(800), LEVEL_6(750), LEVEL_7(700), LEVEL_8(650),
@@ -11,10 +17,18 @@ public enum Levels {
 		this.speed = speed;
 	}
 
+	/**
+	 * this methods
+	 * @return the speed associated to the level
+	 */
 	public int getSpeed() {
 		return this.speed;
 	}
 
+	/**
+	 * this methods
+	 * @return the next level
+	 */
 	public Levels getNextLevel() {
 		final Levels newLevel;
 		switch (this) {
