@@ -3,18 +3,19 @@ package view;
 import javax.swing.JPanel;
 
 import controller.ControllerLogin;
+import login.LoginTypes;
+
 import java.awt.BorderLayout;
 import java.awt.GridBagLayout;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+
 import java.awt.GridBagConstraints;
 import java.awt.Insets;
-import java.awt.Point;
-
 import javax.swing.JTextField;
 
 
 import javax.swing.JPasswordField;
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import java.awt.event.ActionListener;
 import java.awt.event.ActionEvent;
@@ -161,9 +162,7 @@ public class ViewNewUserLoginImpl extends JPanel implements ViewNewUserLogin {
 		gbc_lblNewLabel_8.gridy = 5;
 		panel.add(lblNewLabel_8, gbc_lblNewLabel_8);
 		JButton btnCreate = new JButton("create");
-		btnCreate.addActionListener(e -> {
-		this.controller.createPlayer(this.nameField.getText(), this.countryField.getText(), Integer.parseInt(this.ageField.getText()));
-		});
+		btnCreate.addActionListener(e -> this.checkCreate());
 		GridBagConstraints gbc_btnCreate = new GridBagConstraints();
 		gbc_btnCreate.fill = GridBagConstraints.HORIZONTAL;
 		gbc_btnCreate.insets = new Insets(0, 0, 5, 5);
@@ -181,10 +180,7 @@ public class ViewNewUserLoginImpl extends JPanel implements ViewNewUserLogin {
 		panel_1.setLayout(gbl_panel_1);
 		
 		JButton btnNewButton = new JButton("BACK");
-		btnNewButton.addActionListener(new ActionListener() {
-			public void actionPerformed(ActionEvent e) {
-			}
-		});
+		btnNewButton.addActionListener(e -> this.controller.switchView(LoginTypes.GENERAL));
 		
 		Component horizontalGlue = Box.createHorizontalGlue();
 		GridBagConstraints gbc_horizontalGlue = new GridBagConstraints();
@@ -213,6 +209,30 @@ public class ViewNewUserLoginImpl extends JPanel implements ViewNewUserLogin {
 	@Override
 	public void backMainMenu() {
 		this.controller.backToMainMenu();
+	}
+
+	private boolean checkAllFieldFill() {
+		Boolean answer = true;
+		if(this.nameField.getText().isBlank() || this.passwordField.getPassword().length == 0 
+				|| this.countryField.getText().isBlank() || this.ageField.getText().isBlank()) {
+			answer = false;
+		}
+		return answer;
+	}
+	
+	private void checkCreate() {
+		if (this.checkAllFieldFill()) {
+			try {
+				this.controller.createPlayer(this.nameField.getText(), this.passwordField.getPassword().toString(),
+						this.countryField.getText(), Integer.parseInt(this.ageField.getText()));
+				this.controller.backToMainMenu();
+			} catch (NumberFormatException exception) {
+				JOptionPane.showMessageDialog(this, "Age has to be a number.", "Age", JOptionPane.ERROR_MESSAGE);
+			}
+		} else {
+			JOptionPane.showMessageDialog(this, "All fileds have to be fill to create a new player.", "Empty field/s",
+					JOptionPane.ERROR_MESSAGE);
+		}
 	}
 
 }
