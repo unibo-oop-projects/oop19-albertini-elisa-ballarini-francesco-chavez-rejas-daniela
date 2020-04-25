@@ -8,20 +8,12 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 public class CustomPiecesImpl implements CustomPieces {
 	
-//	@JsonProperty("pieces")
-	private List<Custom> pieces;
+	private List<Custom> pieces = new ArrayList<>();
 
-//	public CustomPiecesImpl(Set<Custom> pieces) {
-//		this.pieces = pieces;
-//	}
-
-//	public CustomPiecesImpl() {
-//		this.pieces = new HashSet<>();
-//	}
-
+	//FIXME you can do in a better way when a new CustomPieces has to be instanziated
 	@JsonCreator
 	public CustomPiecesImpl(@JsonProperty("pieces") List<Custom> pieces) {
-		this.pieces = pieces;
+		this.pieces.addAll(pieces); 
     }
 
 	@Override
@@ -36,9 +28,10 @@ public class CustomPiecesImpl implements CustomPieces {
 
 	@Override
 	public void addPiece(Custom newPiece) {
-		if(this.pieces == null) {
-			this.pieces = new ArrayList<>();
-		}
+//TODO I don't need this control only if I instantiate the obj with elements in it 
+//		if(this.pieces == null) {
+//			this.pieces = new ArrayList<>();
+//		}
 		this.pieces.add(newPiece);
 	}
 	
