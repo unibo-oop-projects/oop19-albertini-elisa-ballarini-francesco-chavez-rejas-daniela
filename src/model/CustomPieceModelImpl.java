@@ -3,6 +3,7 @@ package model;
 import java.awt.Color;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -161,7 +162,10 @@ public class CustomPieceModelImpl implements CostumPieceModel {
 	public void savePlayerPiece(Player player) {
 //		player.addCustomPiece(this.getCustom()); //TODO Commented line
 //		player.writeOnFile();
-		CustomPieces temp;
+		
+		/**Version of two JSON files per Player**/
+		
+		/*final CustomPieces temp;
 		
 		if(UtilsPlayer.isFilePresent(UtilsPlayer.getCustomFolder(), UtilsPlayer.getJSONPlayerFile(player.getName()))) {
 			temp = UtilsPlayer.readCustomFromJSON(player.getName());
@@ -169,7 +173,21 @@ public class CustomPieceModelImpl implements CostumPieceModel {
 		}else {
 			temp = new CustomPiecesImpl(List.of(this.getCustom()));
 		}
-		UtilsPlayer.writeCustomJSON(player, temp);
+		UtilsPlayer.writeCustomJSON(player, temp);*/
+		
+		/**Version of 1 file per Player with list<Custom> in it**/
+		
+		CustomPieces tempPieces;
+		
+		if(player.getCustomPiece().isEmpty()) {
+			tempPieces = new CustomPiecesImpl(Arrays.asList(this.getCustom()));
+		}else {
+			tempPieces = player.getCustomPiece().get();
+			tempPieces.addPiece(this.getCustom());
+		}
+		player.setCustomPiece(Optional.of(tempPieces));
+		UtilsPlayer.writeJSON(player);
+
 	}
 
 	private Custom getCustom() {

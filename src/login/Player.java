@@ -4,13 +4,15 @@ import java.util.Optional;
 
 public interface Player {
 
-	static Player of(String name, String country, int age) {
-		return new PlayerImpl(name, country, age);
+	static Player of(String name,String password, String country, int age) {
+		return new PlayerImpl(name, password, country, age);
 	}
 	
-//	void addCustomPiece(Custom customPiece);
+	void addCustomPiece(Custom customPiece);
 	
-//	Optional<CustomPieces> getCustomPiece();
+	void setCustomPiece(Optional<CustomPieces> customList);
+
+	Optional<CustomPieces> getCustomPiece();
 
 	Integer getBestScore();
 
@@ -29,7 +31,13 @@ public interface Player {
 	void setAge(int age);
 
 	int getAge();
-	
-//	void setCustomPiece(Optional<CustomPieces> customList);
 
+	String getEncryptedPassword();
+
+	void setEncryptedPassword(String encryptedPassword);
+
+	String getSalt();
+
+	void setSalt(String salt);
+	
 }
