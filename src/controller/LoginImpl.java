@@ -41,7 +41,9 @@ public class LoginImpl extends AbstractController implements ControllerLogin {
 		case NEW:
 			this.loginView = new ViewNewUserLoginImpl(this);
 			break;
-		} 
+		case GENERAL:
+			this.loginView = new ViewLoginImpl(this);
+		}
 		super.updateViewManager(this.loginView);
 	}
 
@@ -52,10 +54,20 @@ public class LoginImpl extends AbstractController implements ControllerLogin {
 	}
 
 	@Override
-	public void createPlayer(String newName, String newCountry, int age) {
-		final Player newPlayer = new PlayerImpl(newName, newCountry, age);
+	public void createPlayer(String newName,String password, String newCountry, int age) {
+		final Player newPlayer = new PlayerImpl(newName, password, newCountry, age);
 		newPlayer.writeOnFile();
 		this.manager.setPlayer(Optional.of(newPlayer));
+	}
+
+	@Override
+	public Optional<Player> getPlayer() {
+		return this.manager.getPlayer();
+	}
+
+	@Override
+	public boolean isPlayerPresent() {
+		return this.manager.getPlayer().isPresent();
 	}
 
 }
