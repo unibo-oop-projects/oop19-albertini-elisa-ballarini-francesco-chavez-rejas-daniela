@@ -2,7 +2,7 @@ package level;
 
 /**
  * This class models the levels of the play.
- * Their parameter is SPEED (there's a different speed for all the levels)
+ * Their parameter represents the SPEED (there's a different speed for all the levels)
  * @author Elisa Albertini
  *
  */

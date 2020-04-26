@@ -1,7 +1,8 @@
 package playController;
 
 /**
- * Interface extends Controller to control the start of the main game
+ * This class has main methods to start, stop, restart the play.
+ * From this class all object created can be gotten.
  * 
  * @author Elisa Albertini
  */
@@ -18,69 +19,69 @@ import timer.*;
 public interface PlayController extends Controller {
 
 	/**
-	 * This method stops the game
+	 * This method stops the game.
 	 */
 	void stop();
 
 	/**
-	 * This method restarts the game
+	 * This method restarts the game.
 	 */
 	void restart();
 
 	/**
 	 * this method
 	 * 
-	 * @return speed
+	 * @return object speed
 	 */
 	Speed getSpeed();
 
 	/**
 	 * this method
 	 * 
-	 * @return game
+	 * @return object game
 	 */
 	Game getGame();
 
 	/**
 	 * this method
 	 * 
-	 * @return view
+	 * @return object view
 	 */
 	ViewGame getView();
 
 	/**
 	 * this method
 	 * 
-	 * @return holdbox
+	 * @return object holdbox
 	 */
 	Holdbox getHoldBox();
 
 	/**
 	 * this method
 	 * 
-	 * @return controls
+	 * @return object controls
 	 */
 	TetrisKeyListener getControls();
-	
+
 	/**
 	 * this method
 	 * 
-	 * @return movements
+	 * @return object movements
 	 */
 	Movements getMovements();
-	
+
 	/**
 	 * this method
 	 * 
-	 * @return timerManager
+	 * @return object timerManager
 	 */
 	TimerManager getTimerManager();
-	
-	//TODO non so se servirà
+
+	// TODO non so se servirà
 	/**
 	 * this method
 	 * 
-	 * @return projection
+	 * @return object projection
 	 */
 	Projection getProjection();
 

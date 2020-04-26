@@ -1,7 +1,8 @@
 package timer;
 
 /**
- * this interface models the default comportament of a piece
+ * This class models the "life" of a piece. It uses a Swing timer to move the
+ * piece.
  * 
  * @author Elisa Albertini
  *
@@ -9,24 +10,29 @@ package timer;
 public interface MyTimer {
 
 	/**
-	 * this method initializes the timer and start it
+	 * This method initializes the timer and starts it.
 	 */
 	void start();
-	
+
 	/**
-	 * this method stop the timer
+	 * This method stops the timer.
 	 */
 	void stop();
-	
+
 	/**
-	 * this method restart the timer
+	 * This method restarts the timer.
 	 */
 	void restart();
-	
+
 	/**
 	 * this method initializes the playground and the play
 	 */
-	//void initPlayGroundAndPlay();
-	
+	// void initPlayGroundAndPlay();
+
+	/**
+	 * This methods sets the delay of the timer.
+	 * 
+	 * @param newSpeed: new delay of the timer.
+	 */
 	void setSpeed(final int newSpeed);
 }

@@ -6,6 +6,14 @@ import controllerManager.*;
 import pair.*;
 import playController.*;
 
+/**
+ * This class tests methods of class Movements. In this test I can test just the
+ * main methods and some of them "functionality", other are too difficult or
+ * impossible to test.
+ * 
+ * @author Elisa Albertini
+ *
+ */
 public class TestMovements {
 
 	private final static int size_o = 3;
@@ -42,18 +50,23 @@ public class TestMovements {
 	}
 	private final ControllerManager controller = new ControllerManagerImpl();
 	private final PlayController play = new PlayControllerImpl(this.controller);
-		
+
 	/*
-	 * tests are made just on piece J
+	 * tests are made just on piece J.
 	 */
-	public TestMovements(){
-		//select piece J
-		while(!this.play.getGame().getCurrent().getCoordinates().equals(COORDINATES)) 
+	public TestMovements() {
+		// select piece J
+		while (!this.play.getGame().getCurrent().getCoordinates().equals(COORDINATES))
 			this.play.getGame().placePiece();
-		//set the left to 0 (int the playground ther are some dead piece because of the placePiece)
+		// set the left to 0 because in the playground there are some dead piece because
+		// of the
+		// placePiece.
 		this.play.getGame().getCurrent().setLeft(0);
 	}
 
+	/**
+	 * This test tests the movement to the right.
+	 */
 	@org.junit.Test
 	public void testMoveRight() {
 		this.play.getGame().getCurrent().setLeft(0);
@@ -62,12 +75,18 @@ public class TestMovements {
 		assertEquals(left + 1, this.play.getGame().getCurrent().getLeft());
 	}
 
+	/**
+	 * This test tests the movement to the left.
+	 */
 	@org.junit.Test
 	public void testMoveLeft() {
 		this.play.getMovements().moveLeft();
 		assertEquals(left - 1, this.play.getGame().getCurrent().getLeft());
 	}
 
+	/**
+	 * This test tests the clockwise rotation.
+	 */
 	@org.junit.Test
 	public void testRotateClockwise() {
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
@@ -81,19 +100,26 @@ public class TestMovements {
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 	}
 
+	/**
+	 * This test tests the counterclockwise rotation.
+	 */
 	@org.junit.Test
 	public void testRotateCounterclockwise() {
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateCounterclockwise();
 		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateCounterclockwise();
-		assertEquals(COORDINATES_2,this.play.getGame().getCurrent().getCoordinates());
+		assertEquals(COORDINATES_2, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateCounterclockwise();
 		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateCounterclockwise();
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 	}
 
+	/**
+	 * This test test the fix for the piece rotates out of the playground. (they are
+	 * shifted to the left)
+	 */
 	@org.junit.Test
 	public void testFixRotationOutOfThePlaygroud() {
 		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);
@@ -102,10 +128,13 @@ public class TestMovements {
 		this.play.getMovements().rotateClockwise();
 		assertEquals(this.play.getGame().getYSize() - size_o, this.play.getGame().getCurrent().getLeft());
 	}
-
+	
+	/**
+	 * This test tests the drop down. 
+	 */
 	@org.junit.Test
 	public void testDropDown() {
-		//I rotate the piece cause the piece can't move because of dead piece
+		// I rotate the piece cause the piece can't move because of dead piece
 		this.play.getMovements().dropDown();
 		assertEquals(top + 1, this.play.getGame().getCurrent().getTop());
 	}

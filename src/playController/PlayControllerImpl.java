@@ -12,9 +12,9 @@ import speed.*;
 import timer.*;
 
 /**
- * This class Implements PlayController and extends AbstractCOntroller
+ * This class Implements PlayController and extends AbstractController.
  *
- * @author Elisa ALbertini
+ * @author Elisa Albertini
  */
 public final class PlayControllerImpl extends AbstractController implements PlayController {
 
@@ -32,7 +32,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 		super(controllerManager);
 		this.controllerManager = controllerManager;
 		this.game = new GameImpl();
-		//TODO
+		// TODO
 		this.holdbox = new HoldboxImpl();
 		this.speed = new SpeedImpl(this.controllerManager.getSpeed());
 		this.controls = new TetrisKeyListenerImpl(this.holdbox, this.game, this.speed);
@@ -90,7 +90,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	public TetrisKeyListener getControls() {
 		return this.controls;
 	}
-	
+
 	@Override
 	public Movements getMovements() {
 		return this.movements;

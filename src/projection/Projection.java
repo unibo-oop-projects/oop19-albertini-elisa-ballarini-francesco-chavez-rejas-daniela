@@ -5,25 +5,29 @@ import java.util.*;
 import pair.*;
 
 /**
- * This class implements the methods for the preview of the piece on the
- * playground
+ * This class has methods for the projection of the piece on the playground.
  * 
  * @author Elisa Albertini
  */
 public interface Projection {
 
 	/**
-	 * this method
+	 * Alpha for projection color
+	 */
+	static final int transparency = 150;
+	
+	/**
+	 * This method
 	 * 
-	 * @return the coordinates of the projection of the piece on the playground
+	 * @return the coordinates of the projection of the piece on the playground.
 	 */
 	Set<Pair<Integer, Integer>> newProjection();
 
 	/**
-	 * this method
+	 * This method
 	 * 
-	 * @return the color of the piece (the color is the same color of the original
-	 *         piece but trasparent)
+	 * @return the color of the projection (the color is the same of the original
+	 *         piece but more transparent)
 	 */
 	Color getColor();
 }

@@ -7,8 +7,7 @@ import speed.Speed;
 
 
 /**
- * this class implements the interface MyTimerBuilder and return the
- * implementation of MyTimer
+ * This class implements the interface MyTimer.
  * 
  * @author Elisa Albertini
  *
@@ -46,6 +45,7 @@ public final class MyTimerImpl implements MyTimer {
 	}
 
 	private void action() {
+		System.out.println(this.timer.getDelay());
 		//System.out.println("giù");
 		//System.out.println("left" + this.playController.getGame().getCurrent().getLeft()+ this.playController.getGame().getCurrent().getCoordinates());
 		//TODO// il fatto che venga controllato prima dropDown potrebbe far si che il pezzo che viene holdato
@@ -58,11 +58,11 @@ public final class MyTimerImpl implements MyTimer {
 				&& this.playController.getSpeed().getPause() == Speed.ACCELERATED_SPEED
 				|| this.playController.getSpeed().getPause() != this.timer.getDelay()
 						&& this.playController.getSpeed().getPause() == this.playController.getSpeed().getAbsolutePause()) {
+			System.out.println("VA");
 			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_SPEED);
 		}
 		// TODO//non penso che qua serva invoke later!!
 		//TODO NO
-		
 		SwingUtilities
 				.invokeLater(() -> this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPiece(),
 						this.playController.getGame().getCurrent().getColor()));

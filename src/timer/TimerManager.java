@@ -1,8 +1,7 @@
 package timer;
 
 /**
- * this interface models the default comportament of the pieces in the
- * playground.
+ * This class models the death of the piece and initialization of piece and playground.
  * 
  * @author Elisa Albertini
  *
@@ -17,30 +16,30 @@ public interface TimerManager {
 	final static int DEAD_HOLD = 3;
 	
 	/**
-	 * this method start the loop of pieces.
+	 * This method starts the loop of pieces.
 	 */
 	void startPlay();
 
 	/**
-	 * this method stops the loop of pieces.
+	 * This method stops the loop of pieces.
 	 */
 	void stopPlay();
 
 	/**
-	 * this method restarts the loop of pieces.
+	 * This method restarts the loop of pieces.
 	 */
 	void restartPlay();
 
 	/**
-	 * This method handle the death of a piece.
+	 * This method handles the death of a piece.
 	 * 
-	 * @param stop that define the kind of gestion the timer needs.
+	 * @param stop. It defines the kind of management the timer needs.
 	 * 
 	 */
 	void timerDeathAndCreation(final int stop);
 
 	/**
-	 * This method initialize everything is needed to start a new piece
+	 * This method initializes everything is needed to start a new piece
 	 */
 	void initPlayGroundAndPlay();
 }
