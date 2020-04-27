@@ -1,5 +1,6 @@
 package controllerManager;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import javax.swing.SwingUtilities;
@@ -8,6 +9,7 @@ import GameLogic.Block;
 import controller.Controller;
 import factories.EnumFactory;
 import factories.FactoryController;
+import level.Levels;
 import login.Player;
 import utility.Utils;
 import view.View;
@@ -16,7 +18,7 @@ import viewManager.ViewManagerImpl;
 
 public class ControllerManagerImpl implements ControllerManager {
 	
-	private int speed = Utils.defaultSpeed();
+	private Levels speed = Utils.getDefaultSpeed();
 	private Controller currentController;
 	private final ViewManager viewManager;
 	private Optional<Player> player;
@@ -48,13 +50,13 @@ public class ControllerManagerImpl implements ControllerManager {
 	}
 	
 	@Override
-	public int getSpeed() {
+	public Levels getSpeedLevel() {
 		return speed;
 	}
 
 	@Override
-	public void setSpeed(int speed) {
-		this.speed = speed;
+	public void setSpeed(Levels speedLevel) {
+		this.speed = speedLevel;
 	}
 
 	@Override
@@ -68,24 +70,29 @@ public class ControllerManagerImpl implements ControllerManager {
 		return this.player;
 	}
 
-	@Override
-	public void setTempCustom(Block newBlock) {
-		
-		if (this.tempCustom.isEmpty()) {
-//			this.tempCustom = Optional.of(new ArrayList<>());
-			tempCustom.get().add(newBlock);
-//			this.tempCustom = Optional.of(tempList);
-		}else {
-			this.tempCustom.get().add(newBlock);
-		}
-	}
+//	@Override
+//	public void setTempCustom(Block newBlock) {
+//		
+//		if (this.tempCustom.isEmpty()) {
+////			this.tempCustom = Optional.of(new ArrayList<>());
+//			tempCustom.get().add(newBlock);
+////			this.tempCustom = Optional.of(tempList);
+//		}else {
+//			this.tempCustom.get().add(newBlock);
+//		}
+//	}
 
 	@Override
 	public Optional<List<Block>> getTempCustom() {
 		return this.tempCustom;
 	}
+
+	@Override
+	public void initTempCustomList() {
+		this.tempCustom = Optional.of(new ArrayList<>());
+	}
 	
-	//TODO Decomment if the join option of the 2 list is avaliable
+	//TODO Decomment if the join option of the 2 lists is avaliable
 //	public void merge() {
 //		if (this.startCustom.isEmpty()) {
 //			if(this.player.get().getCustomPiece().size() > 0) {

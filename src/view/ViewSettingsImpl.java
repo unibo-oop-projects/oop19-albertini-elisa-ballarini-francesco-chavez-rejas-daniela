@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.Checkbox;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.event.ActionEvent;
@@ -13,7 +12,6 @@ import java.awt.event.ItemEvent;
 import java.awt.event.ItemListener;
 
 import javax.swing.Box;
-import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
@@ -22,7 +20,7 @@ import javax.swing.border.TitledBorder;
 
 import controller.ControllerSettings;
 import factories.EnumFactory;
-import utility.Utils;
+import level.Levels;
 import utility.UtilsCustom;
 
 public class ViewSettingsImpl extends JPanel implements ViewSettings {
@@ -31,8 +29,8 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 	 * 
 	 */
 	private static final long serialVersionUID = 1L;
-	private final static int maxLevelSpeed = 500;
-	private final static int oneLevelUp = -100;
+	private final static int MAX_LEVEL = 5;
+	private final static int MIN_LEVEL = 1;
 	private ControllerSettings controllerSettings;
 	
 	public ViewSettingsImpl(ControllerSettings controller) {
@@ -68,7 +66,7 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 
 		JComboBox<String> listStartSpeed = new JComboBox<>();
 		int j = 1;
-		for (int i = Utils.defaultSpeed() ; i > maxLevelSpeed; i = i - maxLevelSpeed) {
+		for (int i = MIN_LEVEL ; i <= MAX_LEVEL; i++) {
 			listStartSpeed.addItem("Level "+j);
 			j++;
 		}
@@ -77,7 +75,24 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 			@Override
 			public void actionPerformed(ActionEvent e) {
 				//TODO I have to pass through a controller/logic implementation to set the speed
-				Utils.setStartSpeed(Utils.getDefaultSpeed() + (listStartSpeed.getSelectedIndex() * oneLevelUp));
+				int chosenLevel = listStartSpeed.getSelectedIndex()+1;
+				switch (chosenLevel) {
+				case 1:
+					controllerSettings.setStartLevel(Levels.LEVEL_1);
+					break;
+				case 2:
+					controllerSettings.setStartLevel(Levels.LEVEL_2);
+					break;
+				case 3:
+					controllerSettings.setStartLevel(Levels.LEVEL_3);
+					break;
+				case 4:
+					controllerSettings.setStartLevel(Levels.LEVEL_4);
+					break;
+				case 5:
+					controllerSettings.setStartLevel(Levels.LEVEL_5);
+					break;
+				}
 			}
 		});
 

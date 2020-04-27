@@ -8,6 +8,7 @@ import GameLogic.Block;
 //import java.io.File;
 
 import factories.EnumFactory;
+import level.Levels;
 import login.Player;
 import view.View;
 
@@ -27,14 +28,14 @@ public interface ControllerManager {
 	void setView(View view);
 	
 	/**
-	 * @return an integer that is the milliseconds of pause between a piece and the next one at the beginning of the game.
+	 * @return a Levels enum that is the start level of the game choosen by the user.
 	 */
-	int getSpeed();
+	Levels getSpeedLevel();
 	
 	/**
-	 * @param speed: an integer that set the milliseconds of pause, at the beginning of the game, between a piece and the next one given. 
+	 * @param speedLevel: a Level enum that identifies the start level that will be set at the beginning of the game  . 
 	 */
-	void setSpeed(int speed);
+	void setSpeed(Levels speedLevel);
 	
 	/**
 	 * @param loggedPlayer: if there is no a logged user, it will be set, otherwise the current logged user will be logged out.
@@ -46,19 +47,24 @@ public interface ControllerManager {
 	 */
 	Optional<Player> getPlayer();
 	
-	/**
-	 * @param newBlock: new piece that can be used during the game by he user if he is no logged.
-	 */
-	void setTempCustom(Block newBlock);
+//	/**
+//	 * @param newBlock: new piece that can be used during the game by he user if he is no logged.
+//	 */
+//	void setTempCustom(Block newBlock);
 	
 	/**
 	 * @return a list of pieces that has been made run time by the user. //TODO is correct the description?
 	 */
 	Optional<List<Block>> getTempCustom();
-	
+
 	/**
-	 * If there are custom piece lists not empty this method add all the elements present on a new list
-	 * that can be used during the game if the user chose the option.
+	 * Method that initializes the run time list of custom pieces.
 	 */
+	void initTempCustomList();
+	
+//	/**
+//	 * If there are custom piece lists not empty this method add all the elements present on a new list
+//	 * that can be used during the game if the user chose the option.
+//	 */
 //	void mergeCustom();
 }

@@ -2,29 +2,30 @@ package utility;
 
 import java.nio.file.FileSystems;
 import factories.EnumFactory;
+import level.Levels;
 
 public final class Utils {
 	private final static String fileSeparator = FileSystems.getDefault().getSeparator();
 	private final static String actualFolder = ".";
 	private final static String preFolder = "..";
 	private final static String mediaFolder = "media";
-	private final static int DEFAULT_SPEED = 1000;
+	private final static Levels DEFAULT_SPEED = Levels.LEVEL_1;
 //	private final static String FILES_FOLDER = "files";
 	private final static EnumFactory DEFAULT_CONTROLLER = EnumFactory.MainMenu;
 	
-	private static int selectedSpeed = Utils.DEFAULT_SPEED;
+//	private static Levels selectedSpeed = Utils.DEFAULT_SPEED;
 	
-	public static int getDefaultSpeed() {
+	public static Levels getDefaultSpeed() {
 		return Utils.DEFAULT_SPEED;
 	}
-	
-	public static int getStartSpeed() {
-		return Utils.selectedSpeed;
-	}
-	
-	public static void setStartSpeed(final int startSpeed) {
-		Utils.selectedSpeed = startSpeed;
-	}
+//	
+//	public static int getStartSpeed() {
+//		return Utils.selectedSpeed;
+//	}
+//	
+//	public static void setStartSpeed(final int startSpeed) {
+//		Utils.selectedSpeed = startSpeed;
+//	}
 	
 	public static EnumFactory getDefaultController() {
 		return DEFAULT_CONTROLLER;
@@ -42,9 +43,6 @@ public final class Utils {
 		return actualFolder + fileSeparator + preFolder + fileSeparator + folderName + fileSeparator;
 	}
 
-	public static int defaultSpeed() {
-		return DEFAULT_SPEED;
-	}
 //	private static String getFile(String folderName, String fileName) {
 //		return getFolder(folderName).concat(fileName);
 //	}

@@ -2,7 +2,7 @@ package controller;
 
 import controllerManager.ControllerManager;
 import factories.EnumFactory;
-import utility.Utils;
+import level.Levels;
 import view.ViewSettings;
 import view.ViewSettingsImpl;
 
@@ -15,7 +15,6 @@ public class SettingsImpl extends AbstractController implements ControllerSettin
 		super(manager);
 		this.manager = manager;
 		this.view = new ViewSettingsImpl(this);
-		Utils.setStartSpeed(Utils.getDefaultSpeed());
 	}
 
 	@Override
@@ -31,6 +30,11 @@ public class SettingsImpl extends AbstractController implements ControllerSettin
 	@Override
 	public void chageController(EnumFactory type) {
 		this.manager.setController(type);
+	}
+
+	@Override
+	public void setStartLevel(Levels startLevel) {
+		this.manager.setSpeed(startLevel);
 	}
 
 }
