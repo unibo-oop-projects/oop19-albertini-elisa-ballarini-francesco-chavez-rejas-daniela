@@ -2,6 +2,7 @@ package model;
 
 import java.awt.Color;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
 import GameLogic.Block;
@@ -55,9 +56,9 @@ public interface CostumPieceModel {
 	/**
 	 * Method that saves in a temporary list a new custom piece that can be used during the game.
 	 * 
-	 * @param tempList: the temporary list in which will be save the new custom piece.
+	 * @param tempList: the temporary list in which will be save the new custom piece, it can be empty if the user has not add any custom piece.
 	 */
-	void saveTempPiece(List<Block> tempList);
+	void saveTempPiece(Optional<List<Block>> tempList);
 	
 	/**
 	 * Method that saves permanently in the logged user's JSON file a new custom piece that can be used during the game.

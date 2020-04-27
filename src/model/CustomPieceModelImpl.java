@@ -130,7 +130,7 @@ public class CustomPieceModelImpl implements CostumPieceModel {
 		
 		return new Pair<>(xCenter, yCenter);
 	}
-
+	
 	private Block getBlockCostumPiece() {
 		Block customBlock;
 		Set<Pair<Integer, Integer>> fixedCoordinates = new HashSet<>();
@@ -154,8 +154,8 @@ public class CustomPieceModelImpl implements CostumPieceModel {
 	}
 
 	@Override
-	public void saveTempPiece(List<Block> tempList) {
-		tempList.add(getBlockCostumPiece());
+	public void saveTempPiece(Optional<List<Block>> tempList) {
+		tempList.get().add(getBlockCostumPiece());
 	}
 
 	@Override
