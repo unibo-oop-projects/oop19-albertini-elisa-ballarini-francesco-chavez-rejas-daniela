@@ -38,7 +38,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 		this.speed = new SpeedImpl(this);
 		this.movements = new MovementsImpl(this);
 		this.controls = new TetrisKeyListenerImpl(this.movements, this.holdbox, this.game, this.speed);
-		this.view = new ViewGameImpl(this.controls, this);
+		this.view = new ViewGameImpl(this);
 		this.controls.setView(this.view);
 		this.timerManager = new TimerManagerImpl(this);
 		this.projection = new ProjectionImpl(this);

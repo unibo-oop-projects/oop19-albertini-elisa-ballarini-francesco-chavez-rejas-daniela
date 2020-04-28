@@ -26,7 +26,7 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 		// TODO Auto-generated method stub
 	}
 
-	public ViewGameImpl(TetrisKeyListener keyListener, PlayController playController) {
+	public ViewGameImpl(PlayController playController) {
 		this.playController = playController;
 		//Gets the monitor's height and width, in order to have the same size across all monitors
 		final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
@@ -67,7 +67,7 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 		this.setFocusable(true);
 		this.requestFocusInWindow();
 		
-		this.addKeyListener(keyListener);
+		this.addKeyListener(/*keyListener*/this.playController.getControls());
 		
 		/*//TODO: Remove this comment
 		 * 
