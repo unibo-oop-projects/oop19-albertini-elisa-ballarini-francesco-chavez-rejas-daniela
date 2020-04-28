@@ -8,6 +8,7 @@ import java.awt.Toolkit;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controls.TetrisKeyListener;
 import pair.Pair;
@@ -81,6 +82,25 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 		frame.setResizable(false);
 		frame.setVisible(true);
 		*/
+	}
+	
+	@Override
+	public void pauseMenu() {
+		this.playController.stop();
+		
+		String[] options = {"Quit to Main Menu", "Resume", "Restart"};
+        int optionSelected = JOptionPane.showOptionDialog(this, 
+        		"The Game is Paused",
+                "Pause",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[1]);
+
+        if (optionSelected==0) {		//QUIT TO MAIN MENU
+        	this.playController.backToMainMenu();
+        }else if (optionSelected==1 || optionSelected==-1) {	//RESUME (-1 is if the user closes the dialog using the X button)
+        	this.playController.resume();		
+        }else if (optionSelected==2) {		//RESTART
+        	this.playController.restart();
+        }
 	}
 	
 	@Override

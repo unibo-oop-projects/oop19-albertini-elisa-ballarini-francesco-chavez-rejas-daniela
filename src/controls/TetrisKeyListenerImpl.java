@@ -19,7 +19,6 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 		this.movements=movements;
 		this.holdbox = holdbox;
 		this.game = game;
-		//this.view=view;
 		this.speed = speed;
 	}
 	
@@ -63,6 +62,7 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 			}
 			*/
 		}
+		
 		//BEGIN ACCELERATION
 		if (e.getKeyCode()==KeyEvent.VK_S || e.getKeyCode()==KeyEvent.VK_DOWN) {
 			this.speed.acceleratedSpeed();
@@ -73,9 +73,9 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 			this.view.drawPiece(this.game.getCurrent().getPiece(), this.game.getCurrent().getColor());
 		}
 		
-		//ESC
+		//ESC - PAUSE
 		if (e.getKeyCode()==KeyEvent.VK_ESCAPE) {
-			//TODO: Pause Function
+			this.view.pauseMenu();
 		}
 	}
 

@@ -8,6 +8,12 @@ import view.View;
 
 public interface ViewGame extends View {
 	/**
+     * Opens the Pause Menu and waits until it closes
+     * 
+     */
+	public void pauseMenu();
+	
+	/**
      * Gets the TetrisPanel Panel
      * 
      */
