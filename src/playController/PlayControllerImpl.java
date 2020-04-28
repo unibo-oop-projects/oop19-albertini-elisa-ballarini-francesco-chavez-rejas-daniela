@@ -4,6 +4,7 @@ import GameLogic.*;
 import controller.*;
 import controllerManager.*;
 import controls.*;
+import factories.EnumFactory;
 import gameGraphics.*;
 import holdbox.*;
 import movements.*;
@@ -19,10 +20,10 @@ import timer.*;
 public final class PlayControllerImpl extends AbstractController implements PlayController {
 
 	private final Game game;
-	private final ViewGame view;
 	private final Holdbox holdbox;
 	private final TetrisKeyListener controls;
-	private final ControllerManager controllerManager;
+	private final ViewGame view;
+	private final ControllerManager controllerManager;//quello che mi restituisce questo lo devo mettere in game//TODO
 	private final Speed speed;
 	private final Movements movements;
 	private final TimerManager timerManager;
@@ -34,12 +35,11 @@ public final class PlayControllerImpl extends AbstractController implements Play
 		this.game = new GameImpl();
 		// TODO
 		this.holdbox = new HoldboxImpl();
-		this.speed = new SpeedImpl(this.controllerManager.getSpeed());
-		this.controls = new TetrisKeyListenerImpl(this.holdbox, this.game, this.speed);
-		this.view = new ViewGameImpl(controls);
+		this.speed = new SpeedImpl(this);
 		this.movements = new MovementsImpl(this);
-		this.controls.setMovements(this.movements);// I set the new object movement to the controls
-		this.controls.setView(view);
+		this.controls = new TetrisKeyListenerImpl(this.movements, this.holdbox, this.game, this.speed);
+		this.view = new ViewGameImpl(this.controls, this);
+		this.controls.setView(this.view);
 		this.timerManager = new TimerManagerImpl(this);
 		this.projection = new ProjectionImpl(this);
 	}
@@ -62,8 +62,15 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	}
 
 	@Override
-	public void restart() {
+	public void resume() {
 		this.timerManager.restartPlay();
+	}
+	
+	@Override
+	public void restart() {
+		//TODO
+		this.stop();
+		this.controllerManager.setController(EnumFactory.Game);
 	}
 
 	@Override

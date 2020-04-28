@@ -67,5 +67,5 @@ public interface Speed {
 	 * 
 	 * @return pause, the speed related to the level (not the current one)
 	 */
-	int getAbsolutePause();
+	//int getAbsolutePause();
 }

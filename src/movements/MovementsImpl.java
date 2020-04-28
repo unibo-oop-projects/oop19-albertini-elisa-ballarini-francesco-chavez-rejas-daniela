@@ -31,6 +31,7 @@ public final class MovementsImpl implements Movements {
 	private int emptyColFix;
 	private int emptyColLeft;
 	private boolean isFix = false;
+	private Block emptyColPiece; 
 	
 	@Override
 	public void rotateClockwise() {
@@ -81,71 +82,82 @@ public final class MovementsImpl implements Movements {
 	 *                    clockwise or counterclockwise.
 	 */
 	private void rotate(final boolean isClockwise) {
-		//System.out.println("===========>>>>>>>>"+this.playController.getGame().getCurrent().getCoordinates());
 		if(this.playController.getGame().getCurrent().getType() != Type.O) {//the O piece can't rotate!
 //		System.out.println("ruota");
-		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
-		this.saveOldPieceFields();
-		if (isClockwise)
-			this.playController.getGame().getCurrent().getCoordinates()
-					.forEach(coord -> newCoordinates.add(new Pair<>(
-							coord.getY() + this.playController.getGame().getCurrent().getCenter().getX()
-									- this.playController.getGame().getCurrent().getCenter().getY(),
-							this.playController.getGame().getCurrent().getCenter().getX()
-									+ this.playController.getGame().getCurrent().getCenter().getY() - coord.getX())));
-		else
-			this.playController.getGame().getCurrent().getCoordinates()
-					.forEach(coord -> newCoordinates.add(new Pair<>(
-							this.playController.getGame().getCurrent().getCenter().getX()
-									+ this.playController.getGame().getCurrent().getCenter().getY() - coord.getY(),
-							coord.getX() + this.playController.getGame().getCurrent().getCenter().getY()
-									- this.playController.getGame().getCurrent().getCenter().getX())));
-//		System.out.println("1) left e centro " + game.getCurrent().getLeft() + " " + game.getCurrent().getCenter());
-//		System.out.println("1) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-//				+ piece.getTop());
-		this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
-		this.fixCoordinatesIfNecessary();
-//		System.out.println("11) left " + game.getCurrent().getLeft());
-//		System.out.println("11) top " + game.getCurrent().getTop());
-//		System.out.println("11) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-//				+ piece.getTop());
-		if (!this.playController.getGame().isLegalPosition()) {
-	//		this.fixRotationToRight();
-//			System.out.println("11) left " +this.playController.getGame().getCurrent().getLeft());
-	//		this.fixNotLegal(isClockwise);
-			final int replace = this.playController.getGame().getCurrent().getLeft();
-			this.playController.getGame().getCurrent().setLeft(this.playController.getGame().getCurrent().getLeft()
-					+ (this.playController.getGame().getCurrent().getCenter().getY()));//shift the piece to rigth
+			final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
+			this.saveOldPieceFields();
+			if (isClockwise)
+				this.playController.getGame().getCurrent().getCoordinates()
+						.forEach(coord -> newCoordinates.add(new Pair<>(
+								coord.getY() + this.playController.getGame().getCurrent().getCenter().getX()
+										- this.playController.getGame().getCurrent().getCenter().getY(),
+								this.playController.getGame().getCurrent().getCenter().getX()
+										+ this.playController.getGame().getCurrent().getCenter().getY() - coord.getX())));
+			else
+				this.playController.getGame().getCurrent().getCoordinates()
+						.forEach(coord -> newCoordinates.add(new Pair<>(
+								this.playController.getGame().getCurrent().getCenter().getX()
+										+ this.playController.getGame().getCurrent().getCenter().getY() - coord.getY(),
+								coord.getX() + this.playController.getGame().getCurrent().getCenter().getY()
+										- this.playController.getGame().getCurrent().getCenter().getX())));
+	
+			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
+			this.fixCoordinatesIfNecessary();
+			
+			if (!this.playController.getGame().isLegalPosition())
+				this.fixRotationOrizontalCase(isClockwise);
+			
 			if (!this.playController.getGame().isLegalPosition()) {
-			//	this.playController.getGame().getCurrent().setLeft(this.oldLeft);//roll back left
-				//TODO//il left calcolalo dentro all'opreazione
-				this.playController.getGame().getCurrent().setLeft(replace);
-				this.playController.getGame().getCurrent().setLeft(this.playController.getGame().getCurrent().getLeft()
-						- (this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
-								.max(Comparator.naturalOrder()).get()
-								- this.playController.getGame().getCurrent().getCenter().getY()));//shift piece to left		
+				this.fixRotationVertivalCase();
 			}
-				
-	//		this.fixLongPieceRotationIfPositionIsLegalRight(isClockwise);
-//			System.out.println("12) centro e coordinate e top " + this.playController.getGame().getCurrent().getCenter() + " " + this.playController.getGame().getCurrent().getCoordinates() + " "
-//					+this.playController.getGame().getCurrent().getTop());
-//			System.out.println("11) left " +this.playController.getGame().getCurrent().getLeft());
+			
 			if (!this.playController.getGame().isLegalPosition()) {
-//				System.out.println(
-//						"12) left e centro " + game.getCurrent().getLeft() + " " + game.getCurrent().getCenter());
-//				System.out.println("13) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates()
-//						+ " " + piece.getTop());
 				this.rollBack();
 			}
 		}
-//		System.out.println("14) centro e coordinate e top" + piece.getCenter() + " " + piece.getCoordinates() + " "
-//				+ piece.getTop());
-//		System.out.println("13) left e centro " + game.getCurrent().getLeft() + " " + game.getCurrent().getCenter()
-//				+ " " + game.getCurrent().getCoordinates());
-//		System.out.println("13) top e centro " + game.getCurrent().getTop() + " " + game.getCurrent().getCenter() + " "
-//				+ game.getCurrent().getCoordinates());
+	}
+	
+	/**
+	 * this method fix the rotation if the isLegal method says it can't move, but he actually can.
+	 * In fact, in particular case, the piece has just not enough space to rotate. so this method translate the piece so it
+	 * can move.
+	 * @param isClockwise, used to calculate the fix
+	 */
+	private void fixRotationOrizontalCase(boolean isClockwise) {
+		if (isClockwise) {
+			int maxX = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
+					.max(Comparator.naturalOrder()).get();
+			this.playController.getGame().getCurrent().setTop(this.playController.getGame().getCurrent().getTop()
+					- (maxX - this.playController.getGame().getCurrent().getCenter().getX()));
+		} else {
+			int minX = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
+					.min(Comparator.naturalOrder()).get();
+			this.playController.getGame().getCurrent().setTop(this.playController.getGame().getCurrent().getTop()
+					- (this.playController.getGame().getCurrent().getCenter().getX() - minX));
 		}
 	}
+	
+
+	/**
+	 * this method fix the rotation if the isLegal method says it can't move, but he actually can.
+	 * In fact, in particular case, the piece has just not enough space to rotate. so this method translate the piece so it
+	 * can move. This method test two different case (to the left and to the right)
+	 * @param isClockwise
+	 */
+	private void fixRotationVertivalCase() {
+		final int replaceLeft = this.playController.getGame().getCurrent().getLeft();
+		this.playController.getGame().getCurrent().setLeft(this.playController.getGame().getCurrent().getLeft()
+				+ (this.playController.getGame().getCurrent().getCenter().getY()));// shift the piece to rigth
+		if (!this.playController.getGame().isLegalPosition()) {
+			// TODO//il left calcolalo dentro all'opreazione
+			this.playController.getGame().getCurrent().setLeft(replaceLeft);// roll back
+			this.playController.getGame().getCurrent().setLeft(
+					this.playController.getGame().getCurrent().getLeft() - (this.playController.getGame().getCurrent()
+							.getCoordinates().stream().map(x -> x.getY()).max(Comparator.naturalOrder()).get()
+							- this.playController.getGame().getCurrent().getCenter().getY()));// shift piece to left
+		}
+	}
+	
 
 	/**
 	 * This method fixes coordinates under zero. It also fixes the left and the center
@@ -257,6 +269,7 @@ public final class MovementsImpl implements Movements {
 							// second rotation
 		this.emptyColLeft = this.playController.getGame().getCurrent().getLeft();
 		this.emptyColFix = minY;
+		this.emptyColPiece = this.playController.getGame().getCurrent();
 		//this.emptyColLeft = this.playController.getGame().getCurrent().getLeft();
 	}
 
@@ -271,7 +284,7 @@ public final class MovementsImpl implements Movements {
 				+ this.playController.getGame().getCurrent().getTop());
 		System.out.println("2) left" + game.getCurrent().getLeft());
 		System.out.println("2) top " + game.getCurrent().getTop());*/
-		if (this.isFix) {
+		if (this.isFix && this.emptyColPiece.equals(this.playController.getGame().getCurrent())) {
 			final int fix;
 			if (this.emptyColLeft - this.playController.getGame().getCurrent().getLeft() > 0) {
 				fix = this.emptyColFix - (this.emptyColLeft - this.playController.getGame().getCurrent().getLeft());
@@ -282,6 +295,7 @@ public final class MovementsImpl implements Movements {
 			this.playController.getGame().getCurrent()
 					.setLeft(this.playController.getGame().getCurrent().getLeft() - fix);
 		}
+		this.isFix = false;
 	}
 
 	//TODO perchè ci sono praticamente due metodi che fanno la stessa dannata cosa?!?!

@@ -24,7 +24,12 @@ public interface PlayController extends Controller {
 	void stop();
 
 	/**
-	 * This method restarts the game.
+	 * This method resume the game.
+	 */
+	void resume();
+	
+	/**
+	 * This method restart the game.
 	 */
 	void restart();
 

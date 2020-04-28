@@ -37,9 +37,4 @@ public interface TimerManager {
 	 * 
 	 */
 	void timerDeathAndCreation(final int stop);
-
-	/**
-	 * This method initializes everything is needed to start a new piece
-	 */
-	void initPlayGroundAndPlay();
 }

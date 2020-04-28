@@ -1,6 +1,5 @@
 package timer;
 
-import java.util.concurrent.atomic.*;
 import playController.*;
 
 /**
@@ -24,8 +23,9 @@ public final class TimerManagerImpl implements TimerManager {
 	 */
 	private void initTimer() {
 		this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPiece(),
-				this.playController.getGame().getCurrent().getColor());
-		this.initPlayGroundAndPlay();
+				this.playController.getGame().getCurrent().getColor());// draw the piece
+		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
+				this.playController.getGame().getNext().getColor());// redraw the preview
 		this.timer.start();
 	}
 
@@ -47,45 +47,30 @@ public final class TimerManagerImpl implements TimerManager {
 
 	@Override
 	public void timerDeathAndCreation(final int stop) {
-		AtomicBoolean isDead = new AtomicBoolean();
-		isDead.set(false);
 		switch (stop) {
 		case DEAD_SPEED:// accelerated speed//level up
 			this.timer.stop();
 			break;
 		case DEAD_PLACE:// normal death
-			// System.out.println("place");
 			this.playController.getSpeed().initPause(); // set default speed
 			this.playController.getGame().placePiece();// notify the death of the piece to the game
 			this.timer.stop();
-			isDead.set(true);
+			this.playController.getView().drawBoard(this.playController.getGame().getBoard());// redraw the board
 			break;
 		case DEAD_HOLD:// hold death
-			// System.out.println("morto");
 			this.playController.getSpeed().initPause(); // set default speed
 			this.playController.getGame().hold();// notify the piece is hold
 			this.timer.stop();
-			isDead.set(true);
 			break;
 		}
 		if (!playController.getGame().isOver()) {
-			if (isDead.get())
-				this.initPlayGroundAndPlay();
+			this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
+					this.playController.getGame().getNext().getColor());
 			this.timer.setSpeed(this.playController.getSpeed().getPause());
-			System.out.println("ANDATO");
 			this.timer.restart();
 		} else {
+			// TODO// va gestito
 			System.out.println("exit");
-			// TODO
 		}
-	}
-
-	@Override
-	public void initPlayGroundAndPlay() {
-		// TODO
-		this.playController.getHoldBox().activateAccess();// this is for holdbox gestion
-		this.playController.getView().drawBoard(this.playController.getGame().getBoard());// redraw the board
-		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
-				this.playController.getGame().getNext().getColor());// redraw the preview
 	}
 }

@@ -11,6 +11,7 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 import controls.TetrisKeyListener;
 import pair.Pair;
+import playController.PlayController;
 
 public class ViewGameImpl extends JPanel implements ViewGame {
 	private static final long serialVersionUID = -3718466613697295844L;
@@ -18,13 +19,15 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 	private TetrisPanel tetrisPanel;
 	private BoxPanel preview;
 	private BoxPanel holdbox;
+	private PlayController playController;//aggiunto da Amelia ;)
 	
 	@Override
 	public void backMainMenu() {
 		// TODO Auto-generated method stub
 	}
 
-	public ViewGameImpl(TetrisKeyListener keyListener) {
+	public ViewGameImpl(TetrisKeyListener keyListener, PlayController playController) {
+		this.playController = playController;
 		//Gets the monitor's height and width, in order to have the same size across all monitors
 		final Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 		final int screenHeight = (screenSize.height/5)*4;		//screenHeight is 4/5 of the real Height in order to prevent the game from being obscured by the application bar

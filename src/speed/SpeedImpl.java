@@ -1,7 +1,8 @@
 package speed;
 
-import level.Levels;
+import level.*;
 import movements.*;
+import playController.*;
 
 /**
  * This class implements the interface Speed.
@@ -10,23 +11,22 @@ import movements.*;
  *
  */
 public final class SpeedImpl implements Speed {
-	// private final static int ISTANT_POSITIONING = 0;
-	private final int pause;
-	//TODO//private final Levels level;
+	private final PlayController playController;
 	private int currentPause;
+	private Levels level = Levels.LEVEL_1;//VA SOSTITUITO//TODO
 
 	// bisogna fare un campo in game. tutte e volte che si aggiunge un punto si
 	// controlla se va saltato un livello. in caso positivo si cambia
 	// la funzione per tale controllo è in levelModel
 
-	public SpeedImpl(final int pause) {
-		this.pause = pause;
-		this.currentPause = this.pause;
+	public SpeedImpl(final PlayController playController) {
+		this.playController = playController;
+		this.currentPause = level.getSpeed();
 	}
 
 	@Override
 	public void initPause() {
-		this.currentPause = this.pause;
+		this.currentPause = level.getSpeed();
 	}
 
 	@Override
@@ -79,8 +79,8 @@ public final class SpeedImpl implements Speed {
 	 * @Override public int getAcceleratedSpeed() { return ACCELERATED_PAUSE; }
 	 */
 
-	@Override
+	/*@Override
 	public int getAbsolutePause() {
-		return this.pause;
-	}
+		return level.getSpeed();
+	}*/
 }
