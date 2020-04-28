@@ -79,8 +79,8 @@ public final class SpeedImpl implements Speed {
 	 * @Override public int getAcceleratedSpeed() { return ACCELERATED_PAUSE; }
 	 */
 
-	/*@Override
+	@Override//TODO leva quando avreai accesso a level da game
 	public int getAbsolutePause() {
 		return level.getSpeed();
-	}*/
+	}
 }

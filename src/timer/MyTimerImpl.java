@@ -54,7 +54,7 @@ public final class MyTimerImpl implements MyTimer {
 		if (this.playController.getSpeed().getPause() != this.timer.getDelay()
 				&& this.playController.getSpeed().getPause() == Speed.ACCELERATED_SPEED
 				|| this.playController.getSpeed().getPause() != this.timer.getDelay()
-						/*&& this.playController.getSpeed().getPause() == this.playController.getSpeed().getAbsolutePause()*/) {
+						&& this.playController.getSpeed().getPause() == this.playController.getSpeed().getAbsolutePause()) {
 			//AL POSTO DI GETABSOLUTE va messo l'accesso da game del level//TODO
 			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_SPEED);
 		}
