@@ -9,4 +9,8 @@ public interface ControllerSettings extends Controller {
 	
 	void setStartLevel(Levels startLevel);
 
+	boolean isPlayerPresent();
+
+	void setCustomList();
+
 }

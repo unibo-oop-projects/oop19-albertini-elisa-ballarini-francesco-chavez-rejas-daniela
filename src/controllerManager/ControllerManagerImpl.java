@@ -23,7 +23,7 @@ public class ControllerManagerImpl implements ControllerManager {
 	private final ViewManager viewManager;
 	private Optional<Player> player;
 	private Optional<List<Block>> tempCustom;
-//	private Optional<List<Block>> startCustom;
+	private Optional<List<Block>> rtCustom;
 	
 	public ControllerManagerImpl() {
 		this.viewManager = new ViewManagerImpl();
@@ -32,6 +32,7 @@ public class ControllerManagerImpl implements ControllerManager {
 		this.currentController.createView();
 		this.player = Optional.empty();
 		this.tempCustom = Optional.empty();
+		this.rtCustom = Optional.empty();
 	}
 	
 	@Override
@@ -88,8 +89,21 @@ public class ControllerManagerImpl implements ControllerManager {
 	}
 
 	@Override
-	public void initTempCustomList() {
-		this.tempCustom = Optional.of(new ArrayList<>());
+	public void initRtCustomList() {
+		this.rtCustom = Optional.of(new ArrayList<>());
+	}
+
+	@Override
+	public Optional<List<Block>> getRtCustom() {
+		return this.rtCustom;
+	}
+
+	@Override
+	public void setTempCustom(List<Block> gameStartList) {
+		if(this.tempCustom.isEmpty()) {
+			this.tempCustom = Optional.of(new ArrayList<>());
+		}
+		this.tempCustom.get().addAll(gameStartList);
 	}
 	
 	//TODO Decomment if the join option of the 2 lists is avaliable

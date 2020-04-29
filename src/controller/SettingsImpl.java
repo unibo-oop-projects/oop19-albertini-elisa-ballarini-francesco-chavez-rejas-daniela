@@ -3,6 +3,7 @@ package controller;
 import controllerManager.ControllerManager;
 import factories.EnumFactory;
 import level.Levels;
+import utility.UtilsPlayer;
 import view.ViewSettings;
 import view.ViewSettingsImpl;
 
@@ -35,6 +36,30 @@ public class SettingsImpl extends AbstractController implements ControllerSettin
 	@Override
 	public void setStartLevel(Levels startLevel) {
 		this.manager.setSpeed(startLevel);
+	}
+
+	@Override
+	public boolean isPlayerPresent() {
+		return this.manager.getPlayer().isPresent();
+	}
+
+	@Override
+	public void setCustomList() {
+		if(this.manager.getPlayer().isPresent()){
+			if(this.manager.getPlayer().get().getCustomPiece().isPresent()) {
+				this.manager.setTempCustom(UtilsPlayer.getBlockList(this.manager.getPlayer().get().getCustomPiece().get().getPieces()));
+			}else {
+				//TODO show a Jdialog error!!
+				System.out.println("no player's pieces present");
+			}
+		}else {
+			if(this.manager.getRtCustom().isPresent()) {
+				this.manager.setTempCustom(this.manager.getRtCustom().get());
+			}else {
+				//TODO show a Jdialog error!!
+				System.out.println("no rt pieces present");
+			}
+		}
 	}
 
 }

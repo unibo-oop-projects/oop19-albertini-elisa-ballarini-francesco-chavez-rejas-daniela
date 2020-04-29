@@ -52,7 +52,7 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 		final JPanel cPanel = new JPanel();
 		cPanel.setLayout(new GridBagLayout());
 		cPanel.setBorder(new TitledBorder("SETTINGS"));
-		Checkbox checkCustomBox = new Checkbox("Use Custom Piece");
+		Checkbox checkCustomBox = new Checkbox("Use Custom Pieces");
 		checkCustomBox.addItemListener(new ItemListener() {
 			
 			@Override
@@ -61,6 +61,11 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 				UtilsCustom.setCheckUse(checkCustomBox.getState());
 			}
 		});
+		
+		//FIXME is this necessary?
+		if(this.controllerSettings.isPlayerPresent()) {
+			checkCustomBox.setLabel("Use your Custom Pieces");
+		}
 
 		JLabel speedLabel = new JLabel("Select the initial speed of the game:");
 
@@ -122,6 +127,9 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 			
 			@Override
 			public void actionPerformed(ActionEvent e) {
+				if(checkCustomBox.getState()) {
+					controllerSettings.setCustomList();
+				}
 				controller.chageController(EnumFactory.Game);
 			}
 		});

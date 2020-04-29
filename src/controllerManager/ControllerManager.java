@@ -60,7 +60,14 @@ public interface ControllerManager {
 	/**
 	 * Method that initializes the run time list of custom pieces.
 	 */
-	void initTempCustomList();
+	void initRtCustomList();
+
+	/**
+	 * @return the current list of run-time pieces made byt the user.
+	 */
+	Optional<List<Block>> getRtCustom();
+
+	void setTempCustom(List<Block> gameStartList); 
 	
 //	/**
 //	 * If there are custom piece lists not empty this method add all the elements present on a new list
