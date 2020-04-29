@@ -110,6 +110,14 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 		
 		this.tetrisPanel.repaint();
 	}
+	
+	@Override
+	public void drawProjection(Set<Pair<Integer, Integer>> piece, Color color) {
+		this.tetrisPanel.getLogics().setProjection(piece);
+		this.tetrisPanel.getLogics().setProjectionColor(color);
+		
+		this.tetrisPanel.repaint();
+	}
 
 	@Override
 	public void drawBoard(Map<Pair<Integer, Integer>, Color> board) {

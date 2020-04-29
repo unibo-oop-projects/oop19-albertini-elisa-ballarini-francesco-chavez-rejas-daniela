@@ -40,6 +40,14 @@ public interface ViewGame extends View {
 	public void drawPiece(Set<Pair<Integer,Integer>> piece, Color color);
 	
 	/**
+     * Draws the Projection of the Piece on the main grid
+     * 
+     * @param piece (Set of Pair<Integer,Integer)
+     * @param color (Color of the projection)
+     */
+	public void drawProjection(Set<Pair<Integer,Integer>> piece, Color color);
+	
+	/**
      * Draws the board on the main grid
      * 
      * @param board (Map of Pair<Integer,Integer> (keys) and Color (values)

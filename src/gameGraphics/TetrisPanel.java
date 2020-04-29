@@ -17,7 +17,8 @@ public class TetrisPanel extends JPanel {
     	
     	this.logics.paintLines(g);
     	
-    	this.logics.drawPiece(g);		//Draws the falling piece, then the rest of the board
+    	this.logics.drawPiece(g);		//Draws the falling piece, then the projection, then the rest of the board
+    	this.logics.drawProjection(g);
     	this.logics.drawBoard(g);
 	}
 	
