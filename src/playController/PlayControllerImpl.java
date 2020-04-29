@@ -14,8 +14,6 @@ import timer.*;
 
 /**
  * This class Implements PlayController and extends AbstractController.
- *
- * @author Elisa Albertini
  */
 public final class PlayControllerImpl extends AbstractController implements PlayController {
 
@@ -32,7 +30,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
-		this.game = new GameImpl();
+		this.game = new GameImpl(this.controllerManager.getTempCustom());
 		// TODO
 		this.holdbox = new HoldboxImpl();
 		this.speed = new SpeedImpl(this);

@@ -6,8 +6,6 @@ import pair.*;
 
 /**
  * This class has methods for the projection of the piece on the playground.
- * 
- * @author Elisa Albertini
  */
 public interface Projection {
 

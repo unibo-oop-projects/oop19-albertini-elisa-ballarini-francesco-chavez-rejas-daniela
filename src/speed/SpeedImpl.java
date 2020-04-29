@@ -6,9 +6,6 @@ import playController.*;
 
 /**
  * This class implements the interface Speed.
- * 
- * @author Elisa Albertini
- *
  */
 public final class SpeedImpl implements Speed {
 	private final PlayController playController;

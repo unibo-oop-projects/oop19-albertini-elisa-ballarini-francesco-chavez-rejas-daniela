@@ -2,9 +2,6 @@ package timer;
 
 /**
  * This class models the death of the piece and initialization of piece and playground.
- * 
- * @author Elisa Albertini
- *
  */
 public interface TimerManager {
 

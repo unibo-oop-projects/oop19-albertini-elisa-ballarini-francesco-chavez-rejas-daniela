@@ -9,8 +9,6 @@ import movements.*;
  * it uses Movement.dropDown to lower the piece until it can be made. This
  * implementation eliminates the delay that would be caused by a timer delay of
  * 0 milliseconds.
- * 
- * @author Elisa Albertini
  */
 public interface Speed {
 

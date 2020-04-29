@@ -2,17 +2,11 @@ package projection;
 
 import java.awt.*;
 import java.util.*;
-
-import GameLogic.Block;
-import GameLogic.Game;
 import pair.*;
 import playController.*;
 
 /**
  * This class implements the interface Projection.
- * 
- * @author Elisa Albertini
- *
  */
 public final class ProjectionImpl implements Projection {
 

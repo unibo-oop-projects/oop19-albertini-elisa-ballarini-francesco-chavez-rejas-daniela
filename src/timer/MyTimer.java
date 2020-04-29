@@ -3,9 +3,6 @@ package timer;
 /**
  * This class models the "life" of a piece. It uses a Swing timer to move the
  * piece.
- * 
- * @author Elisa Albertini
- *
  */
 public interface MyTimer {
 

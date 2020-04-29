@@ -4,9 +4,6 @@ import playController.*;
 
 /**
  * This class implements the interface TimerManager.
- * 
- * @author Elisa Albertini
- *
  */
 public final class TimerManagerImpl implements TimerManager {
 	private final PlayController playController;

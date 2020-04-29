@@ -6,10 +6,7 @@ import pair.*;
 import playController.*;
 
 /**
- * This class implements the interface Moviments.
- *  
- * @author Elisa Albertini
- *
+ * This class implements the interface Movements.
  */
 public final class MovementsImpl implements Movements {
 

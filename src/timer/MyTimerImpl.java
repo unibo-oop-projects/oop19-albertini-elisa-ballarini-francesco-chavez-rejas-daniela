@@ -8,9 +8,6 @@ import speed.Speed;
 
 /**
  * This class implements the interface MyTimer.
- * 
- * @author Elisa Albertini
- *
  */
 public final class MyTimerImpl implements MyTimer {
 	private final PlayController playController;
@@ -45,6 +42,7 @@ public final class MyTimerImpl implements MyTimer {
 	}
 
 	private void action() {
+		//System.out.println("vado");
 		//TODO// il fatto che venga controllato prima dropDown potrebbe far si che il pezzo che viene holdato
 		//vada giù prima di holdare e quindi in quel caso andrebbero messi sopra prima gli altri controlli
 		//tuttavia facendo così il pezzo va giù anche quando non dovrebbe!! BISOGNA CONTROLLARE
@@ -63,6 +61,9 @@ public final class MyTimerImpl implements MyTimer {
 		SwingUtilities
 				.invokeLater(() -> this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPiece(),
 						this.playController.getGame().getCurrent().getColor()));
+		//TODO provvisorio
+		/*this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
+				this.playController.getProjection().getColor());*/
 		if (this.playController.getHoldBox().isActivated()) {
 			//System.out.println("hold");
 			this.playController.getHoldBox().deactivate();
