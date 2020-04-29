@@ -31,6 +31,8 @@ public final class Utils {
 		return DEFAULT_CONTROLLER;
 	}
 	
+	/**Usando ClassLoader.get... non servono i seguenti 3 metodi**/
+	
 	public static String getFileSeparator() {
 		return fileSeparator;
 	}
@@ -42,6 +44,7 @@ public final class Utils {
 	private static String getFolder(String folderName) {
 		return actualFolder + fileSeparator + preFolder + fileSeparator + folderName + fileSeparator;
 	}
+	/****/
 
 //	private static String getFile(String folderName, String fileName) {
 //		return getFolder(folderName).concat(fileName);

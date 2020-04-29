@@ -20,7 +20,10 @@ public final class UtilsPassword {
   // Authentication succeeds if encrypted password that the user entered
   // is equal to the stored hash
 //  return Arrays.equals(encryptedPassword, encryptedAttemptedPassword);
-  return attemptedPassword.equals(encryptedAttemptedPassword);
+  System.out.println("salt: " + salt);
+  System.out.println("encrypted password: " + encryptedPassword);
+  System.out.println("attempted encrypted: "+ encryptedAttemptedPassword);
+  return encryptedPassword.equals(encryptedAttemptedPassword);
  }
  
  public static String getEncryptedPassword(String password, String salt)

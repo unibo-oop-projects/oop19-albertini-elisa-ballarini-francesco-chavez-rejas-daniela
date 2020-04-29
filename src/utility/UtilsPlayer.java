@@ -1,10 +1,21 @@
 package utility;
 
+import java.awt.Color;
 import java.io.File;
+import java.net.URISyntaxException;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 
+import GameLogic.Block;
+import GameLogic.BlockImpl;
+import GameLogic.Type;
+import login.Custom;
 import login.Player;
 import login.PlayerImpl;
 
@@ -12,7 +23,8 @@ public final class UtilsPlayer {
 	
 	private static final String FS = File.separator;
 	private static final String CURRENT_PATH = new File(".").toString();
-    private static final File PLAYERS_FOLDER = new File(CURRENT_PATH + FS + "JSON_Players");
+    private static final String PLAYERS_FOLDER_NAME = "Players";
+    private static final String PATH_PLAYERS_FOLDER = "."+FS+"res"+FS+PLAYERS_FOLDER_NAME+FS;
 //    private static final File CUSTOM_FOLDER = new File(CURRENT_PATH + FS + "JSON_Custom");
 
 //    public static String getCustomFolder() {
@@ -25,7 +37,7 @@ public final class UtilsPlayer {
     
 	public static void writeJSON(Player writePlayer) {
 		
-		initFolder(PLAYERS_FOLDER);
+		initFolderInRes(PLAYERS_FOLDER_NAME);
 		
 		ObjectMapper mapper = registerJdkModuleAndGetMapper();
 		mapper.setSerializationInclusion(Include.NON_NULL);
@@ -34,7 +46,7 @@ public final class UtilsPlayer {
          * Write object to file
          */
         try {
-            mapper.writerWithDefaultPrettyPrinter().writeValue(new File(PLAYERS_FOLDER+ FS + writePlayer.getName()+".json"), writePlayer);//Plain JSON
+            mapper.writerWithDefaultPrettyPrinter().writeValue(new File(PATH_PLAYERS_FOLDER+writePlayer.getName()+".json"), writePlayer);//Plain JSON
         } catch (Exception e) {
             e.printStackTrace();
         }
@@ -58,7 +70,9 @@ public final class UtilsPlayer {
          */
         Player player = null; //FIXME check if there is another way to initialize player
 		try {
-			player = mapper.readValue(new File(PLAYERS_FOLDER + FS + namePlayer + ".json"), PlayerImpl.class);
+			//FIXME Carica file tramite ClassLoader. qualcosa (vedi lab08)
+//			player = mapper.readValue(new File((ClassLoader.getSystemResource("/"+PLAYERS_FOLDER_NAME+"/"+namePlayer+".json")).toURI()), PlayerImpl.class);
+			player = mapper.readValue(new File(PATH_PLAYERS_FOLDER+namePlayer+".json"), PlayerImpl.class);
 	         System.out.println("[Utils.Player]Leggo nel try player:"+player);
 			return player;
 		} catch (Exception e) {
@@ -69,8 +83,9 @@ public final class UtilsPlayer {
 		
 	}
 	
-	private static void initFolder(File folder) {
-		folder.mkdir();
+	private static void initFolderInRes(String folder) {
+		final File correctPath = new File("." + FS + "res" + FS + folder);
+		correctPath.mkdirs();
 	}
 	
 	public static boolean isFilePresent(String folder, String fileName) {
@@ -78,39 +93,21 @@ public final class UtilsPlayer {
 		return checkPresent.exists();
 	}
 	
-//	public static void writeCustomJSON(Player currentPlayer, CustomPieces pieces) {
-//		initFolder(CUSTOM_FOLDER);
-//		ObjectMapper mapper = registerJdkModuleAndGetMapper();
-////		mapper.setSerializationInclusion(Include.NON_NULL);
-//		 
-//        /**
-//         * Write object to file
-//         */
-//        try {
-//            mapper.writerWithDefaultPrettyPrinter().writeValue(new File(CUSTOM_FOLDER+ FS + currentPlayer.getName()+".json"), pieces);//Plain JSON
-//            //mapper.writerWithDefaultPrettyPrinter().writeValue(new File("result.json"), carFleet);//Prettified JSON
-//        } catch (Exception e) {
-//            e.printStackTrace();
-//        }
-//		
-//	}
+	public static boolean isPlayerInDatabes(String playerName) {
+			return new File(PATH_PLAYERS_FOLDER+playerName+".json").exists();
+	}
 	
-//public static CustomPieces readCustomFromJSON(String namePlayer) {
-//		
-//		ObjectMapper mapper = registerJdkModuleAndGetMapper();
-//		mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
-//		 
-//        /**
-//         * Read object from file
-//         */
-//        CustomPieces pieces = null; //TODO check if there is another way to initialize player
-//		try {
-//			pieces = mapper.readValue(new File(CUSTOM_FOLDER + FS + namePlayer + ".json"), CustomPiecesImpl.class);
-//		} catch (Exception e) {
-//			e.printStackTrace();
-//		}
-//         System.out.println("[Utils.Player]Leggo custom player:"+pieces);
-//		return pieces;
-//		
-//	}
+	public static List<Block> getBlockList(List<Custom> changeList) {
+		System.out.println("[UtilsPlayer] changeList size: " + changeList.size());
+
+		final List<Block> blockList = new ArrayList<>();
+		System.out.println("[UtilsPlayer] blockList size prima: " + blockList.size());
+
+		changeList.forEach(e -> blockList
+				.add(new BlockImpl(Type.CUSTOM, Optional.of(e.getCoords().stream().collect(Collectors.toSet())),
+						Optional.of(new Color(e.getColor())), Optional.of(e.getCenter()))));
+		System.out.println("[UtilsPlayer] blockList size dopo: " + blockList.size());
+		return blockList;
+	}
+
 }
