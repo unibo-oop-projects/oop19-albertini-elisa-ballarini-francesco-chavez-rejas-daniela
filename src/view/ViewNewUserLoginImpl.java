@@ -228,6 +228,9 @@ public class ViewNewUserLoginImpl extends JPanel implements ViewNewUserLogin {
 				this.controller.backToMainMenu();
 			} catch (NumberFormatException exception) {
 				JOptionPane.showMessageDialog(this, "Age has to be a number.", "Age", JOptionPane.ERROR_MESSAGE);
+			} catch (IllegalStateException playerPresent) {
+				JOptionPane.showMessageDialog(this, "This username already exists.", "Change username",
+						JOptionPane.ERROR_MESSAGE);
 			}
 		} else {
 			JOptionPane.showMessageDialog(this, "All fileds have to be fill to create a new player.", "Empty field/s",

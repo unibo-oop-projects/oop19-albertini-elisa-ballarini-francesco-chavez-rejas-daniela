@@ -220,21 +220,33 @@ public class ViewUserLoginImpl extends JPanel implements ViewUserLogin{
 	}
 
 	private void checkLogin() {
-		if(this.usernameField.getText().isBlank() || this.passwordField.getPassword().toString().isBlank()) {
+		if(this.usernameField.getText().isBlank() || this.passwordField.getPassword().length == 0) {
 			JOptionPane.showMessageDialog(this, "All fields have to be fill", "Fill", JOptionPane.ERROR_MESSAGE);
 		}else {
-			this.controllerLogin.tryLog(this.usernameField.getText(), this.passwordField.getPassword());
-			this.isPlayerLog();
+			this.controllerLogin.tryLog(this.usernameField.getText(), this.passwordField.getPassword().toString());
+//			this.isPlayerLog();
 		}
 	}
 	
 	private void isPlayerLog() {
-		if(!this.controllerLogin.isPlayerPresent()) {
+		if(this.controllerLogin.getPlayer().isEmpty()) {
 			JOptionPane.showMessageDialog(this, "Incorrect username or password.", "Try again.", JOptionPane.ERROR_MESSAGE);
 		}else {
 			JOptionPane.showMessageDialog(this, "Successfull log!", "Log in", JOptionPane.INFORMATION_MESSAGE);
 			this.controllerLogin.backToMainMenu();
 		}
+	}
+	
+
+	@Override
+	public void succesfullLogin() {
+		JOptionPane.showMessageDialog(this, "Successfull log!", "Log in", JOptionPane.INFORMATION_MESSAGE);
+		this.backMainMenu();
+	}
+
+	@Override
+	public void wrongCredentials() {
+		JOptionPane.showMessageDialog(this, "Incorrect username or password.", "Try again.", JOptionPane.ERROR_MESSAGE);		
 	}
 
 	@Override
@@ -244,14 +256,14 @@ public class ViewUserLoginImpl extends JPanel implements ViewUserLogin{
 			if(choice == 0) {
 				this.controllerLogin.backToMainMenu();
 			}
+		}else {
+			this.controllerLogin.backToMainMenu();
 		}
-//		}else {
-//			this.controllerLogin.backToMainMenu();
-//		}
 	}
 	
 	private void setColors(JComponent component) {
 		component.setBackground(BACKGROUND_COLOR);
 		component.setForeground(LETTERS_COLOR);
 	}
+
 }

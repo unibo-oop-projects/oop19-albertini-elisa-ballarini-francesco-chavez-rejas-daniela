@@ -12,6 +12,7 @@ import java.awt.Image;
 //import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URL;
 
 import javax.swing.BorderFactory;
 import javax.swing.Box;
@@ -49,7 +50,7 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         final JPanel center = new JPanel(new GridBagLayout());
         center.setOpaque(false);
         this.add(center, BorderLayout.CENTER);
-        Icon imageTitle = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "TetrisLogo.png"));
+        Icon imageTitle = new ImageIcon(ClassLoader.getSystemResource("TetrisLogo.png"));
         final JLabel title = new JLabel(imageTitle);
 //        spaceForTitle.setBorder(new EmptyBorder((this.getHeight()) / BUTTON_RATIO_Y, 0, 0, 0));
         this.add(title, BorderLayout.NORTH);
@@ -155,16 +156,12 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 //        this.add(lowerPanel, BorderLayout.SOUTH);
     }
 
-    @Override
-    public void paintComponent(final Graphics g) {
-    	    	
-		Image img = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "backgroundStartGUI1.jpg")).getImage();
-//		Image imgTitle = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "TetrisLogo.png")).getImage();
-		g.drawImage(img, 0, 0, this.getWidth(), this.getHeight(), this);
+	@Override
+	public void paintComponent(final Graphics g) {
 
-//		g.drawImage(imgTitle, this.getWidth() / HORIZONTAL_TITLE_RATIO, this.getHeight() / UPPER_TITLE_SPACE_RATIO,
-//				this.getWidth() * (HORIZONTAL_TITLE_RATIO - 2) / HORIZONTAL_TITLE_RATIO,
-//				this.getHeight() / TITLE_HEIGHT_RATIO, this);
+		final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg"))).getImage();
+		g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
+
 	}
     
     //TODO Switch all the newFont() with this method 
