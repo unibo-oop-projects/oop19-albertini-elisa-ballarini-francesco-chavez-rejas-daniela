@@ -154,7 +154,7 @@ public class CustomPieceModelImpl implements CostumPieceModel {
 	}
 
 	@Override
-	public void saveTempPiece(Optional<List<Block>> tempList) {
+	public void saveRtPiece(Optional<List<Block>> tempList) {
 		tempList.get().add(getBlockCostumPiece());
 	}
 

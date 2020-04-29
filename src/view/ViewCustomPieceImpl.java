@@ -222,7 +222,7 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 	
 	public void paintComponent(final Graphics g) {
     	
-		Image img = new ImageIcon(this.getClass().getResource(Utils.getMediaPath() + "backgroundStartGUI1.jpg")).getImage();
+		Image img = new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg")).getImage();
 		g.drawImage(img, 0, 0, this.getWidth(), this.getHeight(), this);
 
 	}

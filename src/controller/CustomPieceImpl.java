@@ -54,7 +54,10 @@ public class CustomPieceImpl extends AbstractController implements ControllerCus
 				if (this.manager.getPlayer().isPresent()) {
 					this.customModel.savePlayerPiece(this.manager.getPlayer().get());
 				} else {
-					this.customModel.saveTempPiece(this.manager.getTempCustom().get());
+					if(this.manager.getTempCustom().isEmpty()) {
+						this.manager.initRtCustomList();
+					}
+					this.customModel.saveRtPiece(this.manager.getRtCustom());
 				}
 				this.customModel.refresh();
 				this.customView.savedPiece();
