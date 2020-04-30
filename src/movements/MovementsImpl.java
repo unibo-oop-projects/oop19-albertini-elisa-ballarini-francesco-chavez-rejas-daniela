@@ -52,8 +52,6 @@ public final class MovementsImpl implements Movements {
 
 	@Override
 	public boolean dropDown() {
-		System.out.println("===========>"+this.playController.getGame().getCurrent().getCoordinates());
-		//System.out.println(this.piece.getCenter());
 		this.saveOldPieceFields();
 		this.playController.getGame().getCurrent().setTop(this.playController.getGame().getCurrent().getTop() + 1);
 
@@ -305,7 +303,7 @@ public final class MovementsImpl implements Movements {
 	 * 
 	 * @param isClockwise
 	 */
-	private void fixNotLegal(final boolean isClockwise) {
+	/*private void fixNotLegal(final boolean isClockwise) {
 		if (isClockwise) {
 			final int maxX = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
 					.max(Comparator.naturalOrder()).get();
@@ -331,7 +329,7 @@ public final class MovementsImpl implements Movements {
 			this.playController.getGame().getCurrent().setLeft(this.playController.getGame().getCurrent().getLeft()
 					- (this.playController.getGame().getCurrent().getCenter().getX() - minX));
 		}
-	}
+	}*/
 
 	/**
 	 * This method fixes coordinates out of the "matrix" of the piece.

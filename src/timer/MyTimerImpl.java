@@ -2,6 +2,8 @@ package timer;
 
 import java.awt.event.*;
 import javax.swing.*;
+
+import GameLogic.Type;
 import playController.*;
 import speed.Speed;
 
@@ -42,6 +44,13 @@ public final class MyTimerImpl implements MyTimer {
 	}
 
 	private void action() {
+		if(this.playController.getGame().getCurrent().getType() == Type.CUSTOM) {
+		System.out.println("===>"+this.playController.getGame().getCurrent().getCoordinates());
+		System.out.println(this.playController.getGame().getCurrent().getCenter());
+		}else if(this.playController.getGame().getCurrent().getType() == Type.I) {
+			System.out.println("    "+this.playController.getGame().getCurrent().getCoordinates());
+			System.out.println(this.playController.getGame().getCurrent().getCenter());
+		}
 		//System.out.println("vado");
 		//TODO// il fatto che venga controllato prima dropDown potrebbe far si che il pezzo che viene holdato
 		//vada giù prima di holdare e quindi in quel caso andrebbero messi sopra prima gli altri controlli

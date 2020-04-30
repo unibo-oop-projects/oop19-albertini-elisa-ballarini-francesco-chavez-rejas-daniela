@@ -3,8 +3,6 @@ package level;
 /**
  * This class models the levels of the play.
  * Their parameter represents the SPEED (there's a different speed for all the levels)
- * @author Elisa Albertini
- *
  */
 public enum Levels {
 

@@ -68,7 +68,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	public void restart() {
 		//TODO
 		this.stop();
-		this.controllerManager.setController(EnumFactory.Game);
+		this.controllerManager.setController(EnumFactory.Settings);
 	}
 
 	@Override
