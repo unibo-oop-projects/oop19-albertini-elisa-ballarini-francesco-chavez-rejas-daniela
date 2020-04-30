@@ -30,7 +30,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
-		this.game = new GameImpl(this.controllerManager.getTempCustom());
+		this.game = new GameImpl();
 		// TODO
 		this.holdbox = new HoldboxImpl();
 		this.speed = new SpeedImpl(this);
