@@ -1,29 +1,26 @@
 package GameLogic;
 
-import java.util.Map;
+import java.util.Set;
 import pair.Pair;
-import java.awt.Color;
 
 public interface Game {
 
-	public Map<Pair<Integer, Integer>, Color> getBoard();
+	Block getCurrent();
 
-	public Block getCurrent();
+	Block getNext();
 
-	public Block getNext();
+	boolean isOver();
 
-	public int getXSize();
+	void hold();
 
-	public int getYSize();
+	void placePiece();
 
-	public int getScore();
-
-	public boolean isOver();
-
-	public void hold();
-
-	public void placePiece();
-
-	public boolean isLegalPosition();
+	boolean isLegalPosition(Set<Pair<Integer, Integer>> piece);
+	
+	boolean isCurrentLegal();
+	
+	int getRowSize();
+	
+	int getLevel();
 
 }
