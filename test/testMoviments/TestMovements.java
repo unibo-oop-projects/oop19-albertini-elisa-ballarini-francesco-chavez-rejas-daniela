@@ -123,10 +123,10 @@ public class TestMovements {
 	@org.junit.Test
 	public void testFixRotationOutOfThePlaygroud() {
 		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);
-		this.play.getGame().getCurrent().setLeft(this.play.getGame().getYSize() - size_v);
-		assertEquals(this.play.getGame().getYSize() - size_v, this.play.getGame().getCurrent().getLeft());
+		this.play.getGame().getCurrent().setLeft(this.play.getGame().getBoard().getColSize() - size_v);
+		assertEquals(this.play.getGame().getBoard().getColSize() - size_v, this.play.getGame().getCurrent().getLeft());
 		this.play.getMovements().rotateClockwise();
-		assertEquals(this.play.getGame().getYSize() - size_o, this.play.getGame().getCurrent().getLeft());
+		assertEquals(this.play.getGame().getBoard().getColSize() - size_o, this.play.getGame().getCurrent().getLeft());
 	}
 	
 	/**

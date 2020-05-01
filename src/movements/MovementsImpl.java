@@ -10,7 +10,7 @@ import playController.*;
  */
 public final class MovementsImpl implements Movements {
 
-	private static final int MAX_SIZE_MATRIX = 3;// TODO//questo è parecchio brutto
+	//private static final int MAX_SIZE_MATRIX = 3;// TODO//questo è parecchio brutto
 	private final PlayController playController;
 
 	public MovementsImpl(PlayController playController) {
@@ -20,10 +20,10 @@ public final class MovementsImpl implements Movements {
 	// TODO//dovrebbero essere tutti final AHAHAHAHAHA
 	// TODO//potrei fare che quelle per il rollback le creo direttamente dentro al
 	// metodo e restano li, poi levo i metodi
-	private int oldLeft;
+	/*private int oldLeft;
 	private int oldTop;
 	private Pair<Integer, Integer> oldCenter;
-	private Set<Pair<Integer, Integer>> oldCoordinates;
+	private Set<Pair<Integer, Integer>> oldCoordinates;*/
 	// TODO//questi credo proprio di non riuscire a toglierli da qui
 	private int emptyColFix;
 	private int emptyColLeft;
@@ -52,19 +52,22 @@ public final class MovementsImpl implements Movements {
 
 	@Override
 	public boolean dropDown() {
-		this.saveOldPieceFields();
+	//	this.saveOldPieceFields();
+		//in case the movement is not legal
+		final int oldTop = this.playController.getGame().getCurrent().getTop();
 		this.playController.getGame().getCurrent().setTop(this.playController.getGame().getCurrent().getTop() + 1);
 
-		if (this.playController.getGame().isLegalPosition())
+		if (this.playController.getGame().isCurrentLegal())
 			return true;
 		else {
-			this.rollBack();
+	//		this.rollBack();
+			this.playController.getGame().getCurrent().setTop(oldTop);//in this case I roll back
 			return false;
 		}
 	}
 
 	/**
-	 * The algorithm used to rotate counterclockwise is: new_x= old_y + center_x -
+	 * The algorithm used to rotate clockwise is: new_x= old_y + center_x -
 	 * center_y; new_y = center_x + center_y - old_x. The algorithm used to rotate
 	 * counterclockwise is: new_x = centre_x + centre_y - old_y; new_y = old_x +
 	 * center_y - centre_x. The program control also the coordinates (x and y)
@@ -76,11 +79,16 @@ public final class MovementsImpl implements Movements {
 	 * @param isClockwise the program choose, according to the boolean, if rotates
 	 *                    clockwise or counterclockwise.
 	 */
-	private void rotate(final boolean isClockwise) {
+	private void rotate(final boolean isClockwise) {		
 		if(this.playController.getGame().getCurrent().getType() != Type.O) {//the O piece can't rotate!
 //		System.out.println("ruota");
+			//in case movement is not legal
+			final int oldLeft = this.playController.getGame().getCurrent().getLeft();
+			final int oldTop = this.playController.getGame().getCurrent().getTop();
+			final Pair<Integer, Integer> oldCenter = this.playController.getGame().getCurrent().getCenter();
+			final Set<Pair<Integer, Integer>> oldCoordinates = this.playController.getGame().getCurrent().getCoordinates();
 			final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
-			this.saveOldPieceFields();
+	//		this.saveOldPieceFields();
 			if (isClockwise)
 				this.playController.getGame().getCurrent().getCoordinates()
 						.forEach(coord -> newCoordinates.add(new Pair<>(
@@ -99,15 +107,19 @@ public final class MovementsImpl implements Movements {
 			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
 			this.fixCoordinatesIfNecessary();
 			
-			if (!this.playController.getGame().isLegalPosition())
+			if (!this.playController.getGame().isCurrentLegal())
 				this.fixRotationOrizontalCase(isClockwise);
 			
-			if (!this.playController.getGame().isLegalPosition()) {
+			if (!this.playController.getGame().isCurrentLegal()) {
 				this.fixRotationVertivalCase();
 			}
 			
-			if (!this.playController.getGame().isLegalPosition()) {
-				this.rollBack();
+			if (!this.playController.getGame().isCurrentLegal()) {//in this case I roll back
+	//			this.rollBack();
+				this.playController.getGame().getCurrent().setLeft(oldLeft);
+				this.playController.getGame().getCurrent().setTop(oldTop);
+				this.playController.getGame().getCurrent().setCenter(oldCenter);
+				this.playController.getGame().getCurrent().setCoordinates(oldCoordinates);
 			}
 		}
 	}
@@ -143,7 +155,7 @@ public final class MovementsImpl implements Movements {
 		final int replaceLeft = this.playController.getGame().getCurrent().getLeft();
 		this.playController.getGame().getCurrent().setLeft(this.playController.getGame().getCurrent().getLeft()
 				+ (this.playController.getGame().getCurrent().getCenter().getY()));// shift the piece to rigth
-		if (!this.playController.getGame().isLegalPosition()) {
+		if (!this.playController.getGame().isCurrentLegal()) {
 			// TODO//il left calcolalo dentro all'opreazione
 			this.playController.getGame().getCurrent().setLeft(replaceLeft);// roll back
 			this.playController.getGame().getCurrent().setLeft(
@@ -243,9 +255,9 @@ public final class MovementsImpl implements Movements {
 		final int maxY = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
 				.max(Comparator.naturalOrder()).get();
 
-		if (maxY + this.playController.getGame().getCurrent().getLeft() >= this.playController.getGame().getYSize()) {
+		if (maxY + this.playController.getGame().getCurrent().getLeft() >= this.playController.getGame().getBoard().getColSize()) {
 			int fix = (maxY + this.playController.getGame().getCurrent().getLeft())
-					- this.playController.getGame().getYSize() + 1;
+					- this.playController.getGame().getBoard().getColSize() + 1;
 			this.playController.getGame().getCurrent()
 					.setLeft(this.playController.getGame().getCurrent().getLeft() - fix);
 		}
@@ -346,8 +358,8 @@ public final class MovementsImpl implements Movements {
 		final int fixX;
 		final int fixY;
 
-		if (maxX > MAX_SIZE_MATRIX) {
-			fixX = maxX - MAX_SIZE_MATRIX;
+		if (maxX > Block.matrixDimension-1) {
+			fixX = maxX - Block.matrixDimension-1;
 			/*
 			 * this.piece.setTop(this.playController.getGame
 			 * ().getCurrent().getTop() - fixX);
@@ -357,8 +369,8 @@ public final class MovementsImpl implements Movements {
 		} else
 			fixX = 0;
 		
-		if(maxY > MAX_SIZE_MATRIX)
-			fixY = maxY - MAX_SIZE_MATRIX;
+		if(maxY > Block.matrixDimension-1)
+			fixY = maxY - Block.matrixDimension-1;
 		else
 			fixY = 0;
 		/*
@@ -437,31 +449,33 @@ public final class MovementsImpl implements Movements {
 	 * @param direction: the factor of translation
 	 */
 	private void move(final int direction) {
-		this.saveOldPieceFields();
+	//	this.saveOldPieceFields();
+		final int oldLeft = this.playController.getGame().getCurrent().getLeft();//in case the movement is not legal
 		this.playController.getGame().getCurrent()
 				.setLeft(this.playController.getGame().getCurrent().getLeft() + direction);
 
-		if (!this.playController.getGame().isLegalPosition())
-			this.rollBack();
+		if (!this.playController.getGame().isCurrentLegal())
+	//		this.rollBack();
+			this.playController.getGame().getCurrent().setLeft(oldLeft);//in this case I roll back
 	}
 
 	/**
 	 * This method saves all the fields of the piece in case the movement applied on it are not allowed.
 	 */
-	private void saveOldPieceFields() {
+	/*private void saveOldPieceFields() {
 		this.oldLeft = this.playController.getGame().getCurrent().getLeft();
 		this.oldTop = this.playController.getGame().getCurrent().getTop();
 		this.oldCenter = this.playController.getGame().getCurrent().getCenter();
 		this.oldCoordinates = this.playController.getGame().getCurrent().getCoordinates();
-	}
+	}*/
 
 	/**
 	 * This method rolls back the piece in case it couldn't be moved the way was moved.
 	 */
-	private void rollBack() {
+	/*private void rollBack() {
 		this.playController.getGame().getCurrent().setLeft(this.oldLeft);
 		this.playController.getGame().getCurrent().setTop(this.oldTop);
 		this.playController.getGame().getCurrent().setCenter(this.oldCenter);
 		this.playController.getGame().getCurrent().setCoordinates(this.oldCoordinates);
-	}
+	}*/
 }

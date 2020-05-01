@@ -57,7 +57,7 @@ public interface PlayController extends Controller {
 	 * 
 	 * @return object holdbox
 	 */
-	Holdbox getHoldBox();
+	//Holdbox getHoldBox();
 
 	/**
 	 * this method

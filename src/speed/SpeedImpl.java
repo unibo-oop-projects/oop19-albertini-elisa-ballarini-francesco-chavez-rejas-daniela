@@ -1,6 +1,5 @@
 package speed;
 
-import level.*;
 import movements.*;
 import playController.*;
 
@@ -10,7 +9,7 @@ import playController.*;
 public final class SpeedImpl implements Speed {
 	private final PlayController playController;
 	private int currentPause;
-	private Levels level = Levels.LEVEL_1;//VA SOSTITUITO//TODO
+	//private Levels level = Levels.LEVEL_1;//VA SOSTITUITO//TODO
 
 	// bisogna fare un campo in game. tutte e volte che si aggiunge un punto si
 	// controlla se va saltato un livello. in caso positivo si cambia
@@ -18,12 +17,12 @@ public final class SpeedImpl implements Speed {
 
 	public SpeedImpl(final PlayController playController) {
 		this.playController = playController;
-		this.currentPause = level.getSpeed();
+		this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
 	}
 
 	@Override
 	public void initPause() {
-		this.currentPause = level.getSpeed();
+		this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
 	}
 
 	@Override
@@ -76,8 +75,8 @@ public final class SpeedImpl implements Speed {
 	 * @Override public int getAcceleratedSpeed() { return ACCELERATED_PAUSE; }
 	 */
 
-	@Override//TODO leva quando avreai accesso a level da game
+	/*@Override//TODO leva quando avreai accesso a level da game
 	public int getAbsolutePause() {
 		return level.getSpeed();
-	}
+	}*/
 }

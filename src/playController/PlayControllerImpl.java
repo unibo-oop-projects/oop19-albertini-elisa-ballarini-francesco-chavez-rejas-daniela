@@ -16,7 +16,7 @@ import timer.*;
  * This class Implements PlayController and extends AbstractController.
  */
 public final class PlayControllerImpl extends AbstractController implements PlayController {
-
+//TODO// la hold la tengo solo per la classe di frank che altrimenti da errore. Tuttavia andrebbe levata.
 	private final Game game;
 	private final Holdbox holdbox;
 	private final TetrisKeyListener controls;
@@ -30,7 +30,8 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
-		this.game = new GameImpl();
+		//TODO
+		this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
 		// TODO
 		this.holdbox = new HoldboxImpl();
 		this.speed = new SpeedImpl(this);
@@ -86,10 +87,10 @@ public final class PlayControllerImpl extends AbstractController implements Play
 		return this.view;
 	}
 
-	@Override
+	/*@Override
 	public Holdbox getHoldBox() {
 		return this.holdbox;
-	}
+	}*/
 
 	@Override
 	public TetrisKeyListener getControls() {

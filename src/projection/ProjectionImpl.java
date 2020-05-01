@@ -34,7 +34,7 @@ public final class ProjectionImpl implements Projection {
 	@Override
 	public Set<Pair<Integer, Integer>> newProjection() {
 		// this.initPreview();
-		while (true) { // TODO//funzione di michele per vedere se posso ancora andare giù
+		while (this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(top))) { // TODO//funzione di michele per vedere se posso ancora andare giù
 			top = top + 1;
 		}
 		// TODO// forse le coordinate effettive vanno calcolate nella funzione di

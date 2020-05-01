@@ -47,9 +47,7 @@ public final class MyTimerImpl implements MyTimer {
 		if(this.playController.getGame().getCurrent().getType() == Type.CUSTOM) {
 		System.out.println("===>"+this.playController.getGame().getCurrent().getCoordinates());
 		System.out.println(this.playController.getGame().getCurrent().getCenter());
-		}else if(this.playController.getGame().getCurrent().getType() == Type.I) {
-			System.out.println("    "+this.playController.getGame().getCurrent().getCoordinates());
-			System.out.println(this.playController.getGame().getCurrent().getCenter());
+		System.out.println(this.playController.getGame().getCurrent().getLeft());
 		}
 		//System.out.println("vado");
 		//TODO// il fatto che venga controllato prima dropDown potrebbe far si che il pezzo che viene holdato
@@ -61,23 +59,24 @@ public final class MyTimerImpl implements MyTimer {
 		if (this.playController.getSpeed().getPause() != this.timer.getDelay()
 				&& this.playController.getSpeed().getPause() == Speed.ACCELERATED_SPEED
 				|| this.playController.getSpeed().getPause() != this.timer.getDelay()
-						&& this.playController.getSpeed().getPause() == this.playController.getSpeed().getAbsolutePause()) {
+						&& this.playController.getSpeed().getPause() == this.playController.getGame().getScore().getLevel().getSpeed()) {
 			//AL POSTO DI GETABSOLUTE va messo l'accesso da game del level//TODO
 			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_SPEED);
 		}
 		// TODO//non penso che qua serva invoke later!!
 		//TODO NO
 		SwingUtilities
-				.invokeLater(() -> this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPiece(),
+				.invokeLater(() -> this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
 						this.playController.getGame().getCurrent().getColor()));
 		//TODO provvisorio
-		/*this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
-				this.playController.getProjection().getColor());*/
-		if (this.playController.getHoldBox().isActivated()) {
+		this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
+				this.playController.getProjection().getColor());
+//TODO
+		/*	if (this.playController.getHoldBox().isActivated()) {
 			//System.out.println("hold");
 			this.playController.getHoldBox().deactivate();
 			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_SPEED);
-		}
+		}*/
 	}
 
 	@Override
