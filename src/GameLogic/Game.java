@@ -19,8 +19,6 @@ public interface Game {
 	
 	boolean isCurrentLegal();
 	
-	int getLevel();
-	
 	HoldBox getHoldBox();
 	
 	Board getBoard();
