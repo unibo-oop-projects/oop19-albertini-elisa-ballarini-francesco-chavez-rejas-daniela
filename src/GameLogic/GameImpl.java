@@ -109,11 +109,6 @@ public class GameImpl implements Game {
 	}
 
 	@Override
-	public int getLevel() {
-		return this.startLevel + this.score.getLevelIncrement();
-	}
-
-	@Override
 	public HoldBox getHoldBox() {
 		return this.holdBox;
 	}
@@ -121,6 +116,11 @@ public class GameImpl implements Game {
 	@Override
 	public Board getBoard() {
 		return this.board;
+	}
+	
+	@Override
+	public Score getScore() {
+		return this.score;
 	}
 
 }

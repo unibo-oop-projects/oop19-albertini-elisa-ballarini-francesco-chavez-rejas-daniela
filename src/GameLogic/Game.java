@@ -24,5 +24,7 @@ public interface Game {
 	HoldBox getHoldBox();
 	
 	Board getBoard();
+	
+	Score getScore();
 
 }
