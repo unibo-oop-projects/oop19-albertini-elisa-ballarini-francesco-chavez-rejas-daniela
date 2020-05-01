@@ -156,7 +156,7 @@ public class BlockImpl implements Block, Serializable {
 	@Override
 	public void resetPiece() {
 		this.top = 0;
-		this.left = (this.game.getRowSize() / 2) - 2;
+		this.left = (this.game.getBoard().getRowSize() / 2) - 2;
 		this.coordinates.clear();
 		this.coordinates.addAll(this.startingPosition);
 	}

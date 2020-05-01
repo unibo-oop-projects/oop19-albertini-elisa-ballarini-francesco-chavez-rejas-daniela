@@ -5,22 +5,21 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+import level.Levels;
 import pair.Pair;
 
 public class GameImpl implements Game {
 
 	private final List<Block> pieceList = new ArrayList<>();
 	private int counter = 0;
-	private final int startLevel;
-	private int lastCombo;
 	private Block current;
 	private Block next;
 	private Board board = new BoardImpl(20, 10);
 	private HoldBox holdBox;
 	private Score score;
 
-	public GameImpl(int level, Optional<List<Block>> customList) {
-		this.startLevel = level;
+	public GameImpl(Levels level, Optional<List<Block>> customList) {
+		this.score = new ScoreImpl(level);
 		for (var i : Type.values()) {
 			if (i != Type.CUSTOM) {
 				this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
@@ -95,18 +94,13 @@ public class GameImpl implements Game {
 	public void placePiece() {
 		this.board.placePiece();
 		this.holdBox.setCanHold(true);
-		this.lastCombo = this.board.countRowsCompleted();
-		if (this.lastCombo > 0) {
+		this.board.findRowsCompleted();
+		if (this.board.countEliminatedRows() > 0) {
 			this.board.cancelLines();
 			this.board.updateField();
-			this.score.addPoints(this.lastCombo);
+			this.score.addPoints();
 		}
 		this.nextPiece();
-	}
-
-	@Override
-	public int getRowSize() {
-		return this.board.getRowSize();
 	}
 
 	@Override
@@ -117,6 +111,16 @@ public class GameImpl implements Game {
 	@Override
 	public int getLevel() {
 		return this.startLevel + this.score.getLevelIncrement();
+	}
+
+	@Override
+	public HoldBox getHoldBox() {
+		return this.holdBox;
+	}
+
+	@Override
+	public Board getBoard() {
+		return this.board;
 	}
 
 }

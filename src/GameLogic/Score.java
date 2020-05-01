@@ -1,10 +1,12 @@
 package GameLogic;
 
+import level.Levels;
+
 public interface Score {
 	
-	void addPoints(int i);
+	void addPoints();
 	
-	int getLevelIncrement();
+	Levels getLevel();
 	
 	int getScore();
 	

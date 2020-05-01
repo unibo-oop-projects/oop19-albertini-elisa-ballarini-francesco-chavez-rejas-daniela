@@ -17,8 +17,10 @@ public interface Board {
 	
 	Map<Pair<Integer, Integer>, Color> getBoard();
 	
-	int countRowsCompleted();
+	void findRowsCompleted();
 	
 	void updateField();
+	
+	int countEliminatedRows();
 	
 }

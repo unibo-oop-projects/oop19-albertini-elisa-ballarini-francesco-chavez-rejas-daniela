@@ -9,13 +9,13 @@ import java.util.Set;
 import pair.Pair;
 
 public class BoardImpl implements Board {
-	
+
 	private final int colLength;
 	private final int rowLength;
 	private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
 	private final Set<Integer> lastLines = new HashSet<>();
 	private Game game;
-	
+
 	public BoardImpl(int x, int y) {
 		this.colLength = x;
 		this.rowLength = y;
@@ -30,7 +30,7 @@ public class BoardImpl implements Board {
 	public int getRowSize() {
 		return this.rowLength;
 	}
-	
+
 	@Override
 	public void placePiece() {
 		for (var i : this.game.getCurrent().getPosition()) {
@@ -42,9 +42,9 @@ public class BoardImpl implements Board {
 	public Map<Pair<Integer, Integer>, Color> getBoard() {
 		return this.board;
 	}
-	
+
 	@Override
-	public int countRowsCompleted() {
+	public void findRowsCompleted() {
 		this.lastLines.clear();
 		for (Pair<Integer, Integer> i : this.game.getCurrent().getPosition()) {
 			int count = 0;
@@ -59,9 +59,8 @@ public class BoardImpl implements Board {
 				}
 			}
 		}
-		return this.lastLines.size();
 	}
-	
+
 	@Override
 	public void cancelLines() {
 		for (Integer line : this.lastLines) {
@@ -86,6 +85,11 @@ public class BoardImpl implements Board {
 		}
 		this.board.clear();
 		this.board.putAll(update);
+	}
+
+	@Override
+	public int countEliminatedRows() {
+		return this.lastLines.size();
 	}
 
 }
