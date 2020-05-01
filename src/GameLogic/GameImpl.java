@@ -14,11 +14,12 @@ public class GameImpl implements Game {
 	private int counter = 0;
 	private Block current;
 	private Block next;
-	private Board board = new BoardImpl(20, 10);
+	private Board board;
 	private HoldBox holdBox;
 	private Score score;
 
 	public GameImpl(Levels level, Optional<List<Block>> customList) {
+		this.board = new BoardImpl(20, 10);
 		this.score = new ScoreImpl(level);
 		for (var i : Type.values()) {
 			if (i != Type.CUSTOM) {
