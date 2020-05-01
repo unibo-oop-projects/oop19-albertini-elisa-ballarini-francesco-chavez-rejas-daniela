@@ -20,11 +20,9 @@ public class BlockImpl implements Block, Serializable {
 	private int top;
 	private Type type;
 	private final Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
-	private Game game;
 
-	public BlockImpl(Game game, Type type, Optional<Set<Pair<Integer, Integer>>> form, Optional<Color> color,
+	public BlockImpl(Type type, Optional<Set<Pair<Integer, Integer>>> form, Optional<Color> color,
 			Optional<Pair<Integer, Integer>> center) {
-		this.game = game;
 		this.type = type;
 		switch (type) {
 		case I:
@@ -157,7 +155,7 @@ public class BlockImpl implements Block, Serializable {
 	@Override
 	public void resetPiece() {
 		this.top = 0;
-		this.left = (this.game.getBoard().getRowSize() / 2) - 2;
+		this.left = (Board.rowLength / 2) - 2; 
 		this.coordinates.clear();
 		this.coordinates.addAll(this.startingPosition);
 	}
@@ -165,9 +163,9 @@ public class BlockImpl implements Block, Serializable {
 	public Block clone() {
 		Block clone;
 		if (this.type != Type.CUSTOM) {
-			clone = new BlockImpl(this.game, this.type, Optional.empty(), Optional.empty(), Optional.empty());
+			clone = new BlockImpl(this.type, Optional.empty(), Optional.empty(), Optional.empty());
 		} else {
-			clone = new BlockImpl(this.game, this.type, Optional.of(this.startingPosition), Optional.of(this.color),
+			clone = new BlockImpl(this.type, Optional.of(this.startingPosition), Optional.of(this.color),
 					Optional.of(this.center));
 		}
 		return clone;

@@ -7,6 +7,10 @@ import pair.Pair;
 
 public interface Board {
 	
+	final static int colLength = 20;
+	
+	final static int rowLength = 10;
+	
 	int getColSize();
 	
 	int getRowSize();

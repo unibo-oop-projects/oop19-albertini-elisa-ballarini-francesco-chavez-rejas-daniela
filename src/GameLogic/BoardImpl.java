@@ -10,26 +10,22 @@ import pair.Pair;
 
 public class BoardImpl implements Board {
 
-	private final int colLength;
-	private final int rowLength;
 	private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
 	private final Set<Integer> lastLines = new HashSet<>();
 	private Game game;
 
-	public BoardImpl(int x, int y, Game game) {
-		this.colLength = x;
-		this.rowLength = y;
+	public BoardImpl(Game game) {
 		this.game = game;
 	}
 
 	@Override
 	public int getColSize() {
-		return this.colLength;
+		return Board.colLength;
 	}
 
 	@Override
 	public int getRowSize() {
-		return this.rowLength;
+		return Board.rowLength;
 	}
 
 	@Override
@@ -55,7 +51,7 @@ public class BoardImpl implements Board {
 						count++;
 					}
 				}
-				if (count == this.rowLength) {
+				if (count == Board.rowLength) {
 					this.lastLines.add(i.getX());
 				}
 			}
@@ -65,7 +61,7 @@ public class BoardImpl implements Board {
 	@Override
 	public void cancelLines() {
 		for (Integer line : this.lastLines) {
-			for (int i = 0; i < this.rowLength; i++) {
+			for (int i = 0; i < Board.rowLength; i++) {
 				this.board.remove(new Pair<Integer, Integer>(line, i));
 			}
 		}
