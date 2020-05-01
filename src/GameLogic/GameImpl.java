@@ -14,21 +14,20 @@ public class GameImpl implements Game {
 	private int counter = 0;
 	private Block current;
 	private Block next;
-	private Board board;
-	private HoldBox holdBox;
-	private Score score;
+	private final Board board = new BoardImpl(20, 10, this);
+	private final HoldBox holdBox = new HoldBoxImpl(this);
+	private final Score score;
 
 	public GameImpl(Levels level, Optional<List<Block>> customList) {
-		this.board = new BoardImpl(20, 10);
-		this.score = new ScoreImpl(level);
+		this.score = new ScoreImpl(this, level);
 		for (var i : Type.values()) {
 			if (i != Type.CUSTOM) {
-				this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
+				this.pieceList.add(new BlockImpl(this, i, Optional.empty(), Optional.empty(), Optional.empty()));
 			}
 		}
 		if (!customList.isEmpty()) {
 			for (var e : customList.get()) {
-				this.pieceList.add(new BlockImpl(e.getType(), Optional.of(e.getCoordinates()),
+				this.pieceList.add(new BlockImpl(this, e.getType(), Optional.of(e.getCoordinates()),
 						Optional.of(e.getColor()), Optional.of(e.getCenter())));
 			}
 		}

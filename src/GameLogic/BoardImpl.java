@@ -16,9 +16,10 @@ public class BoardImpl implements Board {
 	private final Set<Integer> lastLines = new HashSet<>();
 	private Game game;
 
-	public BoardImpl(int x, int y) {
+	public BoardImpl(int x, int y, Game game) {
 		this.colLength = x;
 		this.rowLength = y;
+		this.game = game;
 	}
 
 	@Override

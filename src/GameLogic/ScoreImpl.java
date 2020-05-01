@@ -10,7 +10,8 @@ public class ScoreImpl implements Score {
 	private Game game;
 	private Levels level;
 	
-	public ScoreImpl(Levels level) {
+	public ScoreImpl(Game game, Levels level) {
+		this.game = game;
 		this.level = level;
 		this.pointsToNextLevel = levelUp;
 	}

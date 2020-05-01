@@ -6,6 +6,10 @@ public class HoldBoxImpl implements HoldBox {
 	private boolean canHold = true;
 	private Block hold;
 	private Game game;
+	
+	public HoldBoxImpl(Game game) {
+		this.game = game;
+	}
 
 	@Override
 	public Block hold() {
