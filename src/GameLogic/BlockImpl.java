@@ -88,6 +88,7 @@ public class BlockImpl implements Block, Serializable {
 			this.startingPosition.addAll(form.get());
 			break;
 		}
+		this.coordinates.addAll(this.startingPosition);
 		this.resetPiece();
 	}
 
