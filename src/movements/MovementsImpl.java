@@ -10,49 +10,39 @@ import playController.*;
  */
 public final class MovementsImpl implements Movements {
 
-	//private static final int MAX_SIZE_MATRIX = 3;// TODO//questo è parecchio brutto
 	private final PlayController playController;
 
 	public MovementsImpl(PlayController playController) {
 		this.playController = playController;
 	}
 
-	// TODO//dovrebbero essere tutti final AHAHAHAHAHA
-	// TODO//potrei fare che quelle per il rollback le creo direttamente dentro al
-	// metodo e restano li, poi levo i metodi
-	/*private int oldLeft;
-	private int oldTop;
-	private Pair<Integer, Integer> oldCenter;
-	private Set<Pair<Integer, Integer>> oldCoordinates;*/
-	// TODO//questi credo proprio di non riuscire a toglierli da qui
 	private int emptyColFix;
 	private int emptyColLeft;
 	private boolean isFix = false;
 	private Block emptyColPiece; 
 	
 	@Override
-	public void rotateClockwise() {
+	public final void rotateClockwise() {
 		this.rotate(true);
 	}
 
 	@Override
-	public void rotateCounterclockwise() {
+	public final void rotateCounterclockwise() {
 		this.rotate(false);
 	}
 
 	@Override
-	public void moveLeft() {
+	public final void moveLeft() {
 		this.move(-1);
 	}
 
 	@Override
-	public void moveRight() {
+	public final void moveRight() {
 		this.move(1);
 	}
 
 	@Override
-	public boolean dropDown() {
-	//	this.saveOldPieceFields();
+	public final boolean dropDown() {
 		//in case the movement is not legal
 		final int oldTop = this.playController.getGame().getCurrent().getTop();
 		this.playController.getGame().getCurrent().setTop(this.playController.getGame().getCurrent().getTop() + 1);
@@ -60,7 +50,6 @@ public final class MovementsImpl implements Movements {
 		if (this.playController.getGame().isCurrentLegal())
 			return true;
 		else {
-	//		this.rollBack();
 			this.playController.getGame().getCurrent().setTop(oldTop);//in this case I roll back
 			return false;
 		}
@@ -79,17 +68,14 @@ public final class MovementsImpl implements Movements {
 	 * @param isClockwise the program choose, according to the boolean, if rotates
 	 *                    clockwise or counterclockwise.
 	 */
-	private void rotate(final boolean isClockwise) {	
-		//System.out.println("1 "+ this.playController.getGame().getCurrent().getCoordinates());
+	private final void rotate(boolean isClockwise) {	
 		if(this.playController.getGame().getCurrent().getType() != Type.O) {//the O piece can't rotate!
-//		System.out.println("ruota");
 			//in case movement is not legal
 			final int oldLeft = this.playController.getGame().getCurrent().getLeft();
 			final int oldTop = this.playController.getGame().getCurrent().getTop();
 			final Pair<Integer, Integer> oldCenter = this.playController.getGame().getCurrent().getCenter();
 			final Set<Pair<Integer, Integer>> oldCoordinates = this.playController.getGame().getCurrent().getCoordinates();
 			final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
-	//		this.saveOldPieceFields();
 			if (isClockwise)
 				this.playController.getGame().getCurrent().getCoordinates()
 						.forEach(coord -> newCoordinates.add(new Pair<>(
@@ -106,25 +92,19 @@ public final class MovementsImpl implements Movements {
 										- this.playController.getGame().getCurrent().getCenter().getX())));
 	
 			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
-			//System.out.println("2 "+ this.playController.getGame().getCurrent().getCoordinates());
-			this.fixCoordinatesIfNecessary();
-			
+			this.fixCoordinatesIfNecessary();			
 			if (!this.playController.getGame().isCurrentLegal())
-				this.fixRotationOrizontalCase(isClockwise);
-			
+				this.fixRotationOrizontalCase(isClockwise);			
 			if (!this.playController.getGame().isCurrentLegal()) {
 				this.fixRotationVertivalCase();
-			}
-			
+			}			
 			if (!this.playController.getGame().isCurrentLegal()) {//in this case I roll back
-	//			this.rollBack();
 				this.playController.getGame().getCurrent().setLeft(oldLeft);
 				this.playController.getGame().getCurrent().setTop(oldTop);
 				this.playController.getGame().getCurrent().setCenter(oldCenter);
 				this.playController.getGame().getCurrent().setCoordinates(oldCoordinates);
 			}
 		}
-		//System.out.println("11"+this.playController.getGame().getCurrent().getCoordinates());
 	}
 	
 	/**
@@ -133,7 +113,7 @@ public final class MovementsImpl implements Movements {
 	 * can move.
 	 * @param isClockwise, used to calculate the fix
 	 */
-	private void fixRotationOrizontalCase(boolean isClockwise) {
+	private final void fixRotationOrizontalCase(boolean isClockwise) {
 		if (isClockwise) {
 			int maxX = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
 					.max(Comparator.naturalOrder()).get();
@@ -154,12 +134,11 @@ public final class MovementsImpl implements Movements {
 	 * can move. This method test two different case (to the left and to the right)
 	 * @param isClockwise
 	 */
-	private void fixRotationVertivalCase() {
+	private final void fixRotationVertivalCase() {
 		final int replaceLeft = this.playController.getGame().getCurrent().getLeft();
 		this.playController.getGame().getCurrent().setLeft(this.playController.getGame().getCurrent().getLeft()
 				+ (this.playController.getGame().getCurrent().getCenter().getY()));// shift the piece to rigth
 		if (!this.playController.getGame().isCurrentLegal()) {
-			// TODO//il left calcolalo dentro all'opreazione
 			this.playController.getGame().getCurrent().setLeft(replaceLeft);// roll back
 			this.playController.getGame().getCurrent().setLeft(
 					this.playController.getGame().getCurrent().getLeft() - (this.playController.getGame().getCurrent()
@@ -173,11 +152,7 @@ public final class MovementsImpl implements Movements {
 	 * This method fixes coordinates under zero. It also fixes the left and the center
 	 * of the piece if it is necessary.
 	 */
-	private void fixUnderZero() {
-		/*System.out.println("4) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-				+ piece.getTop());
-		System.out.println("4) left " + game.getCurrent().getLeft());
-		System.out.println("4) top " + game.getCurrent().getTop());*/
+	private final void fixUnderZero() {
 		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 		final int minX = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
 				.min(Comparator.naturalOrder()).get();
@@ -187,17 +162,12 @@ public final class MovementsImpl implements Movements {
 		final int fixY;
 
 		if (minX < 0) {
-			// TODO questo da un sacco di fastidio ma non so a cosa serviva
-			/* piece.setTop(piece.getTop()-minX); */ // TODO logicamete non credo che questa parte serva... le coord
-														// sono sistemate nella matrice
 			if (this.playController.getGame().getCurrent().getTop() < 0)
 				this.playController.getGame().getCurrent().setTop(0);
 			fixX = Math.abs(minX);
 		} else
 			fixX = 0;
 		if (minY < 0) {
-			/* piece.setLeft(piece.getLeft() - minY); */// TODO non credo che serva, le coord sono sistemate nella loro
-														// matrice
 			if (this.playController.getGame().getCurrent().getLeft() < 0) {
 				this.playController.getGame().getCurrent().setLeft(0);
 			}
@@ -212,7 +182,6 @@ public final class MovementsImpl implements Movements {
 			this.playController.getGame().getCurrent().getCoordinates().forEach(
 					coord -> newCoordinates.add(new Pair<>(coord.getX() + fixX, coord.getY() + Math.abs(fixY))));
 			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
-			// this.newCoordinates.clear();
 		}
 	}
 
@@ -220,11 +189,7 @@ public final class MovementsImpl implements Movements {
 	 * This method translates to left the piece in its "matrix" if
 	 * there are some empty columns on the left.
 	 */
-	private void fixEmptyColumns() {
-		/*System.out.println("8) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-				+ piece.getTop());
-		System.out.println("8) left " + game.getCurrent().getLeft());
-		System.out.println("8) top " + game.getCurrent().getTop());*/
+	private final void fixEmptyColumns() {
 		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 		final int minY = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
 				.min(Comparator.naturalOrder()).get();
@@ -239,7 +204,6 @@ public final class MovementsImpl implements Movements {
 			this.playController.getGame().getCurrent().getCoordinates()
 					.forEach(coord -> newCoordinates.add(new Pair<>(coord.getX(), coord.getY() - minY)));
 			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
-			// this.newCoordinates.clear();
 		} else
 			this.isFix = false;
 	}
@@ -248,11 +212,7 @@ public final class MovementsImpl implements Movements {
 	 * This method translates to left the piece in its "matrix" if
 	 * there are some empty row on the left.
 	 */
-	private void fixEmptyRows() {
-		/*System.out.println("8) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-				+ piece.getTop());
-		System.out.println("8) left " + game.getCurrent().getLeft());
-		System.out.println("8) top " + game.getCurrent().getTop());*/
+	private final void fixEmptyRows() {
 		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 		final int minX = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
 				.min(Comparator.naturalOrder()).get();
@@ -262,12 +222,9 @@ public final class MovementsImpl implements Movements {
 			this.playController.getGame().getCurrent()
 					.setCenter(new Pair<>(this.playController.getGame().getCurrent().getCenter().getX()- minX,
 							this.playController.getGame().getCurrent().getCenter().getY()));
-			/*this.playController.getGame().getCurrent()
-					.setLeft(this.playController.getGame().getCurrent().getTop() + minX);*/
 			this.playController.getGame().getCurrent().getCoordinates()
 					.forEach(coord -> newCoordinates.add(new Pair<>(coord.getX()- minX, coord.getY())));
 			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
-			// this.newCoordinates.clear();
 		} else
 			this.isFix = false;
 	}
@@ -278,21 +235,12 @@ public final class MovementsImpl implements Movements {
 	 * piece rotates out of the
 	 * playground.
 	 */
-	private void fixIfRotateOutOfThePlayground() {
-		/*System.out.println("10) centro e coordinate e top " + this.playController.getGame().getCurrent().getCenter()
-				+ " " + this.playController.getGame().getCurrent().getCoordinates() + " "
-				+ this.playController.getGame().getCurrent().getTop());
-		System.out.println("10) left " + game.getCurrent().getLeft());
-		System.out.println("10) top " + game.getCurrent().getTop());*/
+	private final void fixIfRotateOutOfThePlayground() {
 		final int maxY = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
 				.max(Comparator.naturalOrder()).get();
-		//System.out.println("==>"+ maxY+ " "+ this.playController.getGame().getCurrent().getLeft());
-
 		if (maxY + this.playController.getGame().getCurrent().getLeft() >= Board.rowLength) {
-//			System.out.println("==>"+ maxY+ " "+ this.playController.getGame().getCurrent().getLeft());
 			int fix = (maxY + this.playController.getGame().getCurrent().getLeft())
 					- Board.rowLength + 1;
-			//System.out.println("==>"+ maxY+ " "+ this.playController.getGame().getCurrent().getLeft()+" "+fix);
 			this.playController.getGame().getCurrent()
 					.setLeft(this.playController.getGame().getCurrent().getLeft() - fix);
 		}
@@ -306,13 +254,12 @@ public final class MovementsImpl implements Movements {
 	 *             
 	 * @param minY (the corrective factor used in the fix)
 	 */
-	private void usedFixEmptyCol(final int minY) {
+	private final void usedFixEmptyCol(final int minY) {
 		this.isFix = true;// if this correction change the left it must return to the old one at the
 							// second rotation
 		this.emptyColLeft = this.playController.getGame().getCurrent().getLeft();
 		this.emptyColFix = minY;
 		this.emptyColPiece = this.playController.getGame().getCurrent();
-		//this.emptyColLeft = this.playController.getGame().getCurrent().getLeft();
 	}
 
 	/*
@@ -320,12 +267,7 @@ public final class MovementsImpl implements Movements {
 	 * piece doesn't translate to left when
 	 * it rotates.
 	 */
-	private void rollBackFixEmptyCol() {
-		/*System.out.println("2) centro e coordinate e top " + this.playController.getGame().getCurrent().getCenter()
-				+ " " + this.playController.getGame().getCurrent().getCoordinates() + " "
-				+ this.playController.getGame().getCurrent().getTop());
-		System.out.println("2) left" + game.getCurrent().getLeft());
-		System.out.println("2) top " + game.getCurrent().getTop());*/
+	private final void rollBackFixEmptyCol() {
 		if (this.isFix && this.emptyColPiece.equals(this.playController.getGame().getCurrent())) {
 			final int fix;
 			if (this.emptyColLeft - this.playController.getGame().getCurrent().getLeft() > 0) {
@@ -381,51 +323,32 @@ public final class MovementsImpl implements Movements {
 	/**
 	 * This method fixes coordinates out of the "matrix" of the piece.
 	 */
-	private void fixCoordinatesOverSize() {
-		/*System.out.println("6) left " + game.getCurrent().getLeft());
-		System.out.println("6) top " + game.getCurrent().getTop());*/
+	private final void fixCoordinatesOverSize() {
 		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 		final int maxX = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
 				.max(Comparator.naturalOrder()).get();
-		final int maxY =
-				this.playController.getGame().getCurrent().getCoordinates().stream().map(x ->
-		 x.getY()).max(Comparator.naturalOrder()).get();
+		final int maxY = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
+				.max(Comparator.naturalOrder()).get();
 		final int fixX;
 		final int fixY;
 
-		if (maxX > (Block.matrixDimension-1)) {
-			fixX = maxX - (Block.matrixDimension-1);
-			/*
-			 * this.piece.setTop(this.playController.getGame
-			 * ().getCurrent().getTop() - fixX);
-			 * if(this.piece.getTop() < 0)
-			 * this.piece.setTop(0);
-			 */
-		} else
+		if (maxX > (Block.matrixDimension - 1))
+			fixX = maxX - (Block.matrixDimension - 1);
+		else
 			fixX = 0;
-		
-		if(maxY > (Block.matrixDimension-1))
-			fixY = maxY - (Block.matrixDimension-1);
+
+		if (maxY > (Block.matrixDimension - 1))
+			fixY = maxY - (Block.matrixDimension - 1);
 		else
 			fixY = 0;
-		/*
-		 * if(maxY > MAX_SIZE_MATRIX) { fixY = maxY-MAX_SIZE_MATRIX;
-		 * this.piece.setLeft(piece.getLeft() - fixX);
-		 * if(piece.getLeft() < 0) piece.setLeft(0); }else fixY = 0;
-		 */
-
 		if (fixX != 0 ||fixY != 0 ) {
-			System.out.println("======================> "+ fixX);
 			this.playController.getGame().getCurrent()
 					.setCenter(new Pair<>(this.playController.getGame().getCurrent().getCenter().getX() - fixX,
 							this.playController.getGame().getCurrent().getCenter().getY()- fixY));
 			this.playController.getGame().getCurrent().getCoordinates().forEach(
 					coord -> newCoordinates.add(new Pair<>(coord.getX() - fixX, coord.getY() - fixY /*- Math.abs(fixY)*/)));
 			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
-			// this.newCoordinates.clear();
 		}
-		//System.out.println("6) top " + game.getCurrent().getTop());
-
 	}
 
 	/**
@@ -454,54 +377,25 @@ public final class MovementsImpl implements Movements {
 	 * This method fixes all problems the piece could have rotating, such as
 	 * coordinates become negatives, the piece is out from the playground or the piece come out from its own "matrix".
 	 */
-	private void fixCoordinatesIfNecessary() {
-		//System.out.println("1) left " + this.playController.getGame().getCurrent().getLeft());
-		//System.out.println("3 "+ this.playController.getGame().getCurrent().getCoordinates());
+	private final void fixCoordinatesIfNecessary() {
 		this.rollBackFixEmptyCol();
-		//System.out.println("4 "+ this.playController.getGame().getCurrent().getCoordinates());
-		/*System.out.println("3) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-				+ piece.getTop());*/
-		//System.out.println("3) left " + this.playController.getGame().getCurrent().getLeft());
-		/*System.out.println("3) top " + game.getCurrent().getTop());*/
-		//System.out.println("5 "+ this.playController.getGame().getCurrent().getCoordinates());
 		this.fixUnderZero();
-		//System.out.println("6 "+ this.playController.getGame().getCurrent().getCoordinates());
-		/*System.out.println("5) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-				+ piece.getTop());*/
-		//System.out.println("5) left " + this.playController.getGame().getCurrent().getLeft());
-		/*System.out.println("5) top " + game.getCurrent().getTop());*/
-		//System.out.println("7 "+ this.playController.getGame().getCurrent().getCoordinates());
-//		this.fixCoordinatesOverSize();
-		//System.out.println("7) left " + this.playController.getGame().getCurrent().getLeft());
-		/*System.out.println("7) top " + game.getCurrent().getTop());*/
-		//System.out.println("8 "+ this.playController.getGame().getCurrent().getCoordinates());
 		this.fixEmptyColumns();
-		//System.out.println("9 "+ this.playController.getGame().getCurrent().getCoordinates());
-		//this.fixEmptyPows();
-		/*System.out.println("9) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-				+ piece.getTop());*/
-		//System.out.println("9) left " + this.playController.getGame().getCurrent().getLeft());
-		/*System.out.println("7) top " + game.getCurrent().getTop());*/
 		this.fixIfRotateOutOfThePlayground();
-		//System.out.println("10 "+ this.playController.getGame().getCurrent().getCoordinates());
 		this.fixCoordinatesOverSize();
-		/*System.out.println("11) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
-				+ piece.getTop());*/
-		//System.out.println("11) left" + this.playController.getGame().getCurrent().getLeft());
 	}
 
 	/**
 	 * This method shifts the piece of a factor "direction".
 	 * @param direction: the factor of translation
 	 */
-	private void move(final int direction) {
-	//	this.saveOldPieceFields();
+	private final void move(final int direction) {
+
 		final int oldLeft = this.playController.getGame().getCurrent().getLeft();//in case the movement is not legal
 		this.playController.getGame().getCurrent()
 				.setLeft(this.playController.getGame().getCurrent().getLeft() + direction);
 
 		if (!this.playController.getGame().isCurrentLegal())
-	//		this.rollBack();
 			this.playController.getGame().getCurrent().setLeft(oldLeft);//in this case I roll back
 	}
 

@@ -6,6 +6,7 @@ import gameGraphics.ViewGame;
 import holdbox.Holdbox;
 import movements.Movements;
 import projection.Projection;
+import sound.Sound;
 import speed.Speed;
 
 //KeyListener for the Game
@@ -16,8 +17,10 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 	private ViewGame view;
 	private Speed speed;
 	private Projection projection;
+	private Sound sound;
 	
-	public TetrisKeyListenerImpl(Movements movements, Holdbox holdbox, Game game, Speed speed, Projection projection) {
+	public TetrisKeyListenerImpl(Movements movements, Holdbox holdbox, Game game, Speed speed, Projection projection, Sound sound) {
+		this.sound = sound;
 		this.movements=movements;
 		this.holdbox = holdbox;
 		this.game = game;
@@ -39,30 +42,35 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 			this.movements.moveLeft();
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 			this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
+			this.sound.play("movements_sound_2.wav");
 		}
 		//RIGHT MOVEMENT
 		if (e.getKeyCode()==KeyEvent.VK_D || e.getKeyCode()==KeyEvent.VK_RIGHT) {
 			this.movements.moveRight();
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 			this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
+			this.sound.play("movements_sound_2.wav");
 		}
 		//ROTATE CLOCKWISE
 		if (e.getKeyCode()==KeyEvent.VK_E) {
 			this.movements.rotateClockwise();
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 			this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
+			this.sound.play("movements_sound_2.wav");
 		}
 		//ROTATE COUNTERCLOCKWISE
 		if (e.getKeyCode()==KeyEvent.VK_Q) {
 			this.movements.rotateCounterclockwise();
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 			this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
+			this.sound.play("movements_sound_2.wav");
 		}
 		//HOLDBOX
 		if (e.getKeyCode()==KeyEvent.VK_W || e.getKeyCode()==KeyEvent.VK_UP) {
 			this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
 			this.game.hold();
 			this.view.drawPreview(this.game.getNext().getCoordinates(), this.game.getNext().getColor());
+			this.sound.play("movements_sound_2.wav");
 			/*
 			if (this.holdbox.canBeActivated()) {
 				this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
@@ -80,6 +88,7 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 		if (e.getKeyCode()==KeyEvent.VK_SPACE) {
 			this.speed.istantPositioning(this.movements);
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
+			this.sound.play("movements_sound_1.wav");
 		}
 		
 		//ESC - PAUSE

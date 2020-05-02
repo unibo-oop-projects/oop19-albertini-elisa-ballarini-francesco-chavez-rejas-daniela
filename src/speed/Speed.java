@@ -47,23 +47,4 @@ public interface Speed {
 	 * @param movement, used to lower the piece.
 	 */
 	void istantPositioning(final Movements movement);
-
-	/**
-	 * this method lowers pause of a certain amount of milliseconds (decrease) when
-	 * the game levels up
-	 */
-	/*
-	 * void levelUp();
-	 * 
-	 * int getIstantPositioning();
-	 * 
-	 * int getAcceleratedSpeed();
-	 */
-
-	/**
-	 * This methods
-	 * 
-	 * @return pause, the speed related to the level (not the current one)
-	 */
-	//int getAbsolutePause();
 }

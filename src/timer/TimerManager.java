@@ -32,5 +32,5 @@ public interface TimerManager {
 	 * @param stop. It defines the kind of management the timer needs.
 	 * 
 	 */
-	void timerDeathAndCreation(final int stop);
+	void timerDeathAndCreation(int stop);
 }

@@ -1,11 +1,5 @@
 package timer;
 
-import java.util.Comparator;
-import java.util.HashSet;
-import java.util.Set;
-
-import GameLogic.Type;
-import pair.Pair;
 import playController.*;
 
 /**
@@ -18,13 +12,12 @@ public final class TimerManagerImpl implements TimerManager {
 	public TimerManagerImpl(PlayController playController) {
 		this.playController = playController;
 		this.timer = new MyTimerImpl(this.playController);
-
 	}
 
 	/**
 	 * This method creates a thread of type MyThread and runs it.
 	 */
-	private void initTimer() {
+	private final void initTimer() {
 		this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
 				this.playController.getGame().getCurrent().getColor());// draw the piece
 		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
@@ -35,23 +28,23 @@ public final class TimerManagerImpl implements TimerManager {
 	}
 
 	@Override
-	public void startPlay() {
+	public final void startPlay() {
 		this.initTimer();
 	}
 
 	@Override
-	public void stopPlay() {
+	public final void stopPlay() {
 		this.timer.stop();
 	}
 
 	@Override
-	public void restartPlay() {
+	public final void restartPlay() {
 		this.timer.setSpeed(this.playController.getSpeed().getPause());
 		this.timer.restart();
 	}
 
 	@Override
-	public void timerDeathAndCreation(final int stop) {
+	public final void timerDeathAndCreation(int stop) {
 		switch (stop) {
 		case DEAD_SPEED:// accelerated speed//level up
 			this.timer.stop();

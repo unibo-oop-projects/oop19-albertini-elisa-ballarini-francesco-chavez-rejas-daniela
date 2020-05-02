@@ -13,7 +13,7 @@ public interface Projection {
 	 * Alpha for projection color
 	 */
 	static final int transparency = 150;
-	
+
 	/**
 	 * This method
 	 * 

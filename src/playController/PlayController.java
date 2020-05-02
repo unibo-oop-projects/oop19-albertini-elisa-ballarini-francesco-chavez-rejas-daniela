@@ -8,9 +8,9 @@ import GameLogic.*;
 import controller.*;
 import controls.*;
 import gameGraphics.*;
-import holdbox.*;
 import movements.*;
 import projection.*;
+import sound.Sound;
 import speed.*;
 import timer.*;
 
@@ -25,7 +25,7 @@ public interface PlayController extends Controller {
 	 * This method resume the game.
 	 */
 	void resume();
-	
+
 	/**
 	 * This method restart the game.
 	 */
@@ -57,7 +57,7 @@ public interface PlayController extends Controller {
 	 * 
 	 * @return object holdbox
 	 */
-	//Holdbox getHoldBox();
+	// Holdbox getHoldBox();
 
 	/**
 	 * this method
@@ -76,16 +76,21 @@ public interface PlayController extends Controller {
 	/**
 	 * this method
 	 * 
+	 * @return object sound
+	 */
+	Sound getSound();
+
+	/**
+	 * this method
+	 * 
 	 * @return object timerManager
 	 */
 	TimerManager getTimerManager();
-
-	// TODO non so se servirà
+	
 	/**
 	 * this method
 	 * 
 	 * @return object projection
 	 */
 	Projection getProjection();
-
 }

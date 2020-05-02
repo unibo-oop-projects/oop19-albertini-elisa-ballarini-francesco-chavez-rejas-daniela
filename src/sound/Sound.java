@@ -1,0 +1,20 @@
+package sound;
+
+/**
+ * This class has methods to reproduce a sound and to enable and disable sounds
+ * reproduction.
+ */
+public interface Sound {
+
+	/**
+	 * This method reproduces the sound specified by the parameter.
+	 * 
+	 * @param soundName specifies the name of the proper sound to reproduce.
+	 */
+	void play(String soundName);
+
+	/**
+	 * This method set the sound reproduction enable or disable.
+	 */
+	void setEnable();
+}

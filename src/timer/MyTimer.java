@@ -22,14 +22,9 @@ public interface MyTimer {
 	void restart();
 
 	/**
-	 * this method initializes the playground and the play
-	 */
-	// void initPlayGroundAndPlay();
-
-	/**
 	 * This methods sets the delay of the timer.
 	 * 
 	 * @param newSpeed: new delay of the timer.
 	 */
-	void setSpeed(final int newSpeed);
+	void setSpeed(int newSpeed);
 }

@@ -2,11 +2,8 @@ package timer;
 
 import java.awt.event.*;
 import javax.swing.*;
-
-import GameLogic.Type;
 import playController.*;
 import speed.Speed;
-
 
 /**
  * This class implements the interface MyTimer.
@@ -29,28 +26,26 @@ public final class MyTimerImpl implements MyTimer {
 	}
 
 	@Override
-	public void start() {
+	public final void start() {
 		this.timer.start();
 	}
 
 	@Override
-	public void stop() {
+	public final void stop() {
 		this.timer.stop();
 	}
 
 	@Override
-	public void restart() {
+	public final void restart() {
 		this.timer.restart();
 	}
 
-	private void action() {
-		
-		//TODO// il fatto che venga controllato prima dropDown potrebbe far si che il pezzo che viene holdato
-		//vada giù prima di holdare e quindi in quel caso andrebbero messi sopra prima gli altri controlli
-		//tuttavia facendo così il pezzo va giù anche quando non dovrebbe!! BISOGNA CONTROLLARE
+	private final void action() {
 		if (!this.playController.getMovements().dropDown())
 			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_PLACE);
-		// TODO this version has the meccanic implementation of instantPositioning
+		else
+			this.playController.getSound().play("movements_sound_1.wav");
+		
 		if (this.playController.getSpeed().getPause() != this.timer.getDelay()
 				&& this.playController.getSpeed().getPause() == Speed.ACCELERATED_SPEED
 				|| this.playController.getSpeed().getPause() != this.timer.getDelay()
@@ -58,17 +53,16 @@ public final class MyTimerImpl implements MyTimer {
 			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_SPEED);
 		}
 		// TODO//non penso che qua serva invoke later!!
-		//TODO NO
 		SwingUtilities
 				.invokeLater(() -> this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
 						this.playController.getGame().getCurrent().getColor()));
-		//TODO provvisorio
-		this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
-				this.playController.getProjection().getColor());
+//		//TODO provvisorio
+//		this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
+//				this.playController.getProjection().getColor());
 	}
 
 	@Override
-	public void setSpeed(final int newSpeed) {
+	public final void setSpeed(int newSpeed) {
 		this.timer.setInitialDelay(newSpeed);
 
 	}

@@ -17,13 +17,13 @@ public final class ProjectionImpl implements Projection {
 		this.playController = playController;
 	}
 
-	private Color copyColorAndModifyTransparence() {
+	private final Color copyColorAndModifyTransparence() {
 		return new Color(this.playController.getGame().getCurrent().getColor().getRed(),
 				this.playController.getGame().getCurrent().getColor().getGreen(),
 				this.playController.getGame().getCurrent().getColor().getBlue(), transparency);
 	}
 
-	private Set<Pair<Integer, Integer>> calculateEffectiveCoordinates(final int top) {
+	private final Set<Pair<Integer, Integer>> calculateEffectiveCoordinates(final int top) {
 		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 		this.playController.getGame().getCurrent().getCoordinates().forEach(coord -> newCoordinates.add(
 				new Pair<>(coord.getX() + top, coord.getY() + this.playController.getGame().getCurrent().getLeft())));
@@ -31,15 +31,15 @@ public final class ProjectionImpl implements Projection {
 	}
 
 	@Override
-	public Set<Pair<Integer, Integer>> newProjection() {
+	public final Set<Pair<Integer, Integer>> newProjection() {
 		this.top = this.playController.getGame().getCurrent().getTop();
-		while(this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(this.top+1))) 
-			this.top = this.top +1;
+		while (this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(this.top + 1)))
+			this.top = this.top + 1;
 		return this.calculateEffectiveCoordinates(this.top);
 	}
 
 	@Override
-	public Color getColor() {
+	public final Color getColor() {
 		return this.copyColorAndModifyTransparence();
 	}
 }

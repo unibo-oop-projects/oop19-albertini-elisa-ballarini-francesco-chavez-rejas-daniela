@@ -9,6 +9,8 @@ import gameGraphics.*;
 import holdbox.*;
 import movements.*;
 import projection.*;
+import sound.Sound;
+import sound.SoundImpl;
 import speed.*;
 import timer.*;
 
@@ -21,94 +23,96 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	private final Holdbox holdbox;
 	private final TetrisKeyListener controls;
 	private final ViewGame view;
-	private final ControllerManager controllerManager;//quello che mi restituisce questo lo devo mettere in game//TODO
+	private final ControllerManager controllerManager;
 	private final Speed speed;
 	private final Movements movements;
 	private final TimerManager timerManager;
 	private final Projection projection;
+	private final Sound sound;
 
 	public PlayControllerImpl(ControllerManager controllerManager) {
 		super(controllerManager);
 		this.controllerManager = controllerManager;
-		//TODO
 		this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
+		this.sound = new SoundImpl();
 		// TODO
 		this.holdbox = new HoldboxImpl();
+		// TODO
 		this.speed = new SpeedImpl(this);
 		this.movements = new MovementsImpl(this);
 		this.timerManager = new TimerManagerImpl(this);
 		this.projection = new ProjectionImpl(this);
-		this.controls = new TetrisKeyListenerImpl(this.movements, this.holdbox, this.game, this.speed, this.projection);
+		this.controls = new TetrisKeyListenerImpl(this.movements, this.holdbox, this.game, this.speed, this.projection,
+				this.sound);
 		this.view = new ViewGameImpl(this);
 		this.controls.setView(this.view);
 	}
 
 	@Override
-	public void createView() {
+	public final void createView() {
 		updateViewManager(this.view);
 		this.timerManager.startPlay();// start timer... so start the game
 	}
 
 	@Override
-	public void backToMainMenu() {
+	public final void backToMainMenu() {
 		this.stop();// stop timer before change page
 		super.backToMainMenu();
 	}
 
 	@Override
-	public void stop() {
+	public final void stop() {
 		this.timerManager.stopPlay();
 	}
 
 	@Override
-	public void resume() {
+	public final void resume() {
 		this.timerManager.restartPlay();
 	}
-	
+
 	@Override
-	public void restart() {
-		//TODO
+	public final void restart() {
 		this.stop();
 		this.controllerManager.setController(EnumFactory.Settings);
 	}
 
 	@Override
-	public Speed getSpeed() {
+	public final Speed getSpeed() {
 		return this.speed;
 	}
 
 	@Override
-	public Game getGame() {
+	public final Game getGame() {
 		return this.game;
 	}
 
 	@Override
-	public ViewGame getView() {
+	public final ViewGame getView() {
 		return this.view;
 	}
 
-	/*@Override
-	public Holdbox getHoldBox() {
-		return this.holdbox;
-	}*/
-
 	@Override
-	public TetrisKeyListener getControls() {
+	public final TetrisKeyListener getControls() {
 		return this.controls;
 	}
 
 	@Override
-	public Movements getMovements() {
+	public final Movements getMovements() {
 		return this.movements;
 	}
 
 	@Override
-	public TimerManager getTimerManager() {
+	public final TimerManager getTimerManager() {
 		return this.timerManager;
 	}
 
 	@Override
-	public Projection getProjection() {
+	public final Sound getSound() {
+		return this.sound;
+	}
+
+	@Override
+	public final Projection getProjection() {
 		return this.projection;
 	}
 }
