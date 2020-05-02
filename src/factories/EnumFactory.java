@@ -2,10 +2,11 @@ package factories;
 
 public enum EnumFactory {
 	
-	MainMenu,
-	Settings,
-	CustomPiece,
-	Game,
-	Login
-
+	MENU,
+	SETTINGS,
+	CUSTOM,
+	GAME,
+	LOGIN,
+	PROFILE
+	
 }
