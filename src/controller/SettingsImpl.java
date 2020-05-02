@@ -4,29 +4,31 @@ import controllerManager.ControllerManager;
 import factories.EnumFactory;
 import level.Levels;
 import utility.UtilsPlayer;
+import view.View;
 import view.ViewSettings;
 import view.ViewSettingsImpl;
 
-public class SettingsImpl extends AbstractController implements ControllerSettings {
+public class SettingsImpl implements ControllerSettings {
 	
 	private final ViewSettings view;
 	private final ControllerManager manager;
 
 	public SettingsImpl(ControllerManager manager) {
-		super(manager);
+//		super(manager);
 		this.manager = manager;
 		this.view = new ViewSettingsImpl(this);
 	}
 
 	@Override
-	public void createView() {
-		super.updateViewManager(this.view);
+	public View createView() {
+		this.view.initView();
+		return this.view;
 	}
 
-	@Override
-	public void backToMainMenu() {
-		super.backToMainMenu();
-	}
+//	@Override
+//	public void backToMainMenu() {
+//		super.backToMainMenu();
+//	}
 
 	@Override
 	public void chageController(EnumFactory type) {
@@ -60,6 +62,11 @@ public class SettingsImpl extends AbstractController implements ControllerSettin
 				System.out.println("no rt pieces present");
 			}
 		}
+	}
+
+	@Override
+	public ControllerManager getManager() {
+		return this.manager;
 	}
 
 }

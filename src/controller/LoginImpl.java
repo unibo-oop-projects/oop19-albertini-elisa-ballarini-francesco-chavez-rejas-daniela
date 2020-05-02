@@ -15,25 +15,20 @@ import view.ViewLoginImpl;
 import view.ViewNewUserLoginImpl;
 import view.ViewUserLoginImpl;
 
-public class LoginImpl extends AbstractController implements ControllerLogin {
+public class LoginImpl implements ControllerLogin {
 	
 	private View loginView;
 	private final ControllerManager manager;
 	
 	public LoginImpl(ControllerManager controllerManager) {
-		super(controllerManager);
 		this.loginView = new ViewLoginImpl(this);
 		this.manager = controllerManager;
 	}
 
 	@Override
-	public void createView() {
-		super.updateViewManager(this.loginView);
-	}
-
-	@Override
-	public void backToMainMenu() {
-		super.backToMainMenu();
+	public View createView() {
+		this.loginView.initView();
+		return this.loginView;
 	}
 
 	@Override
@@ -48,7 +43,10 @@ public class LoginImpl extends AbstractController implements ControllerLogin {
 		case GENERAL:
 			this.loginView = new ViewLoginImpl(this);
 		}
-		super.updateViewManager(this.loginView);
+		//TODO Check if reference of dimension is correct (focus on switch the two lines behind maybe)
+		this.manager.setView(this.loginView);
+		this.loginView.initView();
+
 	}
 
 	@Override
@@ -59,13 +57,9 @@ public class LoginImpl extends AbstractController implements ControllerLogin {
 			try {
 				if(UtilsPassword.authenticate(checkPassword.toString(), checkPlayer.getEncryptedPassword(), checkPlayer.getSalt())) {
 					this.manager.setPlayer(Optional.of(checkPlayer));
-					System.out.println("[LoginImpl]: Logged");
-					this.loginView.backMainMenu();
-				}else {
-					System.out.println("password sbagliata");
+					this.backToMenu();
 				}
 			} catch (NoSuchAlgorithmException | InvalidKeySpecException e) {
-				// TODO Auto-generated catch block
 				System.out.println("[LoginImpl] Fail UtilsPassword.authenticate() method");
 				e.printStackTrace();
 			}
@@ -76,6 +70,8 @@ public class LoginImpl extends AbstractController implements ControllerLogin {
 	public void createPlayer(String newName,String password, String newCountry, int age) throws IllegalStateException {
 		if(UtilsPlayer.isPlayerInDatabes(newName)) {
 			throw new IllegalStateException();
+		}else if(age <= 0){
+			throw new IllegalArgumentException();
 		}else {
 			final Player newPlayer = new PlayerImpl(newName, password, newCountry, age);
 			newPlayer.writeOnFile();
@@ -86,6 +82,11 @@ public class LoginImpl extends AbstractController implements ControllerLogin {
 	@Override
 	public Optional<Player> getPlayer() {
 		return this.manager.getPlayer();
+	}
+
+	@Override
+	public ControllerManager getManager() {
+		return this.manager;
 	}
 
 }

@@ -41,5 +41,5 @@ public interface ControllerCustomPiece extends Controller {
 	 * @return the set of squares that have been hit.
 	 */
 	Set<Pair<Integer,Integer>> getSquares();
-	
+
 }

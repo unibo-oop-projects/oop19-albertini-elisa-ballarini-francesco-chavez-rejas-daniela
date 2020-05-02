@@ -5,29 +5,29 @@ import java.util.HashSet;
 import java.util.Set;
 
 import controllerManager.ControllerManager;
+import view.View;
 import view.ViewCustomPiece;
 import view.ViewCustomPieceImpl;
 import model.CostumPieceModel;
 import model.CustomPieceModelImpl;
 import pair.Pair;
 
-public class CustomPieceImpl extends AbstractController implements ControllerCustomPiece {
+public class CustomPieceImpl implements ControllerCustomPiece {
 
 	private ViewCustomPiece customView;
 	private CostumPieceModel customModel;
 	private final ControllerManager manager;
 	
 	public CustomPieceImpl(ControllerManager controllerManager) {
-		super(controllerManager);
 		this.customModel = new CustomPieceModelImpl();
 		this.customView = new ViewCustomPieceImpl(this);
 		this.manager = controllerManager;
 	}
 
 	@Override
-	public void createView() {
-		System.out.println("update: sostituisco con custom view");
-		super.updateViewManager(this.customView);
+	public View createView() {
+		this.customView.initView();
+		return this.customView;
 	}
 
 	@Override
@@ -98,45 +98,6 @@ public class CustomPieceImpl extends AbstractController implements ControllerCus
 
 		return correctType;
 	}
-	
-//	@Override
-//	public void saveAttempt() {
-//		
-//		Boolean correctType = true;
-//		// TODO check if the type of piece is correct (NO DIAGONAL) or if it already on the custom piece list before save it
-//		if (this.customModel.getHitSquares().isEmpty()){
-////				|| this.customModel.getSquares().size() == 1) {
-////			System.out.println("just one");
-//			correctType = false;
-//		}else {
-//			Set<Pair<Integer, Integer>> wrongs = new HashSet<>();
-//			this.customModel.getHitSquares().stream().forEach(p -> {
-//				if (!(this.customModel.getHitSquares().contains(new Pair<>(p.getX() - 1, p.getY()))
-//						|| this.customModel.getHitSquares().contains(new Pair<>(p.getX() + 1, p.getY()))
-//						|| this.customModel.getHitSquares().contains(new Pair<>(p.getX(), p.getY() - 1))
-//						|| this.customModel.getHitSquares().contains(new Pair<>(p.getX(), p.getY() + 1)))) {
-//					System.out.println("if of wrongs");
-//					wrongs.add(p);
-//				}
-//			});
-//			if(!wrongs.isEmpty()) {
-//				correctType = false;
-//			}
-//		}
-//		if(!correctType) {
-//			this.customView.incorrectTypePiece();
-//		}else {
-////			if (!this.customModel.isUnique()) {
-////				this.customView.alreayOnCustomPieceList();
-////			} else {
-//				this.customModel.savePiece();
-//				this.customModel.refresh();
-//				this.customView.savedPiece();
-//				this.customView.start();
-////			}
-//		}
-//	
-//	}
 
 	@Override
 	public void clearData() {
@@ -148,5 +109,9 @@ public class CustomPieceImpl extends AbstractController implements ControllerCus
 		return this.customModel.getHitSquares();
 	}
 
+	@Override
+	public ControllerManager getManager() {
+		return this.manager;
+	}
 
 }
