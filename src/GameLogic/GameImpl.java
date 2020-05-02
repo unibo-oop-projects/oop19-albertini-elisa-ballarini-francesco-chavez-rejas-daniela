@@ -52,8 +52,6 @@ public class GameImpl implements Game {
 
 	private void nextPiece() {
 		this.current = this.next;
-		this.gameOver = !this.isCurrentLegal();
-		System.out.println("" + this.gameOver);
 		this.next = this.pieceList.get(this.counter).clone();
 		this.counter = this.counter + 1;
 		if (this.counter == (this.pieceList.size())) {
@@ -103,7 +101,13 @@ public class GameImpl implements Game {
 			this.board.updateField();
 			this.score.addPoints();
 		}
-		this.nextPiece();
+		if (!this.isLegalPosition(this.next.getPosition())) {
+			this.next.setTop(-1);
+		}
+		this.gameOver = !this.isLegalPosition(this.next.getPosition());
+		if (!this.gameOver) {
+			this.nextPiece();
+		}
 	}
 
 	@Override
