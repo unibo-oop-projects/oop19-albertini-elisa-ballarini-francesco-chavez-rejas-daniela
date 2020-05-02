@@ -31,11 +31,16 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 	private static final long serialVersionUID = 1L;
 	private final static int MAX_LEVEL = 5;
 	private final static int MIN_LEVEL = 1;
-	private ControllerSettings controllerSettings;
+	private final ControllerSettings controllerSettings;
+	private Dimension frameDim;
 	
 	public ViewSettingsImpl(ControllerSettings controller) {
 		this.controllerSettings = controller;
-		this.setLayout(new BorderLayout());
+	}
+	
+	@Override
+	public void initView() {
+this.setLayout(new BorderLayout());
 		
 		Component rigidArea = Box.createRigidArea(new Dimension(30, 30));
 		add(rigidArea, BorderLayout.NORTH);
@@ -115,23 +120,13 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 		JPanel sPanel = new JPanel();
 		sPanel.setLayout(new GridBagLayout());
 		final JButton mainMenuButton = new JButton("Back to Main Menu");
-		mainMenuButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				controller.backToMainMenu();
-			}
-		});
+		mainMenuButton.addActionListener(e -> this.controllerSettings.backToMenu());
 		final JButton gameButton = new JButton("Start game!");
-		gameButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
+		gameButton.addActionListener(e -> {
 				if(checkCustomBox.getState()) {
 					controllerSettings.setCustomList();
 				}
-				controller.chageController(EnumFactory.Game);
-			}
+				this.controllerSettings.chageController(EnumFactory.GAME);
 		});
 		final GridBagConstraints cSouth = new GridBagConstraints();
 		cSouth.fill = GridBagConstraints.HORIZONTAL;
@@ -148,8 +143,13 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 	}
 
 	@Override
-	public void backMainMenu() {
-		this.controllerSettings.backToMainMenu();
+	public JPanel getMainPanel() {
+		return this;
+	}
+
+	@Override
+	public void setDimension(Dimension frameDimension) {
+		this.frameDim = frameDimension;
 	}
 
 }

@@ -2,6 +2,7 @@ package view;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
@@ -26,10 +27,17 @@ public class ViewLoginImpl extends JPanel implements View {
 	private static final Color LETTERS_COLOR= Color.WHITE;
 	
 	private final ControllerLogin controllerLogin;
+	
+	private Dimension frameDim;
 
 	
 	public ViewLoginImpl(ControllerLogin controllerLogin) {
 		this.controllerLogin = controllerLogin;
+	}
+	
+
+	@Override
+	public void initView() {
 		this.setBackground(BACKGROUND_COLOR);
 		setLayout(new BorderLayout());
 		final JPanel pCenter = new JPanel();
@@ -61,20 +69,25 @@ public class ViewLoginImpl extends JPanel implements View {
 		final JPanel pSouth = new JPanel();
 		newUserButton.addActionListener(e -> this.controllerLogin.switchView(LoginTypes.NEW));
 		final JButton back = new JButton("Back");
-		back.addActionListener(e -> this.backMainMenu());
+		back.addActionListener(e -> this.controllerLogin.backToMenu());
 		pSouth.add(back);
 		this.add(pCenter, BorderLayout.CENTER);
 		this.add(pSouth, BorderLayout.SOUTH);
 	}
 	
-	@Override
-	public void backMainMenu() {
-		this.controllerLogin.backToMainMenu();
-	}
-	
-	private void setColors(JComponent component) {
+	private void setColors(final JComponent component) {
 		component.setBackground(BACKGROUND_COLOR);
 		component.setForeground(LETTERS_COLOR);
+	}
+
+	@Override
+	public JPanel getMainPanel() {
+		return this;
+	}
+
+	@Override
+	public void setDimension(final Dimension frameDimension) {
+		this.frameDim = frameDimension;
 	}
 
 }

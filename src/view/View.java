@@ -1,6 +1,14 @@
 package view;
 
-public interface View {
+import java.awt.Dimension;
 
-	void backMainMenu();
+import javax.swing.JPanel;
+
+public interface View {
+		
+	JPanel getMainPanel();
+	
+	void setDimension(Dimension frameDimension);
+	
+	void initView();
 }

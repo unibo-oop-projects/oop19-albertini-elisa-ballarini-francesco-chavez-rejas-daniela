@@ -11,8 +11,6 @@ import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
 import java.awt.Insets;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -25,7 +23,6 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controller.ControllerCustomPiece;
 import pair.Pair;
-import utility.Utils;
 
 public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 	
@@ -35,12 +32,18 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 	private static final Color DEFAULT_COLOR_GRID = Color.WHITE;
 	private static final Color DEFAULT_COLOR = Color.PINK;
 	private static final int SIZEGRID = 4;
+	private Dimension frameDimension;
 	private Map<JButton,Pair<Integer, Integer>> squares;
 	private JLabel labelColor;
-	
+
 	public ViewCustomPieceImpl(ControllerCustomPiece newController) {
 		this.controller = newController;
 		this.squares = new HashMap<>();
+	}
+	
+	@Override
+	public void initView() {
+
 		this.setOpaque(false);
 		setLayout(new BorderLayout(SIZEGRID, SIZEGRID));
 		
@@ -53,13 +56,9 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 			for (int j = 0; j < SIZEGRID; j++) {
 				JButton jb = new JButton();
 				Pair<Integer,Integer> pair = new Pair<>(i,j);
-				jb.addActionListener(new ActionListener() {
-					
-					@Override
-					public void actionPerformed(ActionEvent e) {
-						controller.hit(pair);
-						draw();
-					}
+				jb.addActionListener(e -> {
+						this.controller.hit(pair);
+						this.draw();
 				});
 				this.squares.put(jb,pair);
 				buttons.add(jb);
@@ -103,10 +102,7 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 		pEastInternal.add(rigidVerticaArea2, cnst);
 		cnst.gridy++;
 		final JButton colorButton = new JButton("COLOR");
-		colorButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
+		colorButton.addActionListener(e -> {
 				Color changeColor = labelColor.getBackground();
 				Color c = JColorChooser.showDialog(null, "Choose your color", DEFAULT_COLOR);
 				if (c != null) {
@@ -118,48 +114,27 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 				labelColor.setForeground(changeColor);
 				labelColor.setBackground(changeColor);
 				controller.setCurrentColor(changeColor);
-				draw();
-			}
+				this.draw();
 		});
 		pEastInternal.add(colorButton, cnst); // prossima riga
 		cnst.gridy++;
 		final JButton saveButton = new JButton("SAVE");
-		saveButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-//				try {
-//					controller.saveAttempt();
-//				}catch (IllegalComponentStateException componentException) {
-//					JOptionPane.showMessageDialog(buttons, "This type of piece can not be saved. NB:Diagonals are not allowed!", 
-//							"Illegal type of piece", JOptionPane.ERROR_MESSAGE);
-//				}
-				controller.saveAttempt();
-			}
-		});
+		saveButton.addActionListener(e -> this.controller.saveAttempt());
 		pEastInternal.add(saveButton, cnst);
 		cnst.gridy++;
 		JButton clearButton = new JButton("RESET");
-		clearButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				controller.clearData();
-				start();
-			}
+		clearButton.addActionListener(e -> {
+				this.controller.clearData();
+				this.start();
 		});
 		pEastInternal.add(clearButton, cnst);
 		cnst.gridy++;
 		JButton backButton = new JButton("BACK TO MAIN MENU");
-		backButton.addActionListener(new ActionListener() {
-			
-			@Override
-			public void actionPerformed(ActionEvent e) {
+		backButton.addActionListener(e -> {
 				int choice = JOptionPane.showConfirmDialog(null, "Come back to main menu?", "Main Menu", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
 				if(choice == 0) {
-					controller.backToMainMenu();
+					this.controller.backToMenu();
 				}
-			}
 		});
 		pEastInternal.add(backButton, cnst);
 		final JPanel pEast = new JPanel(new FlowLayout());
@@ -180,13 +155,7 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 		Component rigidArea_3 = Box.createRigidArea(new Dimension(20, 20));
 		add(rigidArea_3, BorderLayout.EAST);
 		
-		draw();
-	}
-	
-	
-	@Override
-	public void backMainMenu() {
-		this.controller.backToMainMenu();
+		this.draw();
 	}
 
 	@Override
@@ -225,6 +194,17 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 		Image img = new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg")).getImage();
 		g.drawImage(img, 0, 0, this.getWidth(), this.getHeight(), this);
 
+	}
+
+
+	@Override
+	public JPanel getMainPanel() {
+		return this;
+	}
+
+	@Override
+	public void setDimension(Dimension frameDimension) {
+		this.frameDimension = frameDimension;
 	}
 
 }

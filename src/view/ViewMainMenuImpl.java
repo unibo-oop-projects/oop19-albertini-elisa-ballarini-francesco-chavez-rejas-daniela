@@ -9,11 +9,6 @@ import java.awt.Graphics;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
-//import java.awt.Insets;
-import java.awt.event.ActionEvent;
-import java.awt.event.ActionListener;
-import java.net.URL;
-
 import javax.swing.BorderFactory;
 import javax.swing.Box;
 import javax.swing.Icon;
@@ -22,11 +17,8 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
-import javax.swing.border.EmptyBorder;
-
 import controller.ControllerMainMenu;
 import factories.EnumFactory;
-import utility.Utils;
 
 public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 	
@@ -34,17 +26,22 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 
 //	private static final int BUTTON_TEXT_PLUS = 25;
 	private static final int MINOR_BUTTON_TEXT_SIZE = 60;
-	private static final int BUTTON_RATIO_Y = 10;
+//	private static final int BUTTON_RATIO_Y = 10;
 //	private static final int BUTTON_RATIO_X = 5;
 //	private static final int MINOR_BUTTON_RATIO_X = 6;
-	private static final int HORIZONTAL_TITLE_RATIO = 10;
-	private static final int UPPER_TITLE_SPACE_RATIO = 10;
-	private static final int TITLE_HEIGHT_RATIO = 4;
-	
-	private ControllerMainMenu controller;
+//	private static final int HORIZONTAL_TITLE_RATIO = 10;
+//	private static final int UPPER_TITLE_SPACE_RATIO = 10;
+//	private static final int TITLE_HEIGHT_RATIO = 4;
+//	
+	private final ControllerMainMenu controller;
+	private Dimension frameDim;
 
-	public ViewMainMenuImpl(ControllerMainMenu controllerMainMenu) {
+	public ViewMainMenuImpl(final ControllerMainMenu controllerMainMenu) {
 		this.controller = controllerMainMenu;
+    }
+	
+	@Override
+	public void initView() {
 		UIManager.put("Button.select", Color.YELLOW);
         this.setLayout(new BorderLayout());
         final JPanel center = new JPanel(new GridBagLayout());
@@ -61,7 +58,7 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         customPiece.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE));
         customPiece.addActionListener(e -> {
         	System.out.println("Loading CUSTOM PIECE BUILDER...");
-        	this.controller.changeController(EnumFactory.CustomPiece);
+        	this.controller.changeController(EnumFactory.CUSTOM);
 
 ////            mainGUI.setView(new LoadingScreen());
 //            SwingUtilities.invokeLater(() -> {
@@ -78,7 +75,7 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 //                new Dimension(mainGUI.getCurrentWidth() / BUTTON_RATIO_X, mainGUI.getCurrentHeight() / BUTTON_RATIO_Y));
         play.addActionListener(e -> {
         	System.out.println("Loading PLAY...");
-            	this.controller.changeController(EnumFactory.Settings);
+            	this.controller.changeController(EnumFactory.SETTINGS);
         });
         play.setFocusPainted(false); //TODO if do not make this method there is a border around the PLAY name of the button, why?
         final JButton demo = new JButton("DEMO");
@@ -90,12 +87,17 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         });
         demo.setFocusPainted(false);
         demo.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
-        final JButton login = new JButton("LOGIN");
+        final JButton login = new JButton();
+        if(this.controller.getPlayer().isEmpty()) {
+        	login.setText("LOGIN");
+        	login.addActionListener(e -> this.controller.changeController(EnumFactory.LOGIN));
+        }else {
+        	login.setText("PROFILE");
+        	login.addActionListener(e -> this.controller.changeController(EnumFactory.PROFILE));
+        }
         setBackgroundAndBorder(login);
         login.setPreferredSize(bottomCoupleDimension);
-        login.addActionListener(e -> {
-            this.controller.changeController(EnumFactory.Login);
-        });
+        
         login.setFocusPainted(false);
         login.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
         
@@ -154,7 +156,7 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 //        });
 //        lowerPanel.add(exit, BorderLayout.EAST);
 //        this.add(lowerPanel, BorderLayout.SOUTH);
-    }
+	}
 
 	@Override
 	public void paintComponent(final Graphics g) {
@@ -176,9 +178,13 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
     }
 
 	@Override
-	public void backMainMenu() {
-		// TODO Auto-generated method stub
-		
+	public JPanel getMainPanel() {
+		return this;
+	}
+
+	@Override
+	public void setDimension(Dimension frameDimension) {
+		this.frameDim = frameDimension;
 	}
 
 }
