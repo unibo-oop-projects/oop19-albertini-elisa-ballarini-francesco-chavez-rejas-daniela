@@ -1,12 +1,12 @@
 package viewManager;
 
 import java.awt.BorderLayout;
+import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.beans.PropertyVetoException;
 import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
-import javax.swing.JPanel;
 import javax.swing.plaf.basic.BasicInternalFrameUI;
 
 import view.View;
@@ -17,7 +17,7 @@ public class ViewManagerImpl implements ViewManager {
 	private static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height;
 
 	
-	private JFrame frame;
+	private final JFrame frame;
 	private JDesktopPane desktop;
 	private JInternalFrame background;
 	
@@ -43,15 +43,16 @@ public class ViewManagerImpl implements ViewManager {
         basicInternalFrameUI.setNorthPane(null);
         this.background.setBorder(null);
         this.background.setVisible(true);
-        this.frame.setVisible(true);		
+        this.frame.setVisible(true);	
 	}
 
 	@Override
 	public void setView(final View view) {
 		//TODO resize view before change this JPanel
-		this.background.setContentPane((JPanel)view);
+		this.background.setContentPane(view.getMainPanel());
 		this.background.getContentPane().setFocusable(true);
 		this.background.getContentPane().requestFocusInWindow();
+		view.setDimension(this.frame.getSize());
 	}
 
 //	private View resizePanel(View view) {
