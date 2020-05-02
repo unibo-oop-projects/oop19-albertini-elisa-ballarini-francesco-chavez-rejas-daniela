@@ -2,6 +2,8 @@ package testMoviments;
 
 import static org.junit.Assert.*;
 import java.util.*;
+
+import GameLogic.Board;
 import controllerManager.*;
 import pair.*;
 import playController.*;
@@ -16,8 +18,8 @@ import playController.*;
  */
 public class TestMovements {
 
-	private final static int size_o = 3;
-	private final static int size_v = 2;
+	private final static int size_o_3 = 2;
+	private final static int size_v_3 = 3;
 	private final static int left = 1;
 	private final static int top = 0;
 	private final static Set<Pair<Integer, Integer>> COORDINATES = new HashSet<>();
@@ -122,11 +124,11 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testFixRotationOutOfThePlaygroud() {
-		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);
-		this.play.getGame().getCurrent().setLeft(this.play.getGame().getBoard().getColSize() - size_v);
-		assertEquals(this.play.getGame().getBoard().getColSize() - size_v, this.play.getGame().getCurrent().getLeft());
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);//this is the right position
+		this.play.getGame().getCurrent().setLeft(Board.rowLength - size_o_3);
+		assertEquals(Board.rowLength - size_o_3, this.play.getGame().getCurrent().getLeft());
 		this.play.getMovements().rotateClockwise();
-		assertEquals(this.play.getGame().getBoard().getColSize() - size_o, this.play.getGame().getCurrent().getLeft());
+		assertEquals(Board.rowLength - size_v_3, this.play.getGame().getCurrent().getLeft());
 	}
 	
 	/**

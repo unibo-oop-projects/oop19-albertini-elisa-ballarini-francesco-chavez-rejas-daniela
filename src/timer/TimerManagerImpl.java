@@ -66,14 +66,14 @@ public final class TimerManagerImpl implements TimerManager {
 			//this.timer.restart();
 			break;
 		}
-		//if (!playController.getGame().isOver()) {
+	if (!this.playController.getGame().isOver()) {
 		this.timer.setSpeed(this.playController.getSpeed().getPause());
 		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
 				this.playController.getGame().getNext().getColor());
 		this.timer.restart();
-		/*} else {
+		} else {
 			// TODO// va gestito
 			System.out.println("exit");
-		}*/
+		}
 	}
 }

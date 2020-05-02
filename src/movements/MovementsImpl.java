@@ -286,10 +286,13 @@ public final class MovementsImpl implements Movements {
 		System.out.println("10) top " + game.getCurrent().getTop());*/
 		final int maxY = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
 				.max(Comparator.naturalOrder()).get();
+		//System.out.println("==>"+ maxY+ " "+ this.playController.getGame().getCurrent().getLeft());
 
 		if (maxY + this.playController.getGame().getCurrent().getLeft() >= Board.rowLength) {
+//			System.out.println("==>"+ maxY+ " "+ this.playController.getGame().getCurrent().getLeft());
 			int fix = (maxY + this.playController.getGame().getCurrent().getLeft())
-					- this.playController.getGame().getBoard().getColSize() + 1;
+					- Board.rowLength + 1;
+			//System.out.println("==>"+ maxY+ " "+ this.playController.getGame().getCurrent().getLeft()+" "+fix);
 			this.playController.getGame().getCurrent()
 					.setLeft(this.playController.getGame().getCurrent().getLeft() - fix);
 		}
