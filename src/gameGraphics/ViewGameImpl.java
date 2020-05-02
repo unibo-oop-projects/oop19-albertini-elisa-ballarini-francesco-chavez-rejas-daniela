@@ -95,7 +95,8 @@ public class ViewGameImpl extends JPanel implements ViewGame {
                 JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[1]);
 
         if (optionSelected==0) {		//QUIT TO MAIN MENU
-        	this.playController.backToMainMenu();
+        	this.playController.stop();//stop the timer
+        	this.playController.backToMenu();
         }else if (optionSelected==1 || optionSelected==-1) {	//RESUME (-1 is if the user closes the dialog using the X button)
         	this.playController.resume();		
         }else if (optionSelected==2) {		//RESTART

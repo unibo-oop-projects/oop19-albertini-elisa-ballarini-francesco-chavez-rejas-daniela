@@ -1,7 +1,6 @@
 package playController;
 
 import GameLogic.*;
-import controller.*;
 import controllerManager.*;
 import controls.*;
 import factories.EnumFactory;
@@ -13,11 +12,12 @@ import sound.Sound;
 import sound.SoundImpl;
 import speed.*;
 import timer.*;
+import view.View;
 
 /**
- * This class Implements PlayController and extends AbstractController.
+ * This class Implements PlayController.
  */
-public final class PlayControllerImpl extends AbstractController implements PlayController {
+public final class PlayControllerImpl implements PlayController {
 //TODO// la hold la tengo solo per la classe di frank che altrimenti da errore. Tuttavia andrebbe levata.
 	private final Game game;
 	private final Holdbox holdbox;
@@ -31,7 +31,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	private final Sound sound;
 
 	public PlayControllerImpl(ControllerManager controllerManager) {
-		super(controllerManager);
+		//super(controllerManager);
 		this.controllerManager = controllerManager;
 		this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
 		this.sound = new SoundImpl();
@@ -47,8 +47,18 @@ public final class PlayControllerImpl extends AbstractController implements Play
 		this.view = new ViewGameImpl(this);
 		this.controls.setView(this.view);
 	}
+	
+	@Override
+	public View createView() {
+		return this.view;
+	}
 
 	@Override
+	public ControllerManager getManager() {
+		return this.controllerManager;
+	}
+
+	/*@Override
 	public final void createView() {
 		updateViewManager(this.view);
 		this.timerManager.startPlay();// start timer... so start the game
@@ -58,7 +68,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	public final void backToMainMenu() {
 		this.stop();// stop timer before change page
 		super.backToMainMenu();
-	}
+	}*/
 
 	@Override
 	public final void stop() {
@@ -73,7 +83,7 @@ public final class PlayControllerImpl extends AbstractController implements Play
 	@Override
 	public final void restart() {
 		this.stop();
-		this.controllerManager.setController(EnumFactory.Settings);
+		this.controllerManager.setController(EnumFactory.SETTINGS);
 	}
 
 	@Override
