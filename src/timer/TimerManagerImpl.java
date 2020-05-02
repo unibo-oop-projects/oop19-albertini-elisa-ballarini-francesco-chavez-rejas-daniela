@@ -56,6 +56,7 @@ public final class TimerManagerImpl implements TimerManager {
 		case DEAD_SPEED:// accelerated speed//level up
 			this.timer.stop();
 			this.timer.setSpeed(this.playController.getSpeed().getPause());
+			this.timer.restart();
 			break;
 		case DEAD_PLACE:// normal death
 			this.playController.getSpeed().initPause(); // set default speed
@@ -63,17 +64,13 @@ public final class TimerManagerImpl implements TimerManager {
 			this.timer.stop();
 			this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());// redraw the board
 			this.timer.setSpeed(this.playController.getSpeed().getPause());
-			//this.timer.restart();
+			if (!this.playController.getGame().isOver()) {
+				this.timer.setSpeed(this.playController.getSpeed().getPause());
+				this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
+						this.playController.getGame().getNext().getColor());
+				this.timer.restart();
+			}
 			break;
-		}
-	if (!this.playController.getGame().isOver()) {
-		this.timer.setSpeed(this.playController.getSpeed().getPause());
-		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
-				this.playController.getGame().getNext().getColor());
-		this.timer.restart();
-		} else {
-			// TODO// va gestito
-			System.out.println("exit");
 		}
 	}
 }
