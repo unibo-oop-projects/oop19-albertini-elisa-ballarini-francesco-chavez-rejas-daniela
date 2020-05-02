@@ -2,7 +2,6 @@ package utility;
 
 import java.awt.Color;
 import java.io.File;
-import java.net.URISyntaxException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
@@ -24,12 +23,7 @@ public final class UtilsPlayer {
 	private static final String FS = File.separator;
 	private static final String CURRENT_PATH = new File(".").toString();
     private static final String PLAYERS_FOLDER_NAME = "Players";
-    private static final String PATH_PLAYERS_FOLDER = "."+FS+"res"+FS+PLAYERS_FOLDER_NAME+FS;
-//    private static final File CUSTOM_FOLDER = new File(CURRENT_PATH + FS + "JSON_Custom");
-
-//    public static String getCustomFolder() {
-//    	return CUSTOM_FOLDER.toString();
-//    }
+    private static final String PATH_PLAYERS_FOLDER = CURRENT_PATH+FS+"res"+FS+PLAYERS_FOLDER_NAME+FS;
     
     public static String getJSONPlayerFile(String playerName) {
     	return playerName+".json";

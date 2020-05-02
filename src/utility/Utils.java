@@ -11,7 +11,7 @@ public final class Utils {
 	private final static String mediaFolder = "media";
 	private final static Levels DEFAULT_SPEED = Levels.LEVEL_1;
 //	private final static String FILES_FOLDER = "files";
-	private final static EnumFactory DEFAULT_CONTROLLER = EnumFactory.MainMenu;
+	private final static EnumFactory DEFAULT_CONTROLLER = EnumFactory.MENU;
 	
 //	private static Levels selectedSpeed = Utils.DEFAULT_SPEED;
 	
