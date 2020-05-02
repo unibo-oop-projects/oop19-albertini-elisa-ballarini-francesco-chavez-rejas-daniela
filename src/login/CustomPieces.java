@@ -1,8 +1,9 @@
 package login;
 
 import java.util.List;
-import java.util.Set;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 
+@JsonDeserialize(as = CustomPiecesImpl.class)
 public interface CustomPieces {
 	
 	void setPieces(List<Custom> newList);

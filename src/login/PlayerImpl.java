@@ -3,8 +3,6 @@ package login;
 import java.security.NoSuchAlgorithmException;
 import java.security.spec.InvalidKeySpecException;
 import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
 import java.util.Optional;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
@@ -12,11 +10,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import utility.UtilsPassword;
 import utility.UtilsPlayer;
-
-
-//import com.fasterxml.jackson.annotation.JsonCreator;
-//import com.fasterxml.jackson.annotation.JsonProperty;
-
 
 public class PlayerImpl implements Player {
 	
@@ -30,25 +23,18 @@ public class PlayerImpl implements Player {
 	private int age;
 	private Integer bestScore;
 
-//	public PlayerImpl(String name) {
-//		this.name = name;
-//		this.country = new String();
-//		this.customPiece = Optional.empty();
-//		this.bestScore = START_SCORE;
-//	}
-//	
 	public PlayerImpl(final String name,final String password, final String country,final int age ) {
 		this.name = name;
 		try {
 			this.salt = UtilsPassword.generateSalt();
 		} catch (NoSuchAlgorithmException e) {
-			// TODO Auto-generated catch block
+			System.out.println("[PlayerImpl] generate salt failed");
 			e.printStackTrace();
 		}
 		try {
 			this.encryptedPassword = UtilsPassword.getEncryptedPassword(password, this.salt);
 		} catch (NoSuchAlgorithmException | InvalidKeySpecException e) {
-			// TODO Auto-generated catch block
+			System.out.println("[PlayerImpl] generate encrypted password failed");
 			e.printStackTrace();
 		}
 		this.country = country;
@@ -145,9 +131,7 @@ public class PlayerImpl implements Player {
 
 	@Override
 	public void setName(String name) {
-//		if(!this.name.equalsIgnoreCase(name)) { //TODO control on controllerUser
 			this.name = name;
-//		}
 	}
 
 	@Override
@@ -157,16 +141,8 @@ public class PlayerImpl implements Player {
 
 	@Override
 	public void setCountry(String country) {
-//		if(!this.country.equalsIgnoreCase(country)) {//TODO control on controllerUser
 			this.country = country;
-//		}
 	}
-	
-//	@Override
-//	public String toString() {
-//		return "Player [name = " + this.name + ", country = " + this.country + ", customPiece = " + this.customPiece
-//				+ ", bestScore = " + this.bestScore + "]";
-//	}
 	
 	@Override
 	public String toString() {
@@ -176,9 +152,7 @@ public class PlayerImpl implements Player {
 
 	@Override
 	public void writeOnFile() {
-		//TODO Check if the user's name is already in the Players Folder? 
 		UtilsPlayer.writeJSON(this);
-		System.out.println("[PlayerImpl] "+UtilsPlayer.readPlayerFromJSON(this.name));
 	}
 	
 }
