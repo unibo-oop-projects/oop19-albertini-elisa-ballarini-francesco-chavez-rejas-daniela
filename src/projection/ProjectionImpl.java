@@ -15,7 +15,6 @@ public final class ProjectionImpl implements Projection {
 
 	public ProjectionImpl(PlayController playController) {
 		this.playController = playController;
-		this.top = this.playController.getGame().getCurrent().getTop();
 	}
 
 	private Color copyColorAndModifyTransparence() {
@@ -33,13 +32,10 @@ public final class ProjectionImpl implements Projection {
 
 	@Override
 	public Set<Pair<Integer, Integer>> newProjection() {
-		// this.initPreview();
-		while (this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(top))) { // TODO//funzione di michele per vedere se posso ancora andare giù
-			top = top + 1;
-		}
-		// TODO// forse le coordinate effettive vanno calcolate nella funzione di
-		// controllo
-		return this.calculateEffectiveCoordinates(top);
+		this.top = this.playController.getGame().getCurrent().getTop();
+		while(this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(this.top+1))) 
+			this.top = this.top +1;
+		return this.calculateEffectiveCoordinates(this.top);
 	}
 
 	@Override

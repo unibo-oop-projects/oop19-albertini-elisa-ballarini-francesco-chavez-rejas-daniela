@@ -10,7 +10,6 @@ public interface TimerManager {
 	 */
 	final static int DEAD_SPEED = 1;
 	final static int DEAD_PLACE = 2;
-	final static int DEAD_HOLD = 3;
 	
 	/**
 	 * This method starts the loop of pieces.

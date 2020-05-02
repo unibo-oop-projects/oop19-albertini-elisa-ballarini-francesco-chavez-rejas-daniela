@@ -79,7 +79,8 @@ public final class MovementsImpl implements Movements {
 	 * @param isClockwise the program choose, according to the boolean, if rotates
 	 *                    clockwise or counterclockwise.
 	 */
-	private void rotate(final boolean isClockwise) {		
+	private void rotate(final boolean isClockwise) {	
+		//System.out.println("1 "+ this.playController.getGame().getCurrent().getCoordinates());
 		if(this.playController.getGame().getCurrent().getType() != Type.O) {//the O piece can't rotate!
 //		System.out.println("ruota");
 			//in case movement is not legal
@@ -105,6 +106,7 @@ public final class MovementsImpl implements Movements {
 										- this.playController.getGame().getCurrent().getCenter().getX())));
 	
 			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
+			//System.out.println("2 "+ this.playController.getGame().getCurrent().getCoordinates());
 			this.fixCoordinatesIfNecessary();
 			
 			if (!this.playController.getGame().isCurrentLegal())
@@ -122,6 +124,7 @@ public final class MovementsImpl implements Movements {
 				this.playController.getGame().getCurrent().setCoordinates(oldCoordinates);
 			}
 		}
+		//System.out.println("11"+this.playController.getGame().getCurrent().getCoordinates());
 	}
 	
 	/**
@@ -242,6 +245,35 @@ public final class MovementsImpl implements Movements {
 	}
 
 	/**
+	 * This method translates to left the piece in its "matrix" if
+	 * there are some empty row on the left.
+	 */
+	private void fixEmptyRows() {
+		/*System.out.println("8) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
+				+ piece.getTop());
+		System.out.println("8) left " + game.getCurrent().getLeft());
+		System.out.println("8) top " + game.getCurrent().getTop());*/
+		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
+		final int minX = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
+				.min(Comparator.naturalOrder()).get();
+
+		if (minX > 0) {
+			this.usedFixEmptyCol(minX);
+			this.playController.getGame().getCurrent()
+					.setCenter(new Pair<>(this.playController.getGame().getCurrent().getCenter().getX()- minX,
+							this.playController.getGame().getCurrent().getCenter().getY()));
+			/*this.playController.getGame().getCurrent()
+					.setLeft(this.playController.getGame().getCurrent().getTop() + minX);*/
+			this.playController.getGame().getCurrent().getCoordinates()
+					.forEach(coord -> newCoordinates.add(new Pair<>(coord.getX()- minX, coord.getY())));
+			this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
+			// this.newCoordinates.clear();
+		} else
+			this.isFix = false;
+	}
+
+	
+	/**
 	 * This method fixes the left only if when the
 	 * piece rotates out of the
 	 * playground.
@@ -255,7 +287,7 @@ public final class MovementsImpl implements Movements {
 		final int maxY = this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
 				.max(Comparator.naturalOrder()).get();
 
-		if (maxY + this.playController.getGame().getCurrent().getLeft() >= this.playController.getGame().getBoard().getColSize()) {
+		if (maxY + this.playController.getGame().getCurrent().getLeft() >= Board.rowLength) {
 			int fix = (maxY + this.playController.getGame().getCurrent().getLeft())
 					- this.playController.getGame().getBoard().getColSize() + 1;
 			this.playController.getGame().getCurrent()
@@ -358,8 +390,8 @@ public final class MovementsImpl implements Movements {
 		final int fixX;
 		final int fixY;
 
-		if (maxX > Block.matrixDimension-1) {
-			fixX = maxX - Block.matrixDimension-1;
+		if (maxX > (Block.matrixDimension-1)) {
+			fixX = maxX - (Block.matrixDimension-1);
 			/*
 			 * this.piece.setTop(this.playController.getGame
 			 * ().getCurrent().getTop() - fixX);
@@ -369,8 +401,8 @@ public final class MovementsImpl implements Movements {
 		} else
 			fixX = 0;
 		
-		if(maxY > Block.matrixDimension-1)
-			fixY = maxY - Block.matrixDimension-1;
+		if(maxY > (Block.matrixDimension-1))
+			fixY = maxY - (Block.matrixDimension-1);
 		else
 			fixY = 0;
 		/*
@@ -380,6 +412,7 @@ public final class MovementsImpl implements Movements {
 		 */
 
 		if (fixX != 0 ||fixY != 0 ) {
+			System.out.println("======================> "+ fixX);
 			this.playController.getGame().getCurrent()
 					.setCenter(new Pair<>(this.playController.getGame().getCurrent().getCenter().getX() - fixX,
 							this.playController.getGame().getCurrent().getCenter().getY()- fixY));
@@ -420,25 +453,35 @@ public final class MovementsImpl implements Movements {
 	 */
 	private void fixCoordinatesIfNecessary() {
 		//System.out.println("1) left " + this.playController.getGame().getCurrent().getLeft());
+		//System.out.println("3 "+ this.playController.getGame().getCurrent().getCoordinates());
 		this.rollBackFixEmptyCol();
+		//System.out.println("4 "+ this.playController.getGame().getCurrent().getCoordinates());
 		/*System.out.println("3) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
 				+ piece.getTop());*/
 		//System.out.println("3) left " + this.playController.getGame().getCurrent().getLeft());
 		/*System.out.println("3) top " + game.getCurrent().getTop());*/
+		//System.out.println("5 "+ this.playController.getGame().getCurrent().getCoordinates());
 		this.fixUnderZero();
+		//System.out.println("6 "+ this.playController.getGame().getCurrent().getCoordinates());
 		/*System.out.println("5) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
 				+ piece.getTop());*/
 		//System.out.println("5) left " + this.playController.getGame().getCurrent().getLeft());
 		/*System.out.println("5) top " + game.getCurrent().getTop());*/
-		this.fixCoordinatesOverSize();
+		//System.out.println("7 "+ this.playController.getGame().getCurrent().getCoordinates());
+//		this.fixCoordinatesOverSize();
 		//System.out.println("7) left " + this.playController.getGame().getCurrent().getLeft());
 		/*System.out.println("7) top " + game.getCurrent().getTop());*/
+		//System.out.println("8 "+ this.playController.getGame().getCurrent().getCoordinates());
 		this.fixEmptyColumns();
+		//System.out.println("9 "+ this.playController.getGame().getCurrent().getCoordinates());
+		//this.fixEmptyPows();
 		/*System.out.println("9) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
 				+ piece.getTop());*/
 		//System.out.println("9) left " + this.playController.getGame().getCurrent().getLeft());
 		/*System.out.println("7) top " + game.getCurrent().getTop());*/
 		this.fixIfRotateOutOfThePlayground();
+		//System.out.println("10 "+ this.playController.getGame().getCurrent().getCoordinates());
+		this.fixCoordinatesOverSize();
 		/*System.out.println("11) centro e coordinate e top " + piece.getCenter() + " " + piece.getCoordinates() + " "
 				+ piece.getTop());*/
 		//System.out.println("11) left" + this.playController.getGame().getCurrent().getLeft());
