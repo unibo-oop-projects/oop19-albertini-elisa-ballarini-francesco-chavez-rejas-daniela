@@ -42,6 +42,7 @@ public final class MyTimerImpl implements MyTimer {
 	}
 
 	private final void action() {
+		
 		if (!this.playController.getMovements().dropDown())
 			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_PLACE);
 		else

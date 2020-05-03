@@ -2,6 +2,7 @@ package controls;
 
 import java.awt.event.KeyEvent;
 import GameLogic.Game;
+import GameLogic.Type;
 import gameGraphics.ViewGame;
 import holdbox.Holdbox;
 import movements.Movements;
@@ -53,17 +54,21 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 		}
 		//ROTATE CLOCKWISE
 		if (e.getKeyCode()==KeyEvent.VK_E) {
+			if(this.game.getCurrent().getType() != Type.O) {
 			this.movements.rotateClockwise();
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 			this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
 			this.sound.play("movements_sound_2.wav");
+			}
 		}
 		//ROTATE COUNTERCLOCKWISE
 		if (e.getKeyCode()==KeyEvent.VK_Q) {
+			if(this.game.getCurrent().getType() != Type.O) {
 			this.movements.rotateCounterclockwise();
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 			this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
 			this.sound.play("movements_sound_2.wav");
+			}
 		}
 		//HOLDBOX
 		if (e.getKeyCode()==KeyEvent.VK_W || e.getKeyCode()==KeyEvent.VK_UP) {

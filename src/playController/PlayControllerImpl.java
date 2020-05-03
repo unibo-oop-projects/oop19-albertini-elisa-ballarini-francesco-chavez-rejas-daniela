@@ -12,7 +12,6 @@ import sound.Sound;
 import sound.SoundImpl;
 import speed.*;
 import timer.*;
-import view.View;
 
 /**
  * This class Implements PlayController.

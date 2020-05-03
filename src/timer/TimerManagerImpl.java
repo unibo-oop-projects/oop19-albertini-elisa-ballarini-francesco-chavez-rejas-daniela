@@ -52,11 +52,12 @@ public final class TimerManagerImpl implements TimerManager {
 			this.timer.restart();
 			break;
 		case DEAD_PLACE:// normal death
+			this.timer.stop();
 			this.playController.getSpeed().initPause(); // set default speed
 			this.playController.getGame().placePiece();// notify the death of the piece to the game
-			this.timer.stop();
 			this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());// redraw the board
 			this.timer.setSpeed(this.playController.getSpeed().getPause());
+			this.playController.getView().setScore(this.playController.getGame().getScore().getScore());
 			if (!this.playController.getGame().isOver()) {
 				this.timer.setSpeed(this.playController.getSpeed().getPause());
 				this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
@@ -66,6 +67,7 @@ public final class TimerManagerImpl implements TimerManager {
 				this.timer.restart();
 			}else {
 				this.playController.getSound().play("game_over_sound.wav");
+				this.playController.getView().gameOverMenu(this.playController.getGame().getScore().getScore());
 			}
 			break;
 		}

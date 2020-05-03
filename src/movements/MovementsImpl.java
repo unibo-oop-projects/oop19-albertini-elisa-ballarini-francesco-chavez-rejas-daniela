@@ -69,7 +69,6 @@ public final class MovementsImpl implements Movements {
 	 * required.
 	 */
 	private final void rotate(boolean isClockwise) {
-		if (this.playController.getGame().getCurrent().getType() != Type.O) {// the O piece can't rotate!
 			// in case movement is not legal
 			final int oldLeft = this.playController.getGame().getCurrent().getLeft();
 			final int oldTop = this.playController.getGame().getCurrent().getTop();
@@ -106,7 +105,6 @@ public final class MovementsImpl implements Movements {
 				this.playController.getGame().getCurrent().setCenter(oldCenter);
 				this.playController.getGame().getCurrent().setCoordinates(oldCoordinates);
 			}
-		}
 	}
 
 	/*
