@@ -38,16 +38,20 @@ public class GameImpl implements Game {
 		this.next = this.pieceList.get(this.counter).clone();
 		this.counter = this.counter + 1;
 	}
-
+	
 	@Override
-	public void hold() {
-		if (!this.holdBox.isHolding()) {
-			this.holdBox.firstHold();
-			this.nextPiece();
-		} else if (this.holdBox.canHold()) {
-			this.current = this.holdBox.hold();
+	public boolean hold() {
+		if (!this.gameOver && this.holdBox.canHold()) {
+			if (!this.holdBox.isHolding()) {
+				this.holdBox.firstHold();
+				this.nextPiece();
+			} else {
+				this.current = this.holdBox.hold();
+			}
+			this.holdBox.setCanHold(false);
+			return true;
 		}
-		this.holdBox.setCanHold(false);
+		return false;
 	}
 
 	private void nextPiece() {
@@ -84,7 +88,7 @@ public class GameImpl implements Game {
 	public boolean isLegalPosition(Set<Pair<Integer, Integer>> piece) {
 		for (Pair<Integer, Integer> i : piece) {
 			if (this.board.getBoard().containsKey(i) || i.getX() >= this.board.getColSize() || i.getY() < 0
-					|| i.getY() >= this.board.getRowSize()) {
+					|| i.getY() >= this.board.getRowSize() || this.gameOver) {
 				return false;
 			}
 		}
@@ -94,7 +98,6 @@ public class GameImpl implements Game {
 	@Override
 	public void placePiece() {
 		this.board.placePiece();
-		this.holdBox.setCanHold(true);
 		this.board.findRowsCompleted();
 		if (this.board.countEliminatedRows() > 0) {
 			this.board.cancelLines();
@@ -106,6 +109,7 @@ public class GameImpl implements Game {
 		}
 		this.gameOver = !this.isLegalPosition(this.next.getPosition());
 		if (!this.gameOver) {
+			this.holdBox.setCanHold(true);
 			this.nextPiece();
 		}
 	}
@@ -116,15 +120,10 @@ public class GameImpl implements Game {
 	}
 
 	@Override
-	public HoldBox getHoldBox() {
-		return this.holdBox;
-	}
-
-	@Override
 	public Board getBoard() {
 		return this.board;
 	}
-	
+
 	@Override
 	public Score getScore() {
 		return this.score;

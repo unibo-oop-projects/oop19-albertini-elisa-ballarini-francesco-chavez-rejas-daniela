@@ -11,15 +11,13 @@ public interface Game {
 
 	boolean isOver();
 
-	void hold();
+	boolean hold();
 
 	void placePiece();
 
 	boolean isLegalPosition(Set<Pair<Integer, Integer>> piece);
 	
 	boolean isCurrentLegal();
-	
-	HoldBox getHoldBox();
 	
 	Board getBoard();
 	
