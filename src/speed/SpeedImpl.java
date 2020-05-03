@@ -14,7 +14,6 @@ public final class SpeedImpl implements Speed {
 	public SpeedImpl(final PlayController playController) {
 		this.playController = playController;
 		this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
-		System.out.println(this.currentPause);
 	}
 
 	@Override

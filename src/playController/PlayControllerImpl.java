@@ -49,29 +49,10 @@ public final class PlayControllerImpl implements PlayController {
 		this.timerManager.startPlay();
 	}
 	
-//	@Override
-//	public View createView() {
-//		//TODO//non so quanto possa funzionare il fatto che prima parta il timer e poi la gui
-//		this.timerManager.startPlay();//start the game
-//		return this.view;//start the view
-//	}
-
 	@Override
 	public ControllerManager getManager() {
 		return this.controllerManager;
 	}
-
-	/*@Override
-	public final void createView() {
-		updateViewManager(this.view);
-		this.timerManager.startPlay();// start timer... so start the game
-	}
-
-	@Override
-	public final void backToMainMenu() {
-		this.stop();// stop timer before change page
-		super.backToMainMenu();
-	}*/
 
 	@Override
 	public final void stop() {

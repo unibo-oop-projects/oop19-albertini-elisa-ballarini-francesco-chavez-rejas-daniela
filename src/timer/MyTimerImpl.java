@@ -41,8 +41,10 @@ public final class MyTimerImpl implements MyTimer {
 		this.timer.restart();
 	}
 
+	/*
+	 *This method defines body of the timer.
+	 */
 	private final void action() {
-		
 		if (!this.playController.getMovements().dropDown())
 			this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_PLACE);
 		else
@@ -58,9 +60,6 @@ public final class MyTimerImpl implements MyTimer {
 		SwingUtilities
 				.invokeLater(() -> this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
 						this.playController.getGame().getCurrent().getColor()));
-//		//TODO provvisorio
-//		this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
-//				this.playController.getProjection().getColor());
 	}
 
 	@Override

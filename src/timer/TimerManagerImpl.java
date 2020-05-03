@@ -14,7 +14,7 @@ public final class TimerManagerImpl implements TimerManager {
 		this.timer = new MyTimerImpl(this.playController);
 	}
 
-	/**
+	/*
 	 * This method creates a thread of type MyThread and runs it.
 	 */
 	private final void initTimer() {

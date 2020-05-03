@@ -17,12 +17,9 @@ public final class ProjectionImpl implements Projection {
 		this.playController = playController;
 	}
 
-	private final Color copyColorAndModifyTransparence() {
-		return new Color(this.playController.getGame().getCurrent().getColor().getRed(),
-				this.playController.getGame().getCurrent().getColor().getGreen(),
-				this.playController.getGame().getCurrent().getColor().getBlue(), transparency);
-	}
-
+	/*
+	 * This method calculates the effective coordinates of the projection.
+	 */
 	private final Set<Pair<Integer, Integer>> calculateEffectiveCoordinates(final int top) {
 		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
 		this.playController.getGame().getCurrent().getCoordinates().forEach(coord -> newCoordinates.add(
@@ -40,6 +37,8 @@ public final class ProjectionImpl implements Projection {
 
 	@Override
 	public final Color getColor() {
-		return this.copyColorAndModifyTransparence();
+		return new Color(this.playController.getGame().getCurrent().getColor().getRed(),
+				this.playController.getGame().getCurrent().getColor().getGreen(),
+				this.playController.getGame().getCurrent().getColor().getBlue(), transparency);
 	}
 }
