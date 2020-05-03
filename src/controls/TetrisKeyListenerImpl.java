@@ -67,10 +67,12 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 		}
 		//HOLDBOX
 		if (e.getKeyCode()==KeyEvent.VK_W || e.getKeyCode()==KeyEvent.VK_UP) {
-			this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
-			this.game.hold();
-			this.view.drawPreview(this.game.getNext().getCoordinates(), this.game.getNext().getColor());
-			this.sound.play("movements_sound_2.wav");
+			if (this.game.hold()) {
+				this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
+				this.view.drawPreview(this.game.getNext().getCoordinates(), this.game.getNext().getColor());
+				this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
+				this.sound.play("movements_sound_2.wav");
+			}
 			/*
 			if (this.holdbox.canBeActivated()) {
 				this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
