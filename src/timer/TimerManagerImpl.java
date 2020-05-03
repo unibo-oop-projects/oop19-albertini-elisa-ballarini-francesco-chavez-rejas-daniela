@@ -21,7 +21,7 @@ public final class TimerManagerImpl implements TimerManager {
 		this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
 				this.playController.getGame().getCurrent().getColor());// draw the piece
 		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
-				this.playController.getGame().getNext().getColor());// redraw the preview
+			this.playController.getGame().getNext().getColor());// redraw the preview
 		this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
 				this.playController.getProjection().getColor());
 		this.timer.start();
@@ -61,7 +61,11 @@ public final class TimerManagerImpl implements TimerManager {
 				this.timer.setSpeed(this.playController.getSpeed().getPause());
 				this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
 						this.playController.getGame().getNext().getColor());
+				this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
+						this.playController.getProjection().getColor());
 				this.timer.restart();
+			}else {
+				this.playController.getSound().play("game_over_sound.wav");
 			}
 			break;
 		}

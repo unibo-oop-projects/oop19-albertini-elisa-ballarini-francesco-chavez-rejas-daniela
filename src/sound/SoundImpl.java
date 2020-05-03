@@ -29,4 +29,9 @@ public final class SoundImpl implements Sound {
 		this.isEnable = !this.isEnable;
 	}
 
+	@Override
+	public boolean isEnabled() {
+		return this.isEnable;
+	}
+
 }

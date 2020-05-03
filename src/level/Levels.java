@@ -6,8 +6,8 @@ package level;
  */
 public enum Levels {
 
-	LEVEL_1(1000), LEVEL_2(950), LEVEL_3(900), LEVEL_4(850), LEVEL_5(800), LEVEL_6(750), LEVEL_7(700), LEVEL_8(650),
-	LEVEL_9(600), LEVEL_10(550);
+	LEVEL_1(1000), LEVEL_2(900), LEVEL_3(800), LEVEL_4(700), LEVEL_5(600), LEVEL_6(550), LEVEL_7(500), LEVEL_8(450),
+	LEVEL_9(400), LEVEL_10(350);
 
 	private final int speed;
 

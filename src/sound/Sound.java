@@ -17,4 +17,10 @@ public interface Sound {
 	 * This method set the sound reproduction enable or disable.
 	 */
 	void setEnable();
+	
+	/**
+	 * this method
+	 * @return true if sound is enabled, otherwise it returns false.
+	 */
+	boolean isEnabled();
 }
