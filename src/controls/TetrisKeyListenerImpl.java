@@ -90,6 +90,14 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 			this.sound.play("movements_sound_1.wav");
 		}
+		//MUTE VOLUME
+		if (e.getKeyCode()==KeyEvent.VK_M) {
+			if (this.sound.isEnabled()) {
+				this.sound.setEnable(false);
+			}else {
+				this.sound.setEnable(true);
+			}
+		}
 		
 		//ESC - PAUSE
 		if (e.getKeyCode()==KeyEvent.VK_ESCAPE) {
