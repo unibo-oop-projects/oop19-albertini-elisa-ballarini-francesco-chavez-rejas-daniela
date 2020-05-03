@@ -89,7 +89,7 @@ public class ViewGameImpl extends JPanel implements ViewGame {
         if (optionSelected==0 || optionSelected==-1) {		//QUIT TO MAIN MENU
         	this.playController.stop();		//stop the timer
         	this.playController.backToMenu();
-        }else if (optionSelected==2) {		//RESTART
+        }else if (optionSelected==1) {		//RESTART
         	this.playController.restart();
         }
 	}
