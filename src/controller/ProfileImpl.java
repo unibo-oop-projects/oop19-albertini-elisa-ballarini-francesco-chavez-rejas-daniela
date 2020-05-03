@@ -18,13 +18,14 @@ public class ProfileImpl implements ControllerProfile {
 		this.manager = manager;
 		this.currentPlayer = this.manager.getPlayer().get();
 		this.viewProfile = new ViewProfileImpl(this);
+		this.manager.setView(viewProfile);
 	}
 
-	@Override
-	public View createView() {
-		this.viewProfile.initView();
-		return this.viewProfile;
-	}
+//	@Override
+//	public View createView() {
+//		this.viewProfile.initView();
+//		return this.viewProfile;
+//	}
 
 //	@Override
 //	public void backToMainMenu() {

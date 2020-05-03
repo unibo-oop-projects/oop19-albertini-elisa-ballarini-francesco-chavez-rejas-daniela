@@ -17,13 +17,14 @@ public class SettingsImpl implements ControllerSettings {
 //		super(manager);
 		this.manager = manager;
 		this.view = new ViewSettingsImpl(this);
+		this.manager.setView(view);
 	}
 
-	@Override
-	public View createView() {
-		this.view.initView();
-		return this.view;
-	}
+//	@Override
+//	public View createView() {
+//		this.view.initView();
+//		return this.view;
+//	}
 
 //	@Override
 //	public void backToMainMenu() {

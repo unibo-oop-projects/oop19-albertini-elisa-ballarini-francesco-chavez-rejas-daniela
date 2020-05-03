@@ -23,13 +23,13 @@ public class LoginImpl implements ControllerLogin {
 	public LoginImpl(ControllerManager controllerManager) {
 		this.loginView = new ViewLoginImpl(this);
 		this.manager = controllerManager;
+		this.manager.setView(loginView);
 	}
 
-	@Override
-	public View createView() {
-		this.loginView.initView();
-		return this.loginView;
-	}
+//	@Override
+//	public View createView() {
+//		return this.loginView;
+//	}
 
 	@Override
 	public void switchView(LoginTypes type) {
@@ -45,7 +45,7 @@ public class LoginImpl implements ControllerLogin {
 		}
 		//TODO Check if reference of dimension is correct (focus on switch the two lines behind maybe)
 		this.manager.setView(this.loginView);
-		this.loginView.initView();
+//		this.loginView.initView();
 
 	}
 

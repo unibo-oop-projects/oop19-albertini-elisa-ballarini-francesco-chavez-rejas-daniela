@@ -22,13 +22,14 @@ public class CustomPieceImpl implements ControllerCustomPiece {
 		this.customModel = new CustomPieceModelImpl();
 		this.customView = new ViewCustomPieceImpl(this);
 		this.manager = controllerManager;
+		this.manager.setView(customView);
 	}
 
-	@Override
-	public View createView() {
-		this.customView.initView();
-		return this.customView;
-	}
+//	@Override
+//	public View createView() {
+////		this.customView.initView();
+//		return this.customView;
+//	}
 
 	@Override
 	public void setCurrentColor(Color newColor) {

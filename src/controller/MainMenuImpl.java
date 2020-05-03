@@ -17,13 +17,14 @@ public class MainMenuImpl implements ControllerMainMenu {
 	public MainMenuImpl(ControllerManager controllerManager) {
 		this.manager = controllerManager;
 		this.view = new ViewMainMenuImpl(this);
+		this.manager.setView(view);
 	}
 	
-	@Override
-	public View createView() {
-		this.view.initView();
-		return this.view;
-	}
+//	@Override
+//	public View createView() {
+////		this.view.initView();
+//		return this.view;
+//	}
 
 	@Override
 	public void changeController(EnumFactory typeController) {
