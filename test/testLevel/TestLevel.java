@@ -5,9 +5,6 @@ import level.*;
 
 /**
  * This class tests methods of class Levels.
- * 
- * @author Elisa Albertini
- *
  */
 public class TestLevel {
 
@@ -17,15 +14,15 @@ public class TestLevel {
 	@org.junit.Test
 	public void testLevelSpeed() {
 		assertEquals(Levels.LEVEL_1.getSpeed(), 1000);
-		assertEquals(Levels.LEVEL_2.getSpeed(), 950);
-		assertEquals(Levels.LEVEL_3.getSpeed(), 900);
-		assertEquals(Levels.LEVEL_4.getSpeed(), 850);
-		assertEquals(Levels.LEVEL_5.getSpeed(), 800);
-		assertEquals(Levels.LEVEL_6.getSpeed(), 750);
-		assertEquals(Levels.LEVEL_7.getSpeed(), 700);
-		assertEquals(Levels.LEVEL_8.getSpeed(), 650);
-		assertEquals(Levels.LEVEL_9.getSpeed(), 600);
-		assertEquals(Levels.LEVEL_10.getSpeed(), 550);
+		assertEquals(Levels.LEVEL_2.getSpeed(), 900);
+		assertEquals(Levels.LEVEL_3.getSpeed(), 800);
+		assertEquals(Levels.LEVEL_4.getSpeed(), 700);
+		assertEquals(Levels.LEVEL_5.getSpeed(), 600);
+		assertEquals(Levels.LEVEL_6.getSpeed(), 550);
+		assertEquals(Levels.LEVEL_7.getSpeed(), 500);
+		assertEquals(Levels.LEVEL_8.getSpeed(), 450);
+		assertEquals(Levels.LEVEL_9.getSpeed(), 400);
+		assertEquals(Levels.LEVEL_10.getSpeed(), 350);
 
 	}
 

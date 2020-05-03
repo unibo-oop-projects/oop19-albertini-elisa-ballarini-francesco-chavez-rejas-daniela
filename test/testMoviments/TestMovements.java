@@ -1,20 +1,22 @@
 package testMoviments;
+import static org.junit.Assert.assertEquals;
 
-import static org.junit.Assert.*;
-import java.util.*;
+import java.util.HashSet;
+import java.util.Set;
 
 import GameLogic.Board;
-import controllerManager.*;
-import pair.*;
-import playController.*;
+import controllerManager.ControllerManager;
+import controllerManager.ControllerManagerImpl;
+import pair.Pair;
+import playController.PlayController;
+import playController.PlayControllerImpl;
 
 /**
  * This class tests methods of class Movements. In this test I can test just the
  * main methods and some of them "functionality", other are too difficult or
  * impossible to test.
- * 
- * @author Elisa Albertini
- *
+ * In the test I need an instance of ControllerManager to create class PlayController.
+ * ControllerManager start the GUI of the play, so when the test is run it create the play GUI.
  */
 public class TestMovements {
 
@@ -53,13 +55,10 @@ public class TestMovements {
 	private final ControllerManager controller = new ControllerManagerImpl();
 	private final PlayController play = new PlayControllerImpl(this.controller);
 
-	/*
-	 * tests are made just on piece J.
-	 */
-	public TestMovements() {
+	@org.junit.Before
+	public void initMovements() {
 		// select piece J
-		while (!this.play.getGame().getCurrent().getCoordinates().equals(COORDINATES))
-			this.play.getGame().placePiece();
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES);
 		// set the left to 0 because in the playground there are some dead piece because
 		// of the
 		// placePiece.
@@ -71,10 +70,10 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testMoveRight() {
-		this.play.getGame().getCurrent().setLeft(0);
 		this.play.getMovements().rotateClockwise();
+		this.play.getGame().getCurrent().setLeft(0);
 		this.play.getMovements().moveRight();
-		assertEquals(left + 1, this.play.getGame().getCurrent().getLeft());
+		assertEquals(left, this.play.getGame().getCurrent().getLeft());
 	}
 
 	/**
@@ -91,6 +90,7 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testRotateClockwise() {
+		this.play.getGame().getCurrent().setLeft(3);
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateClockwise();
 		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
@@ -107,6 +107,7 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testRotateCounterclockwise() {
+		this.play.getGame().getCurrent().setLeft(3);
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateCounterclockwise();
 		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
@@ -124,15 +125,15 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testFixRotationOutOfThePlaygroud() {
-		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);//this is the right position
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);// this is the right position
 		this.play.getGame().getCurrent().setLeft(Board.rowLength - size_o_3);
 		assertEquals(Board.rowLength - size_o_3, this.play.getGame().getCurrent().getLeft());
 		this.play.getMovements().rotateClockwise();
 		assertEquals(Board.rowLength - size_v_3, this.play.getGame().getCurrent().getLeft());
 	}
-	
+
 	/**
-	 * This test tests the drop down. 
+	 * This test tests the drop down.
 	 */
 	@org.junit.Test
 	public void testDropDown() {

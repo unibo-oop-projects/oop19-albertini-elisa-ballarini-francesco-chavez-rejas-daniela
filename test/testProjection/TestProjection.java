@@ -10,10 +10,10 @@ import projection.Projection;
 /**
  * This class tests methods of class Projection, but I can't test the proper
  * coordinates returned by method Projection.newProjection() because they
- * depends from the board so it's impossible to have expected coordinates.
- * 
- * @author Elisa Albertini
- *
+ * depends from the board so it's impossible to have expected coordinates. In
+ * the test I need an instance of ControllerManager to create class
+ * PlayController. ControllerManager start the GUI of the play, so when the test
+ * is run it create the play GUI.
  */
 public class TestProjection {
 	private final ControllerManager controller = new ControllerManagerImpl();

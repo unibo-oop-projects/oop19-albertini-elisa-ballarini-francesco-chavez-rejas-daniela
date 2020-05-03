@@ -11,20 +11,13 @@ import speed.Speed;
 /**
  * This class tests methods of class Speed, but I can't test the instant
  * positioning because it depends completely from the board, and it uses a
- * method from class movements (test in TestMovements)
- * 
- * @author Elisa Albertini
- *
+ * method from class movements (test in TestMovements) In the test I need an
+ * instance of ControllerManager to create class PlayController.
+ * ControllerManager start the GUI of the play, so when the test is run it
+ * create the play GUI.
  */
 public class TestSpeed {
 
-	private final static Set<Pair<Integer, Integer>> aspected_coordinates = new HashSet<>();
-	static {
-		aspected_coordinates.add(new Pair<>(1, 0));
-		aspected_coordinates.add(new Pair<>(1, 1));
-		aspected_coordinates.add(new Pair<>(1, 2));
-		aspected_coordinates.add(new Pair<>(0, 2));
-	}
 	private final int pause = 1000;
 	private final ControllerManager controller = new ControllerManagerImpl();
 	private final PlayController play = new PlayControllerImpl(this.controller);
