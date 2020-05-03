@@ -46,14 +46,16 @@ public final class PlayControllerImpl implements PlayController {
 				this.sound);
 		this.view = new ViewGameImpl(this);
 		this.controls.setView(this.view);
+		this.controllerManager.setView(this.view);
+		this.timerManager.startPlay();
 	}
 	
-	@Override
-	public View createView() {
-		//TODO//non so quanto possa funzionare il fatto che prima parta il timer e poi la gui
-		this.timerManager.startPlay();//start the game
-		return this.view;//start the view
-	}
+//	@Override
+//	public View createView() {
+//		//TODO//non so quanto possa funzionare il fatto che prima parta il timer e poi la gui
+//		this.timerManager.startPlay();//start the game
+//		return this.view;//start the view
+//	}
 
 	@Override
 	public ControllerManager getManager() {
