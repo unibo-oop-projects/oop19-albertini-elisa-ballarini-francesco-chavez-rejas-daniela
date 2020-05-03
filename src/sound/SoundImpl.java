@@ -5,11 +5,11 @@ import javax.sound.sampled.*;
 
 public final class SoundImpl implements Sound {
 
-	private boolean isEnable = true;
+	private boolean isEnabled = true;
 
 	@Override
 	public final void play(String soundName) {
-		if (this.isEnable) {
+		if (this.isEnabled) {
 			final URL url = ClassLoader.getSystemResource(soundName);
 			final Clip clip;
 			final AudioInputStream inputSound;
@@ -25,13 +25,13 @@ public final class SoundImpl implements Sound {
 	}
 
 	@Override
-	public final void setEnable() {
-		this.isEnable = !this.isEnable;
+	public final void setEnable(boolean isEnabled) {
+		this.isEnabled = isEnabled;
 	}
 
 	@Override
 	public boolean isEnabled() {
-		return this.isEnable;
+		return this.isEnabled;
 	}
 
 }

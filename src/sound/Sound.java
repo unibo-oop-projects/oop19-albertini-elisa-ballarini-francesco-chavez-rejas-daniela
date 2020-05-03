@@ -15,11 +15,13 @@ public interface Sound {
 
 	/**
 	 * This method set the sound reproduction enable or disable.
+	 * @param isEnabled, it specified if the sound must be enabled or disabled.
 	 */
-	void setEnable();
-	
+	void setEnable(boolean isEnabled);
+
 	/**
 	 * this method
+	 * 
 	 * @return true if sound is enabled, otherwise it returns false.
 	 */
 	boolean isEnabled();
