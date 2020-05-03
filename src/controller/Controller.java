@@ -2,18 +2,11 @@ package controller;
 
 import controllerManager.ControllerManager;
 import utility.Utils;
-import view.View;
 
 /**
  * General interface for each controller.
  */
-public interface Controller {
-	
-	
-//	/**
-//	 * @return the specific view created from the controller.
-//	 */
-//	View createView(); 
+public interface Controller { 
 	
 	/**
 	 * @return the controller manager of the application.

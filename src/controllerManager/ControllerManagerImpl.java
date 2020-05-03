@@ -3,8 +3,6 @@ package controllerManager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import javax.swing.SwingUtilities;
-
 import GameLogic.Block;
 import controller.Controller;
 import factories.EnumFactory;
@@ -40,10 +38,6 @@ public class ControllerManagerImpl implements ControllerManager {
 	public void setController(final EnumFactory typeController) {
 		System.out.println("-->Cambio controller");
 		this.currentController = FactoryController.createController(typeController, this);
-//		SwingUtilities.invokeLater(() -> {
-//			this.setView(this.currentController.createView());
-//        });
-//		System.out.println("-->creo view associata");
 	}
 
 	@Override

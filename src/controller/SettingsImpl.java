@@ -4,7 +4,6 @@ import controllerManager.ControllerManager;
 import factories.EnumFactory;
 import level.Levels;
 import utility.UtilsPlayer;
-import view.View;
 import view.ViewSettings;
 import view.ViewSettingsImpl;
 
@@ -14,22 +13,10 @@ public class SettingsImpl implements ControllerSettings {
 	private final ControllerManager manager;
 
 	public SettingsImpl(ControllerManager manager) {
-//		super(manager);
 		this.manager = manager;
 		this.view = new ViewSettingsImpl(this);
 		this.manager.setView(view);
 	}
-
-//	@Override
-//	public View createView() {
-//		this.view.initView();
-//		return this.view;
-//	}
-
-//	@Override
-//	public void backToMainMenu() {
-//		super.backToMainMenu();
-//	}
 
 	@Override
 	public void chageController(EnumFactory type) {

@@ -1,7 +1,6 @@
 package viewManager;
 
 import java.awt.BorderLayout;
-import java.awt.Dimension;
 import java.awt.Toolkit;
 import java.beans.PropertyVetoException;
 import javax.swing.JDesktopPane;
@@ -48,20 +47,10 @@ public class ViewManagerImpl implements ViewManager {
 
 	@Override
 	public void setView(final View view) {
-		//TODO resize view before change this JPanel
 		view.initView(this.frame.getSize());
 		this.background.setContentPane(view.getMainPanel());
 		this.background.getContentPane().setFocusable(true);
 		this.background.getContentPane().requestFocusInWindow();
 		
 	}
-
-//	private View resizePanel(View view) {
-//		
-//		//TODO setSize;
-//		
-//		return view;
-//		
-//	}
-
 }

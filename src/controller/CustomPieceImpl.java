@@ -5,7 +5,6 @@ import java.util.HashSet;
 import java.util.Set;
 
 import controllerManager.ControllerManager;
-import view.View;
 import view.ViewCustomPiece;
 import view.ViewCustomPieceImpl;
 import model.CostumPieceModel;
@@ -24,12 +23,6 @@ public class CustomPieceImpl implements ControllerCustomPiece {
 		this.manager = controllerManager;
 		this.manager.setView(customView);
 	}
-
-//	@Override
-//	public View createView() {
-////		this.customView.initView();
-//		return this.customView;
-//	}
 
 	@Override
 	public void setCurrentColor(Color newColor) {

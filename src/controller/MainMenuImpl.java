@@ -5,7 +5,6 @@ import java.util.Optional;
 import controllerManager.ControllerManager;
 import factories.EnumFactory;
 import login.Player;
-import view.View;
 import view.ViewMainMenu;
 import view.ViewMainMenuImpl;
 
@@ -19,12 +18,6 @@ public class MainMenuImpl implements ControllerMainMenu {
 		this.view = new ViewMainMenuImpl(this);
 		this.manager.setView(view);
 	}
-	
-//	@Override
-//	public View createView() {
-////		this.view.initView();
-//		return this.view;
-//	}
 
 	@Override
 	public void changeController(EnumFactory typeController) {
