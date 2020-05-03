@@ -10,10 +10,10 @@ import view.View;
 public interface Controller {
 	
 	
-	/**
-	 * @return the specific view created from the controller.
-	 */
-	View createView(); 
+//	/**
+//	 * @return the specific view created from the controller.
+//	 */
+//	View createView(); 
 	
 	/**
 	 * @return the controller manager of the application.

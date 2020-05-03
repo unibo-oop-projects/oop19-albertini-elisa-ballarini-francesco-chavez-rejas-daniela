@@ -40,10 +40,10 @@ public class ControllerManagerImpl implements ControllerManager {
 	public void setController(final EnumFactory typeController) {
 		System.out.println("-->Cambio controller");
 		this.currentController = FactoryController.createController(typeController, this);
-		SwingUtilities.invokeLater(() -> {
-			this.setView(this.currentController.createView());
-        });
-		System.out.println("-->creo view associata");
+//		SwingUtilities.invokeLater(() -> {
+//			this.setView(this.currentController.createView());
+//        });
+//		System.out.println("-->creo view associata");
 	}
 
 	@Override
