@@ -24,7 +24,7 @@ import level.Levels;
 import utility.UtilsCustom;
 
 public class ViewSettingsImpl extends JPanel implements ViewSettings {
-	
+
 	/**
 	 * 
 	 */
@@ -33,14 +33,16 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 	private final static int MIN_LEVEL = 1;
 	private final ControllerSettings controllerSettings;
 	private Dimension frameDim;
-	
+
 	public ViewSettingsImpl(ControllerSettings controller) {
 		this.controllerSettings = controller;
 	}
-	
-	private void initView() {
-this.setLayout(new BorderLayout());
-		
+
+	@Override
+	public void initView(Dimension frameDimension) {
+		this.frameDim = frameDimension;
+		this.setLayout(new BorderLayout());
+
 		Component rigidArea = Box.createRigidArea(new Dimension(30, 30));
 		add(rigidArea, BorderLayout.NORTH);
 
@@ -52,22 +54,22 @@ this.setLayout(new BorderLayout());
 
 		Component rigidArea_3 = Box.createRigidArea(new Dimension(30, 30));
 		add(rigidArea_3, BorderLayout.EAST);
-		
+
 		final JPanel cPanel = new JPanel();
 		cPanel.setLayout(new GridBagLayout());
 		cPanel.setBorder(new TitledBorder("SETTINGS"));
 		Checkbox checkCustomBox = new Checkbox("Use Custom Pieces");
 		checkCustomBox.addItemListener(new ItemListener() {
-			
+
 			@Override
 			public void itemStateChanged(ItemEvent e) {
-				//TODO I have to change the state through a controll or logic impl
+				// TODO I have to change the state through a controll or logic impl
 				UtilsCustom.setCheckUse(checkCustomBox.getState());
 			}
 		});
-		
-		//FIXME is this necessary?
-		if(this.controllerSettings.isPlayerPresent()) {
+
+		// FIXME is this necessary?
+		if (this.controllerSettings.isPlayerPresent()) {
 			checkCustomBox.setLabel("Use your Custom Pieces");
 		}
 
@@ -75,16 +77,17 @@ this.setLayout(new BorderLayout());
 
 		JComboBox<String> listStartSpeed = new JComboBox<>();
 		int j = 1;
-		for (int i = MIN_LEVEL ; i <= MAX_LEVEL; i++) {
-			listStartSpeed.addItem("Level "+j);
+		for (int i = MIN_LEVEL; i <= MAX_LEVEL; i++) {
+			listStartSpeed.addItem("Level " + j);
 			j++;
 		}
 		listStartSpeed.addActionListener(new ActionListener() {
-			
+
 			@Override
 			public void actionPerformed(ActionEvent e) {
-				//TODO I have to pass through a controller/logic implementation to set the speed
-				int chosenLevel = listStartSpeed.getSelectedIndex()+1;
+				// TODO I have to pass through a controller/logic implementation to set the
+				// speed
+				int chosenLevel = listStartSpeed.getSelectedIndex() + 1;
 				switch (chosenLevel) {
 				case 1:
 					controllerSettings.setStartLevel(Levels.LEVEL_1);
@@ -115,17 +118,17 @@ this.setLayout(new BorderLayout());
 		cPanel.add(speedLabel, c);
 		c.gridy++;
 		cPanel.add(listStartSpeed, c);
-		
+
 		JPanel sPanel = new JPanel();
 		sPanel.setLayout(new GridBagLayout());
 		final JButton mainMenuButton = new JButton("Back to Main Menu");
 		mainMenuButton.addActionListener(e -> this.controllerSettings.backToMenu());
 		final JButton gameButton = new JButton("Start game!");
 		gameButton.addActionListener(e -> {
-				if(checkCustomBox.getState()) {
-					controllerSettings.setCustomList();
-				}
-				this.controllerSettings.chageController(EnumFactory.GAME);
+			if (checkCustomBox.getState()) {
+				controllerSettings.setCustomList();
+			}
+			this.controllerSettings.chageController(EnumFactory.GAME);
 		});
 		final GridBagConstraints cSouth = new GridBagConstraints();
 		cSouth.fill = GridBagConstraints.HORIZONTAL;
@@ -136,7 +139,7 @@ this.setLayout(new BorderLayout());
 		cSouth.anchor = GridBagConstraints.WEST;
 		cSouth.gridx++;
 		sPanel.add(gameButton, cSouth);
-		
+
 		this.add(cPanel, BorderLayout.CENTER);
 		this.add(sPanel, BorderLayout.SOUTH);
 	}
@@ -144,12 +147,6 @@ this.setLayout(new BorderLayout());
 	@Override
 	public JPanel getMainPanel() {
 		return this;
-	}
-
-	@Override
-	public void setDimension(Dimension frameDimension) {
-		this.frameDim = frameDimension;
-		this.initView();
 	}
 
 }

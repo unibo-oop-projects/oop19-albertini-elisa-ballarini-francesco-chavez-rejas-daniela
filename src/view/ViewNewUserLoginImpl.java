@@ -40,7 +40,9 @@ public class ViewNewUserLoginImpl extends JPanel implements ViewNewUserLogin {
 		this.controller = controllerLogin;
 	}
 
-	private void initView() {
+	@Override
+	public void initView(Dimension frameDimension) {
+		this.frameDim = frameDimension;
 		setLayout(new BorderLayout(0, 0));
 
 		JPanel panel = new JPanel();
@@ -243,12 +245,6 @@ public class ViewNewUserLoginImpl extends JPanel implements ViewNewUserLogin {
 	@Override
 	public JPanel getMainPanel() {
 		return this;
-	}
-
-	@Override
-	public void setDimension(final Dimension frameDimension) {
-		this.frameDim = frameDimension;
-		this.initView();
 	}
 
 }

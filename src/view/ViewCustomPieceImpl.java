@@ -41,7 +41,9 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 		this.squares = new HashMap<>();
 	}
 	
-	private void initView() {
+	@Override
+	public void initView(Dimension frameDimension) {
+		this.frameDimension = frameDimension;
 
 		this.setOpaque(false);
 		setLayout(new BorderLayout(SIZEGRID, SIZEGRID));
@@ -199,12 +201,6 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 	@Override
 	public JPanel getMainPanel() {
 		return this;
-	}
-
-	@Override
-	public void setDimension(Dimension frameDimension) {
-		this.frameDimension = frameDimension;
-		this.initView();
 	}
 
 }

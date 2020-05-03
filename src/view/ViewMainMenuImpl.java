@@ -41,8 +41,9 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 		System.out.println("[ViewMainMenuImpl] inizializzo controller");
     }
 	
-//	@Override
-	private void initView() {
+	@Override
+	public void initView(Dimension frameDimension) {
+		this.frameDim = frameDimension;
 		UIManager.put("Button.select", Color.YELLOW);
         this.setLayout(new BorderLayout());
         final JPanel center = new JPanel(new GridBagLayout());
@@ -181,12 +182,6 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 	@Override
 	public JPanel getMainPanel() {
 		return this;
-	}
-
-	@Override
-	public void setDimension(Dimension frameDimension) {
-		this.frameDim = frameDimension;
-		this.initView();
 	}
 
 }
