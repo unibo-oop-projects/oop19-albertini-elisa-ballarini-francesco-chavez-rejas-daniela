@@ -32,7 +32,7 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 	private static final Color DEFAULT_COLOR_GRID = Color.WHITE;
 	private static final Color DEFAULT_COLOR = Color.PINK;
 	private static final int SIZEGRID = 4;
-	private Dimension frameDimension;
+	private Dimension frameDimension; //TODO Refactor based on this dimension set in the method
 	private Map<JButton,Pair<Integer, Integer>> squares;
 	private JLabel labelColor;
 
@@ -88,17 +88,8 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 		this.labelColor.setBackground(DEFAULT_COLOR);
 		this.labelColor.setSize(colorLabel.getWidth(), colorLabel.getHeight()*1000);
 		this.labelColor.setOpaque(true);
-//		this.canvas = new Canvas();
-//		this.canvas.setBackground(DEFAULT_COLOR);
 		pEastInternal.add(this.labelColor, cnst);
 		cnst.gridy++;
-//		JTextArea colorArea = new JTextArea("hei");
-//		colorArea.setSize(new Dimension(this.squares.keySet().stream().findFirst().get().getSize()));
-//		colorArea.setBackground(DEFAULT_COLOR);
-//		colorArea.setVisible(true);
-//		colorArea.setOpaque(true);
-//		pEastInternal.add(colorArea, cnst);
-//		cnst.gridy++;
 		Component rigidVerticaArea2 = Box.createRigidArea(new Dimension(20, 30));
 		pEastInternal.add(rigidVerticaArea2, cnst);
 		cnst.gridy++;

@@ -24,17 +24,10 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
 	
 	private static final long serialVersionUID = 1L;
 
-//	private static final int BUTTON_TEXT_PLUS = 25;
 	private static final int MINOR_BUTTON_TEXT_SIZE = 60;
-//	private static final int BUTTON_RATIO_Y = 10;
-//	private static final int BUTTON_RATIO_X = 5;
-//	private static final int MINOR_BUTTON_RATIO_X = 6;
-//	private static final int HORIZONTAL_TITLE_RATIO = 10;
-//	private static final int UPPER_TITLE_SPACE_RATIO = 10;
-//	private static final int TITLE_HEIGHT_RATIO = 4;
 //	
 	private final ControllerMainMenu controller;
-	private Dimension frameDim;
+	private Dimension frameDim; //TODO Refactor dimension based on the method
 
 	public ViewMainMenuImpl(final ControllerMainMenu controllerMainMenu) {
 		this.controller = controllerMainMenu;
@@ -105,14 +98,14 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         
 		final Component rigidArea = Box.createRigidArea(new Dimension(bottomCoupleDimension.width, bottomCoupleDimension.height*3));
         
-        final JButton exit = new JButton("EXIT");
-        setBackgroundAndBorder(exit);
-        exit.setPreferredSize(new Dimension(bottomCoupleDimension.width/2, bottomCoupleDimension.height));
-        exit.addActionListener(e -> {
-        	System.exit(0);
-        });
-        exit.setFocusPainted(false);
-        exit.setFont(this.getDefaultFont());
+//        final JButton exit = new JButton("EXIT");
+//        setBackgroundAndBorder(exit);
+//        exit.setPreferredSize(new Dimension(bottomCoupleDimension.width/2, bottomCoupleDimension.height));
+//        exit.addActionListener(e -> {
+//        	System.exit(0);
+//        });
+//        exit.setFocusPainted(false);
+//        exit.setFont(this.getDefaultFont());
         
         final GridBagConstraints c = new GridBagConstraints();
         c.fill = GridBagConstraints.HORIZONTAL;
@@ -144,9 +137,9 @@ public class ViewMainMenuImpl extends JPanel implements ViewMainMenu {
         c.anchor = GridBagConstraints.CENTER;
         c.gridy = 3;
         centralButtons.add(rigidArea, c);
-        c.anchor = GridBagConstraints.WEST;
-        c.gridy = 4;
-        centralButtons.add(exit, c);
+//        c.anchor = GridBagConstraints.WEST;
+//        c.gridy = 4;
+//        centralButtons.add(exit, c);
         center.add(centralButtons);
 //        final JPanel lowerPanel = new JPanel();
 //        lowerPanel.setOpaque(false);
