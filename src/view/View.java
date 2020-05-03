@@ -10,5 +10,4 @@ public interface View {
 	
 	void setDimension(Dimension frameDimension);
 	
-	void initView();
 }
