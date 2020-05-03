@@ -14,6 +14,19 @@ public interface ViewGame extends View {
 	public void pauseMenu();
 	
 	/**
+     * Opens the GameOver Menu and waits until it closes
+     * 
+     */
+	public void gameOverMenu(int score);
+	
+	/**
+     * Sets the Score of the Score Label
+     * 
+     * @param score (integer of the score)
+     */
+	public void setScore(int score);
+	
+	/**
      * Gets the TetrisPanel Panel
      * 
      */

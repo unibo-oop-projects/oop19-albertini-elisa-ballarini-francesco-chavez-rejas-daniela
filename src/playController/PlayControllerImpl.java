@@ -44,7 +44,7 @@ public final class PlayControllerImpl implements PlayController {
 		this.projection = new ProjectionImpl(this);
 		this.controls = new TetrisKeyListenerImpl(this.movements, this.holdbox, this.game, this.speed, this.projection,
 				this.sound);
-		this.view = new ViewGameImpl(this);
+		this.view = new ViewGameImpl(this, this.sound);
 		this.controls.setView(this.view);
 		this.controllerManager.setView(this.view);
 		this.timerManager.startPlay();

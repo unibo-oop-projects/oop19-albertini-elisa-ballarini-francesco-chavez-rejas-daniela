@@ -4,15 +4,20 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
+import java.awt.Font;
+import java.awt.Label;
 import java.awt.Toolkit;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.JButton;
+import javax.swing.JCheckBox;
+import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controls.TetrisKeyListener;
 import pair.Pair;
 import playController.PlayController;
+import sound.Sound;
 
 public class ViewGameImpl extends JPanel implements ViewGame {
 	private static final long serialVersionUID = -3718466613697295844L;
@@ -20,11 +25,14 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 	private TetrisPanel tetrisPanel;
 	private BoxPanel preview;
 	private BoxPanel holdbox;
+	private JLabel score;
 	private PlayController playController;
 	private Dimension viewDimension;
+	private Sound sound;
 	
-	public ViewGameImpl(PlayController playController) {
+	public ViewGameImpl(PlayController playController, Sound sound) {
 		this.playController = playController;
+		this.sound = sound;
 
 		/*//TODO: Remove this comment
 		 * 
@@ -44,20 +52,51 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 	public void pauseMenu() {
 		this.playController.stop();
 		
-		String[] options = {"Quit to Main Menu", "Resume", "Restart"};
+		JCheckBox check = new JCheckBox("Mute Audio");
+		if (this.sound.isEnabled()==false) {
+			check.doClick();
+		}
+		Object[] options = {"Quit to Main Menu", "Resume", "Restart", check};
         int optionSelected = JOptionPane.showOptionDialog(this, 
         		"The Game is Paused",
                 "Pause",
                 JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[1]);
 
+        if (check.isSelected()) {
+        	this.sound.setEnable(false);
+        }else {
+        	this.sound.setEnable(true);
+        }
+        
         if (optionSelected==0) {		//QUIT TO MAIN MENU
-        	this.playController.stop();//stop the timer
+        	this.playController.stop();	//stop the timer
         	this.playController.backToMenu();
         }else if (optionSelected==1 || optionSelected==-1) {	//RESUME (-1 is if the user closes the dialog using the X button)
         	this.playController.resume();		
         }else if (optionSelected==2) {		//RESTART
         	this.playController.restart();
         }
+	}
+	
+	@Override
+	public void gameOverMenu(int score) {
+		String[] options = {"Quit to Main Menu", "Restart"};
+        int optionSelected = JOptionPane.showOptionDialog(this, 
+        		"Game Over\nYour Score is:" + score,
+                "Game Over",
+                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[1]);
+
+        if (optionSelected==0 || optionSelected==-1) {		//QUIT TO MAIN MENU
+        	this.playController.stop();		//stop the timer
+        	this.playController.backToMenu();
+        }else if (optionSelected==2) {		//RESTART
+        	this.playController.restart();
+        }
+	}
+	
+	@Override
+	public void setScore(int score) {
+		this.score.setText("Score: " + score);
 	}
 	
 	@Override
@@ -151,6 +190,11 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 		//holdbox.setBorder(new TitledBorder("HoldBox"));
 		sidebar.add(this.holdbox);	
 		
+		//Creates the Label for the score
+		this.score = new JLabel("Score:",JLabel.LEFT);
+		this.score.setPreferredSize(new Dimension(screenHeight/4,screenHeight/8));
+		this.score.setFont(new Font("Verdana",Font.BOLD,24));
+		sidebar.add(this.score);
 //		//Creates the main buttons (Pause, Restart, Quit)
 //		sidebar.add(new JButton("PAUSE"));
 //		sidebar.add(new JButton("RESTART"));
