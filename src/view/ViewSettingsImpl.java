@@ -38,8 +38,7 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
 		this.controllerSettings = controller;
 	}
 	
-	@Override
-	public void initView() {
+	private void initView() {
 this.setLayout(new BorderLayout());
 		
 		Component rigidArea = Box.createRigidArea(new Dimension(30, 30));
@@ -150,6 +149,7 @@ this.setLayout(new BorderLayout());
 	@Override
 	public void setDimension(Dimension frameDimension) {
 		this.frameDim = frameDimension;
+		this.initView();
 	}
 
 }

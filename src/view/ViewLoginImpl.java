@@ -36,8 +36,7 @@ public class ViewLoginImpl extends JPanel implements View {
 	}
 	
 
-	@Override
-	public void initView() {
+	private void initView() {
 		this.setBackground(BACKGROUND_COLOR);
 		setLayout(new BorderLayout());
 		final JPanel pCenter = new JPanel();
@@ -88,6 +87,7 @@ public class ViewLoginImpl extends JPanel implements View {
 	@Override
 	public void setDimension(final Dimension frameDimension) {
 		this.frameDim = frameDimension;
+		this.initView();
 	}
 
 }

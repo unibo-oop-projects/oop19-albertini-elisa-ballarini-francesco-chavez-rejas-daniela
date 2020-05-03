@@ -34,8 +34,7 @@ public class ViewProfileImpl extends JPanel implements View {
 		this.currentPlayer = this.controller.getPlayer();
 	}
 	
-	@Override
-	public void initView() {
+	private void initView() {
 setLayout(new BorderLayout(0, 0));
 		
 		JPanel panel_1 = new JPanel();
@@ -216,6 +215,7 @@ setLayout(new BorderLayout(0, 0));
 	@Override
 	public void setDimension(final Dimension frameDimension) {
 		this.frameDim = frameDimension;
+		this.initView();
 	}
 
 }

@@ -36,8 +36,7 @@ public class ViewUserLoginImpl extends JPanel implements View{
 		this.controllerLogin = controllerLogin;
 	}
 	
-	@Override
-	public void initView() {
+	private void initView() {
 		setLayout(new BorderLayout(0, 0));
 		
 		JPanel pSouth = new JPanel();
@@ -195,6 +194,7 @@ public class ViewUserLoginImpl extends JPanel implements View{
 	@Override
 	public void setDimension(final Dimension frameDimension) {
 		this.frameDim = frameDimension;
+		this.initView();
 	}
 
 	//TODO Refactor of all fonts and dimensions
