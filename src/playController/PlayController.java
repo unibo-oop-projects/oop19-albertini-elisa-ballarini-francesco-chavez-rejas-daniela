@@ -55,13 +55,6 @@ public interface PlayController extends Controller {
 	/**
 	 * this method
 	 * 
-	 * @return object holdbox
-	 */
-	// Holdbox getHoldBox();
-
-	/**
-	 * this method
-	 * 
 	 * @return object controls
 	 */
 	TetrisKeyListener getControls();

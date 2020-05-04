@@ -16,7 +16,6 @@ import timer.*;
  * This class Implements PlayController.
  */
 public final class PlayControllerImpl implements PlayController {
-//TODO// la hold la tengo solo per la classe di frank che altrimenti da errore. Tuttavia andrebbe levata.
 	private final Game game;
 	private final TetrisKeyListener controls;
 	private final ViewGame view;
@@ -31,7 +30,6 @@ public final class PlayControllerImpl implements PlayController {
 		this.controllerManager = controllerManager;
 		this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
 		this.sound = new SoundImpl();
-		// TODO
 		this.speed = new SpeedImpl(this);
 		this.movements = new MovementsImpl(this);
 		this.timerManager = new TimerManagerImpl(this);
