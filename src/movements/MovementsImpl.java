@@ -98,13 +98,11 @@ public final class MovementsImpl implements Movements {
 			this.fixRotationVertivalCase();
 		}
 		if (!this.playController.getGame().isCurrentLegal()) {// in this case I roll back
-			System.out.println("rollback");
 			this.playController.getGame().getCurrent().setLeft(oldLeft);
 			this.playController.getGame().getCurrent().setTop(oldTop);
 			this.playController.getGame().getCurrent().setCenter(oldCenter);
 			this.playController.getGame().getCurrent().setCoordinates(oldCoordinates);
 		}
-		System.out.println(this.playController.getGame().getCurrent().getCoordinates());
 	}
 
 	/*
