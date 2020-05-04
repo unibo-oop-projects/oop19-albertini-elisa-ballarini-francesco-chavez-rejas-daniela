@@ -12,9 +12,11 @@ public final class ProjectionImpl implements Projection {
 
 	private final PlayController playController;
 	private int top;
+	private boolean isEnabled;
 
 	public ProjectionImpl(final PlayController playController) {
 		this.playController = playController;
+		this.isEnabled = true;
 	}
 
 	/*
@@ -22,6 +24,7 @@ public final class ProjectionImpl implements Projection {
 	 */
 	private final Set<Pair<Integer, Integer>> calculateEffectiveCoordinates(final int top) {
 		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
+		if(this.isEnabled)
 		this.playController.getGame().getCurrent().getCoordinates().forEach(coord -> newCoordinates.add(
 				new Pair<>(coord.getX() + top, coord.getY() + this.playController.getGame().getCurrent().getLeft())));
 		return newCoordinates;
@@ -40,5 +43,15 @@ public final class ProjectionImpl implements Projection {
 		return new Color(this.playController.getGame().getCurrent().getColor().getRed(),
 				this.playController.getGame().getCurrent().getColor().getGreen(),
 				this.playController.getGame().getCurrent().getColor().getBlue(), transparency);
+	}
+
+	@Override
+	public void setEnable(boolean isEnabled) {
+		this.isEnabled = isEnabled;
+	}
+
+	@Override
+	public boolean isEnabled() {
+		return this.isEnabled;
 	}
 }

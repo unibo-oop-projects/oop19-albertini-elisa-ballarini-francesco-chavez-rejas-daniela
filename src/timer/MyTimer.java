@@ -27,4 +27,10 @@ public interface MyTimer {
 	 * @param newSpeed: new delay of the timer.
 	 */
 	void setSpeed(final int newSpeed);
+	
+
+	/**
+	 * This method define the management of a placed piece.
+	 */
+	void placePieceManagement();
 }

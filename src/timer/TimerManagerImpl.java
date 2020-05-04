@@ -14,10 +14,8 @@ public final class TimerManagerImpl implements TimerManager {
 		this.timer = new MyTimerImpl(this.playController);
 	}
 
-	/*
-	 * This method creates a thread of type MyThread and runs it.
-	 */
-	private final void init() {
+	@Override
+	public final void init() {
 		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
 				this.playController.getGame().getNext().getColor());// draw the preview
 		this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
@@ -44,30 +42,7 @@ public final class TimerManagerImpl implements TimerManager {
 	}
 
 	@Override
-	public final void timerDeathAndCreation(final int stop) {
-		switch (stop) {
-		case DEAD_SPEED:// accelerated speed//level up
-			this.timer.stop();
-			this.timer.setSpeed(this.playController.getSpeed().getPause());
-			this.timer.restart();
-			break;
-		case DEAD_PLACE:// normal death
-			this.timer.stop();
-			this.playController.getSpeed().initPause(); // set default speed
-			this.playController.getGame().placePiece();// notify the death of the piece to the game
-			this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());// redraw the
-																											// board
-			this.timer.setSpeed(this.playController.getSpeed().getPause());
-			this.playController.getView().setScore(this.playController.getGame().getScore().getScore());
-			if (!this.playController.getGame().isOver()) {
-				this.timer.setSpeed(this.playController.getSpeed().getPause());
-				this.init();
-				this.timer.restart();
-			} else {
-				this.playController.getSound().play("game_over_sound.wav");
-				this.playController.getView().gameOverMenu(this.playController.getGame().getScore().getScore());
-			}
-			break;
-		}
+	public MyTimer getTimer() {
+		return this.timer;
 	}
 }

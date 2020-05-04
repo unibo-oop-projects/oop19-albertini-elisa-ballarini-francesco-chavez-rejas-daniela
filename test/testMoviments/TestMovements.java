@@ -83,7 +83,7 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testRotateClockwise() {
-		this.play.getGame().getCurrent().setLeft(0);
+		this.play.getGame().getCurrent().setLeft(3);
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateClockwise();
 		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
@@ -100,7 +100,7 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testRotateCounterclockwise() {
-		this.play.getGame().getCurrent().setLeft(0);
+		this.play.getGame().getCurrent().setLeft(3);
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateCounterclockwise();
 		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());

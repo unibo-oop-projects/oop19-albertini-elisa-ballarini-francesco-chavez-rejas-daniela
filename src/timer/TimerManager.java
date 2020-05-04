@@ -1,16 +1,10 @@
 package timer;
 
 /**
- * This class models the death of the piece and initialization of piece and playground.
+ * This class models the death of the piece and initialization of piece and
+ * playground.
  */
 public interface TimerManager {
-
-	/**
-	 * Kind of "death" of a piece
-	 */
-	final static int DEAD_SPEED = 1;
-	final static int DEAD_PLACE = 2;
-	
 	/**
 	 * This method starts the loop of pieces.
 	 */
@@ -27,10 +21,14 @@ public interface TimerManager {
 	void restartPlay();
 
 	/**
-	 * This method handles the death of a piece.
-	 * 
-	 * @param stop. It defines the kind of management the timer needs.
-	 * 
+	 * This method creates a thread of type MyThread and runs it.
 	 */
-	void timerDeathAndCreation(final int stop);
+	void init();
+
+	/**
+	 * This method
+	 * 
+	 * @return myTimer.
+	 */
+	MyTimer getTimer();
 }

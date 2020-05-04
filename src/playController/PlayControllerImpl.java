@@ -27,6 +27,7 @@ public final class PlayControllerImpl implements PlayController {
 	private final Sound sound;
 
 	public PlayControllerImpl(final ControllerManager controllerManager) {
+System.out.println("1");
 		this.controllerManager = controllerManager;
 		this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
 		this.sound = new SoundImpl();
@@ -44,21 +45,26 @@ public final class PlayControllerImpl implements PlayController {
 	
 	@Override
 	public ControllerManager getManager() {
+		System.out.println("2");
+		this.stop();
 		return this.controllerManager;
 	}
 
 	@Override
 	public final void stop() {
+		System.out.println("3");
 		this.timerManager.stopPlay();
 	}
 
 	@Override
 	public final void resume() {
+		System.out.println("4");
 		this.timerManager.restartPlay();
 	}
 
 	@Override
 	public final void restart() {
+		System.out.println("5");
 		this.stop();
 		this.controllerManager.setController(EnumFactory.SETTINGS);
 	}

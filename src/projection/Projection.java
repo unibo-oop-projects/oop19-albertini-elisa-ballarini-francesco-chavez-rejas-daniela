@@ -12,7 +12,7 @@ public interface Projection {
 	/**
 	 * Alpha for projection color
 	 */
-	static final int transparency = 150;
+	static final int transparency = 130;
 
 	/**
 	 * This method
@@ -28,4 +28,17 @@ public interface Projection {
 	 *         piece but more transparent)
 	 */
 	Color getColor();
+	
+	/**
+	 * This method set the sound reproduction enable or disable.
+	 * @param isEnabled, it specified if the sound must be enabled or disabled.
+	 */
+	void setEnable(final boolean isEnabled);
+	
+	/**
+	 * this method
+	 * 
+	 * @return true if sound is enabled, otherwise it returns false.
+	 */
+	boolean isEnabled();	
 }
