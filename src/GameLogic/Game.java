@@ -11,7 +11,7 @@ public interface Game {
 
 	boolean isOver();
 
-	boolean hold();
+	void hold();
 
 	void placePiece();
 

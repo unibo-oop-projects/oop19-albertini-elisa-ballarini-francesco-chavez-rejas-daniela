@@ -40,8 +40,8 @@ public class GameImpl implements Game {
 	}
 	
 	@Override
-	public boolean hold() {
-		if (!this.gameOver && this.holdBox.canHold()) {
+	public void hold() {
+		if (this.holdBox.canHold()) {
 			if (!this.holdBox.isHolding()) {
 				this.holdBox.firstHold();
 				this.nextPiece();
@@ -49,9 +49,7 @@ public class GameImpl implements Game {
 				this.current = this.holdBox.hold();
 			}
 			this.holdBox.setCanHold(false);
-			return true;
 		}
-		return false;
 	}
 
 	private void nextPiece() {
@@ -111,6 +109,8 @@ public class GameImpl implements Game {
 		if (!this.gameOver) {
 			this.holdBox.setCanHold(true);
 			this.nextPiece();
+		} else {
+			this.holdBox.setCanHold(false);
 		}
 	}
 
