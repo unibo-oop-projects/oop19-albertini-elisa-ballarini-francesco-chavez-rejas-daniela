@@ -1,8 +1,6 @@
 package controls;
 
-
 import java.awt.event.KeyListener;
-import holdbox.Holdbox;
 import movements.Movements;
 import speed.Speed;
 import gameGraphics.ViewGame;
@@ -15,14 +13,6 @@ public interface TetrisKeyListener extends KeyListener {
      * 
      */
 	public void setMovements(Movements movements);
-	
-	/**
-     * Sets the Holdbox in the KeyListener
-     * 
-     * @param holdbox
-     * 
-     */
-	public void setHoldbox(Holdbox holdbox);
 	
 	/**
      * Sets the Speed in the KeyListener

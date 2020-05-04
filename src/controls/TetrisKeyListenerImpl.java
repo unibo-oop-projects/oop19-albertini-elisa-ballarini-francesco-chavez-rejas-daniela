@@ -4,7 +4,6 @@ import java.awt.event.KeyEvent;
 import GameLogic.Game;
 import GameLogic.Type;
 import gameGraphics.ViewGame;
-import holdbox.Holdbox;
 import movements.Movements;
 import projection.Projection;
 import sound.Sound;
@@ -13,17 +12,15 @@ import speed.Speed;
 //KeyListener for the Game
 public class TetrisKeyListenerImpl implements TetrisKeyListener {
 	private Movements movements;
-	private Holdbox holdbox;
 	private Game game;
 	private ViewGame view;
 	private Speed speed;
 	private Projection projection;
 	private Sound sound;
 	
-	public TetrisKeyListenerImpl(Movements movements, Holdbox holdbox, Game game, Speed speed, Projection projection, Sound sound) {
+	public TetrisKeyListenerImpl(Movements movements, Game game, Speed speed, Projection projection, Sound sound) {
 		this.sound = sound;
 		this.movements=movements;
-		this.holdbox = holdbox;
 		this.game = game;
 		this.speed = speed;
 		this.projection=projection;
@@ -73,6 +70,7 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 		//HOLDBOX
 		if (e.getKeyCode()==KeyEvent.VK_W || e.getKeyCode()==KeyEvent.VK_UP) {
 			if (this.game.hold()) {
+				this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 				this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
 				this.view.drawPreview(this.game.getNext().getCoordinates(), this.game.getNext().getColor());
 				this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
@@ -93,7 +91,7 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 		}
 		//INSTANT POSITIONING
 		if (e.getKeyCode()==KeyEvent.VK_SPACE) {
-			this.speed.istantPositioning(this.movements);
+			this.speed.istantPositioning();
 			this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
 			this.sound.play("movements_sound_1.wav");
 		}
@@ -128,11 +126,6 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 	@Override
 	public void setView(ViewGame view) {
 		this.view=view;
-	}
-
-	@Override
-	public void setHoldbox(Holdbox holdbox) {
-		this.holdbox=holdbox;
 	}
 
 	@Override

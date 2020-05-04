@@ -5,7 +5,6 @@ import controllerManager.*;
 import controls.*;
 import factories.*;
 import gameGraphics.*;
-import holdbox.*;
 import movements.*;
 import projection.*;
 import sound.Sound;
@@ -19,7 +18,6 @@ import timer.*;
 public final class PlayControllerImpl implements PlayController {
 //TODO// la hold la tengo solo per la classe di frank che altrimenti da errore. Tuttavia andrebbe levata.
 	private final Game game;
-	private final Holdbox holdbox;
 	private final TetrisKeyListener controls;
 	private final ViewGame view;
 	private final ControllerManager controllerManager;
@@ -34,13 +32,11 @@ public final class PlayControllerImpl implements PlayController {
 		this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
 		this.sound = new SoundImpl();
 		// TODO
-		this.holdbox = new HoldboxImpl();
-		// TODO
 		this.speed = new SpeedImpl(this);
 		this.movements = new MovementsImpl(this);
 		this.timerManager = new TimerManagerImpl(this);
 		this.projection = new ProjectionImpl(this);
-		this.controls = new TetrisKeyListenerImpl(this.movements, this.holdbox, this.game, this.speed, this.projection,
+		this.controls = new TetrisKeyListenerImpl(this.movements, this.game, this.speed, this.projection,
 				this.sound);
 		this.view = new ViewGameImpl(this, this.sound);
 		this.controls.setView(this.view);
