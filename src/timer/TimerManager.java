@@ -6,22 +6,22 @@ package timer;
  */
 public interface TimerManager {
 	/**
-	 * This method starts the loop of pieces.
+	 * This method starts the timer.
 	 */
 	void startPlay();
 
 	/**
-	 * This method stops the loop of pieces.
+	 * This method stops the timer.
 	 */
 	void stopPlay();
 
 	/**
-	 * This method restarts the loop of pieces.
+	 * This method resume the timer.
 	 */
-	void restartPlay();
+	void resumePlay();
 
 	/**
-	 * This method creates a thread of type MyThread and runs it.
+	 * This method init the playground.
 	 */
 	void init();
 
@@ -31,4 +31,19 @@ public interface TimerManager {
 	 * @return myTimer.
 	 */
 	MyTimer getTimer();
+	
+	/**
+	 * This method define the management of a game over.
+	 */
+	void gameOverManagement();
+	
+	/**
+	 * This method define the management of speed change.
+	 */
+	void speedChangeManagement();
+	
+	/**
+	 * This method define the management of a placed piece.
+	 */
+	void placePieceManagement();
 }

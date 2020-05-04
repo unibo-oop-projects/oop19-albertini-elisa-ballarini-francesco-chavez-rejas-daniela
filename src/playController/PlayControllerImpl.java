@@ -27,7 +27,6 @@ public final class PlayControllerImpl implements PlayController {
 	private final Sound sound;
 
 	public PlayControllerImpl(final ControllerManager controllerManager) {
-System.out.println("1");
 		this.controllerManager = controllerManager;
 		this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
 		this.sound = new SoundImpl();
@@ -35,36 +34,31 @@ System.out.println("1");
 		this.movements = new MovementsImpl(this);
 		this.timerManager = new TimerManagerImpl(this);
 		this.projection = new ProjectionImpl(this);
-		this.controls = new TetrisKeyListenerImpl(this.movements, this.game, this.speed, this.projection,
-				this.sound);
+		this.controls = new TetrisKeyListenerImpl(this.movements, this.game, this.speed, this.projection, this.sound);
 		this.view = new ViewGameImpl(this, this.sound);
 		this.controls.setView(this.view);
 		this.controllerManager.setView(this.view);
 		this.timerManager.startPlay();
 	}
-	
+
 	@Override
 	public ControllerManager getManager() {
-		System.out.println("2");
 		this.stop();
 		return this.controllerManager;
 	}
 
 	@Override
 	public final void stop() {
-		System.out.println("3");
 		this.timerManager.stopPlay();
 	}
 
 	@Override
 	public final void resume() {
-		System.out.println("4");
-		this.timerManager.restartPlay();
+		this.timerManager.resumePlay();
 	}
 
 	@Override
 	public final void restart() {
-		System.out.println("5");
 		this.stop();
 		this.controllerManager.setController(EnumFactory.SETTINGS);
 	}

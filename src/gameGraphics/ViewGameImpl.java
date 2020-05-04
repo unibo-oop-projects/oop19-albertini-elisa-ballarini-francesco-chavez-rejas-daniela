@@ -56,7 +56,14 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 		if (this.sound.isEnabled()==false) {
 			check.doClick();
 		}
-		Object[] options = {"Quit to Main Menu", "Resume", "Restart", check};
+		
+		//amelia
+		
+		JCheckBox check1 = new JCheckBox("Projection");
+		if (this.playController.getProjection().isEnabled()==true) {
+			check1.doClick();
+		}
+		Object[] options = {"Quit to Main Menu", "Resume", "Restart", check, check1};
         int optionSelected = JOptionPane.showOptionDialog(this, 
         		"The Game is Paused",
                 "Pause",
@@ -66,6 +73,15 @@ public class ViewGameImpl extends JPanel implements ViewGame {
         	this.sound.setEnable(false);
         }else {
         	this.sound.setEnable(true);
+        }
+        
+        //amelia
+        if (check1.isSelected()) {
+        	this.playController.getProjection().setEnable(true);
+        	this.drawProjection(this.playController.getProjection().newProjection(), this.playController.getProjection().getColor());
+        }else {
+        	this.playController.getProjection().setEnable(false);
+        	this.drawProjection(this.playController.getProjection().newProjection(), this.playController.getProjection().getColor());
         }
         
         if (optionSelected==0) {		//QUIT TO MAIN MENU
@@ -108,7 +124,7 @@ public class ViewGameImpl extends JPanel implements ViewGame {
 	}
 	
 	@Override
-	public void drawProjection(Set<Pair<Integer, Integer>> piece, Color color) {
+	public void drawProjection(Set<Pair<Integer, Integer>> piece, Color color) { 
 		this.tetrisPanel.getLogics().setProjection(piece);
 		this.tetrisPanel.getLogics().setProjectionColor(color);
 		
