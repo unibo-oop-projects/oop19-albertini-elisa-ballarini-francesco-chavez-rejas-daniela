@@ -55,9 +55,6 @@ public class TestMovements {
 	public void initMovements() {
 		// select piece J
 		this.play.getGame().getCurrent().setCoordinates(COORDINATES);
-		// set the left to 0 because in the playground there are some dead piece because
-		// of the
-		// placePiece.
 		this.play.getGame().getCurrent().setLeft(0);
 	}
 
@@ -86,7 +83,7 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testRotateClockwise() {
-		this.play.getGame().getCurrent().setLeft(3);
+		this.play.getGame().getCurrent().setLeft(0);
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateClockwise();
 		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
@@ -103,7 +100,7 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testRotateCounterclockwise() {
-		this.play.getGame().getCurrent().setLeft(3);
+		this.play.getGame().getCurrent().setLeft(0);
 		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 		this.play.getMovements().rotateCounterclockwise();
 		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
@@ -133,7 +130,6 @@ public class TestMovements {
 	 */
 	@org.junit.Test
 	public void testDropDown() {
-		// I rotate the piece cause the piece can't move because of dead piece
 		this.play.getMovements().dropDown();
 		assertEquals(top + 1, this.play.getGame().getCurrent().getTop());
 	}
