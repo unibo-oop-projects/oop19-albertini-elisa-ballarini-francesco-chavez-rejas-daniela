@@ -12,7 +12,7 @@ public final class MovementsImpl implements Movements {
 
 	private final PlayController playController;
 
-	public MovementsImpl(PlayController playController) {
+	public MovementsImpl(final PlayController playController) {
 		this.playController = playController;
 	}
 
@@ -68,7 +68,7 @@ public final class MovementsImpl implements Movements {
 	 * The parameter used is isClockwise, used to chose witch kind of rotation is
 	 * required.
 	 */
-	private final void rotate(boolean isClockwise) {
+	private final void rotate(final boolean isClockwise) {
 		// in case movement is not legal
 		final int oldLeft = this.playController.getGame().getCurrent().getLeft();
 		final int oldTop = this.playController.getGame().getCurrent().getTop();

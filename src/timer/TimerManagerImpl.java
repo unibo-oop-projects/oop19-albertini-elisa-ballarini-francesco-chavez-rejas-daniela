@@ -17,19 +17,19 @@ public final class TimerManagerImpl implements TimerManager {
 	/*
 	 * This method creates a thread of type MyThread and runs it.
 	 */
-	private final void initTimer() {
-		this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
-				this.playController.getGame().getCurrent().getColor());// draw the piece
+	private final void init() {
 		this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
-			this.playController.getGame().getNext().getColor());// redraw the preview
+				this.playController.getGame().getNext().getColor());// draw the preview
 		this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
-				this.playController.getProjection().getColor());
-		this.timer.start();
+				this.playController.getProjection().getColor());// draw the projection
 	}
 
 	@Override
 	public final void startPlay() {
-		this.initTimer();
+		this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
+				this.playController.getGame().getCurrent().getColor());// draw the piece
+		this.init();
+		this.timer.start();
 	}
 
 	@Override
@@ -44,7 +44,7 @@ public final class TimerManagerImpl implements TimerManager {
 	}
 
 	@Override
-	public final void timerDeathAndCreation(int stop) {
+	public final void timerDeathAndCreation(final int stop) {
 		switch (stop) {
 		case DEAD_SPEED:// accelerated speed//level up
 			this.timer.stop();
@@ -55,17 +55,15 @@ public final class TimerManagerImpl implements TimerManager {
 			this.timer.stop();
 			this.playController.getSpeed().initPause(); // set default speed
 			this.playController.getGame().placePiece();// notify the death of the piece to the game
-			this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());// redraw the board
+			this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());// redraw the
+																											// board
 			this.timer.setSpeed(this.playController.getSpeed().getPause());
 			this.playController.getView().setScore(this.playController.getGame().getScore().getScore());
 			if (!this.playController.getGame().isOver()) {
 				this.timer.setSpeed(this.playController.getSpeed().getPause());
-				this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
-						this.playController.getGame().getNext().getColor());
-				this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
-						this.playController.getProjection().getColor());
+				this.init();
 				this.timer.restart();
-			}else {
+			} else {
 				this.playController.getSound().play("game_over_sound.wav");
 				this.playController.getView().gameOverMenu(this.playController.getGame().getScore().getScore());
 			}

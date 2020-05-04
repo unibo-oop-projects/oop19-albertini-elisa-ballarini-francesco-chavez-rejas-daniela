@@ -26,5 +26,5 @@ public interface MyTimer {
 	 * 
 	 * @param newSpeed: new delay of the timer.
 	 */
-	void setSpeed(int newSpeed);
+	void setSpeed(final int newSpeed);
 }

@@ -5,7 +5,7 @@ import static org.junit.Assert.assertEquals;
 import java.awt.*;
 import controllerManager.*;
 import playController.*;
-import projection.Projection;
+import projection.*;
 
 /**
  * This class tests methods of class Projection, but I can't test the proper

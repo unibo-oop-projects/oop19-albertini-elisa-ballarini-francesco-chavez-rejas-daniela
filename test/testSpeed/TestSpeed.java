@@ -1,26 +1,34 @@
 package testSpeed;
 
 import static org.junit.Assert.*;
-
-import java.util.*;
+import GameLogic.*;
 import controllerManager.*;
-import pair.*;
 import playController.*;
-import speed.Speed;
+import speed.*;
 
 /**
- * This class tests methods of class Speed, but I can't test the instant
- * positioning because it depends completely from the board, and it uses a
- * method from class movements (test in TestMovements) In the test I need an
- * instance of ControllerManager to create class PlayController.
- * ControllerManager start the GUI of the play, so when the test is run it
- * create the play GUI.
+ * This class tests methods of class Speed. In the test I need an instance of
+ * ControllerManager to create class PlayController. ControllerManager start the
+ * GUI of the play, so when the test is run it create the play GUI.
  */
 public class TestSpeed {
 
 	private final int pause = 1000;
 	private final ControllerManager controller = new ControllerManagerImpl();
 	private final PlayController play = new PlayControllerImpl(this.controller);
+	private final Block piece = this.play.getGame().getCurrent();
+
+	/**
+	 * Test the method for instant positioning. In particular it tests the gestion
+	 * after the call. The piece must be another piece (the next one) and it must
+	 * has top equals to 0.
+	 */
+	@org.junit.Test
+	public void testInstantPositioning() {
+		this.play.getSpeed().istantPositioning();
+		assertEquals(0, this.play.getGame().getCurrent().getTop());
+		assertNotEquals(this.piece, this.play.getGame().getCurrent());
+	}
 
 	/**
 	 * Test the method to initialize the quantity of milliseconds (pause)

@@ -11,13 +11,13 @@ public interface Sound {
 	 * 
 	 * @param soundName specifies the name of the proper sound to reproduce.
 	 */
-	void play(String soundName);
+	void play(final String soundName);
 
 	/**
 	 * This method set the sound reproduction enable or disable.
 	 * @param isEnabled, it specified if the sound must be enabled or disabled.
 	 */
-	void setEnable(boolean isEnabled);
+	void setEnable(final boolean isEnabled);
 
 	/**
 	 * this method

@@ -3,13 +3,13 @@ package playController;
 import GameLogic.*;
 import controllerManager.*;
 import controls.*;
-import factories.EnumFactory;
+import factories.*;
 import gameGraphics.*;
 import holdbox.*;
 import movements.*;
 import projection.*;
 import sound.Sound;
-import sound.SoundImpl;
+import sound.*;
 import speed.*;
 import timer.*;
 
@@ -29,7 +29,7 @@ public final class PlayControllerImpl implements PlayController {
 	private final Projection projection;
 	private final Sound sound;
 
-	public PlayControllerImpl(ControllerManager controllerManager) {
+	public PlayControllerImpl(final ControllerManager controllerManager) {
 		this.controllerManager = controllerManager;
 		this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
 		this.sound = new SoundImpl();

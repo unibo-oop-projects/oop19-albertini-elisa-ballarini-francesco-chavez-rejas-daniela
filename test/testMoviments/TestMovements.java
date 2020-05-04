@@ -1,15 +1,11 @@
 package testMoviments;
 import static org.junit.Assert.assertEquals;
 
-import java.util.HashSet;
-import java.util.Set;
-
-import GameLogic.Board;
-import controllerManager.ControllerManager;
-import controllerManager.ControllerManagerImpl;
-import pair.Pair;
-import playController.PlayController;
-import playController.PlayControllerImpl;
+import java.util.*;
+import GameLogic.*;
+import controllerManager.*;
+import pair.*;
+import playController.*;
 
 /**
  * This class tests methods of class Movements. In this test I can test just the

@@ -8,7 +8,7 @@ public final class SoundImpl implements Sound {
 	private boolean isEnabled = true;
 
 	@Override
-	public final void play(String soundName) {
+	public final void play(final String soundName) {
 		if (this.isEnabled) {
 			final URL url = ClassLoader.getSystemResource(soundName);
 			final Clip clip;
@@ -25,7 +25,7 @@ public final class SoundImpl implements Sound {
 	}
 
 	@Override
-	public final void setEnable(boolean isEnabled) {
+	public final void setEnable(final boolean isEnabled) {
 		this.isEnabled = isEnabled;
 	}
 

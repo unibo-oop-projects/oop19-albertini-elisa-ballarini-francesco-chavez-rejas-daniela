@@ -3,7 +3,7 @@ package timer;
 import java.awt.event.*;
 import javax.swing.*;
 import playController.*;
-import speed.Speed;
+import speed.*;
 
 /**
  * This class implements the interface MyTimer.
@@ -14,14 +14,10 @@ public final class MyTimerImpl implements MyTimer {
 	private final Timer timer;
 	
 	
-	public MyTimerImpl(PlayController playController) {
+	public MyTimerImpl(final PlayController playController) {
 		this.playController = playController;
-		//TODO//lamda??
-		this.taskPerformer = new ActionListener() {
-			@Override
-			public void actionPerformed(ActionEvent e) {
-				action();
-			}
+		this.taskPerformer = (actionListener) -> {
+			this.action();
 		};
 		this.timer = new Timer(this.playController.getSpeed().getPause(), taskPerformer);
 	}
@@ -63,7 +59,7 @@ public final class MyTimerImpl implements MyTimer {
 	}
 
 	@Override
-	public final void setSpeed(int newSpeed) {
+	public final void setSpeed(final int newSpeed) {
 		this.timer.setInitialDelay(newSpeed);
 
 	}

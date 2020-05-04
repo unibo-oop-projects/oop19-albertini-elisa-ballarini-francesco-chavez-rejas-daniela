@@ -10,7 +10,7 @@ import controls.*;
 import gameGraphics.*;
 import movements.*;
 import projection.*;
-import sound.Sound;
+import sound.*;
 import speed.*;
 import timer.*;
 

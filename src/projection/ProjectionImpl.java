@@ -13,7 +13,7 @@ public final class ProjectionImpl implements Projection {
 	private final PlayController playController;
 	private int top;
 
-	public ProjectionImpl(PlayController playController) {
+	public ProjectionImpl(final PlayController playController) {
 		this.playController = playController;
 	}
 

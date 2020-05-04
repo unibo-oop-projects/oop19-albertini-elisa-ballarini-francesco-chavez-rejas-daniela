@@ -1,8 +1,7 @@
 package speed;
 
-import movements.*;
 import playController.*;
-import timer.TimerManager;
+import timer.*;
 
 /**
  * This class implements the interface Speed.
@@ -32,9 +31,9 @@ public final class SpeedImpl implements Speed {
 	}
 
 	@Override
-	public final void istantPositioning(final Movements movement) {
+	public final void istantPositioning() {
 		this.playController.stop();
-		while (movement.dropDown());
+		while (this.playController.getMovements().dropDown());
 		this.playController.getTimerManager().timerDeathAndCreation(TimerManager.DEAD_PLACE);
 	}
 
