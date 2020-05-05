@@ -42,11 +42,6 @@ public final class TimerManagerImpl implements TimerManager {
 	}
 
 	@Override
-	public MyTimer getTimer() {
-		return this.timer;
-	}
-
-	@Override
 	public void gameOverManagement() {
 		this.timer.stop();
 		this.playController.getSound().play("game_over_sound.wav");
@@ -56,20 +51,23 @@ public final class TimerManagerImpl implements TimerManager {
 	@Override
 	public void speedChangeManagement() {
 		this.timer.stop();
-		this.timer.setSpeed(this.playController.getSpeed().getPause());
-		this.timer.restart();
+		this.resumePlay();
+	}
+	
+	@Override
+	public void eliminationRowManagement() {
+		this.playController.getSpeed().initPause(); // set default speed
+		this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());// redraw the
+		this.timer.setSpeed(this.playController.getSpeed().getPause()); // board
+		this.playController.getView().setScore(this.playController.getGame().getScore().getScore());
+		this.init();
+		this.resumePlay();
 	}
 
 	@Override
 	public void placePieceManagement() {
 		this.timer.stop();
 		this.playController.getGame().placePiece();// notify the death of the piece to the game
-		this.playController.getSpeed().initPause(); // set default speed
-		this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());// redraw the
-		this.timer.setSpeed(this.playController.getSpeed().getPause()); // board
-		this.playController.getView().setScore(this.playController.getGame().getScore().getScore());
-		this.timer.setSpeed(this.playController.getSpeed().getPause());
-		this.init();
-		this.timer.restart();
+		this.eliminationRowManagement();
 	}
 }

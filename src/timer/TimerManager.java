@@ -24,13 +24,6 @@ public interface TimerManager {
 	 * This method init the playground.
 	 */
 	void init();
-
-	/**
-	 * This method
-	 * 
-	 * @return myTimer.
-	 */
-	MyTimer getTimer();
 	
 	/**
 	 * This method define the management of a game over.
@@ -41,6 +34,11 @@ public interface TimerManager {
 	 * This method define the management of speed change.
 	 */
 	void speedChangeManagement();
+	
+	/**
+	 * This method define the management of the elimination of a row.
+	 */
+	void eliminationRowManagement();
 	
 	/**
 	 * This method define the management of a placed piece.
