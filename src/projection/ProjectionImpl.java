@@ -33,6 +33,7 @@ public final class ProjectionImpl implements Projection {
 	public final Set<Pair<Integer, Integer>> newProjection() {
 		if (this.isEnabled) {
 			this.top = this.playController.getGame().getCurrent().getTop();
+			//calculate the right top
 			while (this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(this.top + 1)))
 				this.top = this.top + 1;
 			return this.calculateEffectiveCoordinates(this.top);

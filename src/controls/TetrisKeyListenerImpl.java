@@ -114,7 +114,7 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 	public void keyReleased(KeyEvent e) {
 		//END ACCELERATION
 		if (e.getKeyCode()==KeyEvent.VK_S || e.getKeyCode()==KeyEvent.VK_DOWN) {
-			this.speed.initPause();
+			this.speed.setSpeedToCurrentLevelSpeed();
 		}
 	}
 	

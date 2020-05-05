@@ -18,6 +18,8 @@ public interface Projection {
 	 * This method
 	 * 
 	 * @return the coordinates of the projection of the piece on the playground.
+	 * In case the projection is enabled it returns an empty set. It is because the draw method doesn't 
+	 * has a function to clean the projection so, when it is disabled, it will draw an empty set.
 	 */
 	Set<Pair<Integer, Integer>> newProjection();
 

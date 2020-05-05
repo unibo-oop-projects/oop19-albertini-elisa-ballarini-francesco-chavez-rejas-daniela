@@ -8,6 +8,7 @@ import GameLogic.*;
 import controller.*;
 import controls.*;
 import gameGraphics.*;
+import gameManagement.GameManagement;
 import movements.*;
 import projection.*;
 import sound.*;
@@ -78,7 +79,7 @@ public interface PlayController extends Controller {
 	 * 
 	 * @return object timerManager
 	 */
-	TimerManager getTimerManager();
+	GameManagement getGameManagement();
 	
 	/**
 	 * this method

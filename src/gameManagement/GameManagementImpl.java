@@ -1,15 +1,16 @@
-package timer;
+package gameManagement;
 
 import playController.*;
+import timer.*;
 
 /**
  * This class implements the interface TimerManager.
  */
-public final class TimerManagerImpl implements TimerManager {
+public final class GameManagementImpl implements GameManagement {
 	private final PlayController playController;
 	private final MyTimer timer;
 
-	public TimerManagerImpl(PlayController playController) {
+	public GameManagementImpl(PlayController playController) {
 		this.playController = playController;
 		this.timer = new MyTimerImpl(this.playController);
 	}
@@ -56,12 +57,11 @@ public final class TimerManagerImpl implements TimerManager {
 	
 	@Override
 	public void eliminationRowManagement() {
-		this.playController.getSpeed().initPause(); // set default speed
+		this.playController.getSpeed().setSpeedToCurrentLevelSpeed(); // set default speed
 		this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());// redraw the
 		this.timer.setSpeed(this.playController.getSpeed().getPause()); // board
 		this.playController.getView().setScore(this.playController.getGame().getScore().getScore());
 		this.init();
-		this.resumePlay();
 	}
 
 	@Override
@@ -69,5 +69,6 @@ public final class TimerManagerImpl implements TimerManager {
 		this.timer.stop();
 		this.playController.getGame().placePiece();// notify the death of the piece to the game
 		this.eliminationRowManagement();
+		this.resumePlay();
 	}
 }

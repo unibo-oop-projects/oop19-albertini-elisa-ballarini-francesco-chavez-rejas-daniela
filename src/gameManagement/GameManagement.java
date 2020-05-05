@@ -1,10 +1,10 @@
-package timer;
+package gameManagement;
 
 /**
  * This class models the death of the piece and initialization of piece and
  * playground.
  */
-public interface TimerManager {
+public interface GameManagement {
 	/**
 	 * This method starts the timer.
 	 */

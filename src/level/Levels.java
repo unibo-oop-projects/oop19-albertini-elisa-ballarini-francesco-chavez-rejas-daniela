@@ -1,8 +1,8 @@
 package level;
 
 /**
- * This class models the levels of the play.
- * Their parameter represents the SPEED (there's a different speed for all the levels)
+ * This class models the levels of the play. Their parameter represents the
+ * SPEED (there's a different speed for all the levels)
  */
 public enum Levels {
 
@@ -10,13 +10,15 @@ public enum Levels {
 	LEVEL_9(400), LEVEL_10(350);
 
 	private final int speed;
+	private static Levels[] vals = values();
 
 	private Levels(int speed) {
 		this.speed = speed;
 	}
 
 	/**
-	 * this methods
+	 * This methods
+	 * 
 	 * @return the speed associated to the level
 	 */
 	public int getSpeed() {
@@ -25,43 +27,15 @@ public enum Levels {
 
 	/**
 	 * this methods
+	 * 
 	 * @return the next level
 	 */
 	public Levels getNextLevel() {
-		final Levels newLevel;
-		switch (this) {
-		case LEVEL_1:
-			newLevel = Levels.LEVEL_2;
-			break;
-		case LEVEL_2:
-			newLevel = Levels.LEVEL_3;
-			break;
-		case LEVEL_3:
-			newLevel = Levels.LEVEL_4;
-			break;
-		case LEVEL_4:
-			newLevel = Levels.LEVEL_5;
-			break;
-		case LEVEL_5:
-			newLevel = Levels.LEVEL_6;
-			break;
-		case LEVEL_6:
-			newLevel = Levels.LEVEL_7;
-			break;
-		case LEVEL_7:
-			newLevel = Levels.LEVEL_8;
-			break;
-		case LEVEL_8:
-			newLevel = Levels.LEVEL_9;
-			break;
-		case LEVEL_9:
-			newLevel = Levels.LEVEL_10;
-			break;
-		default:
-			newLevel = Levels.LEVEL_10;
-			break;
-		}
-		return newLevel;
+		final int next = this.ordinal() + 1;//the index of the next level
+		if (next < vals.length)//if it is minus then the numbers of level
+			return vals[(this.ordinal() + 1)];//return that level
+		else
+			return LEVEL_10;//otherwisw return level 10
 	}
 
 }

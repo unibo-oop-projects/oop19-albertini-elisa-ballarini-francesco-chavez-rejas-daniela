@@ -5,12 +5,12 @@ import controllerManager.*;
 import controls.*;
 import factories.*;
 import gameGraphics.*;
+import gameManagement.*;
 import movements.*;
 import projection.*;
 import sound.Sound;
 import sound.*;
 import speed.*;
-import timer.*;
 
 /**
  * This class Implements PlayController.
@@ -22,7 +22,7 @@ public final class PlayControllerImpl implements PlayController {
 	private final ControllerManager controllerManager;
 	private final Speed speed;
 	private final Movements movements;
-	private final TimerManager timerManager;
+	private final GameManagement gameManagement;
 	private final Projection projection;
 	private final Sound sound;
 
@@ -32,13 +32,13 @@ public final class PlayControllerImpl implements PlayController {
 		this.sound = new SoundImpl();
 		this.speed = new SpeedImpl(this);
 		this.movements = new MovementsImpl(this);
-		this.timerManager = new TimerManagerImpl(this);
+		this.gameManagement = new GameManagementImpl(this);
 		this.projection = new ProjectionImpl(this);
 		this.controls = new TetrisKeyListenerImpl(this.movements, this.game, this.speed, this.projection, this.sound);
 		this.view = new ViewGameImpl(this, this.sound);
 		this.controls.setView(this.view);
 		this.controllerManager.setView(this.view);
-		this.timerManager.startPlay();
+		this.gameManagement.startPlay();//start the game
 	}
 
 	@Override
@@ -49,12 +49,12 @@ public final class PlayControllerImpl implements PlayController {
 
 	@Override
 	public final void stop() {
-		this.timerManager.stopPlay();
+		this.gameManagement.stopPlay();
 	}
 
 	@Override
 	public final void resume() {
-		this.timerManager.resumePlay();
+		this.gameManagement.resumePlay();
 	}
 
 	@Override
@@ -89,8 +89,8 @@ public final class PlayControllerImpl implements PlayController {
 	}
 
 	@Override
-	public final TimerManager getTimerManager() {
-		return this.timerManager;
+	public final GameManagement getGameManagement() {
+		return this.gameManagement;
 	}
 
 	@Override
