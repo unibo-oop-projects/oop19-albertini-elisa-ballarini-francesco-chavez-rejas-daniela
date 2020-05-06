@@ -8,7 +8,7 @@ import java.util.Set;
 
 import controllerManager.*;
 import pair.Pair;
-import playController.*;
+import playcontroller.*;
 import projection.*;
 
 /**
@@ -48,7 +48,7 @@ public class TestProjection {
 	@org.junit.Test
 	public void testColor() {
 		final Color newColor = this.play.getProjection().getColor();
-		assertEquals(newColor.getAlpha(), Projection.transparency);// same alpha
+		assertEquals(newColor.getAlpha(), Projection.TRANSPARENCY);// same alpha
 		assertEquals(newColor.getRed(), this.play.getGame().getCurrent().getColor().getRed());// same red
 		assertEquals(newColor.getGreen(), this.play.getGame().getCurrent().getColor().getGreen());// same green
 		assertEquals(newColor.getBlue(), this.play.getGame().getCurrent().getColor().getBlue());// same blue

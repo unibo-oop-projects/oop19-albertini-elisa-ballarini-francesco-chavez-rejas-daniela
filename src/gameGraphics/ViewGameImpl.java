@@ -16,7 +16,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import controls.TetrisKeyListener;
 import pair.Pair;
-import playController.PlayController;
+import playcontroller.PlayController;
 import sound.Sound;
 
 public class ViewGameImpl extends JPanel implements ViewGame {

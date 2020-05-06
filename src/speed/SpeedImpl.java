@@ -1,39 +1,39 @@
 package speed;
 
-import playController.*;
+import playcontroller.PlayController;
 
 /**
  * This class implements the interface Speed.
  */
 public final class SpeedImpl implements Speed {
-	private final PlayController playController;
-	private int currentPause;
+    private final PlayController playController;
+    private int currentPause;
 
-	public SpeedImpl(final PlayController playController) {
-		this.playController = playController;
-		this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
-	}
+    public SpeedImpl(final PlayController playController) {
+        this.playController = playController;
+        this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
+    }
 
-	@Override
-	public final void setSpeedToCurrentLevelSpeed() {
-		this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
-	}
+    @Override
+    public void setSpeedToCurrentLevelSpeed() {
+        this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
+    }
 
-	@Override
-	public final int getPause() {
-		return this.currentPause;
-	}
+    @Override
+    public int getPause() {
+        return this.currentPause;
+    }
 
-	@Override
-	public final void acceleratedSpeed() {
-		this.currentPause = ACCELERATED_SPEED;
-	}
+    @Override
+    public void acceleratedSpeed() {
+        this.currentPause = ACCELERATED_SPEED;
+    }
 
-	@Override
-	public final void istantPositioning() {
-		this.playController.stop();
-		while (this.playController.getMovements().dropDown());
-		this.playController.getGameManagement().placePieceManagement();
-	}
+    @Override
+    public void istantPositioning() {
+        this.playController.stop();
+        while (this.playController.getMovements().dropDown()) { };
+        this.playController.getGameManagement().placePieceManagement();
+    }
 
 }

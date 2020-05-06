@@ -6,30 +6,30 @@ package movements;
  */
 public interface Movements {
 
-	/**
-	 * This method rotates the piece clockwise.
-	 */
-	void rotateClockwise();
+    /**
+     * This method rotates the piece clockwise.
+     */
+    void rotateClockwise();
 
-	/**
-	 * This method rotates the piece counterclockwise.
-	 */
-	void rotateCounterclockwise();
+    /**
+     * This method rotates the piece counterclockwise.
+     */
+    void rotateCounterclockwise();
 
-	/**
-	 * This method shifts left the piece.
-	 */
-	void moveLeft();
+    /**
+     * This method shifts left the piece.
+     */
+    void moveLeft();
 
-	/**
-	 * This method shifts right the piece.
-	 */
-	void moveRight();
+    /**
+     * This method shifts right the piece.
+     */
+    void moveRight();
 
-	/**
-	 * This method drop down the piece.
-	 * 
-	 * @return true, if the operation is successful otherwise it returns false.
-	 */
-	boolean dropDown();
+    /**
+     * This method drop down the piece.
+     * 
+     * @return true, if the operation is successful otherwise it returns false.
+     */
+    boolean dropDown();
 }

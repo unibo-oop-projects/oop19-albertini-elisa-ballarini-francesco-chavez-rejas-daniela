@@ -3,7 +3,7 @@ package testSpeed;
 import static org.junit.Assert.*;
 import GameLogic.*;
 import controllerManager.*;
-import playController.*;
+import playcontroller.*;
 import speed.*;
 
 /**

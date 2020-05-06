@@ -7,7 +7,7 @@ import controller.MainMenuImpl;
 import controller.ProfileImpl;
 import controller.SettingsImpl;
 import controllerManager.ControllerManager;
-import playController.PlayControllerImpl;
+import playcontroller.PlayControllerImpl;
 
 public final class FactoryController {
 

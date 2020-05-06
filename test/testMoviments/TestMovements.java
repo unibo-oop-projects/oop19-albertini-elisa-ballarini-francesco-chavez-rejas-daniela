@@ -5,7 +5,7 @@ import java.util.*;
 import GameLogic.*;
 import controllerManager.*;
 import pair.*;
-import playController.*;
+import playcontroller.*;
 
 /**
  * This class tests methods of class Movements. In this test I can test just the

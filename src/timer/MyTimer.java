@@ -6,25 +6,26 @@ package timer;
  */
 public interface MyTimer {
 
-	/**
-	 * This method initializes the timer and starts it.
-	 */
-	void start();
+    /**
+     * This method initializes the timer and starts it.
+     */
+    void start();
 
-	/**
-	 * This method stops the timer.
-	 */
-	void stop();
+    /**
+     * This method stops the timer.
+     */
+    void stop();
 
-	/**
-	 * This method restarts the timer.
-	 */
-	void restart();
+    /**
+     * This method restarts the timer.
+     */
+    void restart();
 
-	/**
-	 * This methods sets the delay of the timer.
-	 * 
-	 * @param newSpeed: new delay of the timer.
-	 */
-	void setSpeed(final int newSpeed);
+    /**
+     * This methods sets the delay of the timer.
+     * 
+     * @param newSpeed
+     * New delay of the timer.
+     */
+    void setSpeed(int newSpeed);
 }
