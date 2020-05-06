@@ -16,19 +16,21 @@ public final class SoundImpl implements Sound {
     @Override
     public void play(final String soundName) {
         if (this.isEnabled) {
-            try {
-                final URL url = ClassLoader.getSystemResource(soundName);
-                final Clip clip;
-                try (AudioInputStream inputSound = AudioSystem.getAudioInputStream(url)) {
-                    clip = AudioSystem.getClip();
-                    clip.open(inputSound);
-                    clip.start();
+            new Thread(() -> {
+                try {
+                    final URL url = ClassLoader.getSystemResource(soundName);
+                    final Clip clip;
+                    try (AudioInputStream inputSound = AudioSystem.getAudioInputStream(url)) {
+                        clip = AudioSystem.getClip();
+                        clip.open(inputSound);
+                        clip.start();
 
+                    }
+
+                } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
+                    e.printStackTrace();
                 }
-
-            } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-                e.printStackTrace();
-            }
+            }).start();
         }
     }
 
