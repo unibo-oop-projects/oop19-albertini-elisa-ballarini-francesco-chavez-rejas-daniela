@@ -32,7 +32,11 @@ public final class SpeedImpl implements Speed {
     @Override
     public void istantPositioning() {
         this.playController.stop();
-        while (this.playController.getMovements().dropDown()) { };
+    while (true) {
+        if (!this.playController.getMovements().dropDown()) {
+            break;
+        }
+    }
         this.playController.getGameManagement().placePieceManagement();
     }
 

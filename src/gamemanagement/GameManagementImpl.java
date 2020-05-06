@@ -22,6 +22,7 @@ public final class GameManagementImpl implements GameManagement {
                 this.playController.getGame().getNext().getColor()); // draw the preview
         this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
                 this.playController.getProjection().getColor()); // draw the projection
+        this.playController.getView().setScore(this.playController.getGame().getScore().getScore()); //score
     }
 
     @Override
@@ -58,10 +59,7 @@ public final class GameManagementImpl implements GameManagement {
 
     @Override
     public void eliminationRowManagement() {
-        this.playController.getSpeed().setSpeedToCurrentLevelSpeed(); // set default speed
-        this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard()); // redraw the
-        this.timer.setSpeed(this.playController.getSpeed().getPause()); // board
-        this.playController.getView().setScore(this.playController.getGame().getScore().getScore());
+        this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard()); // redraw the 
         this.init();
     }
 
@@ -70,6 +68,7 @@ public final class GameManagementImpl implements GameManagement {
         this.timer.stop();
         this.playController.getGame().placePiece(); // notify the death of the piece to the game
         this.eliminationRowManagement();
+        this.playController.getSpeed().setSpeedToCurrentLevelSpeed(); 
         this.resumePlay();
     }
 }

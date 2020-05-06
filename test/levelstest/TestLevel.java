@@ -1,4 +1,4 @@
-package testLevel;
+package levelstest;
 
 import static org.junit.Assert.assertEquals;
 
@@ -9,21 +9,31 @@ import level.Levels;
  */
 public class TestLevel {
 
+    private static final int LEVEL1 = 1000;
+    private static final int LEVEL2 = 900;
+    private static final int LEVEL3 = 800;
+    private static final int LEVEL4 = 700;
+    private static final int LEVEL5 = 600;
+    private static final int LEVEL6 = 550;
+    private static final int LEVEL7 = 500;
+    private static final int LEVEL8 = 450;
+    private static final int LEVEL9 = 400;
+    private static final int LEVEL10 = 350;
     /**
      * This test tests the speed associated to each level.
      */
     @org.junit.Test
     public void testLevelSpeed() {
-        assertEquals(Levels.LEVEL_1.getSpeed(), 1000);
-        assertEquals(Levels.LEVEL_2.getSpeed(), 900);
-        assertEquals(Levels.LEVEL_3.getSpeed(), 800);
-        assertEquals(Levels.LEVEL_4.getSpeed(), 700);
-        assertEquals(Levels.LEVEL_5.getSpeed(), 600);
-        assertEquals(Levels.LEVEL_6.getSpeed(), 550);
-        assertEquals(Levels.LEVEL_7.getSpeed(), 500);
-        assertEquals(Levels.LEVEL_8.getSpeed(), 450);
-        assertEquals(Levels.LEVEL_9.getSpeed(), 400);
-        assertEquals(Levels.LEVEL_10.getSpeed(), 350);
+        assertEquals(Levels.LEVEL_1.getSpeed(), LEVEL1);
+        assertEquals(Levels.LEVEL_2.getSpeed(), LEVEL2);
+        assertEquals(Levels.LEVEL_3.getSpeed(), LEVEL3);
+        assertEquals(Levels.LEVEL_4.getSpeed(), LEVEL4);
+        assertEquals(Levels.LEVEL_5.getSpeed(), LEVEL5);
+        assertEquals(Levels.LEVEL_6.getSpeed(), LEVEL6);
+        assertEquals(Levels.LEVEL_7.getSpeed(), LEVEL7);
+        assertEquals(Levels.LEVEL_8.getSpeed(), LEVEL8);
+        assertEquals(Levels.LEVEL_9.getSpeed(), LEVEL9);
+        assertEquals(Levels.LEVEL_10.getSpeed(), LEVEL10);
 
     }
 
