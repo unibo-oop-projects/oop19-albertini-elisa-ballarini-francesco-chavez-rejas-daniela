@@ -15,7 +15,7 @@ public final class SpeedImpl implements Speed {
 	}
 
 	@Override
-	public final void initPause() {
+	public final void setSpeedToCurrentLevelSpeed() {
 		this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
 	}
 
@@ -33,7 +33,7 @@ public final class SpeedImpl implements Speed {
 	public final void istantPositioning() {
 		this.playController.stop();
 		while (this.playController.getMovements().dropDown());
-		this.playController.getTimerManager().getTimer().placePieceManagement();
+		this.playController.getGameManagement().placePieceManagement();
 	}
 
 }

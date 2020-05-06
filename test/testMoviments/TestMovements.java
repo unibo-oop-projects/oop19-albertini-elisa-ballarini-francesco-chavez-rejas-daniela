@@ -16,8 +16,8 @@ import playController.*;
  */
 public class TestMovements {
 
-	private final static int size_o_3 = 2;
-	private final static int size_v_3 = 3;
+	private final static int size_o = 2;
+	private final static int size_v = 3;
 	private final static int left = 1;
 	private final static int top = 0;
 	private final static Set<Pair<Integer, Integer>> COORDINATES = new HashSet<>();
@@ -48,14 +48,55 @@ public class TestMovements {
 		COORDINATES_3.add(new Pair<>(0, 0));
 		COORDINATES_3.add(new Pair<>(0, 1));
 	}
+	private final Pair<Integer, Integer> center = new Pair<>(1,1);
 	private final ControllerManager controller = new ControllerManagerImpl();
 	private final PlayController play = new PlayControllerImpl(this.controller);
 
 	@org.junit.Before
 	public void initMovements() {
 		// select piece J
+		//this.play.stop();
 		this.play.getGame().getCurrent().setCoordinates(COORDINATES);
+		this.play.getGame().getCurrent().setCenter(this.center);
 		this.play.getGame().getCurrent().setLeft(0);
+	}
+
+	/**
+	 * This test tests the clockwise rotation.
+	 */
+	@org.junit.Test
+	public void testRotateClockwise() {
+		this.play.getGame().getCurrent().setLeft(3);
+		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES);
+		this.play.getMovements().rotateClockwise();
+		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES_1);
+		this.play.getMovements().rotateClockwise();
+		assertEquals(COORDINATES_2, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES_2);
+		this.play.getMovements().rotateClockwise();
+		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);
+		this.play.getMovements().rotateClockwise();
+		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
+	}
+
+	/**
+	 * This test tests the counterclockwise rotation.
+	 */
+	@org.junit.Test
+	public void testRotateCounterclockwise() {
+		this.play.getGame().getCurrent().setLeft(3);
+		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateCounterclockwise();
+		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateCounterclockwise();
+		assertEquals(COORDINATES_2, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateCounterclockwise();
+		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
+		this.play.getMovements().rotateCounterclockwise();
+		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
 	}
 
 	/**
@@ -79,50 +120,29 @@ public class TestMovements {
 	}
 
 	/**
-	 * This test tests the clockwise rotation.
-	 */
-	@org.junit.Test
-	public void testRotateClockwise() {
-		this.play.getGame().getCurrent().setLeft(3);
-		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
-		this.play.getMovements().rotateClockwise();
-		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
-		this.play.getMovements().rotateClockwise();
-		assertEquals(COORDINATES_2, this.play.getGame().getCurrent().getCoordinates());
-		this.play.getMovements().rotateClockwise();
-		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
-		this.play.getMovements().rotateClockwise();
-		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
-	}
-
-	/**
-	 * This test tests the counterclockwise rotation.
-	 */
-	@org.junit.Test
-	public void testRotateCounterclockwise() {
-		this.play.getGame().getCurrent().setLeft(3);
-		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
-		this.play.getMovements().rotateCounterclockwise();
-		assertEquals(COORDINATES_3, this.play.getGame().getCurrent().getCoordinates());
-		this.play.getMovements().rotateCounterclockwise();
-		assertEquals(COORDINATES_2, this.play.getGame().getCurrent().getCoordinates());
-		this.play.getMovements().rotateCounterclockwise();
-		assertEquals(COORDINATES_1, this.play.getGame().getCurrent().getCoordinates());
-		this.play.getMovements().rotateCounterclockwise();
-		assertEquals(COORDINATES, this.play.getGame().getCurrent().getCoordinates());
-	}
-
-	/**
-	 * This test test the fix for the piece rotates out of the playground. (they are
-	 * shifted to the left)
+	 * This test test the fix for the piece rotates out of the playground on the left size. (it is
+	 * shifted to the right)
 	 */
 	@org.junit.Test
 	public void testFixRotationOutOfThePlaygroud() {
-		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);// this is the right position
-		this.play.getGame().getCurrent().setLeft(Board.rowLength - size_o_3);
-		assertEquals(Board.rowLength - size_o_3, this.play.getGame().getCurrent().getLeft());
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES_2);// this is the right position
+		this.play.getGame().getCurrent().setLeft(0);
+		assertEquals(0, this.play.getGame().getCurrent().getLeft());
 		this.play.getMovements().rotateClockwise();
-		assertEquals(Board.rowLength - size_v_3, this.play.getGame().getCurrent().getLeft());
+		assertEquals(0, this.play.getGame().getCurrent().getLeft());
+	}
+	
+	/**
+	 * This test test the fix for the piece rotates out of the playground on the right side. (it is
+	 * shifted to the left)
+	 */
+	@org.junit.Test
+	public void testFixRotationOutOfThePlaygroudRight() {
+		this.play.getGame().getCurrent().setCoordinates(COORDINATES_3);// this is the right position
+		this.play.getGame().getCurrent().setLeft(Board.rowLength - size_o);
+		assertEquals(Board.rowLength - size_o, this.play.getGame().getCurrent().getLeft());
+		this.play.getMovements().rotateClockwise();
+		assertEquals(Board.rowLength - size_v, this.play.getGame().getCurrent().getLeft());
 	}
 
 	/**

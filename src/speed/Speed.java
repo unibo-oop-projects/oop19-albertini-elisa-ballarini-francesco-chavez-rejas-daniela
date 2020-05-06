@@ -17,9 +17,9 @@ public interface Speed {
 	final static int ACCELERATED_SPEED = 200;
 
 	/**
-	 * This method initializes currentPause.
+	 * This method initializes currentPause with the speed associeted to te current level.
 	 */
-	void initPause();
+	void setSpeedToCurrentLevelSpeed();
 
 	/**
 	 * This method

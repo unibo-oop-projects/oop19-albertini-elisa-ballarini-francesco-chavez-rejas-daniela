@@ -24,7 +24,6 @@ public final class ProjectionImpl implements Projection {
 	 */
 	private final Set<Pair<Integer, Integer>> calculateEffectiveCoordinates(final int top) {
 		final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
-		if(this.isEnabled)
 		this.playController.getGame().getCurrent().getCoordinates().forEach(coord -> newCoordinates.add(
 				new Pair<>(coord.getX() + top, coord.getY() + this.playController.getGame().getCurrent().getLeft())));
 		return newCoordinates;
@@ -32,10 +31,14 @@ public final class ProjectionImpl implements Projection {
 
 	@Override
 	public final Set<Pair<Integer, Integer>> newProjection() {
-		this.top = this.playController.getGame().getCurrent().getTop();
-		while (this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(this.top + 1)))
-			this.top = this.top + 1;
-		return this.calculateEffectiveCoordinates(this.top);
+		if (this.isEnabled) {
+			this.top = this.playController.getGame().getCurrent().getTop();
+			//calculate the right top
+			while (this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(this.top + 1)))
+				this.top = this.top + 1;
+			return this.calculateEffectiveCoordinates(this.top);
+		} else
+			return new HashSet<>();
 	}
 
 	@Override
