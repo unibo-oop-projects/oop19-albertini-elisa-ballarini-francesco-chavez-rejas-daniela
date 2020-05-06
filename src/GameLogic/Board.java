@@ -1,8 +1,8 @@
 package GameLogic;
 
 import java.awt.Color;
+import java.util.Set;
 import java.util.Map;
-
 import pair.Pair;
 
 public interface Board {
@@ -17,7 +17,9 @@ public interface Board {
 	
 	void placePiece();
 	
-	void cancelLines();
+	void cancelCompleteLines();
+	
+	void cancelGivenLines(Set<Integer> lines);
 	
 	Map<Pair<Integer, Integer>, Color> getBoard();
 	

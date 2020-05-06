@@ -57,16 +57,22 @@ public class BoardImpl implements Board {
 			}
 		}
 	}
-
+	
 	@Override
-	public void cancelLines() {
-		for (Integer line : this.lastLines) {
+	public void cancelCompleteLines() {
+		this.cancelGivenLines(this.lastLines);
+	}
+	
+	@Override
+	public void cancelGivenLines(Set<Integer> lines) {
+		for (Integer line : lines) {
 			for (int i = 0; i < Board.rowLength; i++) {
 				this.board.remove(new Pair<Integer, Integer>(line, i));
 			}
 		}
 	}
 
+	@Override
 	public void updateField() {
 		final Map<Pair<Integer, Integer>, Color> update = new HashMap<>();
 		int shift = 0;
@@ -82,6 +88,7 @@ public class BoardImpl implements Board {
 		}
 		this.board.clear();
 		this.board.putAll(update);
+		this.lastLines.clear();
 	}
 
 	@Override

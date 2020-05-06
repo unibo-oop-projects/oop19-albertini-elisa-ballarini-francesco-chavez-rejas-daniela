@@ -98,9 +98,9 @@ public class GameImpl implements Game {
 		this.board.placePiece();
 		this.board.findRowsCompleted();
 		if (this.board.countEliminatedRows() > 0) {
-			this.board.cancelLines();
-			this.board.updateField();
 			this.score.addPoints();
+			this.board.cancelCompleteLines();
+			this.board.updateField();
 		}
 		if (!this.isLegalPosition(this.next.getPosition())) {
 			this.next.setTop(-1);
