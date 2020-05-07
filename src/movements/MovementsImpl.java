@@ -46,6 +46,7 @@ public final class MovementsImpl implements Movements {
 
     @Override
     public boolean dropDown() {
+        System.out.println(this.playController.getGame().getCurrent().getLeft());
         // in case the movement is not legal
         final int oldTop = this.playController.getGame().getCurrent().getTop();
         // top + 1
@@ -72,6 +73,7 @@ public final class MovementsImpl implements Movements {
      * required.
      */
     private void rotate(final boolean isClockwise) {
+        System.out.println(this.playController.getGame().getCurrent().getLeft());
         // in case movement is not legal
         final int oldLeft = this.playController.getGame().getCurrent().getLeft();
         final int oldTop = this.playController.getGame().getCurrent().getTop();
@@ -98,16 +100,28 @@ public final class MovementsImpl implements Movements {
         this.playController.getGame().getCurrent().setCoordinates(newCoordinates); // set new coordinates
         this.fixCoordinatesIfNecessary(); // fix coordinates
         if (!this.playController.getGame().isCurrentLegal()) {
-            this.fixRotationHorizontalCase();
-        } // management of horizontal case
-        if (!this.playController.getGame().isCurrentLegal()) {
-            this.fixRotationVertivalCase(); // management of vertical case
+            this.fixIfCurrentIsNotLegal(oldLeft);
+ //           this.fixRotationVertivalCase(oldLeft);
+ //           this.fixRotationHorizontalCase();
         }
         if (!this.playController.getGame().isCurrentLegal()) { // roll back
             this.playController.getGame().getCurrent().setLeft(oldLeft);
             this.playController.getGame().getCurrent().setTop(oldTop);
             this.playController.getGame().getCurrent().setCenter(oldCenter);
             this.playController.getGame().getCurrent().setCoordinates(oldCoordinates);
+        }
+    }
+
+    /*
+     * This methods tries every fix methods necessary if the final coordinates are
+     * not legal.
+     */
+    private void fixIfCurrentIsNotLegal(final int oldLeft) {
+        final int oldTop = this.playController.getGame().getCurrent().getTop();
+        this.fixRotationHorizontalCase(); // management of horizontal case
+        if (!this.playController.getGame().isCurrentLegal()) {
+            this.playController.getGame().getCurrent().setTop(oldTop); // roll back
+            this.fixRotationVertivalCase(oldLeft); // management of vertical case
         }
     }
 
@@ -170,14 +184,14 @@ public final class MovementsImpl implements Movements {
      * This method calculates the Y size of the piece
      */
     private int yPieceSize() {
-        return this.maxY() - this.minY();
+        return this.maxY() - this.minY() + 1;
     }
 
     /*
      * This method calculates the X size of the piece
      */
     private int xPieceSize() {
-        return this.maxX() - this.minX();
+        return this.maxX() - this.minX() + 1;
     }
 
     /*
@@ -187,16 +201,22 @@ public final class MovementsImpl implements Movements {
      * method test two different case (to the left and to the right). The
      * translation is of the piece length - 1.
      */
-    private void fixRotationVertivalCase() {
-        final int replaceLeft = this.playController.getGame().getCurrent().getLeft();
-        // shift the piece to right
-        this.playController.getGame().getCurrent()
-                .setLeft(this.playController.getGame().getCurrent().getLeft() + (this.yPieceSize() - 1));
+    private void fixRotationVertivalCase(final int oldLeft) {
+        final int left = this.playController.getGame().getCurrent().getLeft();
+        if (oldLeft < 0) {
+            this.playController.getGame().getCurrent().setLeft(0);
+        } else {
+            this.playController.getGame().getCurrent().setLeft(oldLeft + left / 2);
+        }
         if (!this.playController.getGame().isCurrentLegal()) {
-            this.playController.getGame().getCurrent().setLeft(replaceLeft); // roll back
-            // shift piece to left
-            this.playController.getGame().getCurrent()
-                    .setLeft(this.playController.getGame().getCurrent().getLeft() - (this.yPieceSize() - 1));
+            this.playController.getGame().getCurrent().setLeft(oldLeft);
+        }
+        if (!this.playController.getGame().isCurrentLegal()) {
+            this.playController.getGame().getCurrent().setLeft(left - 1);
+            if (!this.playController.getGame().isCurrentLegal()) {
+                this.playController.getGame().getCurrent()
+                        .setLeft(left - (left + this.yPieceSize() - oldLeft + this.xPieceSize()));
+            }
         }
     }
 
