@@ -15,6 +15,9 @@ import gamemenu.PauseMenuImpl;
 import pair.Pair;
 import playcontroller.PlayController;
 
+/**
+ * View for when the Game runs
+ */
 public class ViewGameImpl extends JPanel implements ViewGame {
     private static final long serialVersionUID = -3718466613697295844L;
 

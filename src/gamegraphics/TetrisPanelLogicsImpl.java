@@ -8,9 +8,11 @@ import java.util.Map;
 import java.util.Set;
 import pair.Pair;
 
+/**
+ * Logics for the TetrisPanel
+ */
 public class TetrisPanelLogicsImpl extends BoxPanelLogicsImpl implements TetrisPanelLogics {
     private Map<Pair<Integer, Integer>, Color> board;
-
     private Set<Pair<Integer, Integer>> projectionPiece;
     private Color projectionColor;
 

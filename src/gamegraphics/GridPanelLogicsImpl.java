@@ -6,6 +6,9 @@ import java.util.HashSet;
 import java.util.Set;
 import pair.Pair;
 
+/**
+ * Logics Class for the GridPanel
+ */
 public class GridPanelLogicsImpl implements GridPanelLogics {
     protected int height, width;
     protected int rows, cols;
@@ -27,6 +30,21 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
     }
 
     @Override
+    public void paintLines(final Graphics g) {
+        for (int i = 0; i <= this.rows; i++) { // Draws the game rows
+            // draw horizontal line from (0, i*rowHeight) to the opposite side (gameWidth,
+            // i*rowHeight)
+            g.drawLine(0, i * this.boxHeight, this.width, i * this.boxHeight);
+        }
+
+        for (int i = 0; i <= this.cols; i++) { // Draws the game columns
+            // draw vertical line from (i*rowWidth, 0) to the opposite side (i*rowWidth,
+            // gameHeight)
+            g.drawLine(i * this.boxWidth, 0, i * this.boxWidth, this.height);
+        }
+    }
+
+    @Override
     public final void cancelProtrusion() {
         while (this.width % this.cols != 0) {
             this.width = this.width - 1;
@@ -41,26 +59,6 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
         g.setColor(color);
         g.fillRect((y) * this.boxWidth + 1, // +1 and -1 are used to avoid coloring the lines
                 (x) * this.boxHeight + 1, this.boxWidth - 1, this.boxHeight - 1);
-    }
-
-    @Override
-    public void unfillBlock(final int x, final int y, final Graphics g) {
-        g.clearRect((y) * this.boxWidth + 1, (x) * this.boxHeight + 1, this.boxWidth - 1, this.boxHeight - 1);
-    }
-
-    @Override
-    public void paintLines(final Graphics g) {
-        for (int i = 0; i <= this.rows; i++) { // Draws the game rows
-            // draw horizontal line from (0, i*rowHeight) to the opposite side (gameWidth,
-            // i*rowHeight)
-            g.drawLine(0, i * this.boxHeight, this.width, i * this.boxHeight);
-        }
-
-        for (int i = 0; i <= this.cols; i++) { // Draws the game columns
-            // draw vertical line from (i*rowWidth, 0) to the opposite side (i*rowWidth,
-            // gameHeight)
-            g.drawLine(i * this.boxWidth, 0, i * this.boxWidth, this.height);
-        }
     }
 
     @Override
