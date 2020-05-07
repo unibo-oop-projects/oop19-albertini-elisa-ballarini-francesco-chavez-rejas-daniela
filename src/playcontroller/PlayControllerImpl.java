@@ -6,8 +6,8 @@ import controllerManager.ControllerManager;
 import controls.TetrisKeyListener;
 import controls.TetrisKeyListenerImpl;
 import factories.EnumFactory;
-import gameGraphics.ViewGame;
-import gameGraphics.ViewGameImpl;
+import gamegraphics.ViewGame;
+import gamegraphics.ViewGameImpl;
 import gamemanagement.GameManagement;
 import gamemanagement.GameManagementImpl;
 import movements.Movements;
@@ -42,7 +42,7 @@ public final class PlayControllerImpl implements PlayController {
         this.gameManagement = new GameManagementImpl(this);
         this.projection = new ProjectionImpl(this);
         this.controls = new TetrisKeyListenerImpl(this.movements, this.game, this.speed, this.projection, this.sound);
-        this.view = new ViewGameImpl(this, this.sound);
+        this.view = new ViewGameImpl(this);
         this.controls.setView(this.view);
         this.controllerManager.setView(this.view);
         this.gameManagement.startPlay(); // start the game

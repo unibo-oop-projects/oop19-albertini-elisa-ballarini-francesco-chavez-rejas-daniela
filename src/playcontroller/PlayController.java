@@ -3,7 +3,7 @@ package playcontroller;
 import GameLogic.Game;
 import controller.Controller;
 import controls.TetrisKeyListener;
-import gameGraphics.ViewGame;
+import gamegraphics.ViewGame;
 import gamemanagement.GameManagement;
 import movements.Movements;
 import projection.Projection;
