@@ -2,7 +2,6 @@ package timer;
 
 import java.awt.event.ActionListener;
 
-import javax.swing.SwingUtilities;
 import javax.swing.Timer;
 
 import playcontroller.PlayController;
@@ -56,9 +55,12 @@ public final class MyTimerImpl implements MyTimer {
             }
 
             // TODO//non penso che qua serva invoke later!!
-            SwingUtilities.invokeLater(() -> this.playController.getView().drawPiece(
+//            SwingUtilities.invokeLater(() -> this.playController.getView().drawPiece(
+//                    this.playController.getGame().getCurrent().getPosition(),
+//                    this.playController.getGame().getCurrent().getColor()));
+            this.playController.getView().drawPiece(
                     this.playController.getGame().getCurrent().getPosition(),
-                    this.playController.getGame().getCurrent().getColor()));
+                    this.playController.getGame().getCurrent().getColor());
         } else {
             this.playController.getGameManagement().gameOverManagement();
         }

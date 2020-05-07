@@ -11,26 +11,44 @@ import javax.sound.sampled.UnsupportedAudioFileException;
 
 public final class SoundImpl implements Sound {
 
-    private boolean isEnabled = true;
+    private boolean isEnabled;
+
+    public SoundImpl() {
+        this.isEnabled = true;
+    }
 
     @Override
     public void play(final String soundName) {
         if (this.isEnabled) {
-            new Thread(() -> {
-                try {
-                    final URL url = ClassLoader.getSystemResource(soundName);
-                    final Clip clip;
-                    try (AudioInputStream inputSound = AudioSystem.getAudioInputStream(url)) {
-                        clip = AudioSystem.getClip();
-                        clip.open(inputSound);
-                        clip.start();
+            //TODO
+//            new Thread(() -> {
+//                try {
+//                    final URL url = ClassLoader.getSystemResource(soundName);
+//                    final Clip clip;
+//                    try (AudioInputStream inputSound = AudioSystem.getAudioInputStream(url)) {
+//                        clip = AudioSystem.getClip();
+//                        clip.open(inputSound);
+//                        clip.start();
+//
+//                    }
+//
+//                } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
+//                    e.printStackTrace();
+//                }
+//            }).start();
+            try {
+                final URL url = ClassLoader.getSystemResource(soundName);
+                final Clip clip;
+                try (AudioInputStream inputSound = AudioSystem.getAudioInputStream(url)) {
+                    clip = AudioSystem.getClip();
+                    clip.open(inputSound);
+                    clip.start();
 
-                    }
-
-                } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
-                    e.printStackTrace();
                 }
-            }).start();
+
+            } catch (LineUnavailableException | UnsupportedAudioFileException | IOException e) {
+                e.printStackTrace();
+            }
         }
     }
 
