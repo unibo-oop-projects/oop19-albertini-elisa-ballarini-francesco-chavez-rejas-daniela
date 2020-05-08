@@ -162,7 +162,7 @@ public class BlockImpl implements Block, Serializable {
 	
 	public Block clone() {
 		Block clone;
-		if (this.type.equals(Type.CUSTOM)) {
+		if (!this.type.equals(Type.CUSTOM)) {
 			clone = new BlockImpl(this.type, Optional.empty(), Optional.empty(), Optional.empty());
 		} else {
 			clone = new BlockImpl(this.type, Optional.of(this.startingPosition), Optional.of(this.color),

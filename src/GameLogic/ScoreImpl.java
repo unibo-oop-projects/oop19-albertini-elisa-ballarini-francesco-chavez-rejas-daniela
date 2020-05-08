@@ -7,29 +7,29 @@ public class ScoreImpl implements Score {
 	private int score = 0;
 	private int pointsToNextLevel;
 	private final static int levelUp = 150;
-	private Game game;
 	private Levels level;
 	private Sound sound;
 	
-	public ScoreImpl(Game game, Levels level, Sound sound) {
-		this.game = game;
+	public ScoreImpl(Levels level, Sound sound) {
 		this.level = level;
 		this.pointsToNextLevel = levelUp;
 		this.sound = sound;
 	}
 
 	@Override
-	public void addPoints() {
+	public void addPoints(int combo) {
 		int points = 0;
-		for (int i = 0; i < this.game.getBoard().countEliminatedRows(); i++) {
-			points += (this.game.getBoard().countEliminatedRows() - i) * 10;
+		for (int i = 0; i < combo; i++) {
+			points += (combo - i) * 10;
 		}
 		this.score = this.score + points;
 		this.pointsToNextLevel = this.pointsToNextLevel - points;
 		if (this.pointsToNextLevel < 0) {
-			this.level = this.level.getNextLevel();
-			this.pointsToNextLevel = this.pointsToNextLevel + levelUp;
-			this.sound.play("level_up_sound.wav");		
+			if (!this.level.getNextLevel().equals(this.level)) {
+				this.level = this.level.getNextLevel();
+				this.sound.play("level_up_sound.wav");
+			}
+			this.pointsToNextLevel = this.pointsToNextLevel + levelUp;		
 		}
 	}
 	
