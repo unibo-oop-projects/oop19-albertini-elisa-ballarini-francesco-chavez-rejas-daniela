@@ -11,6 +11,7 @@ public final class SpeedImpl implements Speed {
 
     public SpeedImpl(final PlayController playController) {
         this.playController = playController;
+        // speed equals to the speed associated to the current level
         this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
     }
 

@@ -6,7 +6,7 @@ public class ScoreImpl implements Score {
 	
 	private int score = 0;
 	private int pointsToNextLevel;
-	private final static int levelUp = 150;
+	private final static int levelUp = 10;
 	private Game game;
 	private Levels level;
 	private Sound sound;
