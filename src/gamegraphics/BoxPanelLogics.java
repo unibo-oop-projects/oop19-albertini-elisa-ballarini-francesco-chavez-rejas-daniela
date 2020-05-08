@@ -1,12 +1,9 @@
 package gamegraphics;
 
-import java.awt.Graphics;
-
 public interface BoxPanelLogics extends GridPanelLogics {
     /**
-     * Draws a piece by the given set of coordinates and color
+     * Lowers the dimensions (height and width) of the BoxPanel
      * 
-     * @param g (Graphics)
      */
-    public void drawPiece(Graphics g);
+    void lowerDimensions();
 }
