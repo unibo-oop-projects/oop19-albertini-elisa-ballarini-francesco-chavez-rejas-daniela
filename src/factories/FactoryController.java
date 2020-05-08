@@ -6,40 +6,53 @@ import controller.LoginImpl;
 import controller.MainMenuImpl;
 import controller.ProfileImpl;
 import controller.SettingsImpl;
-import controllerManager.ControllerManager;
+import manager.ControllerManager;
 import playcontroller.PlayControllerImpl;
 
+/**
+ * Static Factory class that creates a new controller based on the type of the
+ * parameter.
+ *
+ */
 public final class FactoryController {
 
-	public static Controller createController(EnumFactory type, ControllerManager manager) {
-		
-		Controller chosen;
+    private FactoryController() {
+    }
 
-		switch (type) {
+    /**
+     * @param type    : select which type of controller will be created.
+     * @param manager : the controller manager of the application.
+     * @return a new controller based on the type parameter.
+     */
+    public static Controller createController(final EnumFactory type, final ControllerManager manager) {
 
-			case MENU:
-				chosen = new MainMenuImpl(manager);				
-				break;
-			case SETTINGS:
-				chosen = new SettingsImpl(manager);
-				break;
-			case CUSTOM:
-				chosen = new CustomPieceImpl(manager);
-				break;
-			case GAME:
-				chosen = new PlayControllerImpl(manager);
-				break;
-			case LOGIN:
-				chosen = new LoginImpl(manager);
-				break;
-			case PROFILE:
-				chosen = new ProfileImpl(manager);
-				break;
-			default:
-				chosen = new MainMenuImpl(manager); 
-				break;
-		}
-		return chosen;
-	}
+        Controller chosen;
+
+        switch (type) {
+
+        case MENU:
+            chosen = new MainMenuImpl(manager);
+            break;
+        case SETTINGS:
+            chosen = new SettingsImpl(manager);
+            break;
+        case CUSTOM:
+            chosen = new CustomPieceImpl(manager);
+            break;
+        case GAME:
+            chosen = new PlayControllerImpl(manager);
+            break;
+        case LOGIN:
+            chosen = new LoginImpl(manager);
+            break;
+        case PROFILE:
+            chosen = new ProfileImpl(manager);
+            break;
+        default:
+            chosen = new MainMenuImpl(manager);
+            break;
+        }
+        return chosen;
+    }
 
 }

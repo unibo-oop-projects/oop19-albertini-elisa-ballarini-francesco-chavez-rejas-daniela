@@ -1,11 +1,19 @@
 package start;
 
-import controllerManager.ControllerManagerImpl;
+import manager.ControllerManagerImpl;
 
-public class startProject {
+/**
+ *
+ */
+public final class StartProject {
+    private StartProject() {
+    }
 
-	public static void main(String[] args) {
-		new ControllerManagerImpl();
-	}
+    /**
+     * @param args 
+     */
+    public static void main(final String[] args) {
+        new ControllerManagerImpl();
+    }
 
 }

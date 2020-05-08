@@ -2,36 +2,45 @@ package controller;
 
 import java.util.Optional;
 
-import controllerManager.ControllerManager;
 import factories.EnumFactory;
 import login.Player;
-import view.ViewMainMenu;
+import manager.ControllerManager;
+//import view.ViewMainMenu;
 import view.ViewMainMenuImpl;
 
+/**
+ * Class that implements {@link ControllerMainMenu}.
+ * 
+ * @see ControllerMainMenu
+ */
 public class MainMenuImpl implements ControllerMainMenu {
-	
-	private ViewMainMenu view;
-	private ControllerManager manager;
-	
-	public MainMenuImpl(ControllerManager controllerManager) {
-		this.manager = controllerManager;
-		this.view = new ViewMainMenuImpl(this);
-		this.manager.setView(view);
-	}
 
-	@Override
-	public void changeController(EnumFactory typeController) {
-		this.manager.setController(typeController);
-	}
+//    private ViewMainMenu view;
+    private final ControllerManager manager;
 
-	@Override
-	public Optional<Player> getPlayer() {
-		return this.manager.getPlayer();
-	}
+    /**
+     * @param controllerManager : controller manager of the application.
+     */
+    public MainMenuImpl(final ControllerManager controllerManager) {
+        this.manager = controllerManager;
+//        this.view = new ViewMainMenuImpl(this);
+        this.manager.setView(new ViewMainMenuImpl(this));
+        System.out.println("[MainMenuImpl] tentativo ti settare la view");
+    }
 
-	@Override
-	public ControllerManager getManager() {
-		return this.manager;
-	}
+    @Override
+    public final void changeController(final EnumFactory typeController) {
+        this.manager.setController(typeController);
+    }
+
+    @Override
+    public final Optional<Player> getPlayer() {
+        return this.manager.getPlayer();
+    }
+
+    @Override
+    public final ControllerManager getManager() {
+        return this.manager;
+    }
 
 }
