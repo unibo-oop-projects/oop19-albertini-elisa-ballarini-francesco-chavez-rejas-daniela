@@ -21,7 +21,7 @@ public class GameImpl implements Game {
 	private final Score score;
 
 	public GameImpl(Levels level, Optional<List<Block>> customList, Sound sound) {
-		this.score = new ScoreImpl(this, level, sound);
+		this.score = new ScoreImpl(level, sound);
 		for (var i : Type.values()) {
 			if (i != Type.CUSTOM) {
 				this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
@@ -99,7 +99,6 @@ public class GameImpl implements Game {
 		this.board.placePiece();
 		this.board.findRowsCompleted();
 		if (this.board.countEliminatedRows() > 0) {
-			this.score.addPoints();
 			this.board.cancelCompleteLines();
 			this.board.updateField();
 		}

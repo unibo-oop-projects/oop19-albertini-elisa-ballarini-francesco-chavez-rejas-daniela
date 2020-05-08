@@ -56,6 +56,7 @@ public class BoardImpl implements Board {
 				}
 			}
 		}
+		this.game.getScore().addPoints(this.lastLines.size());
 	}
 	
 	@Override

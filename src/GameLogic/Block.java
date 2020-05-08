@@ -6,32 +6,82 @@ import java.awt.Color;
 
 public interface Block {
 	
+	/**
+	 * This static variable is the size of the side of the square of the drawing matrix
+	 */
 	final static int matrixDimension = 4;
 
+	/**
+	 * @return the coordinates referred to the drawing matrix
+	 */
 	Set<Pair<Integer, Integer>> getCoordinates();
 
+	/**
+	 * @return the coordinates referred to the board
+	 */
 	Set<Pair<Integer, Integer>> getPosition();
-
+	
+	/**
+	 * This method sets the distance of the piece from the top of the board
+	 * 
+	 * @param the new distance from the top side of the board
+	 */
 	void setTop(int top);
 
+	/**
+	 * This method sets the distance of the piece from the left side of the board
+	 * 
+	 * @param the new distance from the left side of the board
+	 */
 	void setLeft(int top);
 
+	/**
+	 * This method sets the new coordinates of the center of the piece referred to the drawing matrix
+	 * 
+	 * @param the new coordinates of the center of the piece
+	 */
 	void setCenter(Pair<Integer, Integer> center);
 
+	/**
+	 * This method redesigns the piece in the drawing matrix
+	 * 
+	 * @param the new coordinates of the piece in the drawing matrix
+	 */
 	void setCoordinates(Set<Pair<Integer, Integer>> coordinates);
 
+	/**
+	 * @return the coordinates of the center of the piece
+	 */
 	Pair<Integer, Integer> getCenter();
 
+	/**
+	 * @return the distance of the piece from the top side of the board
+	 */
 	int getTop();
 
+	/**
+	 * @return the distance of the piece from the left side of the board
+	 */
 	int getLeft();
 
+	/**
+	 * @return the color of the piece
+	 */
 	Color getColor();
 	
+	/**
+	 * @return the enum type of the piece if it's a standard one, otherwise it returns the custom type 	 
+	 */
 	Type getType();
 	
+	/**
+	 * This method brings back the piece to the starting position
+	 */
 	void resetPiece();
 
+	/**
+	 * @return a clone of the piece
+	 */
 	Block clone();
 
 }
