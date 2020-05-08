@@ -17,19 +17,10 @@ public final class GameManagementImpl implements GameManagement {
     }
 
     @Override
-    public void init() {
-        this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
-                this.playController.getGame().getNext().getColor()); // draw the preview
-        this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
-                this.playController.getProjection().getColor()); // draw the projection
-        this.playController.getView().setScore(this.playController.getGame().getScore().getScore()); //score
-    }
-
-    @Override
     public void startPlay() {
         this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
                 this.playController.getGame().getCurrent().getColor()); // draw the piece
-        this.init();
+        this.initPlaygroud();
         this.timer.start();
     }
 
@@ -45,30 +36,40 @@ public final class GameManagementImpl implements GameManagement {
     }
 
     @Override
-    public void gameOverManagement() {
+    public void gameOver() {
         this.timer.stop();
         this.playController.getSound().play("game_over_sound.wav");
         this.playController.getView().gameOverMenu(this.playController.getGame().getScore().getScore());
     }
 
     @Override
-    public void speedChangeManagement() {
+    public void speedChange() {
         this.timer.stop();
         this.resumePlay();
     }
 
     @Override
-    public void eliminationRowManagement() {
+    public void eliminationRow() {
         this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard()); // redraw the 
-        this.init();
+        this.initPlaygroud();
     }
 
     @Override
-    public void placePieceManagement() {
+    public void placePiece() {
         this.timer.stop();
         this.playController.getGame().placePiece(); // notify the death of the piece to the game
-        this.eliminationRowManagement();
+        this.eliminationRow();
         this.playController.getSpeed().setSpeedToCurrentLevelSpeed(); 
         this.resumePlay();
+    }
+    /*
+     * This method initialize the playground drawing preview, projection and score.
+     */
+    private void initPlaygroud() {
+        this.playController.getView().drawPreview(this.playController.getGame().getNext().getCoordinates(),
+                this.playController.getGame().getNext().getColor()); // draw the preview
+        this.playController.getView().drawProjection(this.playController.getProjection().newProjection(),
+                this.playController.getProjection().getColor()); // draw the projection
+        this.playController.getView().setScore(this.playController.getGame().getScore().getScore()); //score
     }
 }

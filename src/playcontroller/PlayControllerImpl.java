@@ -34,6 +34,7 @@ public final class PlayControllerImpl implements PlayController {
     private final Sound sound;
 
     public PlayControllerImpl(final ControllerManager controllerManager) {
+        //create all the objects required for the game implementation
         this.controllerManager = controllerManager;
         this.sound = new SoundImpl();
         this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom(), this.sound);
@@ -45,7 +46,8 @@ public final class PlayControllerImpl implements PlayController {
         this.view = new ViewGameImpl(this);
         this.controls.setView(this.view);
         this.controllerManager.setView(this.view);
-        this.gameManagement.startPlay(); // start the game
+        // start the game
+        this.gameManagement.startPlay(); 
     }
 
     @Override

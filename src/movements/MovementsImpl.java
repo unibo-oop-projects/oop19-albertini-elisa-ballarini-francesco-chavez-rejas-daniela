@@ -5,6 +5,7 @@ import java.util.HashSet;
 import java.util.Set;
 
 import GameLogic.Block;
+import GameLogic.Board;
 import pair.Pair;
 import playcontroller.PlayController;
 
@@ -14,13 +15,18 @@ import playcontroller.PlayController;
 public final class MovementsImpl implements Movements {
 
     private final PlayController playController;
+    /*
+     * Saving these to roll back the fix for the empty column. I save the quantity
+     * of the fix, the old left, the piece in which the fix is applied and if the
+     * fix is applied.
+     */
     private int emptyColFix;
     private int emptyColLeft;
-    private boolean isFix;
     private Block emptyColPiece;
+    private boolean isFixed;
 
     public MovementsImpl(final PlayController playController) {
-        this.isFix = false;
+        this.isFixed = false;
         this.playController = playController;
     }
 
@@ -46,7 +52,6 @@ public final class MovementsImpl implements Movements {
 
     @Override
     public boolean dropDown() {
-        System.out.println(this.playController.getGame().getCurrent().getLeft());
         // in case the movement is not legal
         final int oldTop = this.playController.getGame().getCurrent().getTop();
         // top + 1
@@ -130,12 +135,18 @@ public final class MovementsImpl implements Movements {
      */
     private void fixRotationHorizontalCase(final int oldTop, final int emptyRow) {
         final int top = this.playController.getGame().getCurrent().getTop();
-        this.playController.getGame().getCurrent().setTop(top - 1);
+        if (top == oldTop) {
+            this.playController.getGame().getCurrent().setTop(Board.colLength - this.xPieceSize());
+        }
         if (!this.playController.getGame().isCurrentLegal()) {
-            this.playController.getGame().getCurrent()
-                    .setTop(top - (top + this.xPieceSize() - oldTop - emptyRow - this.yPieceSize())); // difference between the
-                                                                                            // old and the new pos
-                                                                                            // translated
+            this.playController.getGame().getCurrent().setTop(top - 1);
+            if (!this.playController.getGame().isCurrentLegal()) {
+                this.playController.getGame().getCurrent()
+                        .setTop(top - (top + this.xPieceSize() - oldTop - emptyRow - this.yPieceSize())); // difference
+                                                                                                          // between the
+                // old and the new pos
+                // translated
+            }
         }
     }
 
@@ -273,7 +284,6 @@ public final class MovementsImpl implements Movements {
         final int minY = this.minY();
 
         if (minY > 0) { // in this case there are some empty column
-            System.out.println("vafffaaaaaa");
             this.usedFixEmptyCol(minY);
             // center
             this.playController.getGame().getCurrent()
@@ -287,7 +297,7 @@ public final class MovementsImpl implements Movements {
                     .forEach(coord -> newCoordinates.add(new Pair<>(coord.getX(), coord.getY() - minY)));
             this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
         } else {
-            this.isFix = false;
+            this.isFixed = false;
         }
     }
 
@@ -298,7 +308,7 @@ public final class MovementsImpl implements Movements {
      * The parameter used is minY (the corrective factor used in the fix).
      */
     private void usedFixEmptyCol(final int minY) {
-        this.isFix = true; // if this correction change the left it must return to the old one at the
+        this.isFixed = true; // if this correction change the left it must return to the old one at the
                            // second rotation
         this.emptyColLeft = this.playController.getGame().getCurrent().getLeft();
         this.emptyColFix = minY;
@@ -311,7 +321,7 @@ public final class MovementsImpl implements Movements {
      * is the same.
      */
     private void rollBackFixEmptyCol() {
-        if (this.isFix && this.emptyColPiece.equals(this.playController.getGame().getCurrent())) {
+        if (this.isFixed && this.emptyColPiece.equals(this.playController.getGame().getCurrent())) {
             final int fix;
             if (this.emptyColLeft - this.playController.getGame().getCurrent().getLeft() > 0) { // in case the left
                                                                                                 // changed
@@ -327,7 +337,7 @@ public final class MovementsImpl implements Movements {
                .setLeft(this.playController.getGame().getCurrent().getLeft() - Math.abs(fix));
            }
         }
-        this.isFix = false;
+        this.isFixed = false;
     }
 
     /**

@@ -44,14 +44,14 @@ public final class MyTimerImpl implements MyTimer {
         if (this.playController.getMovements().dropDown()) {
             this.playController.getSound().play("movements_sound_1.wav");
         } else {
-            this.playController.getGameManagement().placePieceManagement();
+            this.playController.getGameManagement().placePiece();
         }
         if (!this.playController.getGame().isOver()) {
             // in case start accelerated speed and in case finish accelerated speed
             if (this.playController.getSpeed().getPause() != this.timer.getDelay()
                     && this.playController.getSpeed().getPause() == Speed.ACCELERATED_SPEED
                     || this.playController.getSpeed().getPause() != this.timer.getDelay()) {
-                this.playController.getGameManagement().speedChangeManagement();
+                this.playController.getGameManagement().speedChange();
             }
 
             // TODO//non penso che qua serva invoke later!!
@@ -62,7 +62,7 @@ public final class MyTimerImpl implements MyTimer {
                     this.playController.getGame().getCurrent().getPosition(),
                     this.playController.getGame().getCurrent().getColor());
         } else {
-            this.playController.getGameManagement().gameOverManagement();
+            this.playController.getGameManagement().gameOver();
         }
     }
 

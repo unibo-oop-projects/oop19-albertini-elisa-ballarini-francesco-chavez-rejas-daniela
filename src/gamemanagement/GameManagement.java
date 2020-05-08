@@ -21,27 +21,22 @@ public interface GameManagement {
     void resumePlay();
 
     /**
-     * This method init the playground.
-     */
-    void init();
-
-    /**
      * This method define the management of a game over.
      */
-    void gameOverManagement();
+    void gameOver();
 
     /**
      * This method define the management of speed change.
      */
-    void speedChangeManagement();
+    void speedChange();
 
     /**
      * This method define the management of the elimination of a row.
      */
-    void eliminationRowManagement();
+    void eliminationRow();
 
     /**
      * This method define the management of a placed piece.
      */
-    void placePieceManagement();
+    void placePiece();
 }

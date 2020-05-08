@@ -37,7 +37,8 @@ public final class SpeedImpl implements Speed {
             break;
         }
     }
-        this.playController.getGameManagement().placePieceManagement();
+//        while (!this.playController.getMovements().dropDown()) {
+//        }
+        this.playController.getGameManagement().placePiece();
     }
-
 }
