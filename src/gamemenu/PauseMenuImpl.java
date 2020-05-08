@@ -14,6 +14,7 @@ public class PauseMenuImpl implements PauseMenu {
         this.viewGame = viewGame;
     }
 
+    @Override
     public void activate() {
         this.playController.stop();
 
