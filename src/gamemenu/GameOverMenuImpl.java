@@ -20,10 +20,11 @@ public class GameOverMenuImpl implements GameOverMenu {
                 "Game Over\nYour Score is:" + score, "Game Over", JOptionPane.DEFAULT_OPTION,
                 JOptionPane.INFORMATION_MESSAGE, null, options, options[1]);
 
-        if (optionSelected == 0 || optionSelected == -1) { // QUIT TO MAIN MENU
-            this.playController.stop(); // stop the timer
+        // -1 is in case the user closes the Dialog using the X button
+        if (optionSelected == 0 || optionSelected == -1) {
+            this.playController.stop();
             this.playController.backToMenu();
-        } else if (optionSelected == 1) { // RESTART
+        } else if (optionSelected == 1) {
             this.playController.restart();
         }
     }

@@ -16,16 +16,15 @@ public class PauseMenuImpl implements PauseMenu {
 
     @Override
     public void activate() {
-        this.playController.stop();
+        this.playController.stop(); // Stops the Timer for the Pause
 
         final JCheckBox checkAudio = new JCheckBox("Mute Audio");
         if (!this.playController.getSound().isEnabled()) {
-            checkAudio.doClick();
+            checkAudio.doClick(); // If the Audio is already muted, the checkbox will be checked
         }
-
         final JCheckBox checkProjection = new JCheckBox("Projection");
         if (this.playController.getProjection().isEnabled()) {
-            checkProjection.doClick();
+            checkProjection.doClick(); // If the Projection is already turned off, the checkbox will be checked
         }
         final Object[] options = { "Quit to Main Menu", "Resume", "Restart", checkAudio, checkProjection };
         final int optionSelected = JOptionPane.showOptionDialog(viewGame.getMainPanel(), "The Game is Paused", "Pause",
@@ -36,7 +35,6 @@ public class PauseMenuImpl implements PauseMenu {
         } else {
             this.playController.getSound().setEnable(true);
         }
-
         if (checkProjection.isSelected()) {
             this.playController.getProjection().setEnable(true);
             this.viewGame.drawProjection(this.playController.getProjection().newProjection(),
@@ -47,13 +45,13 @@ public class PauseMenuImpl implements PauseMenu {
                     this.playController.getProjection().getColor());
         }
 
-        if (optionSelected == 0) { // QUIT TO MAIN MENU
-            this.playController.stop(); // stop the timer
+        if (optionSelected == 0) {
+            this.playController.stop();
             this.playController.backToMenu();
-        } else if (optionSelected == 1 || optionSelected == -1) { // RESUME (-1 is if the user closes the dialog using
-                                                                  // the X button)
+        } else if (optionSelected == 1 || optionSelected == -1) {
+            // -1 is if the user closes the dialog using the X button
             this.playController.resume();
-        } else if (optionSelected == 2) { // RESTART
+        } else if (optionSelected == 2) {
             this.playController.restart();
         }
     }
