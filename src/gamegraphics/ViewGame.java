@@ -27,24 +27,6 @@ public interface ViewGame extends View {
     void setScore(int score);
 
     /**
-     * Gets the TetrisPanel Panel
-     * 
-     */
-    TetrisPanel getTetrisPanel();
-
-    /**
-     * Gets the Holdbox Panel
-     * 
-     */
-    BoxPanel getHoldbox();
-
-    /**
-     * Gets the Preview Panel
-     * 
-     */
-    BoxPanel getPreview();
-
-    /**
      * Draws the Piece on the main grid
      * 
      * @param piece (Set of Pair<Integer,Integer)

@@ -1,0 +1,102 @@
+package gamegraphics;
+
+import java.awt.BorderLayout;
+import java.awt.Dimension;
+import java.awt.FlowLayout;
+import java.awt.Font;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
+import playcontroller.PlayController;
+
+public class GamePanel extends JPanel {
+    private static final long serialVersionUID = -4822496451606533191L;
+    private final TetrisPanel tetrisPanel;
+    private final BoxPanel preview;
+    private final BoxPanel holdbox;
+    private final JLabel score;
+
+    public GamePanel(final Dimension frameDimension, final PlayController playController) {
+        final String textFont = "Verdana";
+        final int screenHeight = frameDimension.height;
+        final int screenWidth = frameDimension.width;
+
+        // Creates the Panel of the main grid
+        this.tetrisPanel = new TetrisPanel(screenHeight / 2, screenHeight, 20, 10); // width, height, rows, columns
+        this.tetrisPanel.setPreferredSize(new Dimension(screenHeight / 2, screenHeight));
+
+        // Creates the Panel that will contain all the sidebar's elements
+        final JPanel sidebar = new JPanel();
+        // screenHeight/70 is the vertical span between components in the sidebar
+        sidebar.setLayout(new FlowLayout(FlowLayout.CENTER, 0, screenHeight/70));
+        sidebar.setPreferredSize(new Dimension(screenHeight / 4, screenHeight));
+
+        // Creates the Label for the Preview Box
+        final JLabel previewLabel = new JLabel("Next Piece", JLabel.LEFT);
+        previewLabel.setPreferredSize(new Dimension(screenHeight / 4, screenHeight/20));
+        previewLabel.setFont(new Font(textFont, Font.BOLD, 24));
+        sidebar.add(previewLabel);
+
+        // Creates the Panel for the Preview Box
+        this.preview = new BoxPanel(screenHeight / 4, screenHeight / 4, 4, 4); // width, height, rows, columns
+        this.preview.setPreferredSize(new Dimension(screenHeight / 4, screenHeight / 4));
+        sidebar.add(this.preview);
+
+        // Creates the Label for the Holdbox
+        final JLabel holdboxLabel = new JLabel("Holdbox", JLabel.LEFT);
+        holdboxLabel.setPreferredSize(new Dimension(screenHeight / 4, screenHeight / 20));
+        holdboxLabel.setFont(new Font(textFont, Font.BOLD, 24));
+        sidebar.add(holdboxLabel);
+
+        // Creates the Panel for the Holdbox
+        this.holdbox = new BoxPanel(screenHeight / 4, screenHeight / 4, 4, 4); // width, height, rows, columns
+        this.holdbox.setPreferredSize(new Dimension(screenHeight / 4, screenHeight / 4));
+        sidebar.add(this.holdbox);
+
+        // Creates the Label for the score
+        this.score = new JLabel("Score:", JLabel.LEFT);
+        this.score.setPreferredSize(new Dimension(screenHeight / 4, screenHeight / 10));
+        this.score.setFont(new Font(textFont, Font.BOLD, 24));
+        sidebar.add(this.score);
+
+        // Creates the controls Label
+        final JLabel controls = new JLabel(
+                "<html><b>CONTROLS</b><br><br>○ <b>SHIFT RIGHT</b><br>• Press → button<br>• Press D button<br><br>"
+                        + "○ <b>SHIFT LEFT</b><br>• Press ← button<br>• Press A button<br><br>"
+                        + "○ <b>ROTATE COUNTERCLOCKWISE</b><br>• Press Q button<br>"
+                        + "○ <b>ROTATE CLOCKWISE</b><br>• Press E button<br><br>○ <b>HOLDBOX</b><br>• Press ↑button <br>"
+                        + "• Press W button<br><br>○ <b>ACCELERATED SPEED</b><br>• Hold ↓button  <br>"
+                        + "• Hold S button<br><br>"
+                        + "○ <b>INSTANT POSITIONING</b><br>• Press SPACE<br><br>"
+                        + "○ <b>USE \"CANCEL LINES\" BOOSTER</b><br>• Press 1 button<br>"
+                        + "○ <b>USE \"CANCEL FIRST LINE\" BOOSTER</b><br>• Press 2 button<br></html>",
+                JLabel.LEFT);
+        controls.setPreferredSize(new Dimension((screenWidth - (screenHeight / 2) - (screenHeight / 4)), screenHeight));
+        controls.setFont(new Font(textFont, Font.PLAIN, 14));
+
+        // Adds the TetrisPanel, the Sidebar and the Controls to this JPanel
+        this.setLayout(new BorderLayout(0, 0));
+        this.add(this.tetrisPanel, BorderLayout.WEST);
+        this.add(sidebar, BorderLayout.EAST);
+        this.add(controls, BorderLayout.CENTER);
+
+        this.setFocusable(true);
+        this.requestFocusInWindow();
+        this.addKeyListener(playController.getControls());
+    }
+
+    public TetrisPanel getTetrisPanel() {
+        return this.tetrisPanel;
+    }
+
+    public BoxPanel getHoldbox() {
+        return this.holdbox;
+    }
+
+    public BoxPanel getPreview() {
+        return this.preview;
+    }
+
+    public JLabel getScore() {
+        return this.score;
+    }
+}
