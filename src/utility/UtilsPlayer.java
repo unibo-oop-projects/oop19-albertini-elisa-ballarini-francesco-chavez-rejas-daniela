@@ -9,7 +9,6 @@ import java.util.Optional;
 import java.util.stream.Collectors;
 
 import com.fasterxml.jackson.annotation.JsonInclude.Include;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 
@@ -34,17 +33,18 @@ public final class UtilsPlayer {
     }
 
     /**
-     * Method that return the name of the JSON file of the specific player from the database of the players in the application.
+     * Method that return the name of the JSON file of the specific player from the
+     * database of the players in the application.
      * 
      * @param playerName : the name of the player to look for.
-     * @return : the name of the JSON file of the player. 
+     * @return : the name of the JSON file of the player.
      */
     public static String getJSONPlayerFile(final String playerName) {
         return playerName + ".json";
     }
 
     /**
-     * @param writePlayer 
+     * @param writePlayer : player that will be written on a JSON file.
      */
     public static void writeJSON(final Player writePlayer) {
 
@@ -59,7 +59,7 @@ public final class UtilsPlayer {
         try {
             mapper.writerWithDefaultPrettyPrinter()
                     .writeValue(new File(PATH_PLAYERS_FOLDER + writePlayer.getName() + ".json"), writePlayer); // Plain
-                                                                                                              // JSON
+                                                                                                               // JSON
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -106,7 +106,7 @@ public final class UtilsPlayer {
     }
 
     /**
-     * @param folder : name of the folder in which will be the research.
+     * @param folder   : name of the folder in which will be the research.
      * @param fileName : the file name to research.
      * @return : true if the file is present, false otherwise.
      */
@@ -128,15 +128,12 @@ public final class UtilsPlayer {
      * @return : the list converted.
      */
     public static List<Block> getBlockList(final List<Custom> changeList) {
-        System.out.println("[UtilsPlayer] changeList size: " + changeList.size());
 
         final List<Block> blockList = new ArrayList<>();
-        System.out.println("[UtilsPlayer] blockList size prima: " + blockList.size());
 
         changeList.forEach(e -> blockList
                 .add(new BlockImpl(Type.CUSTOM, Optional.of(e.getCoords().stream().collect(Collectors.toSet())),
                         Optional.of(new Color(e.getColor())), Optional.of(e.getCenter()))));
-        System.out.println("[UtilsPlayer] blockList size dopo: " + blockList.size());
         return blockList;
     }
 
