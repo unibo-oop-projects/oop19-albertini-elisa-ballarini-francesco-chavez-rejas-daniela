@@ -1,43 +1,104 @@
 package login;
 
+import java.util.List;
 import java.util.Optional;
 
+/**
+ * Interface of a player.
+ */
 public interface Player {
 
-	static Player of(String name,String password, String country, int age) {
-		return new PlayerImpl(name, password, country, age);
-	}
-	
-	void addCustomPiece(Custom customPiece);
-	
-	void setCustomPiece(Optional<CustomPieces> customList);
+    /**
+     * Method that adds a new custom piece to the his current list.
+     * 
+     * @param customPiece : new custom piece to add.
+     */
+    void addCustomPiece(Custom customPiece);
 
-	Optional<CustomPieces> getCustomPiece();
+    /**
+     * Method to set the optional list of custom pieces of the player.
+     * 
+     * @param customList : the optional list to set.
+     */
+    void setCustomPiece(Optional<List<Custom>> customList);
 
-	Integer getBestScore();
+    /**
+     * Method to get the optional list of custom pieces of the player.
+     * 
+     * @return : Optional.empty if there are no pieces, and optional that contains
+     *         the list otherwise.
+     */
+    Optional<List<Custom>> getCustomPiece();
 
-	void setBestScore(Integer bestScore);
+    /**
+     * Method to get the best score of the player as an integer.
+     * 
+     * @return the integer of the best score.
+     */
+    Integer getBestScore();
 
-	String getName();
-	
-	void setName(String name);
-	
-	String getCountry();
-	
-	void setCountry(String country);
-	
-	void writeOnFile();
+    /**
+     * Method that set 'bestScore' parameter as the best score of the player, only
+     * if the one already saved is lower of it.
+     * 
+     * @param bestScore : last score the player has achieved.
+     */
+    void setBestScore(Integer bestScore);
 
-	void setAge(int age);
+    /**
+     * @return the name of the player as a string.
+     */
+    String getName();
 
-	int getAge();
+    /**
+     * @param name : the name that will be set as player's name.
+     */
+    void setName(String name);
 
-	String getEncryptedPassword();
+    /**
+     * @return the country of the player as a string.
+     */
+    String getCountry();
 
-	void setEncryptedPassword(String encryptedPassword);
+    /**
+     * @param country : the country that will be set as the player's country.
+     */
+    void setCountry(String country);
 
-	String getSalt();
+    /**
+     * Method that save, or update if he is already present, the player in a JSON
+     * file in the database of the application.
+     */
+    void writeOnFile();
 
-	void setSalt(String salt);
-	
+    /**
+     * @param age : int that will be set as the player's age.
+     */
+    void setAge(int age);
+
+    /**
+     * @return the age of the player as an int
+     */
+    int getAge();
+
+    /**
+     * @return the encrypted password of the player.
+     */
+    String getEncryptedPassword();
+
+    /**
+     * @param encryptedPassword : encrypted password that will be set as player's password.
+     */
+    void setEncryptedPassword(String encryptedPassword);
+
+    /**
+     * @return : the salt to regenerate the encrypted password of the player.
+     */
+    String getSalt();
+
+    /**
+     * @param salt : a string that will be set as the player's salt.
+     */
+    void setSalt(String salt);
+
 }
