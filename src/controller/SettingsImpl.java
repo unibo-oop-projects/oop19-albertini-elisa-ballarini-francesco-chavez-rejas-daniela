@@ -8,7 +8,7 @@ import factories.EnumFactory;
 import level.Levels;
 import manager.ControllerManager;
 import utility.UtilsPlayer;
-import view.ViewSettings;
+import view.View;
 import view.ViewSettingsImpl;
 
 /**
@@ -18,7 +18,7 @@ import view.ViewSettingsImpl;
  */
 public class SettingsImpl implements ControllerSettings {
 
-    private final ViewSettings view;
+    private final View view;
     private final ControllerManager manager;
 
     /**
@@ -47,7 +47,7 @@ public class SettingsImpl implements ControllerSettings {
 
     @Override
     public final void setCustomList() {
-        this.manager.setTempCustom(getCustomList());
+        this.manager.setTempCustom(this.getCustomList());
     }
 
     private List<Block> getCustomList() {
