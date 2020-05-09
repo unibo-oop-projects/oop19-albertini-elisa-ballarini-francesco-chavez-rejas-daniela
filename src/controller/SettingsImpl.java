@@ -56,7 +56,7 @@ public class SettingsImpl implements ControllerSettings {
         if (this.manager.getPlayer().isPresent()) {
             if (this.manager.getPlayer().get().getCustomPiece().isPresent()) {
                 tempList.addAll(
-                        UtilsPlayer.getBlockList(this.manager.getPlayer().get().getCustomPiece().get().getPieces()));
+                        UtilsPlayer.getBlockList(this.manager.getPlayer().get().getCustomPiece().get()));
             }
         } else {
             if (this.manager.getRtCustom().isPresent()) {

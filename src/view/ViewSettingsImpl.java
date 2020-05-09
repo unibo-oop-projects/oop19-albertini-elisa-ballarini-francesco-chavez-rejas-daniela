@@ -174,9 +174,8 @@ public class ViewSettingsImpl extends JPanel implements ViewSettings {
         btnStart.addActionListener(e -> {
             if (checkCustomBox.getState()) {
                 this.controllerSettings.setCustomList();
-            } else {
+            } 
                 this.controllerSettings.chageController(EnumFactory.GAME);
-            }
         });
         final GridBagConstraints gbcButtonStart = new GridBagConstraints();
         gbcButtonStart.insets = new Insets(0, 0, 5, 0);
