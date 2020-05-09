@@ -78,7 +78,7 @@ public interface ControllerManager {
      * 
      * @param gameStartList : the current list that will be updated.
      */
-    void setTempCustom(List<Block> gameStartList);
+    void setTempCustom(Optional<List<Block>> gameStartList);
 
 ///**
 //* If there are custom piece lists not empty this method add all the elements present on a new list

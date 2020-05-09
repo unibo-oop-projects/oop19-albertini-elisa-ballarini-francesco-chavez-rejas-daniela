@@ -3,6 +3,7 @@ package manager;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 import GameLogic.Block;
 //import controller.Controller;
 import factories.EnumFactory;
@@ -42,7 +43,7 @@ public class ControllerManagerImpl implements ControllerManager {
     @Override
     public final void setController(final EnumFactory typeController) {
         System.out.println("-->Cambio controller");
-       /* this.currentController =*/ FactoryController.createController(typeController, this);
+        /* this.currentController = */ FactoryController.createController(typeController, this);
     }
 
     @Override
@@ -89,11 +90,18 @@ public class ControllerManagerImpl implements ControllerManager {
     }
 
     @Override
-    public final void setTempCustom(final List<Block> gameStartList) {
-        if (this.tempCustom.isEmpty()) {
-            this.tempCustom = Optional.of(new ArrayList<>());
+    public final void setTempCustom(final Optional<List<Block>> gameStartList) {
+        System.out.println("[ControllerManagerImpl] gameStartList is present: " + gameStartList.isPresent());
+        if (gameStartList.isPresent()) {
+            System.out.println("[ControllerManagerImpl] gameStartList size: " + gameStartList.get().size());
         }
-        this.tempCustom.get().addAll(gameStartList);
+//        if (this.tempCustom.isEmpty()) {
+//            this.tempCustom = Optional.of(new ArrayList<>());
+//        }
+//        this.tempCustom.get().addAll(gameStartList);
+        System.out.println("[ControllerManagerImpl] setto tempCustom");
+        this.tempCustom = gameStartList;
+        System.out.println("[ControllerManagerImpl] tempCustom is present: " + this.tempCustom.isPresent());
     }
 
     // TODO Decomment if the join option of the 2 lists is avaliable

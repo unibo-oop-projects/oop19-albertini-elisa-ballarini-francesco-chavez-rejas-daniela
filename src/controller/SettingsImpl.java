@@ -2,6 +2,7 @@ package controller;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 import GameLogic.Block;
 import factories.EnumFactory;
@@ -26,6 +27,8 @@ public class SettingsImpl implements ControllerSettings {
      */
     public SettingsImpl(final ControllerManager manager) {
         this.manager = manager;
+        System.out.println("[SettingsImpl] azzero il tempCustomList");
+        this.manager.setTempCustom(Optional.empty());
         this.view = new ViewSettingsImpl(this);
         this.manager.setView(view);
     }
@@ -50,17 +53,16 @@ public class SettingsImpl implements ControllerSettings {
         this.manager.setTempCustom(this.getCustomList());
     }
 
-    private List<Block> getCustomList() {
-        final List<Block> tempList = new ArrayList<>();
+    private Optional<List<Block>> getCustomList() {
+        Optional<List<Block>> tempList = Optional.empty();
 
         if (this.manager.getPlayer().isPresent()) {
             if (this.manager.getPlayer().get().getCustomPiece().isPresent()) {
-                tempList.addAll(
-                        UtilsPlayer.getBlockList(this.manager.getPlayer().get().getCustomPiece().get()));
+                tempList = Optional.of(UtilsPlayer.getBlockList(this.manager.getPlayer().get().getCustomPiece().get()));
             }
         } else {
             if (this.manager.getRtCustom().isPresent()) {
-                tempList.addAll(this.manager.getRtCustom().get());
+                tempList = this.manager.getRtCustom();
             }
         }
         return tempList;
