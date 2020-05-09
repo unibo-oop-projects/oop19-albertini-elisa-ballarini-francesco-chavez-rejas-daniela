@@ -200,7 +200,7 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the movement to the right.
+     * Tests the movement to the right.
      */
     @org.junit.Test
     public void testMoveRight() {
@@ -211,7 +211,7 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the movement to the left.
+     * Tests the movement to the left.
      */
     @org.junit.Test
     public void testMoveLeft() {
@@ -220,7 +220,7 @@ public class TestMovements {
     }
 
     /**
-     * This test test the fix for the piece rotates out of the playground on the
+     * Tests the fix for the piece rotates out of the playground on the
      * left size. (it is shifted to the right)
      */
     @org.junit.Test
@@ -233,7 +233,7 @@ public class TestMovements {
     }
 
     /**
-     * This test test the fix for the piece rotates out of the playground on the
+     * Test the fix for the piece rotates out of the playground on the
      * right side. (it is shifted to the left)
      */
     @org.junit.Test
@@ -246,7 +246,7 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the drop down.
+     * Tests the drop down.
      */
     @org.junit.Test
     public void testDropDown() {
@@ -255,8 +255,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the clockwise rotation.
-     * This method checks also the center.
+     * Tests the clockwise rotation.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateClockwiseJ() {
@@ -278,8 +278,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the clockwise rotation of piece I.
-     * This method checks also the center.
+     * Tests the clockwise rotation of piece I.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateClockwiseI() {
@@ -302,8 +302,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the clockwise rotation of piece S.
-     * This method checks also the center.
+     * Tests the clockwise rotation of piece S.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateClockwiseS() {
@@ -326,8 +326,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the clockwise rotation of piece L.
-     * This method checks also the center.
+     * Tests the clockwise rotation of piece L.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateClockwiseL() {
@@ -350,8 +350,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the clockwise rotation of piece Z.
-     * This method checks also the center.
+     * Tests the clockwise rotation of piece Z.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateClockwiseZ() {
@@ -374,8 +374,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the clockwise rotation of piece T.
-     * This method checks also the center.
+     * Tests the clockwise rotation of piece T.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateClockwiseT() {
@@ -398,8 +398,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the counterclockwise rotation of piece J.
-     * This method checks also the center.
+     * Tests the counterclockwise rotation of piece J.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateCounterclockwiseJ() {
@@ -420,8 +420,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the counterclockwise rotation of piece I.
-     * This method checks also the center.
+     * Tests the counterclockwise rotation of piece I.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateCounterclockwiseI() {
@@ -444,8 +444,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the counterclockwise rotation of piece S.
-     * This method checks also the center.
+     * Tests the counterclockwise rotation of piece S.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateCounterclockwiseS() {
@@ -468,8 +468,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the counterclockwise rotation of piece L.
-     * This method checks also the center.
+     * Tests the counterclockwise rotation of piece L.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateCounterclockwiseL() {
@@ -492,8 +492,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the counterclockwise rotation of piece Z.
-     * This method checks also the center.
+     * Tests the counterclockwise rotation of piece Z.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateCounterclockwiseZ() {
@@ -516,8 +516,8 @@ public class TestMovements {
     }
 
     /**
-     * This test tests the counterclockwise rotation of piece T.
-     * This method checks also the center.
+     * Tests the counterclockwise rotation of piece T.
+     * Checks also the center.
      */
     @org.junit.Test
     public void testRotateCounterclockwiseT() {

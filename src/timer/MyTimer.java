@@ -1,8 +1,8 @@
 package timer;
 
 /**
- * This class models the timer that manage the play. It uses a Swing timer to move the
- * piece to have no problem with the GUI.
+ * This class models the timer that manage the play. It uses a Swing timer to
+ * move the piece to have no problem with the GUI.
  */
 public interface MyTimer {
 
@@ -24,8 +24,7 @@ public interface MyTimer {
     /**
      * Sets the delay of the timer.
      * 
-     * @param newSpeed
-     * New delay of the timer.
+     * @param newSpeed New delay of the timer.
      */
     void setSpeed(int newSpeed);
 }

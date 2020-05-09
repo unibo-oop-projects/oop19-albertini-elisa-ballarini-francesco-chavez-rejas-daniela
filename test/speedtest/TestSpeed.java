@@ -23,7 +23,7 @@ public class TestSpeed {
     private final Block piece = this.play.getGame().getCurrent();
 
     /**
-     * Test the method for instant positioning. In particular it tests the gestion
+     * Tests the method for instant positioning. In particular it tests the gestion
      * after the call. The piece must be another piece (the next one) and it must
      * has top equals to 0.
      */
@@ -35,7 +35,7 @@ public class TestSpeed {
     }
 
     /**
-     * Test the method to initialize the quantity of milliseconds (pause).
+     * Tests the method to initialize the quantity of milliseconds (pause).
      */
     @org.junit.Test
     public void testInitPause() {
@@ -44,7 +44,7 @@ public class TestSpeed {
     }
 
     /**
-     * Test the method for the accelerated speed.
+     * Tests the method for the accelerated speed.
      */
     @org.junit.Test
     public void testAcceleratedSpeed() {

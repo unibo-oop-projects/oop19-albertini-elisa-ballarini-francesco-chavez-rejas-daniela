@@ -50,7 +50,7 @@ public class TestProjection {
     }
 
     /**
-     * This test test the color returned by getColor.
+     * Test the color returned by getColor.
      */
     @org.junit.Test
     public void testColor() {
@@ -62,7 +62,7 @@ public class TestProjection {
     }
 
     /**
-     * This test tests the projection in case it is enabled or disabled.
+     * Tests the projection in case it is enabled or disabled.
      */
     @org.junit.Test
     public void testNewProjection() {

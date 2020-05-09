@@ -91,18 +91,18 @@ public final class MovementsImpl implements Movements {
         // rotate
         if (isClockwise) {
             this.playController.getGame().getCurrent().getCoordinates()
-                    .forEach(coord -> newCoordinates.add(new Pair<>(coord.getY() 
-                            + this.playController.getGame().getCurrent().getCenter().getX()
+                    .forEach(coord -> newCoordinates.add(new Pair<>(
+                            coord.getY() + this.playController.getGame().getCurrent().getCenter().getX()
                             - this.playController.getGame().getCurrent().getCenter().getY(),
                             this.playController.getGame().getCurrent().getCenter().getX()
-                            + this.playController.getGame().getCurrent().getCenter().getY() 
-                            - coord.getX())));
+                            + this.playController.getGame().getCurrent().getCenter().getY() - coord.getX())));
         } else {
             this.playController.getGame().getCurrent().getCoordinates()
-                    .forEach(coord -> newCoordinates.add(new Pair<>(this.playController.getGame().getCurrent().getCenter().getX()
-                                    + this.playController.getGame().getCurrent().getCenter().getY() - coord.getY(),
-                                    coord.getX() + this.playController.getGame().getCurrent().getCenter().getY()
-                                    - this.playController.getGame().getCurrent().getCenter().getX())));
+                    .forEach(coord -> newCoordinates.add(new Pair<>(
+                            this.playController.getGame().getCurrent().getCenter().getX()
+                            + this.playController.getGame().getCurrent().getCenter().getY() - coord.getY(),
+                            coord.getX() + this.playController.getGame().getCurrent().getCenter().getY()
+                            - this.playController.getGame().getCurrent().getCenter().getX())));
         }
         // set new coordinates
         this.playController.getGame().getCurrent().setCoordinates(newCoordinates);
@@ -138,7 +138,7 @@ public final class MovementsImpl implements Movements {
             // restore the old top
             this.playController.getGame().getCurrent().setTop(replaceTop);
             // management of vertical case
-            this.fixRotationVertivalCase(oldLeft);
+            this.fixRotationVerticalCase(oldLeft);
         }
     }
 
@@ -168,32 +168,44 @@ public final class MovementsImpl implements Movements {
      * Calculates the max of X
      */
     private int maxX() {
-        return this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
-                .max(Comparator.naturalOrder()).get();
+        return this.playController.getGame().getCurrent().getCoordinates()
+                .stream()
+                .map(x -> x.getX())
+                .max(Comparator.naturalOrder())
+                .get();
     }
 
     /*
      * Calculates the max of Y
      */
     private int maxY() {
-        return this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
-                .max(Comparator.naturalOrder()).get();
+        return this.playController.getGame().getCurrent().getCoordinates()
+                .stream()
+                .map(x -> x.getY())
+                .max(Comparator.naturalOrder())
+                .get();
     }
 
     /*
      * Calculates the min of X
      */
     private int minX() {
-        return this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getX())
-                .min(Comparator.naturalOrder()).get();
+        return this.playController.getGame().getCurrent().getCoordinates()
+                .stream()
+                .map(x -> x.getX())
+                .min(Comparator.naturalOrder())
+                .get();
     }
 
     /*
      * Calculates the min of Y
      */
     private int minY() {
-        return this.playController.getGame().getCurrent().getCoordinates().stream().map(x -> x.getY())
-                .min(Comparator.naturalOrder()).get();
+        return this.playController.getGame().getCurrent().getCoordinates()
+                .stream()
+                .map(x -> x.getY())
+                .min(Comparator.naturalOrder())
+                .get();
     }
 
     /*
@@ -217,7 +229,7 @@ public final class MovementsImpl implements Movements {
      * piece so it can move. This method test two different case (to the left and to
      * the right).
      */
-    private void fixRotationVertivalCase(final int oldLeft) {
+    private void fixRotationVerticalCase(final int oldLeft) {
         final int left = this.playController.getGame().getCurrent().getLeft();
         // LEFT CASE
         // this is the case when the piece is not adjacent to the left but it can't
@@ -310,10 +322,12 @@ public final class MovementsImpl implements Movements {
             // left
             this.usedFixEmptyCol(minY);
             // fix center
-            this.playController.getGame().getCurrent().setCenter(new Pair<>(this.playController.getGame().getCurrent().getCenter().getX(),
-                            this.playController.getGame().getCurrent().getCenter().getY() - minY));
+            this.playController.getGame().getCurrent().setCenter(new Pair<>(
+                    this.playController.getGame().getCurrent().getCenter().getX(),
+                    this.playController.getGame().getCurrent().getCenter().getY() - minY));
             // fix left
-            this.playController.getGame().getCurrent().setLeft(this.playController.getGame().getCurrent().getLeft() + minY);
+            this.playController.getGame().getCurrent().setLeft(
+                    this.playController.getGame().getCurrent().getLeft() + minY);
             // fix coordinates
             this.playController.getGame().getCurrent().getCoordinates()
                     .forEach(coord -> newCoordinates.add(new Pair<>(coord.getX(), coord.getY() - minY)));
@@ -353,13 +367,8 @@ public final class MovementsImpl implements Movements {
             } else {
                 fix = this.fixEmptyCol;
             }
-//            if (fix > 0) {
-//                this.playController.getGame().getCurrent()
-//                        .setLeft(this.playController.getGame().getCurrent().getLeft() - fix);
-//           } else {
             this.playController.getGame().getCurrent()
                     .setLeft(this.playController.getGame().getCurrent().getLeft() - Math.abs(fix));
-//           }
         }
         this.isFixed = false;
     }
@@ -376,13 +385,13 @@ public final class MovementsImpl implements Movements {
 
         final int fixX;
         final int fixY;
-//in this case X are over size
+        // in this case X are over size
         if (maxX > (Block.matrixDimension - 1)) {
             fixX = maxX - (Block.matrixDimension - 1);
         } else {
             fixX = 0;
         }
-//in this case Y are over size
+        // in this case Y are over size
         if (maxY > (Block.matrixDimension - 1)) {
             fixY = maxY - (Block.matrixDimension - 1);
         } else {
@@ -390,11 +399,12 @@ public final class MovementsImpl implements Movements {
         }
         // at least one of the two must be different from 0
         if (fixX != 0 || fixY != 0) {
-            // in case they are over size I reduce the coordinates and the left by the
+            // in case they are over size I reduce the coordinates and the center by the
             // difference between the max and the matrix dimension
             // fix center
-            this.playController.getGame().getCurrent().setCenter(new Pair<>(this.playController.getGame().getCurrent().getCenter().getX() - fixX,
-                            this.playController.getGame().getCurrent().getCenter().getY() - fixY));
+            this.playController.getGame().getCurrent().setCenter(new Pair<>(
+                    this.playController.getGame().getCurrent().getCenter().getX() - fixX,
+                    this.playController.getGame().getCurrent().getCenter().getY() - fixY));
             // fix coordinates
             this.playController.getGame().getCurrent().getCoordinates()
                     .forEach(coord -> newCoordinates.add(new Pair<>(coord.getX() - fixX, coord.getY() - fixY)));
@@ -413,10 +423,14 @@ public final class MovementsImpl implements Movements {
         this.rollBackFixEmptyCol();
         // fix negative coordinates
         this.fixUnderZero();
-        // fix empty columns
-        this.fixEmptyColumns();
-        // fix oversize coordinates
+//        // fix empty columns
+//        this.fixEmptyColumns();
+//        System.out.println("4) "+this.playController.getGame().getCurrent().getTop());
+//        System.out.println("4) "+this.playController.getGame().getCurrent().getLeft());
+        // fix over size coordinates
         this.fixCoordinatesOverSize();
+     // fix empty columns
+        this.fixEmptyColumns();
     }
 
     /*

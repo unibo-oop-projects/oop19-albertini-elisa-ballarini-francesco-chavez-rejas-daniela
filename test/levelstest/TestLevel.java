@@ -20,7 +20,7 @@ public class TestLevel {
     private static final int LEVEL9 = 400;
     private static final int LEVEL10 = 350;
     /**
-     * This test tests the speed associated to each level.
+     * Tests the speed associated to each level.
      */
     @org.junit.Test
     public void testLevelSpeed() {
@@ -38,7 +38,7 @@ public class TestLevel {
     }
 
     /**
-     * This test tests the method getNextLevel. In particular the fact that the next
+     * Tests the method getNextLevel. In particular the fact that the next
      * level of Level_10 is Level_10
      */
     @org.junit.Test

@@ -52,6 +52,7 @@ public final class PlayControllerImpl implements PlayController {
 
     @Override
     public ControllerManager getManager() {
+        //
         this.stop();
         return this.controllerManager;
     }

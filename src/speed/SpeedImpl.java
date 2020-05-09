@@ -33,13 +33,15 @@ public final class SpeedImpl implements Speed {
     @Override
     public void istantPositioning() {
         this.playController.stop();
-    while (true) {
-        if (!this.playController.getMovements().dropDown()) {
-            break;
+        // I choose this kind of implementation of the while (with a infinite loop and a
+        // break) and not a more simple while
+        // with the control as expression because it's better to have a while without an
+        // empty statement
+        while (true) {
+            if (!this.playController.getMovements().dropDown()) {
+                break;
+            }
         }
-    }
-//        while (!this.playController.getMovements().dropDown()) {
-//        }
         this.playController.getGameManagement().placePiece();
     }
 }
