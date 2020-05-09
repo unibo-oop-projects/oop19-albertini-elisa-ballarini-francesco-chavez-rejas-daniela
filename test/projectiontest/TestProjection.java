@@ -8,8 +8,8 @@ import java.awt.Color;
 import java.util.HashSet;
 import java.util.Set;
 
-import controllerManager.ControllerManager;
-import controllerManager.ControllerManagerImpl;
+import manager.ControllerManager;
+import manager.ControllerManagerImpl;
 import pair.Pair;
 import playcontroller.PlayController;
 import playcontroller.PlayControllerImpl;

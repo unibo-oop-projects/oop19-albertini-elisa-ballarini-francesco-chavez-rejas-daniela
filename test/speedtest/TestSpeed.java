@@ -4,8 +4,8 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 
 import GameLogic.Block;
-import controllerManager.ControllerManager;
-import controllerManager.ControllerManagerImpl;
+import manager.ControllerManager;
+import manager.ControllerManagerImpl;
 import playcontroller.PlayController;
 import playcontroller.PlayControllerImpl;
 import speed.Speed;

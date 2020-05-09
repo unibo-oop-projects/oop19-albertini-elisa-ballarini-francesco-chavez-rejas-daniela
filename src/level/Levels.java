@@ -1,15 +1,15 @@
 package level;
 
 /**
- * This class models the levels of the play. Their parameter represents the
- * SPEED (there's a different speed for all the levels)
+ * This class models the levels of the play. All the level has a parameter that
+ * represent the speed associated to the level.
  */
 public enum Levels {
     /**
      * Enumeration of levels. They are 10 because at certain speeds the play would
      * be too difficult. For the same reason the first 5 levels have a speed equals
-     * to the previous minus 100 milliseconds, on the contrary, the last five have
-     * speeds equals to the previous minus 50 milliseconds.
+     * to the previous - 100 milliseconds, on the contrary, the last five have
+     * speeds equals to the previous - 50 milliseconds.
      */
     LEVEL_1(1000), LEVEL_2(900), LEVEL_3(800), LEVEL_4(700), LEVEL_5(600), LEVEL_6(550), LEVEL_7(500), LEVEL_8(450), LEVEL_9(400), LEVEL_10(350);
 
@@ -28,16 +28,19 @@ public enum Levels {
     }
 
     /**
-     * This methods calculate the next level.
+     * Calculate the next level.
      * 
      * @return the next level
      */
     public Levels getNextLevel() {
-        final int next = this.ordinal() + 1; // the index of the next level
+        // the index of the next level
+        final int next = this.ordinal() + 1;
         if (next < vals.length) {
-            return vals[this.ordinal() + 1]; // return that level
+            // return that level
+            return vals[this.ordinal() + 1];
         } else {
-            return LEVEL_10; // otherwise return level 10
+            // after level 10 it would return always level 10
+            return LEVEL_10;
         }
     }
 

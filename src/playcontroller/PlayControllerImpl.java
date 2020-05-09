@@ -2,7 +2,6 @@ package playcontroller;
 
 import GameLogic.Game;
 import GameLogic.GameImpl;
-import controllerManager.ControllerManager;
 import controls.TetrisKeyListener;
 import controls.TetrisKeyListenerImpl;
 import factories.EnumFactory;
@@ -10,6 +9,7 @@ import gamegraphics.ViewGame;
 import gamegraphics.ViewGameImpl;
 import gamemanagement.GameManagement;
 import gamemanagement.GameManagementImpl;
+import manager.ControllerManager;
 import movements.Movements;
 import movements.MovementsImpl;
 import projection.Projection;

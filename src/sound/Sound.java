@@ -7,14 +7,14 @@ package sound;
 public interface Sound {
 
     /**
-     * This method reproduces the sound specified by the parameter.
+     * Reproduces the sound specified by the parameter.
      * 
      * @param soundName specifies the name of the proper sound to reproduce.
      */
     void play(String soundName);
 
     /**
-     * This method set the sound reproduction enable or disable.
+     * Set the sound reproduction enable or disable.
      * 
      * @param isEnabled
      * It specified if the sound must be enabled or disabled.
@@ -22,7 +22,7 @@ public interface Sound {
     void setEnable(boolean isEnabled);
 
     /**
-     * This method check if sound is enabled.
+     * Check if sound is enabled.
      * 
      * @return true if sound is enabled, otherwise it returns false.
      */

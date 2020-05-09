@@ -2,34 +2,34 @@ package movements;
 
 /**
  * This class implements all the methods to move safety all the kind of pieces
- * (the classic ones and the custom ones).
+ * (the classic ones and the custom ones). 
  */
 public interface Movements {
 
     /**
-     * This method rotates the piece clockwise.
+     * Rotates the piece clockwise.
      */
     void rotateClockwise();
 
     /**
-     * This method rotates the piece counterclockwise.
+     * Rotates the piece counterclockwise.
      */
     void rotateCounterclockwise();
 
     /**
-     * This method shifts left the piece.
+     * Shifts left the piece.
      */
     void moveLeft();
 
     /**
-     * This method shifts right the piece.
+     * Shifts right the piece.
      */
     void moveRight();
 
     /**
-     * This method drop down the piece.
+     * Drop down the piece.
      * 
-     * @return true, if the operation is successful otherwise it returns false.
+     * @return true, if the movement is successful otherwise it returns false.
      */
     boolean dropDown();
 }

@@ -1,42 +1,43 @@
 package gamemanagement;
 
 /**
- * This class models the death of the piece and initialization of piece and
- * playground.
+ * This class models the game management such as the change of speed, the place
+ * of a piece, game over and the elimination of a row. It also create the Timer
+ * of the game and has the methods to control the game (start, stop and resume).
  */
 public interface GameManagement {
     /**
-     * This method starts the timer.
+     * Start the timer.
      */
     void startPlay();
 
     /**
-     * This method stops the timer.
+     * Stop the timer.
      */
     void stopPlay();
 
     /**
-     * This method resume the timer.
+     * Resume the game (restart the timer).
      */
     void resumePlay();
 
     /**
-     * This method define the management of a game over.
+     * Define the management of a game over.
      */
     void gameOver();
 
     /**
-     * This method define the management of speed change.
+     * Define the management of speed change.
      */
     void speedChange();
 
     /**
-     * This method define the management of the elimination of a row.
+     * Define the management of the elimination of rows.
      */
     void eliminationRow();
 
     /**
-     * This method define the management of a placed piece.
+     * Define the management of a placed piece.
      */
     void placePiece();
 }

@@ -19,17 +19,17 @@ import speed.Speed;
 public interface PlayController extends Controller {
 
     /**
-     * This method stops the game.
+     * Stops the game.
      */
     void stop();
 
     /**
-     * This method resume the game.
+     * Resume the game.
      */
     void resume();
 
     /**
-     * This method restart the game.
+     * Restart the game.
      */
     void restart();
 

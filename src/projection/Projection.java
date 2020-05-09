@@ -16,7 +16,7 @@ public interface Projection {
     int TRANSPARENCY = 130;
 
     /**
-     * This method calculate the new Projection.
+     * Calculates the new Projection.
      * 
      * @return the coordinates of the projection of the piece on the playground. In
      *         case the projection is enabled it returns an empty set. It is because
@@ -26,7 +26,7 @@ public interface Projection {
     Set<Pair<Integer, Integer>> newProjection();
 
     /**
-     * This method calculate the color of the projection.
+     * Calculates the color of the projection.
      * 
      * @return the color of the projection (the color is the same of the original
      *         piece but more transparent)
@@ -34,7 +34,7 @@ public interface Projection {
     Color getColor();
 
     /**
-     * This method set the sound reproduction enable or disable.
+     * Sets the sound reproduction enable or disable.
      * 
      * @param isEnabled 
      * It specified if the sound must be enabled or disabled.
@@ -42,7 +42,7 @@ public interface Projection {
     void setEnable(boolean isEnabled);
 
     /**
-     * This method check if sound is enabled.
+     * Check if sound is enabled.
      * 
      * @return true if sound is enabled, otherwise it returns false.
      */
