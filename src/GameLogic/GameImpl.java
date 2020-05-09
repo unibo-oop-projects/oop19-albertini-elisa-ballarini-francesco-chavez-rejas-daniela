@@ -129,4 +129,9 @@ public class GameImpl implements Game {
 		return this.score;
 	}
 
+	@Override
+	public HoldBox getHoldBox() {
+		return this.holdBox;
+	}
+
 }
