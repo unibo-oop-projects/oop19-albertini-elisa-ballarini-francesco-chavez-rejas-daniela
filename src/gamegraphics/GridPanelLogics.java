@@ -12,14 +12,14 @@ public interface GridPanelLogics {
      * @param g (Graphics)
      */
     void paintLines(Graphics g);
-    
+
     /**
      * Slightly changes the width or the height in order to make them divisible by
      * columns and rows respectively
      * 
      */
     void cancelProtrusion();
-    
+
     /**
      * Fills the block (x,y) with the color (color)
      * 
@@ -28,7 +28,7 @@ public interface GridPanelLogics {
      * @param color
      * @param g     (Graphics)
      */
-    void fillBlock(int x, int y, Color color, Graphics g); 
+    void fillBlock(int x, int y, Color color, Graphics g);
 
     /**
      * Draws the saved Piece
