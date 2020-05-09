@@ -6,6 +6,7 @@ import java.util.Optional;
 import java.util.Set;
 
 import GameLogic.Block;
+import login.Custom;
 import login.Player;
 import pair.Pair;
 
@@ -56,20 +57,18 @@ public interface CustomPieceModel {
      */
     void refresh();
 
-    /**
-     * Method that create a Block object {@inheritDoc} //TODO put the Block JavaDoc
-     * to explain it better from current parameters of the class and saves it in a
-     * file.
-     */
-    void savePiece();
 
-    boolean isUnique();
+    /**
+     * @param checkList : list of actual custom pieces to use during the game.
+     * @return true if the custom piece the user is going to save is not present in the actual list of custom pieces, false otherwise.
+     */
+    boolean isUnique(Optional<List<Block>> checkList);
 
     /**
      * Method that saves in a temporary list a new custom piece that can be used
      * during the game.
      * 
-     * @param rtList: the temporary list in which will be save the new custom piece,
+     * @param rtList : the temporary list in which will be save the new custom piece,
      *                it can be empty if the user has not add any custom piece.
      */
     void saveRtPiece(Optional<List<Block>> rtList);
@@ -78,7 +77,7 @@ public interface CustomPieceModel {
      * Method that saves permanently in the logged user's JSON file a new custom
      * piece that can be used during the game.
      * 
-     * @param player: the current logged user in which will be added a new custom
+     * @param player : the current logged user in which will be added a new custom
      *                piece in his custom piece list.
      */
     void savePlayerPiece(Player player);
@@ -89,9 +88,5 @@ public interface CustomPieceModel {
      */
     String toString();
 
-//	/**
-//	 * @return an object of Block class that has the characteristics of the current Custom Piece class parameters.
-//	 */
-//	Block getBlockCostumPiece();
 
 }

@@ -76,52 +76,39 @@ public class CustomPieceModelImpl implements CustomPieceModel {
         this.currentColor = newColor;
     }
 
+//    @Override
+//    public final void savePiece() {
+//
+//        try {
+//            List<Block> tempList = new ArrayList<>();
+//            if (UtilsCustom.lenghtOFCustomFile() == 0) {
+//                tempList.add(this.getBlockCostumPiece());
+//                UtilsCustom.writeOnFile(tempList);
+//                System.out.println("Saved one Piece");
+//            } else {
+//                tempList = UtilsCustom.readFromFile();
+////                if (!this.isPresentInCustomFile()) {
+//                tempList.add(getBlockCostumPiece());
+////                }
+//                UtilsCustom.writeOnFile(tempList);
+//                System.out.println("Saved new list Piece");
+//            }
+//        } catch (Exception e2) {
+//            // TODO
+//            System.out.println("exception in CustomPieceModelImpl --> savePiece()");
+//        }
+//    }
+
     @Override
-    public final void savePiece() {
+    public final boolean isUnique(final Optional<List<Block>> checkList) {
+        final Block temp = this.getBlockCostumPiece();
 
-        try {
-            List<Block> tempList = new ArrayList<>();
-            if (UtilsCustom.lenghtOFCustomFile() == 0) {
-                tempList.add(this.getBlockCostumPiece());
-                UtilsCustom.writeOnFile(tempList);
-                System.out.println("Saved one Piece");
-            } else {
-                tempList = UtilsCustom.readFromFile();
-//                if (!this.isPresentInCustomFile()) {
-                tempList.add(getBlockCostumPiece());
-//                }
-                UtilsCustom.writeOnFile(tempList);
-                System.out.println("Saved new list Piece");
-            }
-        } catch (Exception e2) {
-            // TODO
-            System.out.println("exception in CustomPieceModelImpl --> savePiece()");
+        if (checkList.isEmpty()) {
+            return true;
         }
-    }
 
-    @Override
-    public final boolean isUnique() {
-        // TODO CONTROLL UNIQUE IN CUSTOM FILE
-        try {
-            if (UtilsCustom.lenghtOFCustomFile() == 0) {
-                return true;
-            } else {
-//boolean duplicate = true;
-//@SuppressWarnings("unchecked")
-//Set<Pair<Integer, Integer>> tempSet  = (Set<Pair<Integer, Integer>>) UtilsCustom.readFromFile().stream()
-//.map(block -> block.getCoordinates())
-//.filter(coordinates -> coordinates.equals(this.hitSquares));
-//.collect(Collectors.toSet());
-//duplicate  = UtilsCustom.readFromFile().stream().map(block -> block.).anyMatch(set -> set.equals(this.hitSquares));
-
-                return UtilsCustom.readFromFile().contains(this.getBlockCostumPiece());
-            }
-        } catch (ClassNotFoundException | IOException e) {
-            // TODO Auto-generated catch block
-            e.printStackTrace();
-        }
-        System.out.println("CustomPieceControllerImpl --> isUnique(): ha saltato il controllo");
-        return true; // TODO CHECK THE RETURN STATEMENT
+        return !checkList.get().stream().filter(b -> b.getCoordinates().size() == temp.getCoordinates().size())
+                .anyMatch(b -> b.getCoordinates().stream().allMatch(c -> temp.getCoordinates().contains(c)));
     }
 
     private Pair<Integer, Integer> getCenter(final Set<Pair<Integer, Integer>> fixedCoords) {
@@ -161,38 +148,22 @@ public class CustomPieceModelImpl implements CustomPieceModel {
 
     @Override
     public final void saveRtPiece(final Optional<List<Block>> tempList) {
-        tempList.get().add(getBlockCostumPiece());
+        tempList.get().add(this.getBlockCostumPiece());
     }
 
     @Override
     public final void savePlayerPiece(final Player player) {
-//player.addCustomPiece(this.getCustom()); //TODO Commented line
-//player.writeOnFile();
-
-        /** Version of two JSON files per Player **/
-
-        /*
-         * final CustomPieces temp;
-         * 
-         * if(UtilsPlayer.isFilePresent(UtilsPlayer.getCustomFolder(),
-         * UtilsPlayer.getJSONPlayerFile(player.getName()))) { temp =
-         * UtilsPlayer.readCustomFromJSON(player.getName()); temp.addPiece(getCustom());
-         * }else { temp = new CustomPiecesImpl(List.of(this.getCustom())); }
-         * UtilsPlayer.writeCustomJSON(player, temp);
-         */
 
         /** Version of 1 file per Player with list<Custom> in it **/
 
-        CustomPieces tempPieces;
+        List<Custom> tempPieces = new ArrayList<>();
 
-        if (player.getCustomPiece().isEmpty()) {
-            tempPieces = new CustomPiecesImpl(Arrays.asList(this.getCustom()));
-        } else {
-            tempPieces = player.getCustomPiece().get();
-            tempPieces.addPiece(this.getCustom());
+        if (player.getCustomPiece().isPresent()) {
+            tempPieces.addAll(player.getCustomPiece().get());
         }
+        tempPieces.add(this.getCustom());
         player.setCustomPiece(Optional.of(tempPieces));
-        UtilsPlayer.writeJSON(player);
+        player.writeOnFile();
 
     }
 

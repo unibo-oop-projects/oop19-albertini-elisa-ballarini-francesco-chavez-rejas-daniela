@@ -1,15 +1,20 @@
 package controller;
 
 import java.awt.Color;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
+import GameLogic.Block;
 import manager.ControllerManager;
 import view.ViewCustomPiece;
 import view.ViewCustomPieceImpl;
 import model.CustomPieceModel;
 import model.CustomPieceModelImpl;
 import pair.Pair;
+import utility.UtilsPlayer;
 
 /**
  * Class that implements the {@link ControllerCustomPiece}.
@@ -52,28 +57,37 @@ public class CustomPieceImpl implements ControllerCustomPiece {
     @Override
     public final void saveAttempt() {
         if (this.isTypeCorrect()) {
-            if (this.isUnique()) {
-                if (this.manager.getPlayer().isPresent()) {
-                    this.customModel.savePlayerPiece(this.manager.getPlayer().get());
+            if (this.manager.getPlayer().isPresent()) {
+                final Optional<List<Block>> temp;
+                if (this.manager.getPlayer().get().getCustomPiece().isPresent()) {
+                    temp = Optional.of(UtilsPlayer.getBlockList(this.manager.getPlayer().get().getCustomPiece().get()));
                 } else {
-                    if (this.manager.getTempCustom().isEmpty()) {
-                        this.manager.initRtCustomList();
-                    }
-                    this.customModel.saveRtPiece(this.manager.getRtCustom());
+                    temp = Optional.empty();
                 }
-                this.customModel.refresh();
-                this.customView.savedPiece();
-                this.customView.start();
+                if (this.customModel.isUnique(temp)) {
+                    this.customModel.savePlayerPiece(this.manager.getPlayer().get());
+                    this.customModel.refresh();
+                    this.customView.start();
+                    this.customView.savedPiece();
+                } else {
+                    this.customView.alreayOnCustomPieceList();
+                }
             } else {
-                this.customView.alreayOnCustomPieceList();
+                if (this.manager.getRtCustom().isEmpty()) {
+                    this.manager.initRtCustomList();
+                }
+                if (this.customModel.isUnique(this.manager.getRtCustom())) {
+                    this.customModel.saveRtPiece(this.manager.getRtCustom());
+                    this.customModel.refresh();
+                    this.customView.start();
+                    this.customView.savedPiece();
+                } else {
+                    this.customView.alreayOnCustomPieceList();
+                }
             }
         } else {
             this.customView.incorrectTypePiece();
         }
-    }
-
-    private boolean isUnique() { // TODO implement control on unique Piece
-        return true;
     }
 
     private boolean isTypeCorrect() {
