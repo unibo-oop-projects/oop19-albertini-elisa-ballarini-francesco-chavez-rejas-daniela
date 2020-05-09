@@ -1,135 +1,112 @@
 package controls;
 
 import java.awt.event.KeyEvent;
-import GameLogic.Game;
-import GameLogic.Type;
 import gamegraphics.ViewGame;
 import movements.Movements;
-import projection.Projection;
-import sound.Sound;
+import playcontroller.PlayController;
 import speed.Speed;
 
 //KeyListener for the Game
 public class TetrisKeyListenerImpl implements TetrisKeyListener {
-    private Movements movements;
-    private Game game;
-    private ViewGame view;
-    private Speed speed;
-    private Projection projection;
-    private Sound sound;
+    private final TetrisKeyListenerLogics logics;
 
-    public TetrisKeyListenerImpl(Movements movements, Game game, Speed speed, Projection projection, Sound sound) {
-        this.sound = sound;
-        this.movements = movements;
-        this.game = game;
-        this.speed = speed;
-        this.projection = projection;
+    public TetrisKeyListenerImpl(final PlayController playController) {
+        this.logics = new TetrisKeyListenerLogicsImpl(playController);
+        
+        
     }
 
     @Override
-    public void keyTyped(KeyEvent e) {
+    public void keyTyped(final KeyEvent e) {
         // TODO Auto-generated method stub
     }
 
     @Override
-    public void keyPressed(KeyEvent e) {
+    public void keyPressed(final KeyEvent e) {
         // TODO: Add controls for null movements and view
 
         // LEFT MOVEMENT
         if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) {
-            this.movements.moveLeft();
-            this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
-            this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-            this.sound.play("movements_sound_2.wav");
+            this.logics.moveLeft();
         }
         // RIGHT MOVEMENT
         if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) {
-            this.movements.moveRight();
-            this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
-            this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-            this.sound.play("movements_sound_2.wav");
+            this.logics.moveRight();
         }
         // ROTATE CLOCKWISE
         if (e.getKeyCode() == KeyEvent.VK_E) {
-            if (this.game.getCurrent().getType() != Type.O) {
-                this.movements.rotateClockwise();
-                this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
-                this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-                this.sound.play("movements_sound_2.wav");
-            }
+            this.logics.rotateClockwise();
         }
         // ROTATE COUNTERCLOCKWISE
         if (e.getKeyCode() == KeyEvent.VK_Q) {
-            if (this.game.getCurrent().getType() != Type.O) {
-                this.movements.rotateCounterclockwise();
-                this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
-                this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-                this.sound.play("movements_sound_2.wav");
-            }
+            this.logics.rotateCounterClockwise();
         }
         // HOLDBOX
         if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) {
-            // if (this.game.hold()) {
-            this.game.hold();
-            this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
-            this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
-            this.view.drawPreview(this.game.getNext().getCoordinates(), this.game.getNext().getColor());
-            this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-            this.sound.play("movements_sound_2.wav");
-            // }
-            /*
-             * if (this.holdbox.canBeActivated()) {
-             * this.view.drawHoldbox(this.game.getCurrent().getCoordinates(),
-             * this.game.getCurrent().getColor()); this.holdbox.deactivateAccess();
-             * this.holdbox.activate(); }
-             */
+            this.logics.useHoldbox();
         }
 
         // BEGIN ACCELERATION
         if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) {
-            this.speed.acceleratedSpeed();
+            this.logics.beginAcceleration();
         }
         // INSTANT POSITIONING
         if (e.getKeyCode() == KeyEvent.VK_SPACE) {
-            this.speed.istantPositioning();
-            this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
-            this.sound.play("movements_sound_1.wav");
+            this.logics.instantPositioning();
         }
         // MUTE VOLUME
         if (e.getKeyCode() == KeyEvent.VK_M) {
-            if (this.sound.isEnabled()) {
-                this.sound.setEnable(false);
-            } else {
-                this.sound.setEnable(true);
-            }
+            this.logics.muteVolume();
         }
 
         // ESC - PAUSE
         if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
-            this.view.pauseMenu();
+            this.logics.pauseGame();
+        }
+
+        // BOOSTER 1
+        // When pressed, deletes all the rows with 80% or more blocks in it
+        if (e.getKeyCode() == KeyEvent.VK_1) {
+            this.logics.cancelMultipleLines();
+        }
+
+        // BOOSTER 2
+        // When pressed, deletes the top row
+        if (e.getKeyCode() == KeyEvent.VK_2) {
+            this.logics.cancelTopLine();
         }
     }
 
     @Override
-    public void keyReleased(KeyEvent e) {
+    public void keyReleased(final KeyEvent e) {
         // END ACCELERATION
         if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) {
-            this.speed.setSpeedToCurrentLevelSpeed();
+            this.logics.endAcceleration();
         }
     }
 
     @Override
-    public void setMovements(Movements movements) {
-        this.movements = movements;
+    public void setMovements(final Movements movements) {
+        this.logics.setMovements(movements);
     }
 
     @Override
-    public void setView(ViewGame view) {
-        this.view = view;
+    public void setView(final ViewGame view) {
+        this.logics.setView(view);
     }
 
     @Override
-    public void setSpeed(Speed speed) {
-        this.speed = speed;
+    public void setSpeed(final Speed speed) {
+        this.logics.setSpeed(speed);
+    }
+
+    @Override
+    public void enableBooster1() {
+        this.logics.setBooster1(true);
+    }
+
+    @Override
+    public void enableBooster2() {
+        this.logics.setBooster2(true);
     }
 }

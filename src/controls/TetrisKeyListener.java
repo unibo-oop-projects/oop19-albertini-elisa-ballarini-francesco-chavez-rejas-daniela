@@ -13,7 +13,7 @@ public interface TetrisKeyListener extends KeyListener {
      * @param movements
      * 
      */
-    public void setMovements(Movements movements);
+    void setMovements(Movements movements);
 
     /**
      * Sets the Speed in the KeyListener
@@ -21,7 +21,7 @@ public interface TetrisKeyListener extends KeyListener {
      * @param speed
      * 
      */
-    public void setSpeed(Speed speed);
+    void setSpeed(Speed speed);
 
     /**
      * Sets the ViewGame in the KeyListener
@@ -29,5 +29,9 @@ public interface TetrisKeyListener extends KeyListener {
      * @param view
      * 
      */
-    public void setView(ViewGame view);
+    void setView(ViewGame view);
+
+    void enableBooster1();
+
+    void enableBooster2();
 }
