@@ -1,28 +1,28 @@
 package timer;
 
 /**
- * This class models the "life" of a piece. It uses a Swing timer to move the
- * piece.
+ * This class models the timer that manage the play. It uses a Swing timer to move the
+ * piece to have no problem with the GUI.
  */
 public interface MyTimer {
 
     /**
-     * This method initializes the timer and starts it.
+     * Initializes the timer and starts it.
      */
     void start();
 
     /**
-     * This method stops the timer.
+     * Stops the timer.
      */
     void stop();
 
     /**
-     * This method restarts the timer.
+     * Restarts the timer.
      */
     void restart();
 
     /**
-     * This methods sets the delay of the timer.
+     * Sets the delay of the timer.
      * 
      * @param newSpeed
      * New delay of the timer.

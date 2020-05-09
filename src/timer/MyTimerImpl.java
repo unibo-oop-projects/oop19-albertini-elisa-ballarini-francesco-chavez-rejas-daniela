@@ -38,7 +38,7 @@ public final class MyTimerImpl implements MyTimer {
     }
 
     /*
-     * This method defines body of the timer.
+     * Defines body of the timer.
      */
     private void action() {
         // drop down the piece
