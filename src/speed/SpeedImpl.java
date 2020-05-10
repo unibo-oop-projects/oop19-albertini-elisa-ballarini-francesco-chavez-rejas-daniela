@@ -1,23 +1,26 @@
 package speed;
 
-import playcontroller.PlayController;
+import GameLogic.Game;
+import movements.Movements;
 
 /**
  * This class implements the interface Speed.
  */
 public final class SpeedImpl implements Speed {
-    private final PlayController playController;
+    private final Game game;
+    private final Movements movements;
     private int currentPause;
 
-    public SpeedImpl(final PlayController playController) {
-        this.playController = playController;
+    public SpeedImpl(final Game game, final Movements movements) {
+        this.movements = movements;
+        this.game = game;
         // speed equals to the speed associated to the current level
-        this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
+        this.currentPause = this.game.getScore().getLevel().getSpeed();
     }
 
     @Override
     public void setSpeedToCurrentLevelSpeed() {
-        this.currentPause = this.playController.getGame().getScore().getLevel().getSpeed();
+        this.currentPause = this.game.getScore().getLevel().getSpeed();
     }
 
     @Override
@@ -32,16 +35,14 @@ public final class SpeedImpl implements Speed {
 
     @Override
     public void istantPositioning() {
-        this.playController.stop();
         // I choose this kind of implementation of the while (with a infinite loop and a
         // break) and not a more simple while
         // with the control as expression because it's better to have a while without an
         // empty statement
         while (true) {
-            if (!this.playController.getMovements().dropDown()) {
+            if (!this.movements.dropDown()) {
                 break;
             }
         }
-        this.playController.getGameManagement().placePiece();
     }
 }

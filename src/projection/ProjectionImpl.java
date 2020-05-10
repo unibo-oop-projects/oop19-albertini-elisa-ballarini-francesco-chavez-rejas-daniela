@@ -4,20 +4,19 @@ import java.awt.Color;
 import java.util.HashSet;
 import java.util.Set;
 
+import GameLogic.Game;
 import pair.Pair;
-import playcontroller.PlayController;
 
 /**
  * This class implements the interface Projection.
  */
 public final class ProjectionImpl implements Projection {
-
-    private final PlayController playController;
+    private final Game game;
     private int top;
     private boolean isEnabled;
 
-    public ProjectionImpl(final PlayController playController) {
-        this.playController = playController;
+    public ProjectionImpl(final Game game) {
+        this.game = game;
         this.isEnabled = true;
     }
 
@@ -28,17 +27,17 @@ public final class ProjectionImpl implements Projection {
         // set for new coordinates
         final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
         // calculate the new coordinates with the current left and the new speed
-        this.playController.getGame().getCurrent().getCoordinates().forEach(coord -> newCoordinates.add(
-                new Pair<>(coord.getX() + top, coord.getY() + this.playController.getGame().getCurrent().getLeft())));
+        this.game.getCurrent().getCoordinates().forEach(coord -> newCoordinates.add(
+                new Pair<>(coord.getX() + top, coord.getY() + this.game.getCurrent().getLeft())));
         return newCoordinates;
     }
 
     @Override
     public Set<Pair<Integer, Integer>> newProjection() {
         if (this.isEnabled) {
-            this.top = this.playController.getGame().getCurrent().getTop();
+            this.top = this.game.getCurrent().getTop();
             // calculate the right top
-            while (this.playController.getGame().isLegalPosition(this.calculateEffectiveCoordinates(this.top + 1))) {
+            while (this.game.isLegalPosition(this.calculateEffectiveCoordinates(this.top + 1))) {
                 this.top = this.top + 1;
             }
             return this.calculateEffectiveCoordinates(this.top);
@@ -49,9 +48,9 @@ public final class ProjectionImpl implements Projection {
 
     @Override
     public Color getColor() {
-        return new Color(this.playController.getGame().getCurrent().getColor().getRed(),
-                this.playController.getGame().getCurrent().getColor().getGreen(),
-                this.playController.getGame().getCurrent().getColor().getBlue(), TRANSPARENCY);
+        return new Color(this.game.getCurrent().getColor().getRed(),
+                this.game.getCurrent().getColor().getGreen(),
+                this.game.getCurrent().getColor().getBlue(), TRANSPARENCY);
     }
 
     @Override

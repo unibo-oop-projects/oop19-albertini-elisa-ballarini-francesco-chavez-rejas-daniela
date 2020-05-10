@@ -1,10 +1,10 @@
-package timer;
+package timer.controller;
 
 /**
  * This class models the timer that manage the play. It uses a Swing timer to
  * move the piece to have no problem with the GUI.
  */
-public interface MyTimer {
+public interface TimerController {
 
     /**
      * Initializes the timer and starts it.

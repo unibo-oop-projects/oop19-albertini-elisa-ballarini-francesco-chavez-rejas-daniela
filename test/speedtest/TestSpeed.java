@@ -3,12 +3,22 @@ package speedtest;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotEquals;
 
+import java.util.Optional;
+
 import GameLogic.Block;
+import GameLogic.Game;
+import GameLogic.GameImpl;
+import level.Levels;
 import manager.ControllerManager;
 import manager.ControllerManagerImpl;
+import movements.Movements;
+import movements.MovementsImpl;
 import playcontroller.PlayController;
 import playcontroller.PlayControllerImpl;
+import sound.Sound;
+import sound.SoundImpl;
 import speed.Speed;
+import speed.SpeedImpl;
 
 /**
  * This class tests methods of class Speed. In the test I need an instance of
@@ -16,22 +26,23 @@ import speed.Speed;
  * GUI of the play, so when the test is run it create the play GUI.
  */
 public class TestSpeed {
-
     private static final int PAUSE = 1000;
-    private final ControllerManager controller = new ControllerManagerImpl();
-    private final PlayController play = new PlayControllerImpl(this.controller);
-    private final Block piece = this.play.getGame().getCurrent();
+    private static final int TOP = 18;
+  //TODO
+    Sound sound = new SoundImpl();
+    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty(), this.sound);
+    private final Movements mov = new MovementsImpl(this.game);
+    private final Speed speed = new SpeedImpl(this.game, this.mov);
+    private final Block piece = this.game.getCurrent();
 
     /**
-     * Tests the method for instant positioning. In particular it tests the gestion
-     * after the call. The piece must be another piece (the next one) and it must
-     * has top equals to 0.
+     * Tests the method for instant positioning. So the piece must have a top equals to 18.
      */
     @org.junit.Test
     public void testInstantPositioning() {
-        this.play.getSpeed().istantPositioning();
-        assertEquals(0, this.play.getGame().getCurrent().getTop());
-        assertNotEquals(this.piece, this.play.getGame().getCurrent());
+        this.speed.istantPositioning();
+        assertEquals(TOP, this.game.getCurrent().getTop());
+        assertEquals(this.piece, this.game.getCurrent());
     }
 
     /**
@@ -39,8 +50,8 @@ public class TestSpeed {
      */
     @org.junit.Test
     public void testInitPause() {
-        this.play.getSpeed().setSpeedToCurrentLevelSpeed();
-        assertEquals(PAUSE, this.play.getSpeed().getPause());
+        this.speed.setSpeedToCurrentLevelSpeed();
+        assertEquals(PAUSE, this.speed.getPause());
     }
 
     /**
@@ -48,8 +59,8 @@ public class TestSpeed {
      */
     @org.junit.Test
     public void testAcceleratedSpeed() {
-        this.play.getSpeed().acceleratedSpeed();
-        assertEquals(Speed.ACCELERATED_SPEED, this.play.getSpeed().getPause());
-        this.play.getSpeed().setSpeedToCurrentLevelSpeed();
+        this.speed.acceleratedSpeed();
+        assertEquals(Speed.ACCELERATED_SPEED, this.speed.getPause());
+        this.speed.setSpeedToCurrentLevelSpeed();
     }
 }

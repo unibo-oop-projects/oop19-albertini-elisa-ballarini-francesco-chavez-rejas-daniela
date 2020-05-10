@@ -103,7 +103,9 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
 
     @Override
     public void instantPositioning() {
+        this.playController.stop();
         this.speed.istantPositioning();
+        this.playController.getGameManagement().placePiece();
         this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
         this.sound.play(soundNamePositioning);
     }

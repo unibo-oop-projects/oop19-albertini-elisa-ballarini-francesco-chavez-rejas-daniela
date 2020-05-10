@@ -5,10 +5,10 @@ import GameLogic.GameImpl;
 import controls.TetrisKeyListener;
 import controls.TetrisKeyListenerImpl;
 import factories.EnumFactory;
+import game.management.GameManagement;
+import game.management.GameManagementImpl;
 import gamegraphics.ViewGame;
 import gamegraphics.ViewGameImpl;
-import gamemanagement.GameManagement;
-import gamemanagement.GameManagementImpl;
 import manager.ControllerManager;
 import movements.Movements;
 import movements.MovementsImpl;
@@ -38,10 +38,10 @@ public final class PlayControllerImpl implements PlayController {
         this.controllerManager = controllerManager;
         this.sound = new SoundImpl();
         this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom(), this.sound);
-        this.speed = new SpeedImpl(this);
-        this.movements = new MovementsImpl(this);
+        this.movements = new MovementsImpl(this.game);
+        this.speed = new SpeedImpl(this.game, this.movements);
         this.gameManagement = new GameManagementImpl(this);
-        this.projection = new ProjectionImpl(this);
+        this.projection = new ProjectionImpl(this.game);
         this.controls = new TetrisKeyListenerImpl(this);
         this.view = new ViewGameImpl(this);
         this.controls.setView(this.view);
@@ -52,7 +52,7 @@ public final class PlayControllerImpl implements PlayController {
 
     @Override
     public ControllerManager getManager() {
-        //
+        //stop the timer before changing controller
         this.stop();
         return this.controllerManager;
     }

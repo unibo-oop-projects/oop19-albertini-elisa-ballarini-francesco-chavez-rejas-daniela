@@ -6,20 +6,21 @@ import static org.junit.Assert.assertTrue;
 
 import java.awt.Color;
 import java.util.HashSet;
+import java.util.Optional;
 import java.util.Set;
 
-import manager.ControllerManager;
-import manager.ControllerManagerImpl;
+import GameLogic.Game;
+import GameLogic.GameImpl;
+import level.Levels;
 import pair.Pair;
-import playcontroller.PlayController;
-import playcontroller.PlayControllerImpl;
 import projection.Projection;
+import projection.ProjectionImpl;
+import sound.Sound;
+import sound.SoundImpl;
 
 
 /**
- * This class tests methods of class Projection. In the test I need an instance
- * of ControllerManager to create class PlayController. ControllerManager start
- * the GUI of the play, so when the test is run it create the play GUI.
+ * This class tests methods of class Projection. 
  */
 public class TestProjection {
     private static final int TOP = 18;
@@ -39,14 +40,16 @@ public class TestProjection {
         PROJECTION_COORDINATES.add(new Pair<>(0 + TOP, 2 + LEFT));
     }
     private static final Set<Pair<Integer, Integer>> DISABLED_COORDINATES = new HashSet<>();
-    private final ControllerManager controller = new ControllerManagerImpl();
-    private final PlayController play = new PlayControllerImpl(this.controller);
+  //TODO
+    Sound sound = new SoundImpl();
+    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty(), this.sound);
+    private final Projection proj = new ProjectionImpl(this.game);
 
     @org.junit.Before
     public void initProjection() {
         // select piece J
         // this.play.stop();
-        this.play.getGame().getCurrent().setCoordinates(COORDINATES);
+        this.game.getCurrent().setCoordinates(COORDINATES);
     }
 
     /**
@@ -54,11 +57,11 @@ public class TestProjection {
      */
     @org.junit.Test
     public void testColor() {
-        final Color newColor = this.play.getProjection().getColor();
+        final Color newColor = this.proj.getColor();
         assertEquals(newColor.getAlpha(), Projection.TRANSPARENCY); // same alpha
-        assertEquals(newColor.getRed(), this.play.getGame().getCurrent().getColor().getRed()); // same red
-        assertEquals(newColor.getGreen(), this.play.getGame().getCurrent().getColor().getGreen()); // same green
-        assertEquals(newColor.getBlue(), this.play.getGame().getCurrent().getColor().getBlue()); // same blue
+        assertEquals(newColor.getRed(), this.game.getCurrent().getColor().getRed()); // same red
+        assertEquals(newColor.getGreen(), this.game.getCurrent().getColor().getGreen()); // same green
+        assertEquals(newColor.getBlue(), this.game.getCurrent().getColor().getBlue()); // same blue
     }
 
     /**
@@ -66,10 +69,10 @@ public class TestProjection {
      */
     @org.junit.Test
     public void testNewProjection() {
-        assertTrue(this.play.getProjection().isEnabled());
-        assertEquals(this.play.getProjection().newProjection(), PROJECTION_COORDINATES);
-        this.play.getProjection().setEnable(false);
-        assertFalse(this.play.getProjection().isEnabled());
-        assertEquals(this.play.getProjection().newProjection(), DISABLED_COORDINATES);
+        assertTrue(this.proj.isEnabled());
+        assertEquals(this.proj.newProjection(), PROJECTION_COORDINATES);
+        this.proj.setEnable(false);
+        assertFalse(this.proj.isEnabled());
+        assertEquals(this.proj.newProjection(), DISABLED_COORDINATES);
     }
 }

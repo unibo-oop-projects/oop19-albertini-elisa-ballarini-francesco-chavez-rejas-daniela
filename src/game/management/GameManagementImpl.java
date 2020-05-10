@@ -1,19 +1,22 @@
-package gamemanagement;
+package game.management;
 
+import level.Levels;
 import playcontroller.PlayController;
-import timer.MyTimer;
-import timer.MyTimerImpl;
+import timer.controller.TimerController;
+import timer.controller.TimerControllerImpl;
 
 /**
  * This class implements the interface TimerManager.
  */
 public final class GameManagementImpl implements GameManagement {
     private final PlayController playController;
-    private final MyTimer timer;
+    private final TimerController timer;
+    private Levels currentLevel;
 
     public GameManagementImpl(final PlayController playController) {
         this.playController = playController;
-        this.timer = new MyTimerImpl(this.playController);
+        this.timer = new TimerControllerImpl(this.playController);
+        this.currentLevel = this.playController.getGame().getScore().getLevel();
     }
 
     @Override
@@ -45,6 +48,11 @@ public final class GameManagementImpl implements GameManagement {
         this.playController.getSound().play("game_over_sound.wav");
         // game over view
         this.playController.getView().gameOverMenu(this.playController.getGame().getScore().getScore());
+        // if the player is present I set the score 
+        if (this.playController.getManager().getPlayer().isPresent()) {
+            this.playController.getManager().getPlayer().get()
+                    .setBestScore(this.playController.getGame().getScore().getScore());
+        }
     }
 
     @Override
@@ -52,11 +60,25 @@ public final class GameManagementImpl implements GameManagement {
         this.timer.stop();
         this.resumePlay();
     }
+ 
+    /*
+     * Control if there is level up, in that case it plays a sound.
+     */
+    private void levelUp() {
+        if (!this.currentLevel.equals(this.playController.getGame().getScore().getLevel())) {
+            // change current level
+            this.currentLevel = this.playController.getGame().getScore().getLevel();
+            // sound
+            this.playController.getSound().play("level_up_sound.wav");
+        }
+    }
 
     @Override
     public void eliminationRow() {
         // redraw the board
         this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());
+        //level up sound
+        this.levelUp();
         // initializing the playground
         this.initPlaygroud();
     }

@@ -1,4 +1,4 @@
-package timer;
+package timer.controller;
 
 import java.awt.event.ActionListener;
 
@@ -10,11 +10,11 @@ import speed.Speed;
 /**
  * This class implements the interface MyTimer.
  */
-public final class MyTimerImpl implements MyTimer {
+public final class TimerControllerImpl implements TimerController {
     private final PlayController playController;
     private final Timer timer;
 
-    public MyTimerImpl(final PlayController playController) {
+    public TimerControllerImpl(final PlayController playController) {
         this.playController = playController;
         final ActionListener taskPerformer = (actionListener) -> {
             this.action();
@@ -51,7 +51,8 @@ public final class MyTimerImpl implements MyTimer {
         }
         // check the game is not over
         if (!this.playController.getGame().isOver()) {
-            // in case start accelerated speed and in case finish accelerated speed
+            // if user activates accelerated speed or user deactivates accelerated speed, or
+            // the speed changes because of a level up
             if (this.playController.getSpeed().getPause() != this.timer.getDelay()
                     && this.playController.getSpeed().getPause() == Speed.ACCELERATED_SPEED
                     || this.playController.getSpeed().getPause() != timer.getDelay() && this.playController.getSpeed()
