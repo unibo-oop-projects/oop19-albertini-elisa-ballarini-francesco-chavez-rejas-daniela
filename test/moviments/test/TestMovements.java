@@ -26,6 +26,8 @@ public class TestMovements {
     private static final int SIZE_V = 3;
     private static final int LEFT = 1;
     private static final int TOP = 0;
+    private static final int TOP_BOTTOM_BEFORE = 18;
+    private static final int TOP_BOTTOM_AFTER = 17;
     // J piece
     private static final Set<Pair<Integer, Integer>> COORDINATES_J = new HashSet<>();
     static {
@@ -246,6 +248,22 @@ public class TestMovements {
         assertEquals(Board.rowLength - SIZE_O, this.game.getCurrent().getLeft());
         this.mov.rotateClockwise();
         assertEquals(Board.rowLength - SIZE_V, this.game.getCurrent().getLeft());
+    }
+
+    /**
+     * Test the fix for the piece rotates out of the playground on the
+     * bottom. 
+     */
+    @org.junit.Test
+    public void testFixRotationOutOfThePlaygroudBottom() {
+        this.game.getCurrent().setCoordinates(COORDINATES_J); 
+        this.game.getCurrent().setCenter(centerType1);
+        this.game.getCurrent().setLeft(3);
+        this.game.getCurrent().setTop(TOP_BOTTOM_BEFORE);
+        assertEquals(TOP_BOTTOM_BEFORE, this.game.getCurrent().getTop());
+        this.mov.rotateClockwise();
+        assertEquals(TOP_BOTTOM_AFTER, this.game.getCurrent().getTop());
+        assertEquals(COORDINATES_1_J, this.game.getCurrent().getCoordinates());
     }
 
     /**

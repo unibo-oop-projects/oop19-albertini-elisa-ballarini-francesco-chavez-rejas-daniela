@@ -2,7 +2,9 @@ package speed.test;
 
 import static org.junit.Assert.assertEquals;
 
+import java.util.HashSet;
 import java.util.Optional;
+import java.util.Set;
 
 import GameLogic.Block;
 import GameLogic.Game;
@@ -10,6 +12,7 @@ import GameLogic.GameImpl;
 import level.Levels;
 import movements.Movements;
 import movements.MovementsImpl;
+import pair.Pair;
 import sound.Sound;
 import sound.SoundImpl;
 import speed.Speed;
@@ -23,6 +26,14 @@ import speed.SpeedImpl;
 public class TestSpeed {
     private static final int PAUSE = 1000;
     private static final int TOP = 18;
+    // J piece
+    private static final Set<Pair<Integer, Integer>> COORDINATES_J = new HashSet<>();
+    static {
+        COORDINATES_J.add(new Pair<>(1, 0));
+        COORDINATES_J.add(new Pair<>(1, 1));
+        COORDINATES_J.add(new Pair<>(1, 2));
+        COORDINATES_J.add(new Pair<>(0, 2));
+    }
   //TODO
     Sound sound = new SoundImpl();
     private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty(), this.sound);
@@ -35,6 +46,8 @@ public class TestSpeed {
      */
     @org.junit.Test
     public void testInstantPositioning() {
+        //I set the coordinates of a proper piece to be sure of the top value
+        this.game.getCurrent().setCoordinates(COORDINATES_J);
         this.speed.istantPositioning();
         assertEquals(TOP, this.game.getCurrent().getTop());
         assertEquals(this.piece, this.game.getCurrent());

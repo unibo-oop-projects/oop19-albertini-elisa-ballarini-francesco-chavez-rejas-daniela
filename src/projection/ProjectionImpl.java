@@ -26,7 +26,7 @@ public final class ProjectionImpl implements Projection {
     private Set<Pair<Integer, Integer>> calculateEffectiveCoordinates(final int top) {
         // set for new coordinates
         final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
-        // calculate the new coordinates with the current left and the new speed
+        // calculate the new coordinates with the current left and the new top
         this.game.getCurrent().getCoordinates().forEach(coord -> newCoordinates.add(
                 new Pair<>(coord.getX() + top, coord.getY() + this.game.getCurrent().getLeft())));
         return newCoordinates;

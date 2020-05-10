@@ -34,8 +34,8 @@ public final class PlayControllerImpl implements PlayController {
     private final Sound sound;
 
     public PlayControllerImpl(final ControllerManager controllerManager) {
-        //create all the objects required for the game implementation
         this.controllerManager = controllerManager;
+        //create all the objects required for the game implementation
         this.sound = new SoundImpl();
         this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom(), this.sound);
         this.movements = new MovementsImpl(this.game);
@@ -44,6 +44,7 @@ public final class PlayControllerImpl implements PlayController {
         this.projection = new ProjectionImpl(this.game);
         this.controls = new TetrisKeyListenerImpl(this);
         this.view = new ViewGameImpl(this);
+        // set view
         this.controls.setView(this.view);
         this.controllerManager.setView(this.view);
         // start the game

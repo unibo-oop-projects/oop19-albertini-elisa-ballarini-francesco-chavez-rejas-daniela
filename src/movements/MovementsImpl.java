@@ -16,9 +16,7 @@ import pair.Pair;
 public final class MovementsImpl implements Movements {
     private final Game game;
     /*
-     * Saving these to roll back the fix for the empty column. I save the quantity
-     * of the fix, the old left, the piece in which the fix is applied and if the
-     * fix is applied.
+     * These fields are use to revert the fix for the empty columns.
      */
     private int fixEmptyCol;
     private int leftBeforeFix;
@@ -70,11 +68,11 @@ public final class MovementsImpl implements Movements {
      * center_y; new_y = center_x + center_y - old_x. The algorithm used to rotate
      * counterclockwise is: new_x = centre_x + centre_y - old_y; new_y = old_x +
      * center_y - centre_x. The method controls also the coordinates (x and y)
-     * doesn't became negative, major than the matrix size (in that case it fixes
-     * that), it also cancels the empty cols. If the piece is straight on the left,
-     * or right wall, on the bottom or straight on a wall of dead piece the piece
-     * can rotate. The method sets the new coordinates only if it is possible in the
-     * playground.
+     * doesn't became negative, major than the matrix size (in that case they are
+     * fixed), it also cancels the empty columns. If the piece is straight on the
+     * left, or right wall, on the bottom or straight to dead pieces fixes are
+     * applied to allow the rotation. The method sets the new coordinates only if
+     * they are legal.
      * 
      * I use a boolean, isClockwise, to choose witch kind of rotation is required.
      */
@@ -105,13 +103,13 @@ public final class MovementsImpl implements Movements {
         }
         // set new coordinates
         this.game.getCurrent().setCoordinates(newCoordinates);
-        // fix coordinates (remove fix for empty column, fix negative coord, empty cols
+        // fix coordinates (restore fix for empty column, fix negative coords, empty cols
         // and over size cols)
         this.fixCoordinatesIfNecessary();
         // check the new position is legal
         if (!this.game.isCurrentLegal()) {
             // fix coordinates (rotation prevented by the bottom or by the left or right
-            // wall)
+            // wall or dead piece)
             this.fixIfCurrentIsNotLegal(oldLeft);
         }
         // check the new position is legal
@@ -122,45 +120,6 @@ public final class MovementsImpl implements Movements {
             this.game.getCurrent().setCenter(oldCenter);
             this.game.getCurrent().setCoordinates(oldCoordinates);
         }
-    }
-
-    /*
-     * Tries every fix methods necessary if the final coordinates are not legal.
-     */
-    private void fixIfCurrentIsNotLegal(final int oldLeft) {
-        final int replaceTop = this.game.getCurrent().getTop();
-        // management of horizontal case
-        this.fixRotationHorizontalCase();
-        // check the new position is legal
-        if (!this.game.isCurrentLegal()) {
-            // restore the old top
-            this.game.getCurrent().setTop(replaceTop);
-            // management of vertical case
-            this.fixRotationVerticalCase(oldLeft);
-        }
-    }
-
-    /*
-     * Fix the rotation if the isLegal method says it can't move, but he actually
-     * can. In fact, in particular case, the piece has just not enough space to
-     * rotate on the bottom. So this method changes the top of the piece so it can
-     * move.
-     */
-    private void fixRotationHorizontalCase() {
-        // if there are some dead piece on the bottom I calculate their length
-        final Optional<Integer> length = this.game.getBoard().getBoard().keySet()
-                .stream()
-                .filter(x -> x.getY().equals(this.game.getCurrent().getLeft()))
-                .map(x -> x.getX())
-                .min(Comparator.naturalOrder());
-        if (!length.isEmpty()) {
-            // the new top is the length of the dead piece - the piece size
-            this.game.getCurrent().setTop(length.get() - this.xPieceSize());
-        } else {
-            // if there aren't dead piece the new top is the board length - the piece size
-            this.game.getCurrent().setTop(Board.colLength - this.xPieceSize());
-        }
-
     }
 
     /*
@@ -219,41 +178,6 @@ public final class MovementsImpl implements Movements {
      */
     private int xPieceSize() {
         return this.maxX() - this.minX() + 1;
-    }
-
-    /*
-     * Fix the rotation if the isLegal method says it can't move, but he actually
-     * can. In fact, in particular case, the piece has just not enough space to
-     * rotate on the right or on the left. So this method translate the left of the
-     * piece so it can move. This method test two different case (to the left and to
-     * the right).
-     */
-    private void fixRotationVerticalCase(final int oldLeft) {
-        final int left = this.game.getCurrent().getLeft();
-        // LEFT CASE
-        // this is the case when the piece is not adjacent to the left but it can't
-        // rotate
-        // the first case is solved increasing by one the left
-        this.game.getCurrent().setLeft(left + 1);
-        // check the new position is legal
-        if (!this.game.isCurrentLegal()) {
-            // this is the case when the piece is adjacent on the left
-            // I set the left equals to the old one
-            this.game.getCurrent().setLeft(oldLeft);
-        }
-        if (!this.game.isCurrentLegal()) {
-            // RIGHT CASE
-            // this is the case when the piece is not adjacent to the right but it can't
-            // rotate
-            // the first case is solved reducing by one the left
-            this.game.getCurrent().setLeft(left - 1);
-            // check the new position is legal
-            if (!this.game.isCurrentLegal()) {
-                // this is the case when the piece is adjacent on the right
-                // difference between the old and the new pos translated
-                this.game.getCurrent().setLeft(left - (left + this.yPieceSize() - oldLeft - this.xPieceSize()));
-            }
-        }
     }
 
     /*
@@ -334,14 +258,11 @@ public final class MovementsImpl implements Movements {
     }
 
     /*
-     * Saves all the parameters useful to roll back the fix. If the fix is not
-     * rolled back the piece starts move to the right when he rotate.
+     * Saves all the parameters useful to revert the fix.
      * 
      * The parameter used is minY (the corrective factor used in the fix).
      */
     private void usedFixEmptyCol(final int minY) {
-        // if this correction change the left it must return to the old one at the
-        // second rotation
         this.isFixed = true;
         this.leftBeforeFix = this.game.getCurrent().getLeft();
         this.fixEmptyCol = minY;
@@ -349,10 +270,10 @@ public final class MovementsImpl implements Movements {
     }
 
     /*
-     * Rolls back the fix for the empty columns so the piece doesn't translate to
-     * left when it rotates. This fix is applied just in case the piece is the same.
+     * Reverts the fix for the empty columns so the piece doesn't translate when it
+     * rotates. This fix is applied just in case the piece is the same.
      */
-    private void rollBackFixEmptyCol() {
+    private void revertFixEmptyCol() {
         if (this.isFixed && this.pieceFixed.equals(this.game.getCurrent())) {
             final int fix;
             // in case the left changed
@@ -372,7 +293,7 @@ public final class MovementsImpl implements Movements {
     private void fixCoordinatesOverSize() {
         // set for new coordinates
         final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
-        // to check the oversize coordinates I calculate the max of x and y
+        // to check the over size coordinates I calculate the max of x and y
         final int maxX = this.maxX();
         final int maxY = this.maxY();
 
@@ -407,18 +328,92 @@ public final class MovementsImpl implements Movements {
 
     /*
      * Fixes all problems the piece could have rotating, such as coordinates become
-     * negatives, the piece is out from the playground or the piece come out from
+     * negatives, the piece has empty columns on the left or the piece come out from
      * its own "matrix".
      */
     private void fixCoordinatesIfNecessary() {
-        // remove the fix for the empty column possibly applied on the previous rotation
-        this.rollBackFixEmptyCol();
+        // revert the fix for the empty column possibly applied on the previous rotation
+        this.revertFixEmptyCol();
         // fix negative coordinates
         this.fixUnderZero();
         // fix over size coordinates
         this.fixCoordinatesOverSize();
         // fix empty columns
         this.fixEmptyColumns();
+    }
+
+    /*
+     * Tries every fix methods necessary if the final coordinates are not legal.
+     */
+    private void fixIfCurrentIsNotLegal(final int oldLeft) {
+        final int replaceTop = this.game.getCurrent().getTop();
+        // management of horizontal case
+        this.fixRotationHorizontalCase();
+        // check the new position is legal
+        if (!this.game.isCurrentLegal()) {
+            // restore the old top
+            this.game.getCurrent().setTop(replaceTop);
+            // management of vertical case
+            this.fixRotationVerticalCase(oldLeft);
+        }
+    }
+
+    /*
+     * Fix the rotation if the isLegal method says it can't move, but he actually
+     * can. In fact, in particular case, the piece has just not enough space to
+     * rotate on the bottom. So this method changes the top of the piece so it can
+     * move.
+     */
+    private void fixRotationHorizontalCase() {
+        // if there are some dead piece on the bottom I calculate their length
+        final Optional<Integer> length = this.game.getBoard().getBoard().keySet()
+                .stream()
+                .filter(x -> x.getY().equals(this.game.getCurrent().getLeft()))
+                .map(x -> x.getX())
+                .min(Comparator.naturalOrder());
+        if (!length.isEmpty()) {
+            // the new top is the length of the dead piece - the piece size
+            this.game.getCurrent().setTop(length.get() - this.xPieceSize());
+        } else {
+            // if there aren't dead piece the new top is the board length - the piece size
+            this.game.getCurrent().setTop(Board.colLength - this.xPieceSize());
+        }
+
+    }
+
+    /*
+     * Fix the rotation if the isLegal method says it can't move, but he actually
+     * can. In fact, in particular case, the piece has just not enough space to
+     * rotate on the right or on the left. So this method translate the left of the
+     * piece so it can move. This method test two different case (to the left and to
+     * the right).
+     */
+    private void fixRotationVerticalCase(final int oldLeft) {
+        final int left = this.game.getCurrent().getLeft();
+        // LEFT CASE
+        // this is the case when the piece is not adjacent to the left but it can't
+        // rotate
+        // the first case is solved increasing by one the left
+        this.game.getCurrent().setLeft(left + 1);
+        // check the new position is legal
+        if (!this.game.isCurrentLegal()) {
+            // this is the case when the piece is adjacent on the left
+            // I set the left equals to the old one
+            this.game.getCurrent().setLeft(oldLeft);
+        }
+        if (!this.game.isCurrentLegal()) {
+            // RIGHT CASE
+            // this is the case when the piece is not adjacent to the right but it can't
+            // rotate
+            // the first case is solved reducing by one the left
+            this.game.getCurrent().setLeft(left - 1);
+            // check the new position is legal
+            if (!this.game.isCurrentLegal()) {
+                // this is the case when the piece is adjacent on the right
+                // difference between the old and the new pos translated
+                this.game.getCurrent().setLeft(left - (left + this.yPieceSize() - oldLeft - this.xPieceSize()));
+            }
+        }
     }
 
     /*

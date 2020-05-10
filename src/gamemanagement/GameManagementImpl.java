@@ -6,7 +6,7 @@ import timercontroller.TimerController;
 import timercontroller.TimerControllerImpl;
 
 /**
- * This class implements the interface TimerManager.
+ * This class implements the interface GameManagement.
  */
 public final class GameManagementImpl implements GameManagement {
     private final PlayController playController;
@@ -94,8 +94,9 @@ public final class GameManagementImpl implements GameManagement {
         this.playController.getSpeed().setSpeedToCurrentLevelSpeed();
         this.resumePlay();
     }
+
     /*
-     * This method initialize the playground drawing preview, projection and score.
+     * Initialize the playground drawing preview, projection and score.
      */
     private void initPlaygroud() {
         // draw the preview

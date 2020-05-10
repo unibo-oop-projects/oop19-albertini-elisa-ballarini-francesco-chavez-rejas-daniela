@@ -2,7 +2,7 @@ package movements;
 
 /**
  * This class implements all the methods to move safety all the kind of pieces
- * (the classic ones and the custom ones). 
+ * (the classic ones and the custom ones).
  */
 public interface Movements {
 

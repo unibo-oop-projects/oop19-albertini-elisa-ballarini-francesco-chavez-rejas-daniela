@@ -1,8 +1,9 @@
 package timercontroller;
 
 /**
- * This class models the timer that manage the play. It uses a Swing timer to
- * move the piece to have no problem with the GUI.
+ * This class is the controller of the timer. It defines the mechanics of the
+ * game in relationship with the time and the view. It has the main methods to
+ * control the game and change its speed.
  */
 public interface TimerController {
 

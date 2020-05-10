@@ -8,7 +8,7 @@ import playcontroller.PlayController;
 import speed.Speed;
 
 /**
- * This class implements the interface MyTimer.
+ * This class implements the interface TimerController.
  */
 public final class TimerControllerImpl implements TimerController {
     private final PlayController playController;
@@ -38,7 +38,7 @@ public final class TimerControllerImpl implements TimerController {
     }
 
     /*
-     * Defines body of the timer.
+     * Defines the mechanics of the game in relationship with the time.
      */
     private void action() {
         // drop down the piece
