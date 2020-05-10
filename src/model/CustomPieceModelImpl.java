@@ -1,9 +1,7 @@
 package model;
 
 import java.awt.Color;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -17,12 +15,8 @@ import GameLogic.BlockImpl;
 import GameLogic.Type;
 import login.Custom;
 import login.CustomImpl;
-import login.CustomPieces;
-import login.CustomPiecesImpl;
 import login.Player;
 import pair.Pair;
-import utility.UtilsCustom;
-import utility.UtilsPlayer;
 
 /**
  * Class that implements {@link CustomPieceModel}.
@@ -34,8 +28,7 @@ public class CustomPieceModelImpl implements CustomPieceModel {
     private static final Color DEFUALT_COLOR = Color.PINK;
 
     private Color currentColor;
-    private Set<Pair<Integer, Integer>> hitSquares;
-//    private boolean unique = false;
+    private final Set<Pair<Integer, Integer>> hitSquares;
 
     /**
      * 
@@ -76,36 +69,13 @@ public class CustomPieceModelImpl implements CustomPieceModel {
         this.currentColor = newColor;
     }
 
-//    @Override
-//    public final void savePiece() {
-//
-//        try {
-//            List<Block> tempList = new ArrayList<>();
-//            if (UtilsCustom.lenghtOFCustomFile() == 0) {
-//                tempList.add(this.getBlockCostumPiece());
-//                UtilsCustom.writeOnFile(tempList);
-//                System.out.println("Saved one Piece");
-//            } else {
-//                tempList = UtilsCustom.readFromFile();
-////                if (!this.isPresentInCustomFile()) {
-//                tempList.add(getBlockCostumPiece());
-////                }
-//                UtilsCustom.writeOnFile(tempList);
-//                System.out.println("Saved new list Piece");
-//            }
-//        } catch (Exception e2) {
-//            // TODO
-//            System.out.println("exception in CustomPieceModelImpl --> savePiece()");
-//        }
-//    }
-
     @Override
     public final boolean isUnique(final Optional<List<Block>> checkList) {
-        final Block temp = this.getBlockCostumPiece();
 
         if (checkList.isEmpty()) {
             return true;
         }
+        final Block temp = this.getBlockCostumPiece();
 
         return !checkList.get().stream().filter(b -> b.getCoordinates().size() == temp.getCoordinates().size())
                 .anyMatch(b -> b.getCoordinates().stream().allMatch(c -> temp.getCoordinates().contains(c)));
@@ -154,9 +124,7 @@ public class CustomPieceModelImpl implements CustomPieceModel {
     @Override
     public final void savePlayerPiece(final Player player) {
 
-        /** Version of 1 file per Player with list<Custom> in it **/
-
-        List<Custom> tempPieces = new ArrayList<>();
+        final List<Custom> tempPieces = new ArrayList<>();
 
         if (player.getCustomPiece().isPresent()) {
             tempPieces.addAll(player.getCustomPiece().get());
@@ -186,11 +154,6 @@ public class CustomPieceModelImpl implements CustomPieceModel {
                 this.getCenter(fixedCoordinates));
 
     }
-
-//  @Override
-// public void setHitSquares(final Set<Pair<Integer, Integer>> hitSquares) {
-//    this.hitSquares = hitSquares;
-//  }
 
     @Override
     public final String toString() {

@@ -6,7 +6,6 @@ import java.util.Optional;
 import java.util.Set;
 
 import GameLogic.Block;
-import login.Custom;
 import login.Player;
 import pair.Pair;
 
@@ -49,8 +48,6 @@ public interface CustomPieceModel {
      * @return the set of coordinates of the squares hit by the user.
      */
     Set<Pair<Integer, Integer>> getHitSquares();
-
-//    void setHitSquares(Set<Pair<Integer, Integer>> hitSquares);
 
     /**
      * Method that sets to the default value all the parameters.

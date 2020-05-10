@@ -20,9 +20,9 @@ public class ViewManagerImpl implements ViewManager {
     private static final int SCREEN_HEIGHT = Toolkit.getDefaultToolkit().getScreenSize().height;
     private static final int PROPORTION_SIZE = 5;
 
-    private JFrame frame;
-    private JDesktopPane desktop;
-    private JInternalFrame background;
+    private final JFrame frame;
+    private final JDesktopPane desktop;
+    private final JInternalFrame background;
 
     /**
      * 
@@ -53,18 +53,10 @@ public class ViewManagerImpl implements ViewManager {
     }
 
     @Override
-    public void setView(View view) {
-        System.out.println("[ViewManagerImpl] setView inizio");
-
+    public final void setView(final View view) {
         view.initView(this.frame.getSize());
-//        this.frame.setContentPane(view.getMainPanel());
-//        this.frame.getContentPane().setFocusable(true);
-//        this.frame.requestFocusInWindow();
         this.background.setContentPane(view.getMainPanel());
         this.background.getContentPane().setFocusable(true);
         this.background.getContentPane().requestFocusInWindow();
-        System.out.println("[ViewManagerImpl] setView completata");
-
-
     }
 }
