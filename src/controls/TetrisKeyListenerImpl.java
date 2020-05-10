@@ -23,59 +23,47 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
 
     @Override
     public void keyPressed(final KeyEvent e) {
-        // TODO: Add controls for null view
-
         // LEFT MOVEMENT
         if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) {
             this.logics.moveLeft();
         }
-        
         // RIGHT MOVEMENT
         if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) {
             this.logics.moveRight();
         }
-        
         // ROTATE CLOCKWISE
         if (e.getKeyCode() == KeyEvent.VK_E) {
             this.logics.rotateClockwise();
         }
-        
         // ROTATE COUNTERCLOCKWISE
         if (e.getKeyCode() == KeyEvent.VK_Q) {
             this.logics.rotateCounterClockwise();
         }
-        
         // HOLDBOX
         if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) {
             this.logics.useHoldbox();
         }
-
         // BEGIN ACCELERATION
         if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) {
             this.logics.beginAcceleration();
         }
-        
         // INSTANT POSITIONING
         if (e.getKeyCode() == KeyEvent.VK_SPACE) {
             this.logics.instantPositioning();
         }
-        
         // MUTE VOLUME
         if (e.getKeyCode() == KeyEvent.VK_M) {
             this.logics.muteVolume();
         }
-
         // ESC - PAUSE
         if (e.getKeyCode() == KeyEvent.VK_ESCAPE) {
             this.logics.pauseGame();
         }
-
         // BOOSTER 1
         // When pressed, deletes all the rows with 80% or more blocks in it
         if (e.getKeyCode() == KeyEvent.VK_1) {
             this.logics.cancelMultipleLines();
         }
-
         // BOOSTER 2
         // When pressed, deletes the top row
         if (e.getKeyCode() == KeyEvent.VK_2) {
