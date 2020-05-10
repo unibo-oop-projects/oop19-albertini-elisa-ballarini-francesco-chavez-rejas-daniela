@@ -143,6 +143,7 @@ public class PlayerImpl implements Player {
     public final void setBestScore(final Integer bestScore) {
         if (bestScore > this.bestScore) {
             this.bestScore = bestScore;
+            this.writeOnFile();
         }
     }
 
