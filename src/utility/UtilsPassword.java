@@ -29,13 +29,13 @@ public final class UtilsPassword {
      *                          password from the attemptedPassword.
      * @return true if the encrypted input password is the same of the real
      *         encrypted password, false otherwise.
-     * @throws NoSuchAlgorithmException
-     * @throws InvalidKeySpecException
+     * @throws NoSuchAlgorithmException .
+     * @throws InvalidKeySpecException .
      */
     public static boolean authenticate(final String attemptedPassword, final String encryptedPassword,
             final String salt) throws NoSuchAlgorithmException, InvalidKeySpecException {
 
-        String encryptedAttemptedPassword = getEncryptedPassword(attemptedPassword, salt);
+        final String encryptedAttemptedPassword = getEncryptedPassword(attemptedPassword, salt);
         return encryptedPassword.equals(encryptedAttemptedPassword);
 
     }
@@ -46,21 +46,21 @@ public final class UtilsPassword {
      * @param salt     : the string to create a secure encrypted password through an
      *                 algorithm.
      * @return : the encrypted password generated as a string.
-     * @throws NoSuchAlgorithmException
-     * @throws InvalidKeySpecException
+     * @throws NoSuchAlgorithmException 
+     * @throws InvalidKeySpecException 
      */
     public static String getEncryptedPassword(final String password, final String salt)
             throws NoSuchAlgorithmException, InvalidKeySpecException {
 
-        char[] chars = password.toCharArray();
-        byte[] bytes = salt.getBytes();
+        final char[] chars = password.toCharArray();
+        final byte[] bytes = salt.getBytes();
 
-        PBEKeySpec spec = new PBEKeySpec(chars, bytes, ITERATIONS, KEY_LENGTH);
+        final PBEKeySpec spec = new PBEKeySpec(chars, bytes, ITERATIONS, KEY_LENGTH);
 
         Arrays.fill(chars, Character.MIN_VALUE);
 
-        SecretKeyFactory fac = SecretKeyFactory.getInstance(PASS_ALGORITHM);
-        byte[] securePassword = fac.generateSecret(spec).getEncoded();
+        final SecretKeyFactory fac = SecretKeyFactory.getInstance(PASS_ALGORITHM);
+        final byte[] securePassword = fac.generateSecret(spec).getEncoded();
         spec.clearPassword();
         return Base64.getEncoder().encodeToString(securePassword);
 
@@ -68,12 +68,12 @@ public final class UtilsPassword {
 
     /**
      * @return the salt, to generate a unique encrypted password, as a string
-     * @throws NoSuchAlgorithmException
+     * @throws NoSuchAlgorithmException .
      */
     public static String generateSalt() throws NoSuchAlgorithmException {
         // VERY important to use SecureRandom instead of just Random
-        SecureRandom random = SecureRandom.getInstance(RAND_ALGORITHM);
-        byte[] salt = new byte[16];
+        final SecureRandom random = SecureRandom.getInstance(RAND_ALGORITHM);
+        final byte[] salt = new byte[16];
         random.nextBytes(salt);
 
         return Base64.getEncoder().encodeToString(salt);
