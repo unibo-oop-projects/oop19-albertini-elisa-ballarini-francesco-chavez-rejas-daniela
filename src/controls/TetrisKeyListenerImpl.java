@@ -6,41 +6,45 @@ import movements.Movements;
 import playcontroller.PlayController;
 import speed.Speed;
 
-//KeyListener for the Game
+/**
+ * KeyListener for the Game
+ * 
+ */
 public class TetrisKeyListenerImpl implements TetrisKeyListener {
     private final TetrisKeyListenerLogics logics;
 
     public TetrisKeyListenerImpl(final PlayController playController) {
         this.logics = new TetrisKeyListenerLogicsImpl(playController);
-        
-        
     }
 
     @Override
     public void keyTyped(final KeyEvent e) {
-        // TODO Auto-generated method stub
     }
 
     @Override
     public void keyPressed(final KeyEvent e) {
-        // TODO: Add controls for null movements and view
+        // TODO: Add controls for null view
 
         // LEFT MOVEMENT
         if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) {
             this.logics.moveLeft();
         }
+        
         // RIGHT MOVEMENT
         if (e.getKeyCode() == KeyEvent.VK_D || e.getKeyCode() == KeyEvent.VK_RIGHT) {
             this.logics.moveRight();
         }
+        
         // ROTATE CLOCKWISE
         if (e.getKeyCode() == KeyEvent.VK_E) {
             this.logics.rotateClockwise();
         }
+        
         // ROTATE COUNTERCLOCKWISE
         if (e.getKeyCode() == KeyEvent.VK_Q) {
             this.logics.rotateCounterClockwise();
         }
+        
         // HOLDBOX
         if (e.getKeyCode() == KeyEvent.VK_W || e.getKeyCode() == KeyEvent.VK_UP) {
             this.logics.useHoldbox();
@@ -50,10 +54,12 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
         if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) {
             this.logics.beginAcceleration();
         }
+        
         // INSTANT POSITIONING
         if (e.getKeyCode() == KeyEvent.VK_SPACE) {
             this.logics.instantPositioning();
         }
+        
         // MUTE VOLUME
         if (e.getKeyCode() == KeyEvent.VK_M) {
             this.logics.muteVolume();

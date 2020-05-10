@@ -4,9 +4,6 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
-
-import javax.swing.KeyStroke;
-
 import GameLogic.Game;
 import GameLogic.Type;
 import gamegraphics.ViewGame;
@@ -18,19 +15,19 @@ import sound.Sound;
 import speed.Speed;
 
 public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
-    private Movements movements;
     final private Game game;
-    private ViewGame view;
-    private Speed speed;
     final private Projection projection;
     final private Sound sound;
     final private PlayController playController;
+    private ViewGame view;
+    private Speed speed;
+    private Movements movements;
     private boolean booster1Usable;
     private boolean booster2Usable;
 
     static private String soundNamePositioning = "movements_sound_1.wav";
     static private String soundNameMovements = "movements_sound_2.wav";
-    
+
     public TetrisKeyListenerLogicsImpl(final PlayController playController) {
         this.playController = playController;
         this.sound = this.playController.getSound();
@@ -127,14 +124,14 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     @Override
     public void cancelMultipleLines() {
         if (this.booster1Usable) {
-            //Value: rowNumber, Key: number of blocks in that row
+            // Value: rowNumber, Key: number of blocks in that row
             final Map<Integer, Integer> repetitionInRow = new HashMap<>();
 
-            //Initialize the Map for each row
+            // Initialize the Map for each row
             for (int i = 0; i < this.game.getBoard().getColSize(); i++) {
                 repetitionInRow.put(i, 0);
             }
-            //Each block in put in the repetition map
+            // Each block in put in the repetition map
             for (final Pair<Integer, Integer> coordinate : this.game.getBoard().getBoard().keySet()) {
                 repetitionInRow.put(coordinate.getX(), repetitionInRow.get(coordinate.getX()) + 1);
             }
@@ -147,8 +144,8 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
                 }
             }
             this.game.getBoard().cancelGivenLines(rowsToDelete);
-            //this.game.getBoard().updateField();
-            //this.view.drawBoard(this.game.getBoard().getBoard());
+            // this.game.getBoard().updateField();
+            // this.view.drawBoard(this.game.getBoard().getBoard());
             this.playController.getGameManagement().eliminationRow();
             this.booster1Usable = false;
         }
@@ -157,9 +154,10 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     @Override
     public void cancelTopLine() {
         if (this.booster2Usable) {
-            //By default, it tries to cancel the higher row
+            // By default, it tries to cancel the higher row
             int rowNumber = this.game.getBoard().getColSize() - 1;
-            //For each block, if it's in a row lower than rowNumber, the rowNumber gets updated
+            // For each block, if it's in a row lower than rowNumber, the rowNumber gets
+            // updated
             for (final Pair<Integer, Integer> coordinate : this.game.getBoard().getBoard().keySet()) {
                 if (coordinate.getX() < rowNumber) {
                     rowNumber = coordinate.getX();
