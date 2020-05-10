@@ -1,7 +1,7 @@
 package speed;
 
 /**
- * This interface models an object of type "Speed" meant to manage the quantity
+ * This interface defines an object of type "Speed" meant to manage the quantity
  * of milliseconds the piece must wait before drop down. In the case of "instant
  * positioning" the object has a different implementation: it uses
  * Movement.dropDown() to lower the piece until it can be. This implementation

@@ -1,7 +1,6 @@
-package speedtest;
+package speed.test;
 
 import static org.junit.Assert.assertEquals;
-import static org.junit.Assert.assertNotEquals;
 
 import java.util.Optional;
 
@@ -9,12 +8,8 @@ import GameLogic.Block;
 import GameLogic.Game;
 import GameLogic.GameImpl;
 import level.Levels;
-import manager.ControllerManager;
-import manager.ControllerManagerImpl;
 import movements.Movements;
 import movements.MovementsImpl;
-import playcontroller.PlayController;
-import playcontroller.PlayControllerImpl;
 import sound.Sound;
 import sound.SoundImpl;
 import speed.Speed;

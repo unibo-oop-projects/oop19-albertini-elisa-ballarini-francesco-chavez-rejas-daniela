@@ -1,4 +1,4 @@
-package game.management;
+package management;
 
 import level.Levels;
 import playcontroller.PlayController;

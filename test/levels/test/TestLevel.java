@@ -1,4 +1,4 @@
-package levelstest;
+package levels.test;
 
 import static org.junit.Assert.assertEquals;
 
