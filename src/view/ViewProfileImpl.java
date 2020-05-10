@@ -5,6 +5,8 @@ import javax.swing.JPanel;
 import controller.ControllerProfile;
 import controller.ProfileImpl;
 import login.Player;
+import utility.UtilsPlayer;
+
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Dimension;
@@ -25,244 +27,282 @@ import java.awt.Component;
 import javax.swing.Box;
 import javax.swing.ImageIcon;
 
+/**
+ * Class that implements the graphic of the profile part of a player in the application.
+ */
 public class ViewProfileImpl extends JPanel implements View {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	private final ControllerProfile controller;
-	private final Player currentPlayer;
-	private Dimension frameDim;
-	private JTextField txtName;
-	private JTextField txtEt;
-	private JTextField txtPaese;
-	private JTextField txtPunteggio;
+    private final ControllerProfile controller;
+    private final Player currentPlayer;
+    private Dimension frameDim;
+    private JTextField txtName;
+    private JTextField txtEt;
+    private JTextField txtPaese;
+    private JTextField txtPunteggio;
+    private JTextField txtRankfield;
 
-	public ViewProfileImpl(final ProfileImpl profileImpl) {
-		this.controller = profileImpl;
-		this.currentPlayer = this.controller.getPlayer();
+    /**
+     * @param profileImpl : controller of the player's profile.
+     */
+    public ViewProfileImpl(final ProfileImpl profileImpl) {
+        this.controller = profileImpl;
+        this.currentPlayer = this.controller.getPlayer();
+    }
 
-	}
+    @Override
+    public final void initView(final Dimension frameDimension) {
+        this.frameDim = frameDimension;
 
-	@Override
-	public void initView(Dimension frameDimension) {
-		this.frameDim = frameDimension;
-		setLayout(new BorderLayout(0, 0));
+        setLayout(new BorderLayout(0, 0));
 
-		final JPanel pCenter = new JPanel();
-		pCenter.setBackground(Color.BLACK);
-		add(pCenter, BorderLayout.CENTER);
-		final GridBagLayout gbl_panel_1 = new GridBagLayout();
-		gbl_panel_1.columnWidths = new int[] { 0, 0, 0 };
-		gbl_panel_1.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-		gbl_panel_1.columnWeights = new double[] { 1.0, 1.0, Double.MIN_VALUE };
-		gbl_panel_1.rowWeights = new double[] { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0, 1.0, Double.MIN_VALUE };
-		pCenter.setLayout(gbl_panel_1);
+        final JPanel pCenter = new JPanel();
+        pCenter.setBackground(Color.BLACK);
+        add(pCenter, BorderLayout.CENTER);
+        final GridBagLayout gblPanel1 = new GridBagLayout();
+        gblPanel1.columnWidths = new int[] { 0, 0, 0 };
+        gblPanel1.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        gblPanel1.columnWeights = new double[] { 1.0, 1.0, Double.MIN_VALUE };
+        gblPanel1.rowWeights = new double[] { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 0.0, 1.0, 1.0,
+                Double.MIN_VALUE };
+        pCenter.setLayout(gblPanel1);
 
-		final Component verticalGlue_4 = Box.createVerticalGlue();
-		final GridBagConstraints gbc_verticalGlue_4 = new GridBagConstraints();
-		gbc_verticalGlue_4.gridwidth = 2;
-		gbc_verticalGlue_4.insets = new Insets(0, 0, 5, 5);
-		gbc_verticalGlue_4.gridx = 0;
-		gbc_verticalGlue_4.gridy = 0;
-		pCenter.add(verticalGlue_4, gbc_verticalGlue_4);
+        final Component verticalGlue4 = Box.createVerticalGlue();
+        final GridBagConstraints gbcVerticalGlue4 = new GridBagConstraints();
+        gbcVerticalGlue4.gridwidth = 2;
+        gbcVerticalGlue4.insets = new Insets(0, 0, 5, 0);
+        gbcVerticalGlue4.gridx = 0;
+        gbcVerticalGlue4.gridy = 0;
+        pCenter.add(verticalGlue4, gbcVerticalGlue4);
 
-		final JLabel titleLabel = new JLabel("PLAYER PROFILE:");
-		titleLabel.setFont(new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30));
-		titleLabel.setForeground(Color.GREEN);
-		final GridBagConstraints gbc_lblPlayerProfile = new GridBagConstraints();
-		gbc_lblPlayerProfile.anchor = GridBagConstraints.SOUTH;
-		gbc_lblPlayerProfile.gridwidth = 2;
-		gbc_lblPlayerProfile.insets = new Insets(0, 0, 5, 0);
-		gbc_lblPlayerProfile.gridx = 0;
-		gbc_lblPlayerProfile.gridy = 1;
-		pCenter.add(titleLabel, gbc_lblPlayerProfile);
+        final JLabel titleLabel = new JLabel("PLAYER PROFILE:");
+        titleLabel.setFont(new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30));
+        titleLabel.setForeground(Color.GREEN);
+        final GridBagConstraints gbcLblPlayerProfile = new GridBagConstraints();
+        gbcLblPlayerProfile.anchor = GridBagConstraints.SOUTH;
+        gbcLblPlayerProfile.gridwidth = 2;
+        gbcLblPlayerProfile.insets = new Insets(0, 0, 5, 0);
+        gbcLblPlayerProfile.gridx = 0;
+        gbcLblPlayerProfile.gridy = 1;
+        pCenter.add(titleLabel, gbcLblPlayerProfile);
 
-		final JLabel userLabel = new JLabel("Username:");
-		this.colorsAndFontMinorLabel(userLabel);
-		final GridBagConstraints gbc_lblUsername = new GridBagConstraints();
-		gbc_lblUsername.fill = GridBagConstraints.VERTICAL;
-		gbc_lblUsername.anchor = GridBagConstraints.EAST;
-		gbc_lblUsername.insets = new Insets(0, 0, 5, 5);
-		gbc_lblUsername.gridx = 0;
-		gbc_lblUsername.gridy = 2;
-		pCenter.add(userLabel, gbc_lblUsername);
+        final JLabel userLabel = new JLabel("Username:");
+        this.colorsAndFontMinorLabel(userLabel);
+        final GridBagConstraints gbcLblUsername = new GridBagConstraints();
+        gbcLblUsername.fill = GridBagConstraints.VERTICAL;
+        gbcLblUsername.anchor = GridBagConstraints.EAST;
+        gbcLblUsername.insets = new Insets(0, 0, 5, 5);
+        gbcLblUsername.gridx = 0;
+        gbcLblUsername.gridy = 2;
+        pCenter.add(userLabel, gbcLblUsername);
 
-		this.txtName = new JTextField();
-		this.txtName.setText(this.currentPlayer.getName());
-		final GridBagConstraints gbc_txtName = new GridBagConstraints();
-		gbc_txtName.anchor = GridBagConstraints.WEST;
-		gbc_txtName.insets = new Insets(0, 0, 5, 0);
-		gbc_txtName.gridx = 1;
-		gbc_txtName.gridy = 2;
-		pCenter.add(txtName, gbc_txtName);
-		this.txtName.setColumns(10);
+        this.txtName = new JTextField();
+        this.txtName.setText(this.currentPlayer.getName());
+        final GridBagConstraints gbcTxtName = new GridBagConstraints();
+        gbcTxtName.anchor = GridBagConstraints.WEST;
+        gbcTxtName.insets = new Insets(0, 0, 5, 0);
+        gbcTxtName.gridx = 1;
+        gbcTxtName.gridy = 2;
+        pCenter.add(txtName, gbcTxtName);
+        this.txtName.setColumns(10);
 
-		final JLabel ageLabel = new JLabel("Age: ");
-		this.colorsAndFontMinorLabel(ageLabel);
-		final GridBagConstraints gbc_lblAge = new GridBagConstraints();
-		gbc_lblAge.fill = GridBagConstraints.VERTICAL;
-		gbc_lblAge.anchor = GridBagConstraints.EAST;
-		gbc_lblAge.insets = new Insets(0, 0, 5, 5);
-		gbc_lblAge.gridx = 0;
-		gbc_lblAge.gridy = 3;
-		pCenter.add(ageLabel, gbc_lblAge);
+        final JLabel ageLabel = new JLabel("Age: ");
+        this.colorsAndFontMinorLabel(ageLabel);
+        final GridBagConstraints gbcLblAge = new GridBagConstraints();
+        gbcLblAge.fill = GridBagConstraints.VERTICAL;
+        gbcLblAge.anchor = GridBagConstraints.EAST;
+        gbcLblAge.insets = new Insets(0, 0, 5, 5);
+        gbcLblAge.gridx = 0;
+        gbcLblAge.gridy = 3;
+        pCenter.add(ageLabel, gbcLblAge);
 
-		this.txtEt = new JTextField();
-		this.txtEt.setText(String.valueOf(this.currentPlayer.getAge()));
-		GridBagConstraints gbc_txtEt = new GridBagConstraints();
-		gbc_txtEt.anchor = GridBagConstraints.WEST;
-		gbc_txtEt.insets = new Insets(0, 0, 5, 0);
-		gbc_txtEt.gridx = 1;
-		gbc_txtEt.gridy = 3;
-		pCenter.add(txtEt, gbc_txtEt);
-		this.txtEt.setColumns(10);
+        this.txtEt = new JTextField();
+        this.txtEt.setText(String.valueOf(this.currentPlayer.getAge()));
+        GridBagConstraints gbcTxtEt = new GridBagConstraints();
+        gbcTxtEt.anchor = GridBagConstraints.WEST;
+        gbcTxtEt.insets = new Insets(0, 0, 5, 0);
+        gbcTxtEt.gridx = 1;
+        gbcTxtEt.gridy = 3;
+        pCenter.add(txtEt, gbcTxtEt);
+        this.txtEt.setColumns(10);
 
-		final JLabel countryLabel = new JLabel("Country: ");
-		this.colorsAndFontMinorLabel(countryLabel);
-		final GridBagConstraints gbc_lblCountry = new GridBagConstraints();
-		gbc_lblCountry.anchor = GridBagConstraints.EAST;
-		gbc_lblCountry.insets = new Insets(0, 0, 5, 5);
-		gbc_lblCountry.gridx = 0;
-		gbc_lblCountry.gridy = 4;
-		pCenter.add(countryLabel, gbc_lblCountry);
+        final JLabel countryLabel = new JLabel("Country: ");
+        this.colorsAndFontMinorLabel(countryLabel);
+        final GridBagConstraints gbcLblCountry = new GridBagConstraints();
+        gbcLblCountry.anchor = GridBagConstraints.EAST;
+        gbcLblCountry.insets = new Insets(0, 0, 5, 5);
+        gbcLblCountry.gridx = 0;
+        gbcLblCountry.gridy = 4;
+        pCenter.add(countryLabel, gbcLblCountry);
 
-		this.txtPaese = new JTextField();
-		this.txtPaese.setText(this.currentPlayer.getCountry());
-		GridBagConstraints gbc_txtPaese = new GridBagConstraints();
-		gbc_txtPaese.anchor = GridBagConstraints.WEST;
-		gbc_txtPaese.insets = new Insets(0, 0, 5, 0);
-		gbc_txtPaese.gridx = 1;
-		gbc_txtPaese.gridy = 4;
-		pCenter.add(txtPaese, gbc_txtPaese);
-		this.txtPaese.setColumns(10);
+        this.txtPaese = new JTextField();
+        this.txtPaese.setText(this.currentPlayer.getCountry());
+        GridBagConstraints gbcTxtPaese = new GridBagConstraints();
+        gbcTxtPaese.anchor = GridBagConstraints.WEST;
+        gbcTxtPaese.insets = new Insets(0, 0, 5, 0);
+        gbcTxtPaese.gridx = 1;
+        gbcTxtPaese.gridy = 4;
+        pCenter.add(txtPaese, gbcTxtPaese);
+        this.txtPaese.setColumns(10);
 
-		final JLabel scoreLabel = new JLabel("Best score:");
-		this.colorsAndFontMinorLabel(scoreLabel);
-		final GridBagConstraints gbc_lblBestScore = new GridBagConstraints();
-		gbc_lblBestScore.anchor = GridBagConstraints.EAST;
-		gbc_lblBestScore.insets = new Insets(0, 0, 5, 5);
-		gbc_lblBestScore.gridx = 0;
-		gbc_lblBestScore.gridy = 5;
-		pCenter.add(scoreLabel, gbc_lblBestScore);
+        final JLabel scoreLabel = new JLabel("Best score:");
+        this.colorsAndFontMinorLabel(scoreLabel);
+        final GridBagConstraints gbcLblBestScore = new GridBagConstraints();
+        gbcLblBestScore.anchor = GridBagConstraints.EAST;
+        gbcLblBestScore.insets = new Insets(0, 0, 5, 5);
+        gbcLblBestScore.gridx = 0;
+        gbcLblBestScore.gridy = 5;
+        pCenter.add(scoreLabel, gbcLblBestScore);
 
-		this.txtPunteggio = new JTextField();
-		this.txtPunteggio.setText(String.valueOf(this.currentPlayer.getBestScore()));
-		final GridBagConstraints gbc_txtPunteggio = new GridBagConstraints();
-		gbc_txtPunteggio.anchor = GridBagConstraints.WEST;
-		gbc_txtPunteggio.insets = new Insets(0, 0, 5, 0);
-		gbc_txtPunteggio.gridx = 1;
-		gbc_txtPunteggio.gridy = 5;
-		pCenter.add(txtPunteggio, gbc_txtPunteggio);
-		this.txtPunteggio.setColumns(10);
+        this.txtPunteggio = new JTextField();
+        this.txtPunteggio.setText(String.valueOf(this.currentPlayer.getBestScore()));
+        final GridBagConstraints gbcTxtPunteggio = new GridBagConstraints();
+        gbcTxtPunteggio.anchor = GridBagConstraints.WEST;
+        gbcTxtPunteggio.insets = new Insets(0, 0, 5, 0);
+        gbcTxtPunteggio.gridx = 1;
+        gbcTxtPunteggio.gridy = 5;
+        pCenter.add(txtPunteggio, gbcTxtPunteggio);
+        this.txtPunteggio.setColumns(10);
 
-		final JButton modifyButton = new JButton("modify");
-		this.colorsAndFontButton(modifyButton);
-		modifyButton.addActionListener(e -> this.changeState((JButton) e.getSource()));
-		final GridBagConstraints gbc_btnModify = new GridBagConstraints();
-		gbc_btnModify.anchor = GridBagConstraints.EAST;
-		gbc_btnModify.insets = new Insets(0, 0, 5, 5);
-		gbc_btnModify.gridx = 0;
-		gbc_btnModify.gridy = 6;
-		pCenter.add(modifyButton, gbc_btnModify);
+        final JButton modifyButton = new JButton("modify");
+        this.colorsAndFontButton(modifyButton);
+        modifyButton.addActionListener(e -> this.changeState((JButton) e.getSource()));
 
-		final JButton logoutButton = new JButton("logout");
-		this.colorsAndFontButton(logoutButton);
-		logoutButton.addActionListener(e -> this.controller.logout());
-		final GridBagConstraints gbc_btnLogout = new GridBagConstraints();
-		gbc_btnLogout.anchor = GridBagConstraints.WEST;
-		gbc_btnLogout.insets = new Insets(0, 0, 5, 0);
-		gbc_btnLogout.gridx = 1;
-		gbc_btnLogout.gridy = 6;
-		pCenter.add(logoutButton, gbc_btnLogout);
+        final JLabel lblRankPosition = new JLabel("rank position: ");
+        this.colorsAndFontMinorLabel(lblRankPosition);
+        GridBagConstraints gbcLblRankPosition = new GridBagConstraints();
+        gbcLblRankPosition.anchor = GridBagConstraints.EAST;
+        gbcLblRankPosition.insets = new Insets(0, 0, 5, 5);
+        gbcLblRankPosition.gridx = 0;
+        gbcLblRankPosition.gridy = 6;
+        pCenter.add(lblRankPosition, gbcLblRankPosition);
 
-		final JButton menuButton = new JButton("Menu");
-		this.colorsAndFontButton(menuButton);
-		menuButton.addActionListener(e -> this.controller.backToMenu());
-		final GridBagConstraints gbc_btnMenu = new GridBagConstraints();
-		gbc_btnMenu.insets = new Insets(0, 0, 5, 0);
-		gbc_btnMenu.fill = GridBagConstraints.HORIZONTAL;
-		gbc_btnMenu.gridwidth = 2;
-		gbc_btnMenu.gridx = 0;
-		gbc_btnMenu.gridy = 7;
-		pCenter.add(menuButton, gbc_btnMenu);
+        this.txtRankfield = new JTextField();
+        this.txtRankfield.setText(String.valueOf(UtilsPlayer.getRankPosition(this.currentPlayer.getName())));
+        GridBagConstraints gbcTxtRankfield = new GridBagConstraints();
+        gbcTxtRankfield.anchor = GridBagConstraints.WEST;
+        gbcTxtRankfield.insets = new Insets(0, 0, 5, 0);
+        gbcTxtRankfield.gridx = 1;
+        gbcTxtRankfield.gridy = 6;
+        pCenter.add(txtRankfield, gbcTxtRankfield);
+        txtRankfield.setColumns(10);
 
-		Component verticalGlue_3 = Box.createVerticalGlue();
-		GridBagConstraints gbc_verticalGlue_3 = new GridBagConstraints();
-		gbc_verticalGlue_3.gridwidth = 2;
-		gbc_verticalGlue_3.insets = new Insets(0, 0, 0, 5);
-		gbc_verticalGlue_3.gridx = 0;
-		gbc_verticalGlue_3.gridy = 8;
-		pCenter.add(verticalGlue_3, gbc_verticalGlue_3);
+        final JLabel lblFirstInRank = new JLabel("1^ GLOBAL RANK POSITION: "
+                + String.valueOf(UtilsPlayer.getFirstInRank().getY()) + " " + UtilsPlayer.getFirstInRank().getX());
+        lblFirstInRank.setFont(new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 40));
+        lblFirstInRank.setForeground(Color.RED);
+        GridBagConstraints gbcLblNewLabel = new GridBagConstraints();
+        gbcLblNewLabel.gridwidth = 2;
+        gbcLblNewLabel.insets = new Insets(0, 0, 5, 5);
+        gbcLblNewLabel.gridx = 0;
+        gbcLblNewLabel.gridy = 7;
+        pCenter.add(lblFirstInRank, gbcLblNewLabel);
+        final GridBagConstraints gbcBtnModify = new GridBagConstraints();
+        gbcBtnModify.anchor = GridBagConstraints.EAST;
+        gbcBtnModify.insets = new Insets(0, 0, 5, 5);
+        gbcBtnModify.gridx = 0;
+        gbcBtnModify.gridy = 8;
+        pCenter.add(modifyButton, gbcBtnModify);
 
-		Component verticalStrut = Box.createVerticalStrut(this.frameDim.height / 5);
-		add(verticalStrut, BorderLayout.SOUTH);
+        final JButton logoutButton = new JButton("logout");
+        this.colorsAndFontButton(logoutButton);
+        logoutButton.addActionListener(e -> this.controller.logout());
+        final GridBagConstraints gbcBtnLogout = new GridBagConstraints();
+        gbcBtnLogout.anchor = GridBagConstraints.WEST;
+        gbcBtnLogout.insets = new Insets(0, 0, 5, 0);
+        gbcBtnLogout.gridx = 1;
+        gbcBtnLogout.gridy = 8;
+        pCenter.add(logoutButton, gbcBtnLogout);
 
-		Component horizontalStrut_1 = Box.createHorizontalStrut(this.frameDim.width / 15);
-		add(horizontalStrut_1, BorderLayout.WEST);
+        final JButton menuButton = new JButton("Menu");
+        this.colorsAndFontButton(menuButton);
+        menuButton.addActionListener(e -> this.controller.backToMenu());
+        final GridBagConstraints gbcBtnMenu = new GridBagConstraints();
+        gbcBtnMenu.insets = new Insets(0, 0, 5, 0);
+        gbcBtnMenu.fill = GridBagConstraints.HORIZONTAL;
+        gbcBtnMenu.gridwidth = 2;
+        gbcBtnMenu.gridx = 0;
+        gbcBtnMenu.gridy = 9;
+        pCenter.add(menuButton, gbcBtnMenu);
 
-		Component horizontalStrut_2 = Box.createHorizontalStrut(this.frameDim.width / 15);
-		add(horizontalStrut_2, BorderLayout.EAST);
+        Component verticalGlue3 = Box.createVerticalGlue();
+        GridBagConstraints gbcVerticalGlue3 = new GridBagConstraints();
+        gbcVerticalGlue3.gridwidth = 2;
+        gbcVerticalGlue3.gridx = 0;
+        gbcVerticalGlue3.gridy = 10;
+        pCenter.add(verticalGlue3, gbcVerticalGlue3);
 
-		Component verticalStrut_1 = Box.createVerticalStrut(this.frameDim.height / 5);
-		add(verticalStrut_1, BorderLayout.NORTH);
+        Component verticalStrut = Box.createVerticalStrut(this.frameDim.height / 5);
+        add(verticalStrut, BorderLayout.SOUTH);
 
-		this.notEditableAllFields();
-	}
+        Component horizontalStrutW = Box.createHorizontalStrut(this.frameDim.width / 15);
+        add(horizontalStrutW, BorderLayout.WEST);
 
-	private void changeState(final JButton stateButton) {
-		if (stateButton.getText().equals("modify") && !this.txtEt.isEnabled()) {
-			this.modifyState();
-			stateButton.setText("save");
-		} else {
-			try {
-				this.controller.saveChanges(this.txtPaese.getText(), Integer.parseInt(this.txtEt.getText()));
-				stateButton.setText("modify");
-				this.notEditableAllFields();
-			} catch (NumberFormatException exception) {
-				JOptionPane.showMessageDialog(this, "Age has to be a number.", "Age", JOptionPane.ERROR_MESSAGE);
-			} catch (IllegalArgumentException wrongFileds) {
-				JOptionPane.showMessageDialog(this, "All fileds have to be fill\n and age > 0 \n to save changes.",
-						"Empty field/s", JOptionPane.ERROR_MESSAGE);
-			}
-		}
-	}
+        Component horizontalStrutE = Box.createHorizontalStrut(this.frameDim.width / 15);
+        add(horizontalStrutE, BorderLayout.EAST);
 
-	private void notEditableAllFields() {
-		this.txtName.setEnabled(false);
-		this.txtEt.setEnabled(false);
-		this.txtPaese.setEnabled(false);
-		this.txtPunteggio.setEnabled(false);
-	}
+        Component verticalStrutN = Box.createVerticalStrut(this.frameDim.height / 5);
+        add(verticalStrutN, BorderLayout.NORTH);
 
-	private void modifyState() {
-		this.txtEt.setEnabled(true);
-		this.txtPaese.setEnabled(true);
-	}
+        this.notEditableAllFields();
+    }
 
-	@Override
-	public JPanel getMainPanel() {
-		return this;
-	}
+    private void changeState(final JButton stateButton) {
+        if (stateButton.getText().equals("modify") && !this.txtEt.isEnabled()) {
+            this.modifyState();
+            stateButton.setText("save");
+        } else {
+            try {
+                this.controller.saveChanges(this.txtPaese.getText(), Integer.parseInt(this.txtEt.getText()));
+                stateButton.setText("modify");
+                this.notEditableAllFields();
+            } catch (NumberFormatException exception) {
+                JOptionPane.showMessageDialog(this, "Age has to be a number.", "Age", JOptionPane.ERROR_MESSAGE);
+            } catch (IllegalArgumentException wrongFileds) {
+                JOptionPane.showMessageDialog(this, "All fileds have to be fill\n and age > 0 \n to save changes.",
+                        "Empty field/s", JOptionPane.ERROR_MESSAGE);
+            }
+        }
+    }
 
-	private void colorsAndFontButton(final JComponent component) {
-		final Font tempFont = new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30);
-		component.setBackground(Color.GREEN);
-		component.setForeground(Color.BLACK);
-		component.setFont(tempFont);
-	}
+    private void notEditableAllFields() {
+        this.txtName.setEnabled(false);
+        this.txtEt.setEnabled(false);
+        this.txtPaese.setEnabled(false);
+        this.txtPunteggio.setEnabled(false);
+        this.txtRankfield.setEnabled(false);
+    }
 
-	private void colorsAndFontMinorLabel(final JLabel component) {
-		final Font tempFont = new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 40);
-		component.setBackground(Color.BLACK);
-		component.setForeground(Color.GREEN);
-		component.setFont(tempFont);
-	}
-	
-	@Override
-	public void paintComponent(final Graphics g) {
+    private void modifyState() {
+        this.txtEt.setEnabled(true);
+        this.txtPaese.setEnabled(true);
+    }
 
-		final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
-		g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
+    @Override
+    public final JPanel getMainPanel() {
+        return this;
+    }
 
-	}
+    private void colorsAndFontButton(final JComponent component) {
+        final Font tempFont = new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30);
+        component.setBackground(Color.GREEN);
+        component.setForeground(Color.BLACK);
+        component.setFont(tempFont);
+    }
+
+    private void colorsAndFontMinorLabel(final JLabel component) {
+        final Font tempFont = new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 40);
+        component.setBackground(Color.BLACK);
+        component.setForeground(Color.GREEN);
+        component.setFont(tempFont);
+    }
+
+    @Override
+    public final void paintComponent(final Graphics g) {
+
+        final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
+        g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
+
+    }
 }
