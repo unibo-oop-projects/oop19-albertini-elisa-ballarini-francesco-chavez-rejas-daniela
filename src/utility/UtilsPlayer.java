@@ -4,7 +4,12 @@ import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.LinkedHashMap;
+import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -16,8 +21,11 @@ import GameLogic.Block;
 import GameLogic.BlockImpl;
 import GameLogic.Type;
 import login.Custom;
+import login.GlobalRank;
+import login.GlobalRankImpl;
 import login.Player;
 import login.PlayerImpl;
+import pair.Pair;
 
 /**
  *
@@ -50,7 +58,7 @@ public final class UtilsPlayer {
 
         initFolderInRes(PLAYERS_FOLDER_NAME);
 
-        ObjectMapper mapper = registerJdkModuleAndGetMapper();
+        final ObjectMapper mapper = registerJdkModuleAndGetMapper();
         mapper.setSerializationInclusion(Include.NON_NULL);
 
         /**
@@ -63,11 +71,14 @@ public final class UtilsPlayer {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        final GlobalRank newRank = new GlobalRankImpl();
+        newRank.updateRank(writePlayer);
     }
 
     private static ObjectMapper registerJdkModuleAndGetMapper() {
-        ObjectMapper objectMapper = new ObjectMapper();
-        Jdk8Module module = new Jdk8Module();
+        final ObjectMapper objectMapper = new ObjectMapper();
+        final Jdk8Module module = new Jdk8Module();
         module.configureAbsentsAsNulls(true);
         objectMapper.registerModule(module);
         return objectMapper;
@@ -80,7 +91,6 @@ public final class UtilsPlayer {
     public static Player readPlayerFromJSON(final String namePlayer) {
 
         ObjectMapper mapper = registerJdkModuleAndGetMapper();
-//      mapper.configure(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
 
         /**
          * Read object from file
@@ -88,14 +98,12 @@ public final class UtilsPlayer {
         Player player = null; // FIXME check if there is another way to initialize player
         try {
             // FIXME Carica file tramite ClassLoader. qualcosa (vedi lab08)
-//          player = mapper.readValue(new File((ClassLoader.getSystemResource("/"+PLAYERS_FOLDER_NAME+"/"+namePlayer+".json")).toURI()), PlayerImpl.class);
             player = mapper.readValue(new File(PATH_PLAYERS_FOLDER + namePlayer + ".json"), PlayerImpl.class);
             System.out.println("[Utils.Player]Leggo nel try player:" + player);
             return player;
         } catch (Exception e) {
             e.printStackTrace();
         }
-        System.out.println("[Utils.Player]Leggo player:" + player);
         return player;
 
     }
@@ -135,6 +143,51 @@ public final class UtilsPlayer {
                 .add(new BlockImpl(Type.CUSTOM, Optional.of(e.getCoords().stream().collect(Collectors.toSet())),
                         Optional.of(new Color(e.getColor())), Optional.of(e.getCenter()))));
         return blockList;
+    }
+
+    /**
+     * Method that sort in a descending order a Map<String, Integer> by value.
+     * 
+     * @param map : the unsorted map.
+     * @return the map sorted.
+     */
+    public static Map<String, Integer> sortByValueDesc(final Map<String, Integer> map) {
+        List<Map.Entry<String, Integer>> list = new LinkedList<>(map.entrySet());
+        Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
+            @Override
+            public int compare(final Map.Entry<String, Integer> o1, final Map.Entry<String, Integer> o2) {
+                return o2.getValue().compareTo(o1.getValue());
+            }
+        });
+
+        Map<String, Integer> result = new LinkedHashMap<>();
+        for (Map.Entry<String, Integer> entry : list) {
+            result.put(entry.getKey(), entry.getValue());
+        }
+        return result;
+    }
+
+    /**
+     * Method to get the position of a player by his name.
+     * 
+     * @param name : the name of the player.
+     * @return the position in the global rank.
+     */
+    public static int getRankPosition(final String name) {
+        final GlobalRank tempRank = new GlobalRankImpl();
+        System.out.println("[GlobalRankImpl] actual rank: \n" + tempRank);
+        final List<String> tempList = new ArrayList<>(tempRank.getRank().keySet());
+        System.out.println("[GlobalRankImpl] name: " + name + ", position: " + tempList.indexOf(name) + 1);
+        return tempList.indexOf(name) + 1;
+    }
+
+    /**
+     * @return a pair that contains the name and the score of the first in the global rank.
+     */
+    public static Pair<String, Integer> getFirstInRank() {
+        final GlobalRank tempRank = new GlobalRankImpl();
+        final String firstPlaceName = new ArrayList<>(tempRank.getRank().keySet()).get(0);
+        return new Pair<>(firstPlaceName, tempRank.getRank().get(firstPlaceName));
     }
 
 }
