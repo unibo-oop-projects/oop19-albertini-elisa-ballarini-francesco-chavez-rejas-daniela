@@ -1,9 +1,9 @@
-package management;
+package gamemanagement;
 
 import level.Levels;
 import playcontroller.PlayController;
-import timer.controller.TimerController;
-import timer.controller.TimerControllerImpl;
+import timercontroller.TimerController;
+import timercontroller.TimerControllerImpl;
 
 /**
  * This class implements the interface TimerManager.

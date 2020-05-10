@@ -4,7 +4,7 @@ import GameLogic.Game;
 import controller.Controller;
 import controls.TetrisKeyListener;
 import gamegraphics.ViewGame;
-import management.GameManagement;
+import gamemanagement.GameManagement;
 import movements.Movements;
 import projection.Projection;
 import sound.Sound;

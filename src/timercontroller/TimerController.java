@@ -1,4 +1,4 @@
-package timer.controller;
+package timercontroller;
 
 /**
  * This class models the timer that manage the play. It uses a Swing timer to

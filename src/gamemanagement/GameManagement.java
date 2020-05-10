@@ -1,4 +1,4 @@
-package management;
+package gamemanagement;
 
 /**
  * This class models the game management such as the change of speed, the place

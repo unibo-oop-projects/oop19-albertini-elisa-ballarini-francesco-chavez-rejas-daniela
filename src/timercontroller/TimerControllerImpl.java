@@ -1,4 +1,4 @@
-package timer.controller;
+package timercontroller;
 
 import java.awt.event.ActionListener;
 
@@ -59,10 +59,6 @@ public final class TimerControllerImpl implements TimerController {
                             .getPause() == this.playController.getGame().getScore().getLevel().getSpeed()) {
                 this.playController.getGameManagement().speedChange();
             }
-            // TODO//non penso che qua serva invoke later!!
-//            SwingUtilities.invokeLater(() -> this.playController.getView().drawPiece(
-//                    this.playController.getGame().getCurrent().getPosition(),
-//                    this.playController.getGame().getCurrent().getColor()));
             this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
                     this.playController.getGame().getCurrent().getColor());
         } else {
