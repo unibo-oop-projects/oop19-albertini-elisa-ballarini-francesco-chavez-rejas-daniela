@@ -1,6 +1,6 @@
 package gamemenu;
 
-public interface PauseMenu extends Menu {
+public interface PauseMenu{
     /**
      * Activates the PauseMenu
      */

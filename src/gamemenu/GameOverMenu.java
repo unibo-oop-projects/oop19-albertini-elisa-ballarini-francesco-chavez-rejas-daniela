@@ -1,6 +1,6 @@
 package gamemenu;
 
-public interface GameOverMenu extends Menu {
+public interface GameOverMenu{
     /**
      * Activates the GameOverMenu
      * 
