@@ -15,8 +15,9 @@ public class GamePanel extends JPanel {
     private final BoxPanel holdbox;
     private final JLabel score;
 
+    static private String textFont = "Verdana";
+    
     public GamePanel(final Dimension frameDimension, final PlayController playController) {
-        final String textFont = "Verdana";
         final int screenHeight = frameDimension.height;
         final int screenWidth = frameDimension.width;
 
@@ -60,17 +61,17 @@ public class GamePanel extends JPanel {
 
         // Creates the controls Label
         final JLabel controls = new JLabel(
-                "<html><b>CONTROLS</b><br><br>○ <b>SHIFT RIGHT</b><br>• Press → button<br>• Press D button<br><br>"
+                "<html><b>CONTROLS</b><br><br>○ <b>PAUSE GAME</b><br>• Press ESC button<br><br>"
+                        + "○ <b>SHIFT RIGHT</b><br>• Press → button<br>• Press D button<br><br>"
                         + "○ <b>SHIFT LEFT</b><br>• Press ← button<br>• Press A button<br><br>"
                         + "○ <b>ROTATE COUNTERCLOCKWISE</b><br>• Press Q button<br>"
                         + "○ <b>ROTATE CLOCKWISE</b><br>• Press E button<br><br>○ <b>HOLDBOX</b><br>• Press ↑button <br>"
                         + "• Press W button<br><br>○ <b>ACCELERATED SPEED</b><br>• Hold ↓button  <br>"
-                        + "• Hold S button<br><br>"
-                        + "○ <b>INSTANT POSITIONING</b><br>• Press SPACE<br><br>"
+                        + "• Hold S button<br><br>" + "○ <b>INSTANT POSITIONING</b><br>• Press SPACE<br><br>"
                         + "○ <b>USE \"CANCEL LINES\" BOOSTER</b><br>• Press 1 button<br>"
                         + "○ <b>USE \"CANCEL FIRST LINE\" BOOSTER</b><br>• Press 2 button<br></html>",
                 JLabel.LEFT);
-        controls.setPreferredSize(new Dimension((screenWidth - (screenHeight / 2) - (screenHeight / 4)), screenHeight));
+        controls.setPreferredSize(new Dimension(screenWidth - (screenHeight / 2) - (screenHeight / 4), screenHeight));
         controls.setFont(new Font(textFont, Font.PLAIN, 14));
 
         // Adds the TetrisPanel, the Sidebar and the Controls to this JPanel

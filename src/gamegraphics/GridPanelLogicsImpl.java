@@ -32,14 +32,10 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
     @Override
     public void paintLines(final Graphics g) {
         for (int i = 0; i <= this.rows; i++) { // Draws the game rows
-            // draw horizontal line from (0, i*rowHeight) to the opposite side (gameWidth,
-            // i*rowHeight)
             g.drawLine(0, i * this.boxHeight, this.width, i * this.boxHeight);
         }
 
         for (int i = 0; i <= this.cols; i++) { // Draws the game columns
-            // draw vertical line from (i*rowWidth, 0) to the opposite side (i*rowWidth,
-            // gameHeight)
             g.drawLine(i * this.boxWidth, 0, i * this.boxWidth, this.height);
         }
     }
