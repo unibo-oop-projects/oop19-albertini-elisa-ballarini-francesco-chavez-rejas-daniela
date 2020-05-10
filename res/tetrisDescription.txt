@@ -1,0 +1,15 @@
+﻿TETRIS
+
+
+The game “Tetris” has two ways to be played in this application. 
+The first is simple, you just click the “PLAY” button on the main menu and then in the setting area you choose your preferred level to start the game and press the “START” button to play the game, in this manner your score won’t be saved, you won’t be registered in the global rank and the custom pieces you made will be deleted at the end of the application.
+The second way is similar to the first one but has a plus: if you register yourself through the “LOG IN” button in the main menu, your info, score, and “custom pieces” (if you create some)will be saved. If you log in you can see all your info in your “PROFILE” and you will be able to use in the future the custom pieces you have made in the past, also your score will be saved and you will know your position in the global rank through your profile.
+
+
+CUSTOM PIECE BUILDER
+In this area of the application, you are able to create your own pieces to use during the game.
+The custom pieces will be saved in the memory of your profile if you have logged in, otherwise, they will be saved only for the time that the application is running.
+
+
+LOG IN / PROFILE
+When you run the application you will see in the main menu the button “LOGIN”, if you press it and register yourself as a new player or log in as an existing player, this button then will change to “PROFILE” in order to make you see your info. Then you will be able to log out just going into your profile and click on the “LOG OUT” button.

@@ -65,15 +65,13 @@ public class ViewMainMenuImpl extends JPanel implements View {
         play.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE));
         play.addActionListener(e -> this.controller.changeController(EnumFactory.SETTINGS));
         play.setFocusPainted(false);
-        final JButton demo = new JButton("DEMO");
-        setBackgroundAndBorder(demo);
+        final JButton description = new JButton("DESCRIPTION");
+        setBackgroundAndBorder(description);
         final Dimension bottomCoupleDimension = new Dimension(40, 40);
-        demo.setPreferredSize(bottomCoupleDimension);
-        demo.addActionListener(e -> {
-            // TODO PopUp JInternalFrame
-        });
-        demo.setFocusPainted(false);
-        demo.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
+        description.setPreferredSize(bottomCoupleDimension);
+        description.addActionListener(e -> new ViewGameDescription(this.controller.getManager()));
+        description.setFocusPainted(false);
+        description.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
         final JButton login = new JButton();
         if (this.controller.getPlayer().isEmpty()) {
             login.setText("LOGIN");
@@ -114,7 +112,7 @@ public class ViewMainMenuImpl extends JPanel implements View {
         c.anchor = GridBagConstraints.WEST;
         c.gridx = 1;
         c.gridy = 2;
-        centralButtons.add(demo, c);
+        centralButtons.add(description, c);
         c.anchor = GridBagConstraints.CENTER;
         c.gridy = 3;
         centralButtons.add(rigidArea, c);
