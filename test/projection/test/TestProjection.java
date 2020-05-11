@@ -15,8 +15,6 @@ import level.Levels;
 import pair.Pair;
 import projection.Projection;
 import projection.ProjectionImpl;
-import sound.Sound;
-import sound.SoundImpl;
 
 
 /**
@@ -40,9 +38,7 @@ public class TestProjection {
         PROJECTION_COORDINATES.add(new Pair<>(0 + TOP, 2 + LEFT));
     }
     private static final Set<Pair<Integer, Integer>> DISABLED_COORDINATES = new HashSet<>();
-  //TODO
-    Sound sound = new SoundImpl();
-    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty(), this.sound);
+    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty());
     private final Projection proj = new ProjectionImpl(this.game);
 
     @org.junit.Before
