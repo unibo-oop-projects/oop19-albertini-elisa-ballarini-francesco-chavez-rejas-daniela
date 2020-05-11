@@ -5,13 +5,12 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-
 import piece.Block;
 import piece.BlockImpl;
 import piece.Type;
 import level.Levels;
 import pair.Pair;
-import sound.Sound;
+
 
 public class GameImpl implements Game {
 
@@ -24,7 +23,7 @@ public class GameImpl implements Game {
 	private final HoldBox holdBox = new HoldBoxImpl(this);
 	private final Score score;
 
-	public GameImpl(Levels level, Optional<List<Block>> customList, Sound sound) {
+	public GameImpl(Levels level, Optional<List<Block>> customList) {
 		this.score = new ScoreImpl(level);
 		for (var i : Type.values()) {
 			if (i != Type.CUSTOM) {
