@@ -6,9 +6,9 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import GameLogic.Board;
-import GameLogic.Game;
-import GameLogic.GameImpl;
+import gamelogic.Board;
+import gamelogic.Game;
+import gamelogic.GameImpl;
 import level.Levels;
 import movements.Movements;
 import movements.MovementsImpl;

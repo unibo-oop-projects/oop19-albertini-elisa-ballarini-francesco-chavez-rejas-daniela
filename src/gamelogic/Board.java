@@ -1,4 +1,4 @@
-package GameLogic;
+package gamelogic;
 
 import java.awt.Color;
 import java.util.Set;
@@ -33,25 +33,13 @@ public interface Board {
 	void placePiece();
 	
 	/**
-	 * This method clears
-	 */
-	void cancelCompleteLines();
-	
-	/**
 	 * This method clears the 
 	 * @param lines
 	 */
-	void cancelGivenLines(Set<Integer> lines);
+	void cancelLines(Set<Integer> lines);
 	
 	Map<Pair<Integer, Integer>, Color> getBoard();
 	
 	void findRowsCompleted();
-	
-	/**
-	 * This method 
-	 */
-	void updateField();
-	
-	int countEliminatedRows();
 	
 }

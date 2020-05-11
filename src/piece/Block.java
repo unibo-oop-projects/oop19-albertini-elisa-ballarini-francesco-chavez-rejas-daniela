@@ -1,6 +1,7 @@
-package GameLogic;
+package piece;
 
 import java.util.Set;
+
 import pair.Pair;
 import java.awt.Color;
 

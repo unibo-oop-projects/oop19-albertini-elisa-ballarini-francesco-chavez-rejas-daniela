@@ -1,4 +1,4 @@
-package GameLogic;
+package gamelogic;
 
 import java.awt.Color;
 import java.util.HashMap;
@@ -11,7 +11,6 @@ import pair.Pair;
 public class BoardImpl implements Board {
 
 	private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
-	private final Set<Integer> lastLines = new HashSet<>();
 	private Game game;
 
 	public BoardImpl(Game game) {
@@ -42,44 +41,39 @@ public class BoardImpl implements Board {
 
 	@Override
 	public void findRowsCompleted() {
-		this.lastLines.clear();
+		final Set<Integer> completeLines = new HashSet<>();
 		for (Pair<Integer, Integer> i : this.game.getCurrent().getPosition()) {
 			int count = 0;
-			if (!this.lastLines.contains(i.getX())) {
+			if (!completeLines.contains(i.getX())) {
 				for (var blocks : this.board.entrySet()) {
 					if (blocks.getKey().getX().equals(i.getX())) {
 						count++;
 					}
 				}
 				if (count == Board.rowLength) {
-					this.lastLines.add(i.getX());
+					completeLines.add(i.getX());
 				}
 			}
 		}
-		this.game.getScore().addPoints(this.lastLines.size());
+		this.game.getScore().addPoints(completeLines.size());
+		this.cancelLines(completeLines);
 	}
 	
 	@Override
-	public void cancelCompleteLines() {
-		this.cancelGivenLines(this.lastLines);
-	}
-	
-	@Override
-	public void cancelGivenLines(Set<Integer> lines) {
+	public void cancelLines(Set<Integer> lines) {
 		for (Integer line : lines) {
 			for (int i = 0; i < Board.rowLength; i++) {
 				this.board.remove(new Pair<Integer, Integer>(line, i));
 			}
 		}
+		this.updateField(lines);
 	}
 
-	@Override
-	public void updateField() {
+	private void updateField(Set<Integer> lines) {
 		final Map<Pair<Integer, Integer>, Color> update = new HashMap<>();
-		int shift = 0;
 		for (var block : this.board.entrySet()) {
-			shift = 0;
-			for (int i : this.lastLines) {
+			int shift = 0;
+			for (int i : lines) {
 				if (block.getKey().getX() < i) {
 					shift++;
 				}
@@ -89,12 +83,6 @@ public class BoardImpl implements Board {
 		}
 		this.board.clear();
 		this.board.putAll(update);
-		this.lastLines.clear();
 	}
-
-	@Override
-	public int countEliminatedRows() {
-		return this.lastLines.size();
-	}
-
+	
 }

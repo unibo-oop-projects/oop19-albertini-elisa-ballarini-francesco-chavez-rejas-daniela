@@ -1,6 +1,8 @@
-package GameLogic;
+package gamelogic;
 
 import java.util.Set;
+
+import piece.Block;
 import pair.Pair;
 
 public interface Game {

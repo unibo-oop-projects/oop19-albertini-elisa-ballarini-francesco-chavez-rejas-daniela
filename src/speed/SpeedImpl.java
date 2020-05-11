@@ -1,6 +1,6 @@
 package speed;
 
-import GameLogic.Game;
+import gamelogic.Game;
 import movements.Movements;
 
 /**

@@ -1,4 +1,4 @@
-package GameLogic;
+package piece;
 
 public enum Type {
 	I,

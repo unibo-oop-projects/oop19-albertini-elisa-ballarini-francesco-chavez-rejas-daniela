@@ -6,13 +6,13 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import GameLogic.Block;
-import GameLogic.Game;
-import GameLogic.GameImpl;
+import gamelogic.Game;
+import gamelogic.GameImpl;
 import level.Levels;
 import movements.Movements;
 import movements.MovementsImpl;
 import pair.Pair;
+import piece.Block;
 import sound.Sound;
 import sound.SoundImpl;
 import speed.Speed;

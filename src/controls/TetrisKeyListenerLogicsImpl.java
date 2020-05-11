@@ -1,12 +1,12 @@
 package controls;
 
-import GameLogic.Game;
-import GameLogic.Type;
 import booster.Booster;
 import booster.Booster1Impl;
 import booster.Booster2Impl;
 import gamegraphics.ViewGame;
+import gamelogic.Game;
 import movements.Movements;
+import piece.Type;
 import playcontroller.PlayController;
 import projection.Projection;
 import sound.Sound;

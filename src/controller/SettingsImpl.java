@@ -4,10 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import GameLogic.Block;
 import factories.EnumFactory;
 import level.Levels;
 import manager.ControllerManager;
+import piece.Block;
 import utility.UtilsPlayer;
 import view.View;
 import view.ViewSettingsImpl;

@@ -1,12 +1,12 @@
 package playcontroller;
 
-import GameLogic.Game;
-import GameLogic.GameImpl;
 import controls.TetrisKeyListener;
 import controls.TetrisKeyListenerImpl;
 import factories.EnumFactory;
 import gamegraphics.ViewGame;
 import gamegraphics.ViewGameImpl;
+import gamelogic.Game;
+import gamelogic.GameImpl;
 import gamemanagement.GameManagement;
 import gamemanagement.GameManagementImpl;
 import manager.ControllerManager;

@@ -6,13 +6,13 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import GameLogic.Block;
 import manager.ControllerManager;
 import view.ViewCustomPiece;
 import view.ViewCustomPieceImpl;
 import model.CustomPieceModel;
 import model.CustomPieceModelImpl;
 import pair.Pair;
+import piece.Block;
 import utility.UtilsPlayer;
 
 /**

@@ -1,10 +1,14 @@
-package GameLogic;
+package gamelogic;
 
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
+
+import piece.Block;
+import piece.BlockImpl;
+import piece.Type;
 import level.Levels;
 import pair.Pair;
 import sound.Sound;
@@ -21,7 +25,7 @@ public class GameImpl implements Game {
 	private final Score score;
 
 	public GameImpl(Levels level, Optional<List<Block>> customList, Sound sound) {
-		this.score = new ScoreImpl(level, sound);
+		this.score = new ScoreImpl(level);
 		for (var i : Type.values()) {
 			if (i != Type.CUSTOM) {
 				this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
@@ -98,10 +102,6 @@ public class GameImpl implements Game {
 	public void placePiece() {
 		this.board.placePiece();
 		this.board.findRowsCompleted();
-		if (this.board.countEliminatedRows() > 0) {
-			this.board.cancelCompleteLines();
-			this.board.updateField();
-		}
 		if (!this.isLegalPosition(this.next.getPosition())) {
 			this.next.setTop(-1);
 		}

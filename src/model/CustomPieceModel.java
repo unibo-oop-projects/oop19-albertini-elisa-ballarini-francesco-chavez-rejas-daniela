@@ -5,9 +5,9 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
-import GameLogic.Block;
 import login.Player;
 import pair.Pair;
+import piece.Block;
 
 /**
  * Interface for the model part of the creation of a custom piece in the

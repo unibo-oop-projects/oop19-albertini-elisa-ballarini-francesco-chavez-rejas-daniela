@@ -1,9 +1,9 @@
 package playcontroller;
 
-import GameLogic.Game;
 import controller.Controller;
 import controls.TetrisKeyListener;
 import gamegraphics.ViewGame;
+import gamelogic.Game;
 import gamemanagement.GameManagement;
 import movements.Movements;
 import projection.Projection;

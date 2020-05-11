@@ -1,8 +1,9 @@
-package GameLogic;
+package piece;
 
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
+import gamelogic.Board;
 import pair.Pair;
 import java.awt.Color;
 import java.io.Serializable;

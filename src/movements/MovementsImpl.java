@@ -5,10 +5,10 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import GameLogic.Block;
-import GameLogic.Board;
-import GameLogic.Game;
+import gamelogic.Board;
+import gamelogic.Game;
 import pair.Pair;
+import piece.Block;
 
 /**
  * This class implements the interface Movements.

@@ -1,4 +1,6 @@
-package GameLogic;
+package gamelogic;
+
+import piece.Block;
 
 public interface HoldBox {
 	

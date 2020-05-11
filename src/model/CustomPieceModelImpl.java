@@ -10,13 +10,13 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import GameLogic.Block;
-import GameLogic.BlockImpl;
-import GameLogic.Type;
 import login.Custom;
 import login.CustomImpl;
 import login.Player;
 import pair.Pair;
+import piece.Block;
+import piece.BlockImpl;
+import piece.Type;
 
 /**
  * Class that implements {@link CustomPieceModel}.

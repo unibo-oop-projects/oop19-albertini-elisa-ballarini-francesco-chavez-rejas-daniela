@@ -17,15 +17,15 @@ import com.fasterxml.jackson.annotation.JsonInclude.Include;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jdk8.Jdk8Module;
 
-import GameLogic.Block;
-import GameLogic.BlockImpl;
-import GameLogic.Type;
 import login.Custom;
 import login.GlobalRank;
 import login.GlobalRankImpl;
 import login.Player;
 import login.PlayerImpl;
 import pair.Pair;
+import piece.Block;
+import piece.BlockImpl;
+import piece.Type;
 
 /**
  *

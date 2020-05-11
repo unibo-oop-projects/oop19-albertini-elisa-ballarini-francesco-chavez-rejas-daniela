@@ -9,8 +9,8 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import GameLogic.Game;
-import GameLogic.GameImpl;
+import gamelogic.Game;
+import gamelogic.GameImpl;
 import level.Levels;
 import pair.Pair;
 import projection.Projection;
