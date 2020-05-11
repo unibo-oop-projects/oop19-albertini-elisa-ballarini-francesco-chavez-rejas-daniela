@@ -26,7 +26,7 @@ public class Booster2Impl implements Booster {
             }
             final Set<Integer> rowToDelete = new HashSet<>();
             rowToDelete.add(rowNumber);
-            playController.getGame().getBoard().cancelGivenLines(rowToDelete);
+            playController.getGame().getBoard().cancelLines(rowToDelete);
             playController.getGameManagement().eliminationRow();
             this.boosterStatus = false;
         }

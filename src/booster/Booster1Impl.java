@@ -36,7 +36,7 @@ public class Booster1Impl implements Booster {
                     rowsToDelete.add(rowNumber);
                 }
             }
-            playController.getGame().getBoard().cancelGivenLines(rowsToDelete);
+            playController.getGame().getBoard().cancelLines(rowsToDelete);
             // playController.getGame().getBoard().updateField();
             // playController.getView().drawBoard(this.game.getBoard().getBoard());
             playController.getGameManagement().eliminationRow();
