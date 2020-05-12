@@ -4,8 +4,6 @@ import java.awt.Color;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-import java.util.stream.Collectors;
-
 import pair.Pair;
 import piece.Block;
 import piece.BlockImpl;
@@ -23,10 +21,10 @@ public class Booster3Impl implements Booster {
     private boolean status;
 
     /**
-     * @param actualStatus : the initial status of the booster.
+     * 
      */
-    public Booster3Impl(final boolean actualStatus) {
-        this.status = actualStatus;
+    public Booster3Impl() {
+        this.status = true;
     }
 
     @Override
@@ -54,11 +52,6 @@ public class Booster3Impl implements Booster {
                 this.status = true;
             }
         }
-    }
-
-    @Override
-    public final void setBoosterStatus(final boolean status) {
-        this.status = status;
     }
 
 }
