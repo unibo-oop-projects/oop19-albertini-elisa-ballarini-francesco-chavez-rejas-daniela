@@ -69,7 +69,6 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
         if (e.getKeyCode() == KeyEvent.VK_2) {
             this.logics.cancelTopLine();
         }
-        
         //BOOSTER 3
         // When pressed, deletes the first row from the button
         if(e.getKeyCode() == KeyEvent.VK_3) {
@@ -98,21 +97,5 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
     @Override
     public void setSpeed(final Speed speed) {
         this.logics.setSpeed(speed);
-    }
-
-    @Override
-    public void enableBooster1() {
-        this.logics.setBooster1(true);
-    }
-
-    @Override
-    public void enableBooster2() {
-        this.logics.setBooster2(true);
-    }
-    
-    //TODO Dani's change
-    @Override
-    public void enableBooster3() {
-        this.logics.setBooster3(true);
     }
 }

@@ -143,6 +143,13 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
+    public void switchPiece() {
+        if (this.view != null) {
+            this.booster3.useBooster(this.playController);
+        }
+    }
+
+    @Override
     public void setMovements(final Movements movements) {
         this.movements = movements;
     }
@@ -155,27 +162,5 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     @Override
     public void setSpeed(final Speed speed) {
         this.speed = speed;
-    }
-
-    @Override
-    public void setBooster1(final boolean status) {
-        this.booster1.setBoosterStatus(status);
-    }
-
-    @Override
-    public void setBooster2(final boolean status) {
-        this.booster2.setBoosterStatus(status);
-    }
-
-    @Override
-    public void setBooster3(final boolean status) {
-        this.booster3.setBoosterStatus(status);
-    }
-
-    @Override
-    public final void switchPiece() {
-        if (this.view != null) {
-            this.booster3.useBooster(this.playController);
-        }
     }
 }

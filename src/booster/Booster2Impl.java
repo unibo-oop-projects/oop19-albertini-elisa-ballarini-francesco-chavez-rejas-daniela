@@ -7,14 +7,19 @@ import playcontroller.PlayController;
 
 public class Booster2Impl implements Booster {
     private boolean boosterStatus;
+    private int lastPoints;
 
+    private static final int ACTIVATE_BOOSTER_RANGE = 250;
     public Booster2Impl(final boolean boosterStatus) {
         this.boosterStatus = boosterStatus;
+        this.lastPoints = 0;
     }
 
     @Override
     public void useBooster(final PlayController playController) {
+        this.controlStatus(playController.getGame().getScore().getScore());
         if (this.boosterStatus) {
+            this.lastPoints = playController.getGame().getScore().getScore();
             // By default, it tries to cancel the higher row
             int rowNumber = playController.getGame().getBoard().getColSize() - 1;
             // For each block, if it's in a row lower than rowNumber, the rowNumber gets
@@ -31,9 +36,12 @@ public class Booster2Impl implements Booster {
             this.boosterStatus = false;
         }
     }
-
-    @Override
-    public void setBoosterStatus(final boolean boosterStatus) {
-        this.boosterStatus = boosterStatus;
+    
+    private void controlStatus(final int currentPoints) {
+        if (!this.boosterStatus) {
+            if (currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
+                this.boosterStatus = true;
+            }
+        }
     }
 }

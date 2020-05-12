@@ -29,21 +29,4 @@ public interface TetrisKeyListener extends KeyListener {
      * @param view 
      */
     void setView(ViewGame view);
-
-    /**
-     * Enables the use of the Booster 1 (cancels all lines with 80% or more blocks in it).
-     * 
-     */
-    void enableBooster1();
-
-    /**
-     * Enables the use of the Booster 2 (cancels the top line).
-     * 
-     */
-    void enableBooster2();
-
-    /**
-     * Enables the use of the Booster 3 (switch current piece on board with 1x1 piece).
-     */
-    void enableBooster3();
 }

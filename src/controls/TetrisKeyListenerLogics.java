@@ -79,6 +79,12 @@ public interface TetrisKeyListenerLogics {
      * 
      */
     void cancelTopLine();
+    
+    /**
+     * Uses the booster 3: switch the current piece on the board of the game with a
+     * 1x1 piece.
+     */
+    void switchPiece();
 
     /**
      * Sets the Movements.
@@ -99,35 +105,5 @@ public interface TetrisKeyListenerLogics {
      * 
      * @param speed 
      */
-    void setSpeed(Speed speed);
-
-    /**
-     * Sets the status of the booster 1 (true if it can be activated, false
-     * otherwise).
-     * 
-     * @param status 
-     */
-    void setBooster1(boolean status);
-
-    /**
-     * Sets the status of the booster 2 (true if it can be activated, false
-     * otherwise).
-     * 
-     * @param status 
-     */
-    void setBooster2(boolean status);
-
-    /**
-     * Sets the status of the booster 3 (true if it can be activated, false
-     * otherwise).
-     * 
-     * @param status 
-     */
-    void setBooster3(boolean status);
-
-    /**
-     * Uses the booster 3: switch the current piece on the board of the game with a
-     * 1x1 piece.
-     */
-    void switchPiece();
+    void setSpeed(Speed speed);  
 }

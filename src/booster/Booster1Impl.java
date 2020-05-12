@@ -9,14 +9,19 @@ import playcontroller.PlayController;
 
 public class Booster1Impl implements Booster {
     private boolean boosterStatus;
+    private int lastPoints;
 
+    private static final int ACTIVATE_BOOSTER_RANGE = 500;
     public Booster1Impl(final boolean boosterStatus) {
         this.boosterStatus = boosterStatus;
+        this.lastPoints = 0;
     }
 
     @Override
     public void useBooster(final PlayController playController) {
+        this.controlStatus(playController.getGame().getScore().getScore());
         if (this.boosterStatus) {
+            this.lastPoints = playController.getGame().getScore().getScore();
             // Value: rowNumber, Key: number of blocks in that row
             final Map<Integer, Integer> repetitionInRow = new HashMap<>();
 
@@ -37,15 +42,17 @@ public class Booster1Impl implements Booster {
                 }
             }
             playController.getGame().getBoard().cancelLines(rowsToDelete);
-            // playController.getGame().getBoard().updateField();
-            // playController.getView().drawBoard(this.game.getBoard().getBoard());
             playController.getGameManagement().eliminationRow();
             this.boosterStatus = false;
+            
         }
     }
-
-    @Override
-    public void setBoosterStatus(final boolean boosterStatus) {
-        this.boosterStatus = boosterStatus;
+    
+    private void controlStatus(final int currentPoints) {
+        if (!this.boosterStatus) {
+            if (currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
+                this.boosterStatus = true;
+            }
+        }
     }
 }
