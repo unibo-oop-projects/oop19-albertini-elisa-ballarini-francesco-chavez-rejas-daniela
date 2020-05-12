@@ -21,9 +21,16 @@ public interface HoldBox {
 	 */
 	boolean canHold();
 	
-	
+	/**
+	 * This method sets the canHold flag
+	 * 
+	 * @param bool
+	 */
 	void setCanHold(boolean bool);
 	
+	/**
+	 * This method is called only for the first hold, it holds the current piece and sets the next piece as new current
+	 */
 	void firstHold();
 	
 }

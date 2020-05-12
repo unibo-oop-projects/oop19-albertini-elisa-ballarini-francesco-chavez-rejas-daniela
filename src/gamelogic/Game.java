@@ -7,24 +7,56 @@ import pair.Pair;
 
 public interface Game {
 
+	/**
+	 * @return the current piece
+	 */
 	Block getCurrent();
 
+	/**
+	 * @return the next piece
+	 */
 	Block getNext();
 
+	/**
+	 * @return true if the game is Over, otherwise return false
+	 */
 	boolean isOver();
 
+	/**
+	 * If the hold is available this method takes the current piece apart, if it's the first call sets the next piece as new 
+	 * current, otherwise sets the last hold as new current
+	 */
 	void hold();
 
+	/**
+	 * This method sets the current piece as a new obstacle on the board
+	 */
 	void placePiece();
 
+	/**
+	 * @param the positions to check
+	 * @return true if the position is legal, otherwise return false
+	 */
 	boolean isLegalPosition(Set<Pair<Integer, Integer>> piece);
 	
+	/**
+	 * @return true if the current piece is on a legal position, otherwise return false
+	 */
 	boolean isCurrentLegal();
 	
+	/**
+	 * @return the object board
+	 */
 	Board getBoard();
 	
+	/**
+	 * @return the object score
+	 */
 	Score getScore();
 	
+	/**
+	 * @return the object holdBox
+	 */
 	HoldBox getHoldBox();
 
 }

@@ -33,13 +33,20 @@ public interface Board {
 	void placePiece();
 	
 	/**
-	 * This method clears the 
-	 * @param lines
+	 * This method deletes the lines passed in input
+	 * 
+	 * @param the rows to delete
 	 */
 	void cancelLines(Set<Integer> lines);
 	
+	/**
+	 * @return the board 
+	 */
 	Map<Pair<Integer, Integer>, Color> getBoard();
 	
+	/**
+	 * This method checks if there are lines completed and calls the cancelLines on them
+	 */
 	void findRowsCompleted();
 	
 }

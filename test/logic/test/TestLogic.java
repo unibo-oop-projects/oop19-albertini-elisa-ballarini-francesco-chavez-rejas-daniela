@@ -10,22 +10,89 @@ import gamelogic.Board;
 import gamelogic.Game;
 import gamelogic.GameImpl;
 import gamelogic.HoldBox;
-import gamelogic.HoldBoxImpl;
 import gamelogic.Score;
-import gamelogic.ScoreImpl;
 import level.Levels;
 import pair.Pair;
-import piece.Block;
 import piece.Type;
 
 public class TestLogic {
-	private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty(), null);
+	private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty());
 	private final Score score = this.game.getScore();
 	private final HoldBox holdBox = this.game.getHoldBox();
 	private final Board board = this.game.getBoard();
+	Set<Integer> lines = new HashSet<>();
+	Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
+	private static final Set<Pair<Integer, Integer>> TRYBOARD1 = new HashSet<>();
+	static {
+		TRYBOARD1.add(new Pair<>(17, 3));
+		TRYBOARD1.add(new Pair<>(18, 3));
+		TRYBOARD1.add(new Pair<>(19, 3));
+		TRYBOARD1.add(new Pair<>(19, 4));
+	}
+
+	private static final Set<Pair<Integer, Integer>> TRYBOARD2 = new HashSet<>();
+	static {
+		TRYBOARD2.add(new Pair<>(2, 3));
+		TRYBOARD2.add(new Pair<>(3, 3));
+		TRYBOARD2.add(new Pair<>(4, 3));
+		TRYBOARD2.add(new Pair<>(4, 4));
+	}
+
+	private static final Set<Pair<Integer, Integer>> TRYBOARD3 = new HashSet<>();
+	static {
+		TRYBOARD3.add(new Pair<>(19, 0));
+		TRYBOARD3.add(new Pair<>(19, 1));
+		TRYBOARD3.add(new Pair<>(19, 2));
+		TRYBOARD3.add(new Pair<>(19, 3));
+		TRYBOARD3.add(new Pair<>(19, 4));
+		TRYBOARD3.add(new Pair<>(19, 5));
+		TRYBOARD3.add(new Pair<>(19, 6));
+		TRYBOARD3.add(new Pair<>(19, 7));
+		TRYBOARD3.add(new Pair<>(19, 8));
+	}
+
+	private static final Set<Pair<Integer, Integer>> TRYCURRENT1 = new HashSet<>();
+	static {
+		TRYCURRENT1.add(new Pair<>(0, 0));
+		TRYCURRENT1.add(new Pair<>(1, 0));
+		TRYCURRENT1.add(new Pair<>(2, 0));
+		TRYCURRENT1.add(new Pair<>(2, 1));
+	}
+
+	private static final Set<Pair<Integer, Integer>> TRYCURRENT2 = new HashSet<>();
+	static {
+		TRYCURRENT2.add(new Pair<>(0, 0));
+		TRYCURRENT2.add(new Pair<>(0, 1));
+		TRYCURRENT2.add(new Pair<>(0, 2));
+		TRYCURRENT2.add(new Pair<>(0, 3));
+		TRYCURRENT2.add(new Pair<>(0, 4));
+		TRYCURRENT2.add(new Pair<>(0, 5));
+		TRYCURRENT2.add(new Pair<>(0, 6));
+		TRYCURRENT2.add(new Pair<>(0, 7));
+		TRYCURRENT2.add(new Pair<>(0, 8));
+		TRYCURRENT2.add(new Pair<>(0, 9));
+	}
+
+	private static final Set<Pair<Integer, Integer>> TRYCURRENT3 = new HashSet<>();
+	static {
+		TRYCURRENT3.add(new Pair<>(0, 0));
+		TRYCURRENT3.add(new Pair<>(0, 1));
+		TRYCURRENT3.add(new Pair<>(0, 2));
+		TRYCURRENT3.add(new Pair<>(0, 3));
+		TRYCURRENT3.add(new Pair<>(0, 4));
+		TRYCURRENT3.add(new Pair<>(0, 5));
+		TRYCURRENT3.add(new Pair<>(0, 6));
+		TRYCURRENT3.add(new Pair<>(0, 7));
+		TRYCURRENT3.add(new Pair<>(0, 8));
+	}
 	
+	private static final Set<Pair<Integer, Integer>> TRYCURRENT4 = new HashSet<>();
+	static {
+		TRYCURRENT4.add(new Pair<>(0, 0));
+	}
+
 	/**
-	 * Tests the increment of the score with 1, 2, 3 or 4 lines eliminated
+	 * Tests class Score
 	 */
 	@org.junit.Test
 	public void testScore() {
@@ -45,7 +112,10 @@ public class TestLogic {
 		assertEquals(1660, this.score.getScore());
 		assertEquals(Levels.LEVEL_10, this.score.getLevel());
 	}
-	
+
+	/**
+	 * Tests the class HoldBox
+	 */
 	@org.junit.Test
 	public void testHoldBox() {
 		assertEquals(false, this.holdBox.isHolding());
@@ -64,10 +134,66 @@ public class TestLogic {
 		assertEquals(true, this.holdBox.isHolding());
 		assertEquals(false, this.holdBox.canHold());
 	}
-	
+
+	/**
+	 * Tests the class Board
+	 */
 	@org.junit.Test
 	public void testBoard() {
-		
+		this.game.getCurrent().setCoordinates(TRYCURRENT1);
+		this.game.getCurrent().setTop(17);
+		this.board.placePiece();
+		assertEquals(TRYBOARD1, this.board.getBoard().keySet());
+		this.board.getBoard().clear();
+		this.game.getCurrent().setCoordinates(TRYCURRENT3);
+		this.game.getCurrent().setTop(18);
+		this.game.getCurrent().setLeft(0);
+		this.board.placePiece();
+		this.game.getCurrent().setCoordinates(TRYCURRENT2);
+		this.game.getCurrent().setTop(19);
+		this.game.getCurrent().setLeft(0);
+		this.board.placePiece();
+		this.board.findRowsCompleted();
+		assertEquals(TRYBOARD3, this.board.getBoard().keySet());
+		this.game.getCurrent().setCoordinates(TRYCURRENT3);
+		this.game.getCurrent().setTop(18);
+		this.game.getCurrent().setLeft(0);
+		this.game.placePiece();
+		this.lines.add(19);
+		this.board.cancelLines(this.lines);
+		this.lines.remove(19);
+		assertEquals(TRYBOARD3, this.board.getBoard().keySet());
 	}
 	
+	/**
+	 * Tests the class GameImpl
+	 */
+	@org.junit.Test
+	public void testGameImpl() {
+		this.game.getCurrent().setCoordinates(TRYCURRENT3);
+		this.game.getCurrent().setTop(19);
+		this.game.getCurrent().setLeft(0);
+		this.game.placePiece();
+		this.coordinates.add(new Pair<>(19, 3));
+		assertEquals(false, this.game.isLegalPosition(this.coordinates));
+		this.coordinates.remove(new Pair<>(19, 3));
+		this.coordinates.add(new Pair<>(0, 0));
+		assertEquals(true, this.game.isLegalPosition(this.coordinates));
+		this.game.getCurrent().setCoordinates(TRYCURRENT3);
+		this.game.getCurrent().setTop(19);
+		this.game.getCurrent().setLeft(0);
+		assertEquals(false, this.game.isCurrentLegal());
+		this.game.getCurrent().setTop(18);
+		assertEquals(true, this.game.isCurrentLegal());
+		this.game.placePiece();
+		assertEquals(false, this.game.isOver());
+		this.game.getCurrent().setCoordinates(TRYCURRENT4);
+		this.game.getNext().setCoordinates(TRYCURRENT4);
+		this.game.placePiece();
+		assertEquals(false, this.game.isOver());
+		this.game.getNext().setCoordinates(TRYCURRENT4);
+		this.game.placePiece();
+		assertEquals(true, this.game.isOver());
+	}
+
 }

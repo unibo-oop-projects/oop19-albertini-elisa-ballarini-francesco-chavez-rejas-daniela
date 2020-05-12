@@ -29,7 +29,7 @@ public class BoardImpl implements Board {
 
 	@Override
 	public void placePiece() {
-		for (var i : this.game.getCurrent().getPosition()) {
+		for (Pair<Integer, Integer> i : this.game.getCurrent().getPosition()) {
 			this.board.put(i, this.game.getCurrent().getColor());
 		}
 	}
