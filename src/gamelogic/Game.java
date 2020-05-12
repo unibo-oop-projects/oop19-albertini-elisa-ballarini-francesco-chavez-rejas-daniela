@@ -58,5 +58,12 @@ public interface Game {
 	 * @return the object holdBox
 	 */
 	HoldBox getHoldBox();
+	
+	/**
+	 * This method change the current piece with the piece passed in input
+	 * 
+	 * @param The new piece
+	 */
+	void setCurrent(Block block);
 
 }

@@ -133,4 +133,9 @@ public class GameImpl implements Game {
 		return this.holdBox;
 	}
 
+	@Override
+	public void setCurrent(Block block) {
+		this.current = block;
+	}
+
 }
