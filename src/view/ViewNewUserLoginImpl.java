@@ -31,6 +31,9 @@ import java.awt.Graphics;
 import javax.swing.Box;
 import javax.swing.ImageIcon;
 
+/**
+ *
+ */
 public class ViewNewUserLoginImpl extends JPanel implements View {
 
     private static final long serialVersionUID = 1L;
@@ -43,12 +46,15 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
     private JTextField countryField;
     private JTextField ageField;
 
-    public ViewNewUserLoginImpl(ControllerLogin controllerLogin) {
+    /**
+     * @param controllerLogin 
+     */
+    public ViewNewUserLoginImpl(final ControllerLogin controllerLogin) {
         this.controller = controllerLogin;
     }
 
     @Override
-    public void initView(Dimension frameDimension) {
+    public final void initView(final Dimension frameDimension) {
         this.frameDim = frameDimension;
 
         setLayout(new BorderLayout(0, 0));
@@ -56,184 +62,184 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
         final JPanel pCenter = new JPanel();
         pCenter.setBackground(Color.BLACK);
         add(pCenter, BorderLayout.CENTER);
-        final GridBagLayout gbl_panel = new GridBagLayout();
-        gbl_panel.columnWidths = new int[] { 0, 0, 0, 0 };
-        gbl_panel.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-        gbl_panel.columnWeights = new double[] { 1.0, 1.0, 1.0, Double.MIN_VALUE };
-        gbl_panel.rowWeights = new double[] { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0 };// Double.MIN_VALUE};
-        pCenter.setLayout(gbl_panel);
+        final GridBagLayout gblPanel = new GridBagLayout();
+        gblPanel.columnWidths = new int[] { 0, 0, 0, 0 };
+        gblPanel.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        gblPanel.columnWeights = new double[] { 1.0, 1.0, 1.0, Double.MIN_VALUE };
+        gblPanel.rowWeights = new double[] { 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 0.0, 1.0 }; // Double.MIN_VALUE};
+        pCenter.setLayout(gblPanel);
 
         final Component verticalGlue = Box.createVerticalGlue();
-        final GridBagConstraints gbc_verticalGlue = new GridBagConstraints();
-        gbc_verticalGlue.insets = new Insets(0, 0, 5, 5);
-        gbc_verticalGlue.gridx = 1;
-        gbc_verticalGlue.gridy = 0;
-        pCenter.add(verticalGlue, gbc_verticalGlue);
+        final GridBagConstraints gbcVerticalGlue = new GridBagConstraints();
+        gbcVerticalGlue.insets = new Insets(0, 0, 5, 5);
+        gbcVerticalGlue.gridx = 1;
+        gbcVerticalGlue.gridy = 0;
+        pCenter.add(verticalGlue, gbcVerticalGlue);
 
         final JLabel newPlayerLabel = new JLabel("NEW PLAYER", SwingConstants.CENTER);
         newPlayerLabel.setFont(new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30));
         newPlayerLabel.setForeground(Color.GREEN);
-        final GridBagConstraints gbc_lblNewLabel = new GridBagConstraints();
-        gbc_lblNewLabel.insets = new Insets(0, 0, 5, 5);
-        gbc_lblNewLabel.gridx = 1;
-        gbc_lblNewLabel.gridy = 1;
-        pCenter.add(newPlayerLabel, gbc_lblNewLabel);
+        final GridBagConstraints gbcLblNewLabel = new GridBagConstraints();
+        gbcLblNewLabel.insets = new Insets(0, 0, 5, 5);
+        gbcLblNewLabel.gridx = 1;
+        gbcLblNewLabel.gridy = 1;
+        pCenter.add(newPlayerLabel, gbcLblNewLabel);
 
         final JLabel userLabel = new JLabel("User name: ");
         this.colorsAndFontMinorLabel(userLabel);
-        GridBagConstraints gbc_lblNewLabel_1 = new GridBagConstraints();
-        gbc_lblNewLabel_1.anchor = GridBagConstraints.EAST;
-        gbc_lblNewLabel_1.insets = new Insets(0, 0, 5, 5);
-        gbc_lblNewLabel_1.gridx = 0;
-        gbc_lblNewLabel_1.gridy = 2;
-        pCenter.add(userLabel, gbc_lblNewLabel_1);
+        GridBagConstraints gbcLblNewLabel1 = new GridBagConstraints();
+        gbcLblNewLabel1.anchor = GridBagConstraints.EAST;
+        gbcLblNewLabel1.insets = new Insets(0, 0, 5, 5);
+        gbcLblNewLabel1.gridx = 0;
+        gbcLblNewLabel1.gridy = 2;
+        pCenter.add(userLabel, gbcLblNewLabel1);
 
         this.nameField = new JTextField();
-        final GridBagConstraints gbc_textField = new GridBagConstraints();
-        gbc_textField.fill = GridBagConstraints.HORIZONTAL;
-        gbc_textField.insets = new Insets(0, 0, 5, 5);
-        gbc_textField.gridx = 1;
-        gbc_textField.gridy = 2;
-        pCenter.add(nameField, gbc_textField);
+        final GridBagConstraints gbcTextField = new GridBagConstraints();
+        gbcTextField.fill = GridBagConstraints.HORIZONTAL;
+        gbcTextField.insets = new Insets(0, 0, 5, 5);
+        gbcTextField.gridx = 1;
+        gbcTextField.gridy = 2;
+        pCenter.add(nameField, gbcTextField);
         nameField.setColumns(10);
 
-        final JLabel lblNewLabel_5 = new JLabel("New label");
-        this.setIconLabel(lblNewLabel_5);
-        final GridBagConstraints gbc_lblNewLabel_5 = new GridBagConstraints();
-        gbc_lblNewLabel_5.anchor = GridBagConstraints.WEST;
-        gbc_lblNewLabel_5.insets = new Insets(0, 0, 5, 0);
-        gbc_lblNewLabel_5.gridx = 2;
-        gbc_lblNewLabel_5.gridy = 2;
-        pCenter.add(lblNewLabel_5, gbc_lblNewLabel_5);
+        final JLabel lblNewLabel5 = new JLabel("New label");
+        this.setIconLabel(lblNewLabel5);
+        final GridBagConstraints gbcLblNewLabel5 = new GridBagConstraints();
+        gbcLblNewLabel5.anchor = GridBagConstraints.WEST;
+        gbcLblNewLabel5.insets = new Insets(0, 0, 5, 0);
+        gbcLblNewLabel5.gridx = 2;
+        gbcLblNewLabel5.gridy = 2;
+        pCenter.add(lblNewLabel5, gbcLblNewLabel5);
 
         final JLabel passwordLabel = new JLabel("Password: ");
         this.colorsAndFontMinorLabel(passwordLabel);
-        final GridBagConstraints gbc_lblNewLabel_2 = new GridBagConstraints();
-        gbc_lblNewLabel_2.anchor = GridBagConstraints.EAST;
-        gbc_lblNewLabel_2.insets = new Insets(0, 0, 5, 5);
-        gbc_lblNewLabel_2.gridx = 0;
-        gbc_lblNewLabel_2.gridy = 3;
-        pCenter.add(passwordLabel, gbc_lblNewLabel_2);
+        final GridBagConstraints gbcLblNewLabel2 = new GridBagConstraints();
+        gbcLblNewLabel2.anchor = GridBagConstraints.EAST;
+        gbcLblNewLabel2.insets = new Insets(0, 0, 5, 5);
+        gbcLblNewLabel2.gridx = 0;
+        gbcLblNewLabel2.gridy = 3;
+        pCenter.add(passwordLabel, gbcLblNewLabel2);
 
         this.passwordField = new JPasswordField();
-        final GridBagConstraints gbc_passwordField = new GridBagConstraints();
-        gbc_passwordField.fill = GridBagConstraints.HORIZONTAL;
-        gbc_passwordField.insets = new Insets(0, 0, 5, 5);
-        gbc_passwordField.gridx = 1;
-        gbc_passwordField.gridy = 3;
-        pCenter.add(passwordField, gbc_passwordField);
+        final GridBagConstraints gbcpasswordField = new GridBagConstraints();
+        gbcpasswordField.fill = GridBagConstraints.HORIZONTAL;
+        gbcpasswordField.insets = new Insets(0, 0, 5, 5);
+        gbcpasswordField.gridx = 1;
+        gbcpasswordField.gridy = 3;
+        pCenter.add(passwordField, gbcpasswordField);
 
-        final JLabel lblNewLabel_6 = new JLabel("New label");
-        this.setIconLabel(lblNewLabel_6);
-        final GridBagConstraints gbc_lblNewLabel_6 = new GridBagConstraints();
-        gbc_lblNewLabel_6.anchor = GridBagConstraints.WEST;
-        gbc_lblNewLabel_6.insets = new Insets(0, 0, 5, 0);
-        gbc_lblNewLabel_6.gridx = 2;
-        gbc_lblNewLabel_6.gridy = 3;
-        pCenter.add(lblNewLabel_6, gbc_lblNewLabel_6);
+        final JLabel lblNewLabel6 = new JLabel("New label");
+        this.setIconLabel(lblNewLabel6);
+        final GridBagConstraints gbcLblNewLabel6 = new GridBagConstraints();
+        gbcLblNewLabel6.anchor = GridBagConstraints.WEST;
+        gbcLblNewLabel6.insets = new Insets(0, 0, 5, 0);
+        gbcLblNewLabel6.gridx = 2;
+        gbcLblNewLabel6.gridy = 3;
+        pCenter.add(lblNewLabel6, gbcLblNewLabel6);
 
         final JLabel countryLabel = new JLabel("Country");
         this.colorsAndFontMinorLabel(countryLabel);
-        final GridBagConstraints gbc_lblNewLabel_3 = new GridBagConstraints();
-        gbc_lblNewLabel_3.anchor = GridBagConstraints.EAST;
-        gbc_lblNewLabel_3.insets = new Insets(0, 0, 5, 5);
-        gbc_lblNewLabel_3.gridx = 0;
-        gbc_lblNewLabel_3.gridy = 4;
-        pCenter.add(countryLabel, gbc_lblNewLabel_3);
+        final GridBagConstraints gbcLblNewLabel3 = new GridBagConstraints();
+        gbcLblNewLabel3.anchor = GridBagConstraints.EAST;
+        gbcLblNewLabel3.insets = new Insets(0, 0, 5, 5);
+        gbcLblNewLabel3.gridx = 0;
+        gbcLblNewLabel3.gridy = 4;
+        pCenter.add(countryLabel, gbcLblNewLabel3);
 
         this.countryField = new JTextField();
-        final GridBagConstraints gbc_textField_1 = new GridBagConstraints();
-        gbc_textField_1.fill = GridBagConstraints.HORIZONTAL;
-        gbc_textField_1.insets = new Insets(0, 0, 5, 5);
-        gbc_textField_1.gridx = 1;
-        gbc_textField_1.gridy = 4;
-        pCenter.add(countryField, gbc_textField_1);
+        final GridBagConstraints gbcTextField1 = new GridBagConstraints();
+        gbcTextField1.fill = GridBagConstraints.HORIZONTAL;
+        gbcTextField1.insets = new Insets(0, 0, 5, 5);
+        gbcTextField1.gridx = 1;
+        gbcTextField1.gridy = 4;
+        pCenter.add(countryField, gbcTextField1);
         countryField.setColumns(10);
 
-        final JLabel lblNewLabel_7 = new JLabel("New label");
-        this.setIconLabel(lblNewLabel_7);
-        final GridBagConstraints gbc_lblNewLabel_7 = new GridBagConstraints();
-        gbc_lblNewLabel_7.anchor = GridBagConstraints.WEST;
-        gbc_lblNewLabel_7.insets = new Insets(0, 0, 5, 0);
-        gbc_lblNewLabel_7.gridx = 2;
-        gbc_lblNewLabel_7.gridy = 4;
-        pCenter.add(lblNewLabel_7, gbc_lblNewLabel_7);
+        final JLabel lblNewLabel7 = new JLabel("New label");
+        this.setIconLabel(lblNewLabel7);
+        final GridBagConstraints gbcLblNewLabel7 = new GridBagConstraints();
+        gbcLblNewLabel7.anchor = GridBagConstraints.WEST;
+        gbcLblNewLabel7.insets = new Insets(0, 0, 5, 0);
+        gbcLblNewLabel7.gridx = 2;
+        gbcLblNewLabel7.gridy = 4;
+        pCenter.add(lblNewLabel7, gbcLblNewLabel7);
 
         final JLabel ageLabel = new JLabel("Age");
         this.colorsAndFontMinorLabel(ageLabel);
-        final GridBagConstraints gbc_lblAge = new GridBagConstraints();
-        gbc_lblAge.anchor = GridBagConstraints.EAST;
-        gbc_lblAge.insets = new Insets(0, 0, 5, 5);
-        gbc_lblAge.gridx = 0;
-        gbc_lblAge.gridy = 5;
-        pCenter.add(ageLabel, gbc_lblAge);
+        final GridBagConstraints gbcLblAge = new GridBagConstraints();
+        gbcLblAge.anchor = GridBagConstraints.EAST;
+        gbcLblAge.insets = new Insets(0, 0, 5, 5);
+        gbcLblAge.gridx = 0;
+        gbcLblAge.gridy = 5;
+        pCenter.add(ageLabel, gbcLblAge);
 
         this.ageField = new JTextField();
-        final GridBagConstraints gbc_textField_2 = new GridBagConstraints();
-        gbc_textField_2.fill = GridBagConstraints.HORIZONTAL;
-        gbc_textField_2.insets = new Insets(0, 0, 5, 5);
-        gbc_textField_2.gridx = 1;
-        gbc_textField_2.gridy = 5;
-        pCenter.add(ageField, gbc_textField_2);
+        final GridBagConstraints gbcTextField2 = new GridBagConstraints();
+        gbcTextField2.fill = GridBagConstraints.HORIZONTAL;
+        gbcTextField2.insets = new Insets(0, 0, 5, 5);
+        gbcTextField2.gridx = 1;
+        gbcTextField2.gridy = 5;
+        pCenter.add(ageField, gbcTextField2);
         ageField.setColumns(10);
 
-        final JLabel lblNewLabel_8 = new JLabel("New label");
-        this.setIconLabel(lblNewLabel_8);
-        final GridBagConstraints gbc_lblNewLabel_8 = new GridBagConstraints();
-        gbc_lblNewLabel_8.anchor = GridBagConstraints.WEST;
-        gbc_lblNewLabel_8.insets = new Insets(0, 0, 5, 0);
-        gbc_lblNewLabel_8.gridx = 2;
-        gbc_lblNewLabel_8.gridy = 5;
-        pCenter.add(lblNewLabel_8, gbc_lblNewLabel_8);
+        final JLabel lblNewLabel8 = new JLabel("New label");
+        this.setIconLabel(lblNewLabel8);
+        final GridBagConstraints gbcLblNewLabel8 = new GridBagConstraints();
+        gbcLblNewLabel8.anchor = GridBagConstraints.WEST;
+        gbcLblNewLabel8.insets = new Insets(0, 0, 5, 0);
+        gbcLblNewLabel8.gridx = 2;
+        gbcLblNewLabel8.gridy = 5;
+        pCenter.add(lblNewLabel8, gbcLblNewLabel8);
 
         final JButton btnCreate = new JButton("create");
         this.colorsAndFontButton(btnCreate);
         btnCreate.addActionListener(e -> this.checkCreate());
-        final GridBagConstraints gbc_btnCreate = new GridBagConstraints();
-        gbc_btnCreate.fill = GridBagConstraints.HORIZONTAL;
-        gbc_btnCreate.insets = new Insets(0, 0, 5, 5);
-        gbc_btnCreate.gridx = 1;
-        gbc_btnCreate.gridy = 6;
-        pCenter.add(btnCreate, gbc_btnCreate);
+        final GridBagConstraints gbcBtnCreate = new GridBagConstraints();
+        gbcBtnCreate.fill = GridBagConstraints.HORIZONTAL;
+        gbcBtnCreate.insets = new Insets(0, 0, 5, 5);
+        gbcBtnCreate.gridx = 1;
+        gbcBtnCreate.gridy = 6;
+        pCenter.add(btnCreate, gbcBtnCreate);
 
         final JButton bntBack = new JButton("BACK");
         this.colorsAndFontButton(bntBack);
         bntBack.addActionListener(e -> this.controller.switchView(LoginTypes.GENERAL));
-        final GridBagConstraints gbc_btnNewButton = new GridBagConstraints();
-        gbc_btnNewButton.anchor = GridBagConstraints.EAST;
-        gbc_btnNewButton.insets = new Insets(0, 0, 5, 5);
-        gbc_btnNewButton.gridx = 0;
-        gbc_btnNewButton.gridy = 7;
-        pCenter.add(bntBack, gbc_btnNewButton);
+        final GridBagConstraints gbcBtnNewButton = new GridBagConstraints();
+        gbcBtnNewButton.anchor = GridBagConstraints.EAST;
+        gbcBtnNewButton.insets = new Insets(0, 0, 5, 5);
+        gbcBtnNewButton.gridx = 0;
+        gbcBtnNewButton.gridy = 7;
+        pCenter.add(bntBack, gbcBtnNewButton);
 
         final JButton btnMenu = new JButton("MENU");
         this.colorsAndFontButton(btnMenu);
         btnMenu.addActionListener(e -> this.controller.backToMenu());
-        final GridBagConstraints gbc_btnNewButton_1 = new GridBagConstraints();
-        gbc_btnNewButton_1.anchor = GridBagConstraints.WEST;
-        gbc_btnNewButton_1.insets = new Insets(0, 0, 5, 0);
-        gbc_btnNewButton_1.gridx = 2;
-        gbc_btnNewButton_1.gridy = 7;
-        pCenter.add(btnMenu, gbc_btnNewButton_1);
+        final GridBagConstraints gbcBtnNewButton1 = new GridBagConstraints();
+        gbcBtnNewButton1.anchor = GridBagConstraints.WEST;
+        gbcBtnNewButton1.insets = new Insets(0, 0, 5, 0);
+        gbcBtnNewButton1.gridx = 2;
+        gbcBtnNewButton1.gridy = 7;
+        pCenter.add(btnMenu, gbcBtnNewButton1);
 
-        Component verticalGlue_1 = Box.createVerticalGlue();
-        GridBagConstraints gbc_verticalGlue_1 = new GridBagConstraints();
-        gbc_verticalGlue_1.insets = new Insets(0, 0, 0, 5);
-        gbc_verticalGlue_1.gridx = 1;
-        gbc_verticalGlue_1.gridy = 8;
-        pCenter.add(verticalGlue_1, gbc_verticalGlue_1);
+        Component verticalGlue1 = Box.createVerticalGlue();
+        GridBagConstraints gbcVerticalGlue1 = new GridBagConstraints();
+        gbcVerticalGlue1.insets = new Insets(0, 0, 0, 5);
+        gbcVerticalGlue1.gridx = 1;
+        gbcVerticalGlue1.gridy = 8;
+        pCenter.add(verticalGlue1, gbcVerticalGlue1);
 
         Component verticalStrut = Box.createVerticalStrut(this.frameDim.height / 5);
         add(verticalStrut, BorderLayout.SOUTH);
 
-        Component horizontalStrut_1 = Box.createHorizontalStrut(this.frameDim.width / 5);
-        add(horizontalStrut_1, BorderLayout.WEST);
+        Component horizontalStrut1 = Box.createHorizontalStrut(this.frameDim.width / 5);
+        add(horizontalStrut1, BorderLayout.WEST);
 
-        Component horizontalStrut_2 = Box.createHorizontalStrut(this.frameDim.width / 5);
-        add(horizontalStrut_2, BorderLayout.EAST);
+        Component horizontalStrut2 = Box.createHorizontalStrut(this.frameDim.width / 5);
+        add(horizontalStrut2, BorderLayout.EAST);
 
-        Component verticalStrut_1 = Box.createVerticalStrut(this.frameDim.height / 5);
-        add(verticalStrut_1, BorderLayout.NORTH);
+        Component verticalStrut1 = Box.createVerticalStrut(this.frameDim.height / 5);
+        add(verticalStrut1, BorderLayout.NORTH);
     }
 
     private boolean checkAllFieldFill() {
@@ -267,12 +273,12 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
     }
 
     @Override
-    public JPanel getMainPanel() {
+    public final JPanel getMainPanel() {
         return this;
     }
 
     @Override
-    public void paintComponent(final Graphics g) {
+    public final void paintComponent(final Graphics g) {
 
         final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
         g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);

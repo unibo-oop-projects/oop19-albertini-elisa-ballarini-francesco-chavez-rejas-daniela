@@ -32,7 +32,6 @@ public class ViewMainMenuImpl extends JPanel implements View {
 
     private static final int MINOR_BUTTON_TEXT_SIZE = 60;
     private final ControllerMainMenu controller;
-    private Dimension frameDim; // TODO Refactor dimension based on the method
 
     /**
      * @param controllerMainMenu : controller of the application.
@@ -44,7 +43,6 @@ public class ViewMainMenuImpl extends JPanel implements View {
 
     @Override
     public final void initView(final Dimension frameDimension) {
-        this.frameDim = frameDimension;
         UIManager.put("Button.select", Color.YELLOW);
         this.setLayout(new BorderLayout());
         final JPanel center = new JPanel(new GridBagLayout());
@@ -57,22 +55,23 @@ public class ViewMainMenuImpl extends JPanel implements View {
         centralButtons.setOpaque(false);
         final JButton customPiece = new JButton("CUSTOM PIECE BUILDER");
         setBackgroundAndBorder(customPiece);
-        customPiece.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE));
+        customPiece.setFont(new Font(Font.MONOSPACED, Font.PLAIN, frameDimension.height / 10));
         customPiece.addActionListener(e -> this.controller.changeController(EnumFactory.CUSTOM));
         customPiece.setFocusPainted(false);
         final JButton play = new JButton("PLAY");
         setBackgroundAndBorder(play);
-        play.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE));
+        play.setFont(new Font(Font.MONOSPACED, Font.PLAIN, frameDimension.height / 10));
         play.addActionListener(e -> this.controller.changeController(EnumFactory.SETTINGS));
         play.setFocusPainted(false);
         final JButton description = new JButton("DESCRIPTION");
         setBackgroundAndBorder(description);
-        final Dimension bottomCoupleDimension = new Dimension(40, 40);
+        final Dimension bottomCoupleDimension = new Dimension(frameDimension.width / 10, frameDimension.height / 15);
+        description.setFont(new Font(Font.MONOSPACED, Font.PLAIN, frameDimension.height / 15));
         description.setPreferredSize(bottomCoupleDimension);
         description.addActionListener(e -> new ViewGameDescription(this.controller.getManager()));
         description.setFocusPainted(false);
-        description.setFont(new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10));
         final JButton login = new JButton();
+        login.setFont(new Font(Font.MONOSPACED, Font.PLAIN, frameDimension.height / 15));
         if (this.controller.getPlayer().isEmpty()) {
             login.setText("LOGIN");
             login.addActionListener(e -> this.controller.changeController(EnumFactory.LOGIN));
@@ -113,6 +112,7 @@ public class ViewMainMenuImpl extends JPanel implements View {
         c.gridx = 1;
         c.gridy = 2;
         centralButtons.add(description, c);
+        c.fill = GridBagConstraints.BOTH;
         c.anchor = GridBagConstraints.CENTER;
         c.gridy = 3;
         centralButtons.add(rigidArea, c);
@@ -125,11 +125,6 @@ public class ViewMainMenuImpl extends JPanel implements View {
         final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg"))).getImage();
         g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
 
-    }
-
-    // TODO Switch all the newFont() with this method
-    private Font getDefaultFont() {
-        return new Font(Font.MONOSPACED, Font.PLAIN, MINOR_BUTTON_TEXT_SIZE - 10);
     }
 
     private void setBackgroundAndBorder(final JButton button) {

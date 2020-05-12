@@ -29,199 +29,202 @@ import java.util.Base64;
 import java.awt.Component;
 import javax.swing.Box;
 
+/**
+ *
+ */
 public class ViewUserLoginImpl extends JPanel implements View {
 
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-//	private static final Color BACKGROUND_COLOR = Color.BLUE;
-//	private static final Color LETTERS_COLOR= Color.WHITE;
+    private final ControllerLogin controllerLogin;
+    private JTextField usernameField;
+    private JPasswordField passwordField;
+    private Dimension frameDim;
 
-	private final ControllerLogin controllerLogin;
-	private JTextField usernameField;
-	private JPasswordField passwordField;
-	private Dimension frameDim;
+    /**
+     * @param controllerLogin : controller of the application.
+     */
+    public ViewUserLoginImpl(final ControllerLogin controllerLogin) {
+        this.controllerLogin = controllerLogin;
+    }
 
-	public ViewUserLoginImpl(ControllerLogin controllerLogin) {
-		this.controllerLogin = controllerLogin;
-	}
+    @Override
+    public final void initView(final Dimension frameDimension) {
+        this.frameDim = frameDimension;
 
-	@Override
-	public void initView(Dimension frameDimension) {
-		this.frameDim = frameDimension;
-		
-		setLayout(new BorderLayout(0, 0));
+        setLayout(new BorderLayout(0, 0));
 
-		final JPanel pCenter = new JPanel();
-		pCenter.setBackground(Color.BLACK);
-		add(pCenter, BorderLayout.CENTER);
-		final GridBagLayout gbl_pCenter = new GridBagLayout();
-		gbl_pCenter.columnWidths = new int[] { 0, 0, 0 };
-		gbl_pCenter.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
-		gbl_pCenter.columnWeights = new double[] { 1.0, 1.0, Double.MIN_VALUE };
-		gbl_pCenter.rowWeights = new double[] { 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, Double.MIN_VALUE };// check
-		pCenter.setLayout(gbl_pCenter);
+        final JPanel pCenter = new JPanel();
+        pCenter.setBackground(Color.BLACK);
+        add(pCenter, BorderLayout.CENTER);
+        final GridBagLayout gblPCenter = new GridBagLayout();
+        gblPCenter.columnWidths = new int[] { 0, 0, 0 };
+        gblPCenter.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+        gblPCenter.columnWeights = new double[] { 1.0, 1.0, Double.MIN_VALUE };
+        gblPCenter.rowWeights = new double[] { 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, Double.MIN_VALUE };
+        pCenter.setLayout(gblPCenter);
 
-		Component verticalGlue = Box.createVerticalGlue();
-		final GridBagConstraints gbc_verticalGlue = new GridBagConstraints();
-		gbc_verticalGlue.insets = new Insets(0, 0, 5, 5);
-		gbc_verticalGlue.gridx = 0;
-		gbc_verticalGlue.gridy = 0;
-		pCenter.add(verticalGlue, gbc_verticalGlue);
+        Component verticalGlue = Box.createVerticalGlue();
+        final GridBagConstraints gbcVerticalGlue = new GridBagConstraints();
+        gbcVerticalGlue.insets = new Insets(0, 0, 5, 5);
+        gbcVerticalGlue.gridx = 0;
+        gbcVerticalGlue.gridy = 0;
+        pCenter.add(verticalGlue, gbcVerticalGlue);
 
-		final JLabel titleLabel = new JLabel("LOGIN EXISTING PLAYER");
-		titleLabel.setFont(new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30));
-		titleLabel.setForeground(Color.GREEN);
-		final GridBagConstraints gbc_lblLoginExistingPlayer = new GridBagConstraints();
-		gbc_lblLoginExistingPlayer.gridwidth = 2;
-		gbc_lblLoginExistingPlayer.insets = new Insets(0, 0, 5, 0);
-		gbc_lblLoginExistingPlayer.gridx = 0;
-		gbc_lblLoginExistingPlayer.gridy = 1;
-		pCenter.add(titleLabel, gbc_lblLoginExistingPlayer);
+        final JLabel titleLabel = new JLabel("LOGIN EXISTING PLAYER");
+        titleLabel.setFont(new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30));
+        titleLabel.setForeground(Color.GREEN);
+        final GridBagConstraints gbcLblLoginExistingPlayer = new GridBagConstraints();
+        gbcLblLoginExistingPlayer.gridwidth = 2;
+        gbcLblLoginExistingPlayer.insets = new Insets(0, 0, 5, 0);
+        gbcLblLoginExistingPlayer.gridx = 0;
+        gbcLblLoginExistingPlayer.gridy = 1;
+        pCenter.add(titleLabel, gbcLblLoginExistingPlayer);
 
-		final JLabel lblUsername = new JLabel("username:");
-		this.colorsAndFontMinorLabel(lblUsername);
-		final GridBagConstraints gbc_lblUsername = new GridBagConstraints();
-		gbc_lblUsername.anchor = GridBagConstraints.EAST;
-		gbc_lblUsername.insets = new Insets(0, 0, 5, 5);
-		gbc_lblUsername.gridx = 0;
-		gbc_lblUsername.gridy = 2;
-		pCenter.add(lblUsername, gbc_lblUsername);
+        final JLabel lblUsername = new JLabel("username:");
+        this.colorsAndFontMinorLabel(lblUsername);
+        final GridBagConstraints gbcLblUsername = new GridBagConstraints();
+        gbcLblUsername.anchor = GridBagConstraints.EAST;
+        gbcLblUsername.insets = new Insets(0, 0, 5, 5);
+        gbcLblUsername.gridx = 0;
+        gbcLblUsername.gridy = 2;
+        pCenter.add(lblUsername, gbcLblUsername);
 
-		this.usernameField = new JTextField();
-		this.usernameField.setText("insert username");
-		final GridBagConstraints gbc_txtInsertYourUsername = new GridBagConstraints();
-		gbc_txtInsertYourUsername.fill = GridBagConstraints.HORIZONTAL;
-		gbc_txtInsertYourUsername.insets = new Insets(0, 0, 5, 0);
-		gbc_txtInsertYourUsername.gridx = 1;
-		gbc_txtInsertYourUsername.gridy = 2;
-		pCenter.add(usernameField, gbc_txtInsertYourUsername);
-		this.usernameField.setColumns(10);
+        this.usernameField = new JTextField();
+        this.usernameField.setText("insert username");
+        final GridBagConstraints gbcTxtInsertYourUsername = new GridBagConstraints();
+        gbcTxtInsertYourUsername.fill = GridBagConstraints.HORIZONTAL;
+        gbcTxtInsertYourUsername.insets = new Insets(0, 0, 5, 0);
+        gbcTxtInsertYourUsername.gridx = 1;
+        gbcTxtInsertYourUsername.gridy = 2;
+        pCenter.add(usernameField, gbcTxtInsertYourUsername);
+        this.usernameField.setColumns(10);
 
-		final JLabel lblPassword = new JLabel("password:");
-		this.colorsAndFontMinorLabel(lblPassword);
-		final GridBagConstraints gbc_lblPassword = new GridBagConstraints();
-		gbc_lblPassword.anchor = GridBagConstraints.EAST;
-		gbc_lblPassword.insets = new Insets(0, 0, 5, 5);
-		gbc_lblPassword.gridx = 0;
-		gbc_lblPassword.gridy = 3;
-		pCenter.add(lblPassword, gbc_lblPassword);
+        final JLabel lblPassword = new JLabel("password:");
+        this.colorsAndFontMinorLabel(lblPassword);
+        final GridBagConstraints gbcLblPassword = new GridBagConstraints();
+        gbcLblPassword.anchor = GridBagConstraints.EAST;
+        gbcLblPassword.insets = new Insets(0, 0, 5, 5);
+        gbcLblPassword.gridx = 0;
+        gbcLblPassword.gridy = 3;
+        pCenter.add(lblPassword, gbcLblPassword);
 
-		this.passwordField = new JPasswordField();
-		this.passwordField.setText("insert password");
-		final GridBagConstraints gbc_pwdInsertYourPassword = new GridBagConstraints();
-		gbc_pwdInsertYourPassword.fill = GridBagConstraints.HORIZONTAL;
-		gbc_pwdInsertYourPassword.insets = new Insets(0, 0, 5, 0);
-		gbc_pwdInsertYourPassword.gridx = 1;
-		gbc_pwdInsertYourPassword.gridy = 3;
-		pCenter.add(passwordField, gbc_pwdInsertYourPassword);
+        this.passwordField = new JPasswordField();
+        this.passwordField.setText("insert password");
+        final GridBagConstraints gbcPwdInsertYourPassword = new GridBagConstraints();
+        gbcPwdInsertYourPassword.fill = GridBagConstraints.HORIZONTAL;
+        gbcPwdInsertYourPassword.insets = new Insets(0, 0, 5, 0);
+        gbcPwdInsertYourPassword.gridx = 1;
+        gbcPwdInsertYourPassword.gridy = 3;
+        pCenter.add(passwordField, gbcPwdInsertYourPassword);
 
-		final JButton loginButton = new JButton("LOGIN");
-		this.colorsAndFontButton(loginButton);
-		loginButton.addActionListener(e -> this.checkLogin());
-		final GridBagConstraints gbc_btnLogin = new GridBagConstraints();
-		gbc_btnLogin.gridwidth = 2;
-		gbc_btnLogin.insets = new Insets(0, 0, 5, 0);
-		gbc_btnLogin.gridx = 0;
-		gbc_btnLogin.gridy = 4;
-		pCenter.add(loginButton, gbc_btnLogin);
+        final JButton loginButton = new JButton("LOGIN");
+        this.colorsAndFontButton(loginButton);
+        loginButton.addActionListener(e -> this.checkLogin());
+        final GridBagConstraints gbcBtnLogin = new GridBagConstraints();
+        gbcBtnLogin.gridwidth = 2;
+        gbcBtnLogin.insets = new Insets(0, 0, 5, 0);
+        gbcBtnLogin.gridx = 0;
+        gbcBtnLogin.gridy = 4;
+        pCenter.add(loginButton, gbcBtnLogin);
 
-		final JButton backButton = new JButton("BACK");
-		this.colorsAndFontButton(backButton);
-		backButton.addActionListener(e -> this.controllerLogin.switchView(LoginTypes.GENERAL));
-		final GridBagConstraints gbc_backButton = new GridBagConstraints();
-		gbc_backButton.gridwidth = 2;
-		gbc_backButton.insets = new Insets(0, 0, 5, 0);
-		gbc_backButton.gridx = 0;
-		gbc_backButton.gridy = 5;
-		pCenter.add(backButton, gbc_backButton);
+        final JButton backButton = new JButton("BACK");
+        this.colorsAndFontButton(backButton);
+        backButton.addActionListener(e -> this.controllerLogin.switchView(LoginTypes.GENERAL));
+        final GridBagConstraints gbcBackButton = new GridBagConstraints();
+        gbcBackButton.gridwidth = 2;
+        gbcBackButton.insets = new Insets(0, 0, 5, 0);
+        gbcBackButton.gridx = 0;
+        gbcBackButton.gridy = 5;
+        pCenter.add(backButton, gbcBackButton);
 
-		final JButton menuButton = new JButton("MENU");
-		this.colorsAndFontButton(menuButton);
-		menuButton.addActionListener(e -> this.backMainMenu());
-		final GridBagConstraints gbc_menuButton = new GridBagConstraints();
-		gbc_menuButton.gridwidth = 2;
-		gbc_menuButton.insets = new Insets(0, 0, 5, 0);
-		gbc_menuButton.gridx = 0;
-		gbc_menuButton.gridy = 6;
-		pCenter.add(menuButton, gbc_menuButton);
+        final JButton menuButton = new JButton("MENU");
+        this.colorsAndFontButton(menuButton);
+        menuButton.addActionListener(e -> this.backMainMenu());
+        final GridBagConstraints gbcMenuButton = new GridBagConstraints();
+        gbcMenuButton.gridwidth = 2;
+        gbcMenuButton.insets = new Insets(0, 0, 5, 0);
+        gbcMenuButton.gridx = 0;
+        gbcMenuButton.gridy = 6;
+        pCenter.add(menuButton, gbcMenuButton);
 
-		Component verticalGlue_1 = Box.createVerticalGlue();
-		GridBagConstraints gbc_verticalGlue_1 = new GridBagConstraints();
-		gbc_verticalGlue_1.insets = new Insets(0, 0, 0, 5);
-		gbc_verticalGlue_1.gridx = 0;
-		gbc_verticalGlue_1.gridy = 7;
-		pCenter.add(verticalGlue_1, gbc_verticalGlue_1);
+        Component verticalGlue1 = Box.createVerticalGlue();
+        GridBagConstraints gbcVerticalGlue1 = new GridBagConstraints();
+        gbcVerticalGlue1.insets = new Insets(0, 0, 0, 5);
+        gbcVerticalGlue1.gridx = 0;
+        gbcVerticalGlue1.gridy = 7;
+        pCenter.add(verticalGlue1, gbcVerticalGlue1);
 
-		Component verticalStrut = Box.createVerticalStrut(this.frameDim.height / 5);
-		add(verticalStrut, BorderLayout.NORTH);
+        Component verticalStrut = Box.createVerticalStrut(this.frameDim.height / 5);
+        add(verticalStrut, BorderLayout.NORTH);
 
-		Component verticalStrut_1 = Box.createVerticalStrut(this.frameDim.height / 5);
-		add(verticalStrut_1, BorderLayout.SOUTH);
+        Component verticalStrut1 = Box.createVerticalStrut(this.frameDim.height / 5);
+        add(verticalStrut1, BorderLayout.SOUTH);
 
-		Component horizontalStrut = Box.createHorizontalStrut(this.frameDim.width / 20);
-		add(horizontalStrut, BorderLayout.WEST);
+        Component horizontalStrut = Box.createHorizontalStrut(this.frameDim.width / 20);
+        add(horizontalStrut, BorderLayout.WEST);
 
-		Component horizontalStrut_1 = Box.createHorizontalStrut(this.frameDim.width / 20);
-		add(horizontalStrut_1, BorderLayout.EAST);
-	}
+        Component horizontalStrut1 = Box.createHorizontalStrut(this.frameDim.width / 20);
+        add(horizontalStrut1, BorderLayout.EAST);
+    }
 
-	private void checkLogin() {
-		if (this.usernameField.getText().isBlank() || this.passwordField.getPassword().length == 0) {
-			JOptionPane.showMessageDialog(this, "All fields have to be fill", "Fill", JOptionPane.ERROR_MESSAGE);
-		} else {
-			byte[] temp = new String(this.passwordField.getPassword()).getBytes(StandardCharsets.UTF_8);
-			this.controllerLogin.tryLog(this.usernameField.getText(), Base64.getEncoder().encodeToString(temp));
-			this.isPlayerLog();
-		}
-	}
+    private void checkLogin() {
+        if (this.usernameField.getText().isBlank() || this.passwordField.getPassword().length == 0) {
+            JOptionPane.showMessageDialog(this, "All fields have to be fill", "Fill", JOptionPane.ERROR_MESSAGE);
+        } else {
+            byte[] temp = new String(this.passwordField.getPassword()).getBytes(StandardCharsets.UTF_8);
+            this.controllerLogin.tryLog(this.usernameField.getText(), Base64.getEncoder().encodeToString(temp));
+            this.isPlayerLog();
+        }
+    }
 
-	private void isPlayerLog() {
-		if (this.controllerLogin.getPlayer().isEmpty()) {
-			JOptionPane.showMessageDialog(this, "Incorrect username or password.", "Try again.",
-					JOptionPane.ERROR_MESSAGE);
-		} else {
-			JOptionPane.showMessageDialog(this, "Successfull log!", "Log in", JOptionPane.INFORMATION_MESSAGE);
-			this.controllerLogin.backToMenu();
-		}
-	}
+    private void isPlayerLog() {
+        if (this.controllerLogin.getPlayer().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Incorrect username or password.", "Try again.",
+                    JOptionPane.ERROR_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this, "Successfull log!", "Log in", JOptionPane.INFORMATION_MESSAGE);
+            this.controllerLogin.backToMenu();
+        }
+    }
 
-	private void backMainMenu() {
-		if (this.controllerLogin.getPlayer().isEmpty()) {
-			int choice = JOptionPane.showConfirmDialog(null, "Come back to main menu?\n" + "You have not logged yet.",
-					"Main Menu", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
-			if (choice == 0) {
-				this.controllerLogin.backToMenu();
-			}
-		} else {
-			this.controllerLogin.backToMenu();
-		}
-	}
+    private void backMainMenu() {
+        if (this.controllerLogin.getPlayer().isEmpty()) {
+            int choice = JOptionPane.showConfirmDialog(null, "Come back to main menu?\n" + "You have not logged yet.",
+                    "Main Menu", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (choice == 0) {
+                this.controllerLogin.backToMenu();
+            }
+        } else {
+            this.controllerLogin.backToMenu();
+        }
+    }
 
-	@Override
-	public JPanel getMainPanel() {
-		return this;
-	}
+    @Override
+    public final JPanel getMainPanel() {
+        return this;
+    }
 
-	private void colorsAndFontButton(final JComponent component) {
-		final Font tempFont = new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30);
-		component.setBackground(Color.GREEN);
-		component.setForeground(Color.BLACK);
-		component.setFont(tempFont);
-	}
+    private void colorsAndFontButton(final JComponent component) {
+        final Font tempFont = new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 30);
+        component.setBackground(Color.GREEN);
+        component.setForeground(Color.BLACK);
+        component.setFont(tempFont);
+    }
 
-	private void colorsAndFontMinorLabel(final JLabel component) {
-		final Font tempFont = new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 40);
-		component.setBackground(Color.BLACK);
-		component.setForeground(Color.GREEN);
-		component.setFont(tempFont);
-	}
+    private void colorsAndFontMinorLabel(final JLabel component) {
+        final Font tempFont = new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 40);
+        component.setBackground(Color.BLACK);
+        component.setForeground(Color.GREEN);
+        component.setFont(tempFont);
+    }
 
-	@Override
-	public void paintComponent(final Graphics g) {
+    @Override
+    public final void paintComponent(final Graphics g) {
 
-		final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
-		g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
+        final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
+        g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
 
-	}
+    }
 
 }

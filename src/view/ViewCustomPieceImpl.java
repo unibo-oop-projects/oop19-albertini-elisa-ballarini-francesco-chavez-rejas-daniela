@@ -38,7 +38,6 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
     private static final Color DEFAULT_COLOR = Color.PINK;
     private static final int SIZEGRID = 4;
     private static final int SIZE_LABEL = 15;
-//    private Dimension frameDimension; // TODO Refactor based on this dimension set in the method
     private Map<JButton, Pair<Integer, Integer>> squares;
     private JLabel labelColor;
 
@@ -52,7 +51,6 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 
     @Override
     public final void initView(final Dimension frameDimension) {
-//        this.frameDimension = frameDimension;
         final Dimension rigidAreaDim = new Dimension(frameDimension.width / 20, frameDimension.height / 20);
         this.setOpaque(false);
         setLayout(new BorderLayout(SIZEGRID, SIZEGRID));
@@ -75,12 +73,11 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
             }
         }
         pCentre.add(buttons, BorderLayout.CENTER);
-        final JPanel pEastInternal = new JPanel(new GridBagLayout()); // Griglia flessibile
+        final JPanel pEastInternal = new JPanel(new GridBagLayout());
         pEastInternal.setOpaque(false);
-//      pEastInternal.setBorder(new TitledBorder("GridBagLayout"));
-        final GridBagConstraints cnst = new GridBagConstraints(); // 1-a riga
+        final GridBagConstraints cnst = new GridBagConstraints();
         cnst.gridy = 0;
-        cnst.insets = new Insets(3, 3, 3, 3); // spazio attorno al comp.
+        cnst.insets = new Insets(3, 3, 3, 3);
         cnst.fill = GridBagConstraints.BOTH;
         Component glueArea = Box.createGlue();
         pEastInternal.add(glueArea, cnst);
@@ -117,7 +114,7 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
             controller.setCurrentColor(changeColor);
             this.draw();
         });
-        pEastInternal.add(colorButton, cnst); // prossima riga
+        pEastInternal.add(colorButton, cnst);
         cnst.gridy++;
         final JButton saveButton = new JButton("SAVE");
         saveButton.addActionListener(e -> this.controller.saveAttempt());

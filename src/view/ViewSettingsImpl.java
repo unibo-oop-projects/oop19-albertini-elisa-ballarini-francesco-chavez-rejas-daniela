@@ -96,7 +96,6 @@ public class ViewSettingsImpl extends JPanel implements View {
         pCenter.add(lblUseCustomPiece, gbcLabelUseCustomPiece);
 
         final Checkbox checkCustomBox = new Checkbox();
-//        checkCustomBox.setState(true); //Prova se va senza settaggio iniziale
         if (!this.controllerSettings.checkCustomsPresent()) {
             checkCustomBox.setLabel("no custom pieces present to be used");
             checkCustomBox.setEnabled(false);
@@ -172,7 +171,7 @@ public class ViewSettingsImpl extends JPanel implements View {
         final JButton btnStart = new JButton("START");
         this.colorsAndFontButton(btnStart);
         btnStart.addActionListener(e -> {
-            if (/*checkCustomBox.isEnabled() &&*/ checkCustomBox.getState()) { //controllo inutile && ma prima era uguale e non andava
+            if (checkCustomBox.getState()) { 
                 System.out.println("[ViewSttingsImpl] added custom to tempList");
                 this.controllerSettings.setCustomList();
             }

@@ -79,11 +79,4 @@ public interface CustomPieceModel {
      */
     void savePlayerPiece(Player player);
 
-    /**
-     * @return a String that show the current parameters of the custom piece that
-     *         has been drawn by the user.
-     */
-    String toString();
-
-
 }
