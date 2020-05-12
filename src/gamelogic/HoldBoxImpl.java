@@ -4,43 +4,43 @@ import piece.Block;
 
 public class HoldBoxImpl implements HoldBox {
 
-	private boolean isHolding = false;
-	private boolean canHold = true;
-	private Block hold;
-	private Game game;
-	
-	public HoldBoxImpl(Game game) {
-		this.game = game;
-	}
+    private boolean isHolding;
+    private boolean canHold = true;
+    private Block hold;
+    private final Game game;
 
-	@Override
-	public Block hold() {
-		Block tmp = this.hold.clone();
-		this.hold = this.game.getCurrent().clone();
-		this.hold.resetPiece();
-		return tmp;
-	}
+    public HoldBoxImpl(final Game game) {
+        this.game = game;
+    }
 
-	@Override
-	public void firstHold() {
-		this.hold = this.game.getCurrent().clone();
-		this.hold.resetPiece();
-		this.isHolding = true;
-	}
+    @Override
+    public Block hold() {
+        final Block tmp = this.hold.duplicate();
+        this.hold = this.game.getCurrent().duplicate();
+        this.hold.resetPiece();
+        return tmp;
+    }
 
-	@Override
-	public boolean isHolding() {
-		return this.isHolding;
-	}
+    @Override
+    public void firstHold() {
+        this.hold = this.game.getCurrent().duplicate();
+        this.hold.resetPiece();
+        this.isHolding = true;
+    }
 
-	@Override
-	public boolean canHold() {
-		return this.canHold;
-	}
+    @Override
+    public boolean isHolding() {
+        return this.isHolding;
+    }
 
-	@Override
-	public void setCanHold(boolean bool) {
-		this.canHold = bool;
-	}
+    @Override
+    public boolean canHold() {
+        return this.canHold;
+    }
+
+    @Override
+    public void setCanHold(final boolean bool) {
+        this.canHold = bool;
+    }
 
 }
