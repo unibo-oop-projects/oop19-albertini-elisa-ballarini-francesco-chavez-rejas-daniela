@@ -2,8 +2,6 @@ package gamemanagement;
 
 import level.Levels;
 import playcontroller.PlayController;
-import timercontroller.TimerController;
-import timercontroller.TimerControllerImpl;
 
 /**
  * This class implements the interface GameManagement.

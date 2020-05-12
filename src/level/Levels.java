@@ -14,7 +14,7 @@ public enum Levels {
     LEVEL_1(1000), LEVEL_2(900), LEVEL_3(800), LEVEL_4(700), LEVEL_5(600), LEVEL_6(550), LEVEL_7(500), LEVEL_8(450), LEVEL_9(400), LEVEL_10(350);
 
     private final int speed;
-    private static Levels[] vals = values();
+    private static Levels[] levels = values();
 
     Levels(final int speed) {
         this.speed = speed;
@@ -35,12 +35,12 @@ public enum Levels {
     public Levels getNextLevel() {
         // the index of the next level
         final int next = this.ordinal() + 1;
-        if (next < vals.length) {
+        if (next < levels.length) {
             // return that level
-            return vals[this.ordinal() + 1];
+            return levels[this.ordinal() + 1];
         } else {
-            // after level 10 it would return always level 10
-            return LEVEL_10;
+            // after the last level it would return the last level
+            return levels[levels.length - 1];
         }
     }
 
