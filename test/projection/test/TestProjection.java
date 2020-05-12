@@ -13,6 +13,8 @@ import gamelogic.Game;
 import gamelogic.GameImpl;
 import level.Levels;
 import pair.Pair;
+import piece.BlockImpl;
+import piece.Type;
 import projection.Projection;
 import projection.ProjectionImpl;
 
@@ -43,9 +45,8 @@ public class TestProjection {
 
     @org.junit.Before
     public void initProjection() {
-        // select piece J
-        // this.play.stop();
-        this.game.getCurrent().setCoordinates(COORDINATES);
+        // select piece L
+        this.game.setCurrent(new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
     }
 
     /**
