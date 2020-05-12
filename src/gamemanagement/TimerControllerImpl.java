@@ -1,4 +1,4 @@
-package timercontroller;
+package gamemanagement;
 
 import java.awt.event.ActionListener;
 

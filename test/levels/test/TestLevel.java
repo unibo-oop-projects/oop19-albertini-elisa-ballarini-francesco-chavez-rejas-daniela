@@ -19,7 +19,7 @@ public class TestLevel {
     private static final int LEVEL8 = 450;
     private static final int LEVEL9 = 400;
     private static final int LEVEL10 = 350;
-    
+
     /**
      * Tests the speed associated to each level.
      */

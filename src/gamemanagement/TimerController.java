@@ -1,4 +1,4 @@
-package timercontroller;
+package gamemanagement;
 
 /**
  * This class is the controller of the timer. It defines the mechanics of the
