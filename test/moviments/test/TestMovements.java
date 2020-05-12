@@ -5,7 +5,6 @@ import static org.junit.Assert.assertEquals;
 import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
-
 import gamelogic.Board;
 import gamelogic.Game;
 import gamelogic.GameImpl;
@@ -13,21 +12,20 @@ import level.Levels;
 import movements.Movements;
 import movements.MovementsImpl;
 import pair.Pair;
-import sound.Sound;
-import sound.SoundImpl;
 
 /**
- * This class tests methods of class Movements. In this test I can test just the
- * main methods and some of them "functionality", other are too difficult or
- * impossible to test. 
+ * This class tests methods of class Movements. To test specific pieces I set
+ * coordinates and center in the current piece because I cannot assign which it
+ * will be (it's randomized).
  */
 public class TestMovements {
-    private static final int SIZE_O = 2;
-    private static final int SIZE_V = 3;
-    private static final int LEFT = 1;
-    private static final int TOP = 0;
+    private static final int SIZE_Y = 2;
+    private static final int SIZE_X = 3;
+    private static final int EXPECTED_LEFT = 1;
+    private static final int EXPECTED_TOP = 0;
     private static final int TOP_BOTTOM_BEFORE = 18;
     private static final int TOP_BOTTOM_AFTER = 17;
+    // sets with coordinates of the rotated pieces
     // J piece
     private static final Set<Pair<Integer, Integer>> COORDINATES_J = new HashSet<>();
     static {
@@ -188,11 +186,58 @@ public class TestMovements {
         COORDINATES_3_T.add(new Pair<>(2, 0));
         COORDINATES_3_T.add(new Pair<>(2, 1));
     }
+    // CUSTOM piece
+    private static final Set<Pair<Integer, Integer>> COORDINATES_CUSTOM = new HashSet<>();
+    static {
+        COORDINATES_CUSTOM.add(new Pair<>(0, 0));
+        COORDINATES_CUSTOM.add(new Pair<>(1, 0));
+        COORDINATES_CUSTOM.add(new Pair<>(1, 1));
+        COORDINATES_CUSTOM.add(new Pair<>(2, 0));
+        COORDINATES_CUSTOM.add(new Pair<>(2, 1));
+        COORDINATES_CUSTOM.add(new Pair<>(2, 2));
+        COORDINATES_CUSTOM.add(new Pair<>(3, 1));
+        COORDINATES_CUSTOM.add(new Pair<>(3, 2));
+        COORDINATES_CUSTOM.add(new Pair<>(3, 3));
+    }
+    private static final Set<Pair<Integer, Integer>> COORDINATES_1_CUSTOM = new HashSet<>();
+    static {
+        COORDINATES_1_CUSTOM.add(new Pair<>(0, 1));
+        COORDINATES_1_CUSTOM.add(new Pair<>(0, 2));
+        COORDINATES_1_CUSTOM.add(new Pair<>(0, 3));
+        COORDINATES_1_CUSTOM.add(new Pair<>(1, 0));
+        COORDINATES_1_CUSTOM.add(new Pair<>(1, 1));
+        COORDINATES_1_CUSTOM.add(new Pair<>(1, 2));
+        COORDINATES_1_CUSTOM.add(new Pair<>(2, 0));
+        COORDINATES_1_CUSTOM.add(new Pair<>(2, 1));
+        COORDINATES_1_CUSTOM.add(new Pair<>(3, 0));
+    }
+    private static final Set<Pair<Integer, Integer>> COORDINATES_2_CUSTOM = new HashSet<>();
+    static {
+        COORDINATES_2_CUSTOM.add(new Pair<>(0, 0));
+        COORDINATES_2_CUSTOM.add(new Pair<>(0, 1));
+        COORDINATES_2_CUSTOM.add(new Pair<>(0, 2));
+        COORDINATES_2_CUSTOM.add(new Pair<>(1, 1));
+        COORDINATES_2_CUSTOM.add(new Pair<>(1, 2));
+        COORDINATES_2_CUSTOM.add(new Pair<>(1, 3));
+        COORDINATES_2_CUSTOM.add(new Pair<>(2, 2));
+        COORDINATES_2_CUSTOM.add(new Pair<>(2, 3));
+        COORDINATES_2_CUSTOM.add(new Pair<>(3, 3));
+    }
+    private static final Set<Pair<Integer, Integer>> COORDINATES_3_CUSTOM = new HashSet<>();
+    static {
+        COORDINATES_3_CUSTOM.add(new Pair<>(0, 3));
+        COORDINATES_3_CUSTOM.add(new Pair<>(1, 2));
+        COORDINATES_3_CUSTOM.add(new Pair<>(1, 3));
+        COORDINATES_3_CUSTOM.add(new Pair<>(2, 1));
+        COORDINATES_3_CUSTOM.add(new Pair<>(2, 2));
+        COORDINATES_3_CUSTOM.add(new Pair<>(2, 3));
+        COORDINATES_3_CUSTOM.add(new Pair<>(3, 0));
+        COORDINATES_3_CUSTOM.add(new Pair<>(3, 1));
+        COORDINATES_3_CUSTOM.add(new Pair<>(3, 2));
+    }
     private final Pair<Integer, Integer> centerType1 = new Pair<>(1, 1);
     private final Pair<Integer, Integer> centerType2 = new Pair<>(0, 1);
-    //TODO
-    Sound sound = new SoundImpl();
-    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty(), this.sound);
+    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty());
     private final Movements mov = new MovementsImpl(this.game);
 
     @org.junit.Before
@@ -212,7 +257,7 @@ public class TestMovements {
         this.mov.rotateClockwise();
         this.game.getCurrent().setLeft(0);
         this.mov.moveRight();
-        assertEquals(LEFT, this.game.getCurrent().getLeft());
+        assertEquals(EXPECTED_LEFT, this.game.getCurrent().getLeft());
     }
 
     /**
@@ -221,16 +266,16 @@ public class TestMovements {
     @org.junit.Test
     public void testMoveLeft() {
         this.mov.moveLeft();
-        assertEquals(LEFT - 1, this.game.getCurrent().getLeft());
+        assertEquals(EXPECTED_LEFT - 1, this.game.getCurrent().getLeft());
     }
 
     /**
-     * Tests the fix for the piece rotates out of the playground on the
-     * left size. (it is shifted to the right)
+     * Tests the fix for the piece rotates on the left wall (it is shifted to the right).
      */
     @org.junit.Test
-    public void testFixRotationOutOfThePlaygroudLeft() {
-        this.game.getCurrent().setCoordinates(COORDINATES_2_J); // this is the right position
+    public void testFixRotationLeft() {
+        // this is the right position
+        this.game.getCurrent().setCoordinates(COORDINATES_2_J);
         this.game.getCurrent().setLeft(0);
         assertEquals(0, this.game.getCurrent().getLeft());
         this.mov.rotateClockwise();
@@ -238,24 +283,24 @@ public class TestMovements {
     }
 
     /**
-     * Test the fix for the piece rotates out of the playground on the
-     * right side. (it is shifted to the left)
+     * Test the fix for the piece rotates on the right wall (it is shifted to the left).
      */
     @org.junit.Test
-    public void testFixRotationOutOfThePlaygroudRight() {
-        this.game.getCurrent().setCoordinates(COORDINATES_3_J); // this is the right position
-        this.game.getCurrent().setLeft(Board.rowLength - SIZE_O);
-        assertEquals(Board.rowLength - SIZE_O, this.game.getCurrent().getLeft());
+    public void testFixRotationRight() {
+        // this is the right position
+        this.game.getCurrent().setCoordinates(COORDINATES_3_J);
+        this.game.getCurrent().setLeft(Board.rowLength - SIZE_Y);
+        assertEquals(Board.rowLength - SIZE_Y, this.game.getCurrent().getLeft());
         this.mov.rotateClockwise();
-        assertEquals(Board.rowLength - SIZE_V, this.game.getCurrent().getLeft());
+        assertEquals(Board.rowLength - SIZE_X, this.game.getCurrent().getLeft());
     }
 
     /**
-     * Test the fix for the piece rotates out of the playground on the
+     * Test the fix for the piece rotates on the
      * bottom. 
      */
     @org.junit.Test
-    public void testFixRotationOutOfThePlaygroudBottom() {
+    public void testFixRotationBottom() {
         this.game.getCurrent().setCoordinates(COORDINATES_J); 
         this.game.getCurrent().setCenter(centerType1);
         this.game.getCurrent().setLeft(3);
@@ -272,11 +317,11 @@ public class TestMovements {
     @org.junit.Test
     public void testDropDown() {
         this.mov.dropDown();
-        assertEquals(TOP + 1, this.game.getCurrent().getTop());
+        assertEquals(EXPECTED_TOP + 1, this.game.getCurrent().getTop());
     }
 
     /**
-     * Tests the clockwise rotation.
+     * Tests the clockwise rotation of piece J.
      * Checks also the center.
      */
     @org.junit.Test
@@ -419,6 +464,30 @@ public class TestMovements {
     }
 
     /**
+     * Tests the clockwise rotation of piece CUSTOM.
+     * Checks also the center.
+     */
+    @org.junit.Test
+    public void testRotateClockwiseCUSTOM() {
+        this.game.getCurrent().setCoordinates(COORDINATES_CUSTOM);
+        this.game.getCurrent().setCenter(this.centerType1);
+        this.game.getCurrent().setLeft(3);
+        assertEquals(COORDINATES_CUSTOM, this.game.getCurrent().getCoordinates());
+        this.mov.rotateClockwise();
+        assertEquals(COORDINATES_1_CUSTOM, this.game.getCurrent().getCoordinates());
+        assertEquals(new Pair<>(1, 2), this.game.getCurrent().getCenter());
+        this.mov.rotateClockwise();
+        assertEquals(COORDINATES_2_CUSTOM, this.game.getCurrent().getCoordinates());
+        assertEquals(new Pair<>(2, 2), this.game.getCurrent().getCenter());
+        this.mov.rotateClockwise();
+        assertEquals(COORDINATES_3_CUSTOM, this.game.getCurrent().getCoordinates());
+        assertEquals(new Pair<>(2, 1), this.game.getCurrent().getCenter());
+        this.mov.rotateClockwise();
+        assertEquals(COORDINATES_CUSTOM, this.game.getCurrent().getCoordinates());
+        assertEquals(new Pair<>(1, 1), this.game.getCurrent().getCenter());
+    }
+
+    /**
      * Tests the counterclockwise rotation of piece J.
      * Checks also the center.
      */
@@ -557,6 +626,30 @@ public class TestMovements {
         assertEquals(new Pair<>(1, 0), this.game.getCurrent().getCenter());
         this.mov.rotateCounterclockwise();
         assertEquals(COORDINATES_T, this.game.getCurrent().getCoordinates());
+        assertEquals(new Pair<>(1, 1), this.game.getCurrent().getCenter());
+    }
+
+    /**
+     * Tests the counterclockwise rotation of CUSTOM piece.
+     * Checks also the center.
+     */
+    @org.junit.Test
+    public void testRotateCounterclockwiseCUSTOM() {
+        this.game.getCurrent().setCoordinates(COORDINATES_CUSTOM);
+        this.game.getCurrent().setCenter(this.centerType1);
+        this.game.getCurrent().setLeft(3);
+        assertEquals(COORDINATES_CUSTOM, this.game.getCurrent().getCoordinates());
+        this.mov.rotateCounterclockwise();
+        assertEquals(COORDINATES_3_CUSTOM, this.game.getCurrent().getCoordinates());
+        assertEquals(new Pair<>(2, 1), this.game.getCurrent().getCenter());
+        this.mov.rotateCounterclockwise();
+        assertEquals(COORDINATES_2_CUSTOM, this.game.getCurrent().getCoordinates());
+        assertEquals(new Pair<>(2, 2), this.game.getCurrent().getCenter());
+        this.mov.rotateCounterclockwise();
+        assertEquals(COORDINATES_1_CUSTOM, this.game.getCurrent().getCoordinates());
+        assertEquals(new Pair<>(1, 2), this.game.getCurrent().getCenter());
+        this.mov.rotateCounterclockwise();
+        assertEquals(COORDINATES_CUSTOM, this.game.getCurrent().getCoordinates());
         assertEquals(new Pair<>(1, 1), this.game.getCurrent().getCenter());
     }
 }

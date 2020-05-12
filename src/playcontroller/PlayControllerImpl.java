@@ -37,7 +37,7 @@ public final class PlayControllerImpl implements PlayController {
         this.controllerManager = controllerManager;
         //create all the objects required for the game implementation
         this.sound = new SoundImpl();
-        this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom(), this.sound);
+        this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
         this.movements = new MovementsImpl(this.game);
         this.speed = new SpeedImpl(this.game, this.movements);
         this.gameManagement = new GameManagementImpl(this);
