@@ -21,10 +21,10 @@ public class Booster3Impl implements Booster {
     private boolean status;
 
     /**
-     * 
+     * @param status : initial status of the booster.
      */
-    public Booster3Impl() {
-        this.status = true;
+    public Booster3Impl(final boolean status) {
+        this.status = status;
     }
 
     @Override
