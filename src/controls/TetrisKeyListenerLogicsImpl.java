@@ -3,6 +3,7 @@ package controls;
 import booster.Booster;
 import booster.Booster1Impl;
 import booster.Booster2Impl;
+import booster.Booster3Impl;
 import gamegraphics.ViewGame;
 import gamelogic.Game;
 import movements.Movements;
@@ -17,11 +18,10 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     final private Projection projection;
     final private Sound sound;
     final private PlayController playController;
-    final private Booster booster1, booster2;
+    final private Booster booster1, booster2, booster3;
     private ViewGame view;
     private Speed speed;
     private Movements movements;
-    
 
     static private String soundNamePositioning = "movements_sound_1.wav";
     static private String soundNameMovements = "movements_sound_2.wav";
@@ -36,6 +36,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
 
         this.booster1 = new Booster1Impl(true);
         this.booster2 = new Booster2Impl(true);
+        this.booster3 = new Booster3Impl(true);
     }
 
     @Override
@@ -164,5 +165,17 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     @Override
     public void setBooster2(final boolean status) {
         this.booster2.setBoosterStatus(status);
+    }
+
+    @Override
+    public void setBooster3(final boolean status) {
+        this.booster3.setBoosterStatus(status);
+    }
+
+    @Override
+    public final void switchPiece() {
+        if (this.view != null) {
+            this.booster3.useBooster(this.playController);
+        }
     }
 }
