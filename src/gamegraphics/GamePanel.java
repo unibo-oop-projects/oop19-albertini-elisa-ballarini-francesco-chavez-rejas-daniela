@@ -68,8 +68,9 @@ public class GamePanel extends JPanel {
                         + "○ <b>ROTATE CLOCKWISE</b><br>• Press E button<br><br>○ <b>HOLDBOX</b><br>• Press ↑button <br>"
                         + "• Press W button<br><br>○ <b>ACCELERATED SPEED</b><br>• Hold ↓button  <br>"
                         + "• Hold S button<br>" + "○ <b>INSTANT POSITIONING</b><br>• Press SPACE<br><br>"
-                        + "○ <b>USE \"CANCEL LINES\" BOOSTER</b><br>• Press 1 button<br>"
-                        + "○ <b>USE \"CANCEL FIRST LINE\" BOOSTER</b><br>• Press 2 button<br></html>",
+                        + "○ <b>USE \"CANCEL LINES WITH 8 BLOCKS\" BOOSTER</b><br>• Press 1 button<br>"
+                        + "○ <b>USE \"CANCEL FIRST LINE\" BOOSTER</b><br>• Press 2 button<br>"
+                        + "○ <b>USE \"SWITCH WITH MINI-PIECE\" BOOSTER</b><br>• Press 3 button<br></html>",
                 JLabel.LEFT);
         controls.setPreferredSize(new Dimension(screenWidth - (screenHeight / 2) - (screenHeight / 4), screenHeight));
         controls.setFont(new Font(textFont, Font.PLAIN, 13));
