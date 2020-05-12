@@ -1,8 +1,8 @@
 package levels.test;
 
 import static org.junit.Assert.assertEquals;
-
 import level.Levels;
+
 
 /**
  * This class tests methods of class Levels.
@@ -35,7 +35,6 @@ public class TestLevel {
         assertEquals(Levels.LEVEL_8.getSpeed(), LEVEL8);
         assertEquals(Levels.LEVEL_9.getSpeed(), LEVEL9);
         assertEquals(Levels.LEVEL_10.getSpeed(), LEVEL10);
-
     }
 
     /**
