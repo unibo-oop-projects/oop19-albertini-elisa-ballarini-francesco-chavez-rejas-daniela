@@ -10,6 +10,7 @@ public class Booster2Impl implements Booster {
     private int lastPoints;
 
     private static final int ACTIVATE_BOOSTER_RANGE = 250;
+
     public Booster2Impl(final boolean boosterStatus) {
         this.boosterStatus = boosterStatus;
         this.lastPoints = 0;
@@ -36,12 +37,10 @@ public class Booster2Impl implements Booster {
             this.boosterStatus = false;
         }
     }
-    
+
     private void controlStatus(final int currentPoints) {
-        if (!this.boosterStatus) {
-            if (currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
-                this.boosterStatus = true;
-            }
+        if (!this.boosterStatus && currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
+            this.boosterStatus = true;
         }
     }
 }

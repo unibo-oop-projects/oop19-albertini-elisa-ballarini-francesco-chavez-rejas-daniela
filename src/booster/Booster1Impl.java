@@ -12,6 +12,7 @@ public class Booster1Impl implements Booster {
     private int lastPoints;
 
     private static final int ACTIVATE_BOOSTER_RANGE = 500;
+
     public Booster1Impl(final boolean boosterStatus) {
         this.boosterStatus = boosterStatus;
         this.lastPoints = 0;
@@ -44,15 +45,13 @@ public class Booster1Impl implements Booster {
             playController.getGame().getBoard().cancelLines(rowsToDelete);
             playController.getGameManagement().eliminationRow();
             this.boosterStatus = false;
-            
+
         }
     }
-    
+
     private void controlStatus(final int currentPoints) {
-        if (!this.boosterStatus) {
-            if (currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
-                this.boosterStatus = true;
-            }
+        if (!this.boosterStatus && currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
+            this.boosterStatus = true;
         }
     }
 }
