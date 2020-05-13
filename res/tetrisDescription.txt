@@ -1,15 +1,65 @@
 ﻿TETRIS
 
 
-The game “Tetris” has two ways to be played in this application. 
-The first is simple, you just click the “PLAY” button on the main menu and then in the setting area you choose your preferred level to start the game and press the “START” button to play the game, in this manner your score won’t be saved, you won’t be registered in the global rank and the custom pieces you made will be deleted at the end of the application.
-The second way is similar to the first one but has a plus: if you register yourself through the “LOG IN” button in the main menu, your info, score, and “custom pieces” (if you create some)will be saved. If you log in you can see all your info in your “PROFILE” and you will be able to use in the future the custom pieces you have made in the past, also your score will be saved and you will know your position in the global rank through your profile.
+MENU
+
+The game Tetris has two ways to be played in this application. The first is simple, you just click the PLAY button on the main menu and then you will be in the setting area. Choose your preferred game level and press the START button to play. In this way your score won’t be saved, you won’t be registered in the global rank and the custom pieces you made will be deleted when you close the application.
+The second way is similar to the first one but has a plus: if you register yourself through the LOGIN button in the main menu, your info, score, and custom pieces (if you create any) will be saved. If you log in you can see all your info in your PROFILE and you will be able to use your custom pieces, also your score will be saved and you will know your position in the global rank through your profile.
 
 
 CUSTOM PIECE BUILDER
-In this area of the application, you are able to create your own pieces to use during the game.
-The custom pieces will be saved in the memory of your profile if you have logged in, otherwise, they will be saved only for the time that the application is running.
+
+In this area of the application, you will be able to create your own pieces to use during the game.
+The custom pieces will be saved in the memory of your profile if you have logged in, otherwise, they will be saved only for the time the application is running.
 
 
 LOG IN / PROFILE
-When you run the application you will see in the main menu the button “LOGIN”, if you press it and register yourself as a new player or log in as an existing player, this button then will change to “PROFILE” in order to make you see your info. Then you will be able to log out just going into your profile and click on the “LOG OUT” button.
+
+When you run the application you will see in the main menu the button LOGIN, if you press it and register yourself as a new player or log in as an existing player, this button then will change to PROFILE in order to make you see your info. Then you will be able to log out just going into your profile and click on the LOGOUT button.
+
+
+GAME RULES
+
+When the game starts a piece starts falling through the playground till it reaches the bottom or it impacts with an old piece, at this point, it will be placed. You will be able to control its movements (such as translation to left and to right, clockwise and counterclockwise rotation) and its speed (activation of the “accelerated speed” and of the “instant positioning”).
+You can also activate the holdbox and three boosters. When you activate the booster 1 all lines filled with 8 or more blocks will be canceled, the booster 2 consists of canceling the first line that contains at least one block and the booster 3 switches the current piece on the grid with a mini piece of 1x1 size. Each booster can be used multiple times. When you use it, then you have to add a certain amount of points to your score to use it again ( booster 1: 750 points, booster 2: 250 points, and booster 3: 500 points).
+The piece falls until it touches the ground or a placed piece, in that case, you will have a really short time to modify its position and then it will be fixed on the ground. 
+When you complete any lines they will be canceled and your score will be increased. Every 150 points there will be a level up. Each level represents the falling speed of the piece and when the playground will be too full to represent a new piece there will be game over.
+
+
+
+
+
+
+CONTROLS
+
+
+PAUSE GAME   Press ESC button
+
+
+SHIFT RIGHT  Press D button
+
+
+SHIFT LEFT   Press A button
+
+
+ROTATE COUNTERCLOCKWISE  Press Q button
+
+
+ROTATE CLOCKWISE  Press E button
+
+
+HOLDBOX      Press W button
+
+
+ACCELERATED SPEED     Hold S button
+
+
+INSTANT POSITIONING   Press SPACE
+
+
+USE BOOSTER 1   Press 1 button
+
+
+USE BOOSTER 2   Press 2 button
+                        
+USE BOOSTER 3   Press 3 button
