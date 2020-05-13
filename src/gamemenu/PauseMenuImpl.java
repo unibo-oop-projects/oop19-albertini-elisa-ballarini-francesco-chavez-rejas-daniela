@@ -5,7 +5,7 @@ import javax.swing.JOptionPane;
 import gamegraphics.ViewGame;
 import playcontroller.PlayController;
 
-public class PauseMenuImpl implements PauseMenu {
+public class PauseMenuImpl implements GameMenu {
     final private PlayController playController;
     final private ViewGame viewGame;
 
@@ -15,7 +15,7 @@ public class PauseMenuImpl implements PauseMenu {
     }
 
     @Override
-    public void activate() {
+    public void activate(final int score) {
         this.playController.stop(); // Stops the Timer for the Pause
 
         final JCheckBox checkAudio = new JCheckBox("Mute Audio");
@@ -27,8 +27,9 @@ public class PauseMenuImpl implements PauseMenu {
             checkProjection.doClick(); // If the Projection is already turned off, the checkbox will be checked
         }
         final Object[] options = { "Quit to Main Menu", "Resume", "Restart", checkAudio, checkProjection };
-        final int optionSelected = JOptionPane.showOptionDialog(viewGame.getMainPanel(), "The Game is Paused", "Pause",
-                JOptionPane.DEFAULT_OPTION, JOptionPane.INFORMATION_MESSAGE, null, options, options[1]);
+        final int optionSelected = JOptionPane.showOptionDialog(viewGame.getMainPanel(),
+                "The Game is Paused\nYour Score is:" + score, "Pause", JOptionPane.DEFAULT_OPTION,
+                JOptionPane.INFORMATION_MESSAGE, null, options, options[1]);
 
         if (checkAudio.isSelected()) {
             this.playController.getSound().setEnable(false);

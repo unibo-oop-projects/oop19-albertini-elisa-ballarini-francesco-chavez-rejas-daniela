@@ -124,7 +124,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     @Override
     public void pauseGame() {
         if (this.view != null) {
-            this.view.pauseMenu();
+            this.view.pauseMenu(this.game.getScore().getScore());
         }
     }
 

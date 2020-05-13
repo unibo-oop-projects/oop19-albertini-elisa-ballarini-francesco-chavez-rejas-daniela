@@ -4,7 +4,7 @@ import javax.swing.JOptionPane;
 import gamegraphics.ViewGame;
 import playcontroller.PlayController;
 
-public class GameOverMenuImpl implements GameOverMenu {
+public class GameOverMenuImpl implements GameMenu {
     final private PlayController playController;
     final private ViewGame viewGame;
 

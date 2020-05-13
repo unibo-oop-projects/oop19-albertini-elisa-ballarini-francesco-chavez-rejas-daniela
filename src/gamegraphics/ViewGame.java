@@ -11,7 +11,7 @@ public interface ViewGame extends View {
      * Opens the Pause Menu and waits until it closes
      * 
      */
-    void pauseMenu();
+    void pauseMenu(int score);
 
     /**
      * Opens the GameOver Menu and waits until it closes

@@ -5,9 +5,8 @@ import java.awt.Dimension;
 import java.util.Map;
 import java.util.Set;
 import javax.swing.JPanel;
-import gamemenu.GameOverMenu;
 import gamemenu.GameOverMenuImpl;
-import gamemenu.PauseMenu;
+import gamemenu.GameMenu;
 import gamemenu.PauseMenuImpl;
 import pair.Pair;
 import playcontroller.PlayController;
@@ -17,8 +16,8 @@ import playcontroller.PlayController;
  */
 public class ViewGameImpl implements ViewGame {
     final private PlayController playController;
-    final private PauseMenu pauseMenu;
-    final private GameOverMenu gameOverMenu;
+    final private GameMenu pauseMenu;
+    final private GameMenu gameOverMenu;
     private GamePanel gamePanel;
 
     public ViewGameImpl(final PlayController playController) {
@@ -28,8 +27,8 @@ public class ViewGameImpl implements ViewGame {
     }
 
     @Override
-    public void pauseMenu() {
-        this.pauseMenu.activate();
+    public void pauseMenu(final int score) {
+        this.pauseMenu.activate(score);
     }
 
     @Override

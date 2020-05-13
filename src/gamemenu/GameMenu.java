@@ -1,8 +1,8 @@
 package gamemenu;
 
-public interface GameOverMenu{
+public interface GameMenu{
     /**
-     * Activates the GameOverMenu
+     * Activates the Menu
      * 
      * @param score (integer of the score of the game) 
      */
