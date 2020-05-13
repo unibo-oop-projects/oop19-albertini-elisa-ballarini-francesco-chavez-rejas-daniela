@@ -98,7 +98,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
 
     @Override
     public void endAcceleration() {
-        this.speed.setSpeedToCurrentLevelSpeed();
+        this.speed.setSpeedToCurrentLevel();
     }
 
     @Override

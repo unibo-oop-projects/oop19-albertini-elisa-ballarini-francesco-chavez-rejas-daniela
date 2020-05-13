@@ -19,13 +19,8 @@ public final class SpeedImpl implements Speed {
     }
 
     @Override
-    public void setSpeedToCurrentLevelSpeed() {
+    public void setSpeedToCurrentLevel() {
         this.currentPause = this.game.getScore().getLevel().getSpeed();
-    }
-
-    @Override
-    public int getPause() {
-        return this.currentPause;
     }
 
     @Override
@@ -35,14 +30,16 @@ public final class SpeedImpl implements Speed {
 
     @Override
     public void istantPositioning() {
-        // I choose this kind of implementation of the while (with a infinite loop and a
-        // break) and not a more simple while
-        // with the control as expression because it's better to have a while without an
-        // empty statement
+        // to have a while without an empty statement
         while (true) {
             if (!this.movements.dropDown()) {
                 break;
             }
         }
+    }
+
+    @Override
+    public int getPause() {
+        return this.currentPause;
     }
 }

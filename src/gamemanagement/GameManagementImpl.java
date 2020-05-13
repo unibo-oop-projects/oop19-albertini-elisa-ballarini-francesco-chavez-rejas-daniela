@@ -89,7 +89,7 @@ public final class GameManagementImpl implements GameManagement {
         // row elimination
         this.eliminationRow();
         // initialing the speed
-        this.playController.getSpeed().setSpeedToCurrentLevelSpeed();
+        this.playController.getSpeed().setSpeedToCurrentLevel();
         this.resumePlay();
     }
 

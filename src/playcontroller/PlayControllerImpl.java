@@ -23,19 +23,19 @@ import speed.SpeedImpl;
  * This class Implements PlayController.
  */
 public final class PlayControllerImpl implements PlayController {
-    private final Game game;
-    private final TetrisKeyListener controls;
-    private final ViewGame view;
     private final ControllerManager controllerManager;
-    private final Speed speed;
+    private final Sound sound;
+    private final Game game;
     private final Movements movements;
+    private final Speed speed;
     private final GameManagement gameManagement;
     private final Projection projection;
-    private final Sound sound;
+    private final TetrisKeyListener controls;
+    private final ViewGame view;
 
     public PlayControllerImpl(final ControllerManager controllerManager) {
         this.controllerManager = controllerManager;
-        //create all the objects required for the game implementation
+        // create all the objects required for the game implementation
         this.sound = new SoundImpl();
         this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
         this.movements = new MovementsImpl(this.game);
@@ -48,12 +48,12 @@ public final class PlayControllerImpl implements PlayController {
         this.controls.setView(this.view);
         this.controllerManager.setView(this.view);
         // start the game
-        this.gameManagement.startPlay(); 
+        this.gameManagement.startPlay();
     }
 
     @Override
     public ControllerManager getManager() {
-        //stop the timer before changing controller
+        // stop the timer before changing controller
         this.stop();
         return this.controllerManager;
     }
@@ -75,8 +75,8 @@ public final class PlayControllerImpl implements PlayController {
     }
 
     @Override
-    public Speed getSpeed() {
-        return this.speed;
+    public Sound getSound() {
+        return this.sound;
     }
 
     @Override
@@ -85,18 +85,13 @@ public final class PlayControllerImpl implements PlayController {
     }
 
     @Override
-    public ViewGame getView() {
-        return this.view;
-    }
-
-    @Override
-    public TetrisKeyListener getControls() {
-        return this.controls;
-    }
-
-    @Override
     public Movements getMovements() {
         return this.movements;
+    }
+
+    @Override
+    public Speed getSpeed() {
+        return this.speed;
     }
 
     @Override
@@ -105,12 +100,17 @@ public final class PlayControllerImpl implements PlayController {
     }
 
     @Override
-    public Sound getSound() {
-        return this.sound;
+    public Projection getProjection() {
+        return this.projection;
     }
 
     @Override
-    public Projection getProjection() {
-        return this.projection;
+    public TetrisKeyListener getControls() {
+        return this.controls;
+    }
+
+    @Override
+    public ViewGame getView() {
+        return this.view;
     }
 }

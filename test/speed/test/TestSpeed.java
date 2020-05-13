@@ -43,7 +43,7 @@ public class TestSpeed {
      */
     @org.junit.Test
     public void testInitPause() {
-        this.speed.setSpeedToCurrentLevelSpeed();
+        this.speed.setSpeedToCurrentLevel();
         assertEquals(PAUSE, this.speed.getPause());
     }
 
@@ -54,6 +54,6 @@ public class TestSpeed {
     public void testAcceleratedSpeed() {
         this.speed.acceleratedSpeed();
         assertEquals(Speed.ACCELERATED_SPEED, this.speed.getPause());
-        this.speed.setSpeedToCurrentLevelSpeed();
+        this.speed.setSpeedToCurrentLevel();
     }
 }

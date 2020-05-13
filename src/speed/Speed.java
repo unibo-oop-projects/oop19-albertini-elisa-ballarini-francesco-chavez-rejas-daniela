@@ -19,13 +19,7 @@ public interface Speed {
      * Initializes currentPause with the speed associated to the current
      * level.
      */
-    void setSpeedToCurrentLevelSpeed();
-
-    /**
-     * @return currentPause, the quantity of milliseconds to sleep before the piece
-     *         had to go down.
-     */
-    int getPause();
+    void setSpeedToCurrentLevel();
 
     /**
      * Sets the quantity of milliseconds equal to ACCELERATED_SPEED.
@@ -36,4 +30,10 @@ public interface Speed {
      * Lowers the piece until it could.
      */
     void istantPositioning();
+
+    /**
+     * @return currentPause, the quantity of milliseconds to sleep before the piece
+     *         had to go down.
+     */
+    int getPause();
 }

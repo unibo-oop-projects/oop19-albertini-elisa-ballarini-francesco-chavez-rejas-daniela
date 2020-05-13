@@ -31,10 +31,10 @@ public interface PlayController extends Controller {
      */
     void restart();
 
-    /** 
-     * @return object speed
+    /**
+     * @return object sound
      */
-    Speed getSpeed();
+    Sound getSound();
 
     /**
      * @return object game
@@ -42,9 +42,24 @@ public interface PlayController extends Controller {
     Game getGame();
 
     /**
-     * @return object view
+     * @return object movements
      */
-    ViewGame getView();
+    Movements getMovements();
+
+    /**
+     * @return object speed
+     */
+    Speed getSpeed();
+
+    /**
+     * @return object timerManager
+     */
+    GameManagement getGameManagement();
+
+    /**
+     * @return object projection
+     */
+    Projection getProjection();
 
     /**
      * @return object controls
@@ -52,22 +67,7 @@ public interface PlayController extends Controller {
     TetrisKeyListener getControls();
 
     /**
-     * @return object movements
+     * @return object view
      */
-    Movements getMovements();
-
-    /** 
-     * @return object sound
-     */
-    Sound getSound();
-
-    /**
-     * @return object timerManager
-     */
-    GameManagement getGameManagement();
-
-    /** 
-     * @return object projection
-     */
-    Projection getProjection();
+    ViewGame getView();
 }
