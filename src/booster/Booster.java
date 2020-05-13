@@ -3,8 +3,7 @@ package booster;
 import playcontroller.PlayController;
 
 public interface Booster {
-    /**
-     * Uses the Booster
+    /**Uses the Booster.
      * 
      * @param playController
      */

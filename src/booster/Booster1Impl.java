@@ -11,7 +11,7 @@ public class Booster1Impl implements Booster {
     private boolean boosterStatus;
     private int lastPoints;
 
-    private static final int ACTIVATE_BOOSTER_RANGE = 500;
+    private static final int ACTIVATE_BOOSTER_RANGE = 750;
 
     public Booster1Impl(final boolean boosterStatus) {
         this.boosterStatus = boosterStatus;
@@ -19,7 +19,7 @@ public class Booster1Impl implements Booster {
     }
 
     @Override
-    public void useBooster(final PlayController playController) {
+    public final void useBooster(final PlayController playController) {
         this.controlStatus(playController.getGame().getScore().getScore());
         if (this.boosterStatus) {
             this.lastPoints = playController.getGame().getScore().getScore();
