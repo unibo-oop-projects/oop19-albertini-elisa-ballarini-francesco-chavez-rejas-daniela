@@ -246,9 +246,9 @@ public class TestMovements {
     public void testMoveRight() {
         this.mov.moveRight();
         assertEquals(EXPECTED_LEFT, this.game.getCurrent().getLeft());
-        this.game.getCurrent().setLeft(Board.rowLength);
+        this.game.getCurrent().setLeft(Board.ROWLENGTH);
         this.mov.moveRight();
-        assertEquals(Board.rowLength, this.game.getCurrent().getLeft());
+        assertEquals(Board.ROWLENGTH, this.game.getCurrent().getLeft());
     }
 
     /**
@@ -289,14 +289,14 @@ public class TestMovements {
     public void testFixRotationRight() {
         this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         // right position
-        this.game.getCurrent().setLeft(Board.rowLength - SIZE_2);
-        assertEquals(Board.rowLength - SIZE_2, this.game.getCurrent().getLeft());
+        this.game.getCurrent().setLeft(Board.ROWLENGTH - SIZE_2);
+        assertEquals(Board.ROWLENGTH - SIZE_2, this.game.getCurrent().getLeft());
         this.mov.rotateCounterclockwise();
-        assertEquals(Board.rowLength - SIZE_2, this.game.getCurrent().getLeft());
+        assertEquals(Board.ROWLENGTH - SIZE_2, this.game.getCurrent().getLeft());
         this.game.getCurrent().setLeft(this.game.getCurrent().getLeft() + 1);
         // now the piece is adjacent to the left wall
         this.mov.rotateCounterclockwise();
-        assertEquals(Board.rowLength - SIZE_2, this.game.getCurrent().getLeft());
+        assertEquals(Board.ROWLENGTH - SIZE_2, this.game.getCurrent().getLeft());
     }
 
     /**
@@ -306,10 +306,10 @@ public class TestMovements {
     public void testFixRotationBottom() {
         this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         // right position
-        this.game.getCurrent().setTop(Board.colLength - SIZE_1);
-        assertEquals(Board.colLength - SIZE_1, this.game.getCurrent().getTop());
+        this.game.getCurrent().setTop(Board.COLLENGTH - SIZE_1);
+        assertEquals(Board.COLLENGTH - SIZE_1, this.game.getCurrent().getTop());
         this.mov.rotateClockwise();
-        assertEquals(Board.colLength - SIZE_2, this.game.getCurrent().getTop());
+        assertEquals(Board.COLLENGTH - SIZE_2, this.game.getCurrent().getTop());
     }
 
     /**

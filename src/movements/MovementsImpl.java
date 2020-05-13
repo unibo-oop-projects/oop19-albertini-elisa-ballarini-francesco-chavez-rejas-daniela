@@ -300,14 +300,14 @@ public final class MovementsImpl implements Movements {
         final int fixX;
         final int fixY;
         // in this case X are over size
-        if (maxX > (Block.matrixDimension - 1)) {
-            fixX = maxX - (Block.matrixDimension - 1);
+        if (maxX > (Block.MATRIXDIMENSION - 1)) {
+            fixX = maxX - (Block.MATRIXDIMENSION - 1);
         } else {
             fixX = 0;
         }
         // in this case Y are over size
-        if (maxY > (Block.matrixDimension - 1)) {
-            fixY = maxY - (Block.matrixDimension - 1);
+        if (maxY > (Block.MATRIXDIMENSION - 1)) {
+            fixY = maxY - (Block.MATRIXDIMENSION - 1);
         } else {
             fixY = 0;
         }
@@ -376,7 +376,7 @@ public final class MovementsImpl implements Movements {
             this.game.getCurrent().setTop(length.get() - this.xPieceSize());
         } else {
             // if there aren't dead piece the new top is the board length - the piece size
-            this.game.getCurrent().setTop(Board.colLength - this.xPieceSize());
+            this.game.getCurrent().setTop(Board.COLLENGTH - this.xPieceSize());
         }
 
     }
