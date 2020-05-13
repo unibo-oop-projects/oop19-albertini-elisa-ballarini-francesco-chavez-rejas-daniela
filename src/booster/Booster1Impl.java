@@ -19,7 +19,7 @@ public class Booster1Impl implements Booster {
     }
 
     @Override
-    public void useBooster(final PlayController playController) {
+    public final void useBooster(final PlayController playController) {
         this.controlStatus(playController.getGame().getScore().getScore());
         if (this.boosterStatus) {
             this.lastPoints = playController.getGame().getScore().getScore();
