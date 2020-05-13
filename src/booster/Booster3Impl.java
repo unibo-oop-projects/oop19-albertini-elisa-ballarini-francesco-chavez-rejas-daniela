@@ -34,7 +34,7 @@ public class Booster3Impl implements Booster {
             this.lastPoints = playController.getGame().getScore().getScore();
             final Set<Pair<Integer, Integer>> tempSet = new HashSet<>();
             tempSet.add(new Pair<>(0, 0));
-            Block tempBlock = new BlockImpl(Type.CUSTOM, Optional.of(tempSet), Optional.of(Color.BLACK),
+            final Block tempBlock = new BlockImpl(Type.CUSTOM, Optional.of(tempSet), Optional.of(Color.BLACK),
                     Optional.of(new Pair<>(0, 0)));
             tempBlock.resetPiece();
             playController.getGame().setCurrent(tempBlock);
@@ -47,10 +47,8 @@ public class Booster3Impl implements Booster {
     }
 
     private void controllStatus(final int currentPoints) {
-        if (!this.status) {
-            if (currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
+            if (!this.status && currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
                 this.status = true;
-            }
         }
     }
 
