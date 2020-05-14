@@ -14,7 +14,7 @@ public final class ScoreImpl implements Score {
     private Levels level;
 
     /**
-     * @param level
+     * @param level : the starting level of this game
      */
     public ScoreImpl(final Levels level) {
         this.level = level;

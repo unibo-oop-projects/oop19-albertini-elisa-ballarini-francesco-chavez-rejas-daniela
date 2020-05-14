@@ -17,6 +17,9 @@ public final class BoardImpl implements Board {
     private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
     private final GameLogic game;
 
+    /**
+     * @param game : the current instance of GameLogic
+     */
     public BoardImpl(final GameLogic game) {
         this.game = game;
     }

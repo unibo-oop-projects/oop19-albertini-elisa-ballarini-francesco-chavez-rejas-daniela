@@ -26,6 +26,10 @@ public final class GameLogicImpl implements GameLogic {
     private final HoldBox holdBox = new HoldBoxImpl(this);
     private final Score score;
 
+    /**
+     * @param level : the starting level of this game
+     * @param customList : the custom pieces to use this game
+     */
     public GameLogicImpl(final Levels level, final Optional<List<Piece>> customList) {
         this.score = new ScoreImpl(level);
         for (final var i : Type.values()) {

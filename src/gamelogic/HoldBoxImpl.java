@@ -13,6 +13,9 @@ public final class HoldBoxImpl implements HoldBox {
     private Piece hold;
     private final GameLogic game;
 
+    /**
+     * @param game : the current instance of GameLogic
+     */
     public HoldBoxImpl(final GameLogic game) {
         this.game = game;
     }
