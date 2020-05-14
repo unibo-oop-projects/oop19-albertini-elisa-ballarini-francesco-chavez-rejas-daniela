@@ -76,11 +76,10 @@ public final class MovementsImpl implements Movements {
      * center_y - centre_x. The method controls also the coordinates (x and y)
      * doesn't became negative, major than the matrix size (in that case they are
      * fixed) and it also cancels the empty columns. If the piece is straight on the
-     * left or right wall, on the bottom or straight to dead pieces, fixes are
+     * left or right wall, on the bottom or straight to dead pieces fixes are
      * applied to allow the rotation. The method sets the new coordinates only if
-     * they are legal.
-     * 
-     * I use a boolean, isClockwise, to choose witch kind of rotation is required.
+     * they are legal. I use a boolean, isClockwise, to choose witch kind of
+     * rotation is required.
      */
     private void rotate(final boolean isClockwise) {
         // in case movement is not legal I save all the field of the piece before
@@ -242,8 +241,8 @@ public final class MovementsImpl implements Movements {
         // calculate the min of y to check the empty columns
         final int minY = this.minY();
         // in this case there are some empty column I fix coordinates and center to
-        // eliminate the empty column, and fix the left
-        // increasing it by the quantity of empty row to not see the fix
+        // eliminate them, and fix the left
+        // increasing it by the quantity of empty row to not "see" the fix
         if (minY > 0) {
             // this function save all the useful field to roll back the fix applied on the
             // left
@@ -280,7 +279,7 @@ public final class MovementsImpl implements Movements {
      * rotates. This fix is applied just in case the piece is the same.
      */
     private void revertFixEmptyCol() {
-        // if must revert and the piece is the same of the other
+        // if fix was applied on the piece itself
         if (this.isFixed && this.pieceFixed.equals(this.game.getCurrent())) {
             final int fix;
             // in case the left changed
@@ -366,7 +365,7 @@ public final class MovementsImpl implements Movements {
     }
 
     /*
-     * Fix the rotation if the isLegal method says it can't move, but he actually
+     * Fix the rotation if the isLegal method says the piece can't move, but he actually
      * can. In fact, in particular case, the piece has just not enough space to
      * rotate on the bottom. So this method changes the top of the piece so it can
      * move.
@@ -424,9 +423,8 @@ public final class MovementsImpl implements Movements {
     }
 
     /*
-     * Shifts the piece of a factor "direction".
-     * 
-     * The parameter used is direction: the factor of translation.
+     * Shifts the piece of a factor "direction". The parameter used is direction:
+     * the factor of translation.
      */
     private void move(final int direction) {
         // in case the movement is not legal I save the old left

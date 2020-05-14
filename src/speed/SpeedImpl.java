@@ -19,7 +19,7 @@ public final class SpeedImpl implements Speed {
     public SpeedImpl(final GameLogic game, final Movements movements) {
         this.movements = movements;
         this.game = game;
-        // speed equals to the speed associated to the current level
+        // speed equals to the speed value associated to the current level
         this.currentPause = this.game.getScore().getLevel().getSpeed();
     }
 
@@ -35,7 +35,6 @@ public final class SpeedImpl implements Speed {
 
     @Override
     public void istantPositioning() {
-        // to have a while without an empty statement
         while (true) {
             if (!this.movements.dropDown()) {
                 break;

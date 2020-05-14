@@ -3,9 +3,9 @@ package movements;
 /**
  * This class implements all the methods to move safety all the kind of pieces
  * (the classic ones and the custom ones). In particular, the piece rotates
- * around it's center in two different ways: clockwise and counterclockwise; the
- * piece translate in two direction: to the left and to the right; the piece
- * drop down.
+ * around it's center in two different ways: clockwise and counterclockwise. It
+ * also translates in two direction: to the left and to the right and drops
+ * down.
  */
 public interface Movements {
 
@@ -32,7 +32,7 @@ public interface Movements {
     /**
      * Drop down the piece.
      * 
-     * @return true, if the movement is successful otherwise it returns false.
+     * @return true, if drop down is successful otherwise it returns false.
      */
     boolean dropDown();
 }

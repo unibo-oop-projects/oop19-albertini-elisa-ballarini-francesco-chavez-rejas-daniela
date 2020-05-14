@@ -6,12 +6,14 @@ import java.util.Set;
 import pair.Pair;
 
 /**
- * This class has methods for the projection of the piece on the playground.
+ * This class has methods for the projection of the piece on the playground. The
+ * projection represent the "final" position of the piece orthogonally to the
+ * playground.
  */
 public interface Projection {
 
     /**
-     * Alpha for projection color.
+     * Alpha for the projection color.
      */
     int TRANSPARENCY = 130;
 
@@ -34,7 +36,7 @@ public interface Projection {
     /**
      * Sets the projection enable or disable.
      * 
-     * @param isEnabled It specified if the projection must be enabled or disabled.
+     * @param isEnabled specifies if the projection must be enabled or disabled.
      */
     void setEnable(boolean isEnabled);
 

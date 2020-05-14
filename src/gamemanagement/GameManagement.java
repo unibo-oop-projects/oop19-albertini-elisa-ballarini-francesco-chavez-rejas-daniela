@@ -1,10 +1,10 @@
 package gamemanagement;
 
 /**
- * This class models the game management of some particular events such as the
- * change of speed, the place of a piece, game over and the elimination of a
- * row. It also create an instance of TimerController and has the methods to
- * control the game (start, stop and resume).
+ * This class models the game management of some particular events such as game
+ * over, the speed change, the elimination of a row and the place of a piece.
+ * It also creates an instance of TimerController and has the methods to control
+ * the game (start, stop and resume).
  */
 public interface GameManagement {
     /**

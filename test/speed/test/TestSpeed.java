@@ -8,7 +8,6 @@ import gamelogic.GameLogicImpl;
 import level.Levels;
 import movements.Movements;
 import movements.MovementsImpl;
-import piece.Piece;
 import piece.PieceImpl;
 import piece.Type;
 import speed.Speed;
@@ -33,12 +32,11 @@ public class TestSpeed {
         this.game.setCurrent(new PieceImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
         this.speed.istantPositioning();
         assertEquals(TOP, this.game.getCurrent().getTop());
-        final Piece piece = this.game.getCurrent();
-        assertEquals(piece, this.game.getCurrent());
     }
 
     /**
      * Tests the method to initialize the quantity of milliseconds (pause).
+     * I can test just the default start level.
      */
     @org.junit.Test
     public void testInitPause() {

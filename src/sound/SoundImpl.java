@@ -17,7 +17,8 @@ public final class SoundImpl implements Sound {
     private boolean isEnabled;
 
     /**
-     * Initializing field.
+     * Constructor of class SoundImpl. 
+     * It is used to initialize the field.
      */
     public SoundImpl() {
         this.isEnabled = true;

@@ -1,13 +1,13 @@
 package level;
 
 /**
- * This class models the levels of the play. All the level has a parameter that
+ * This class models the levels of the play. All the levels have a parameter that
  * represent the speed associated to the level.
  */
 public enum Levels {
     /**
-     * Enumeration of levels. They are 10 because at certain speeds the play would
-     * be too difficult. For the same reason the first 5 levels have a speed equals
+     * Enumeration of levels. Because at certain speeds the play would
+     * be too difficult, the first 5 levels have a speed equals
      * to the previous - 100 milliseconds, on the contrary, the last five have
      * speeds equals to the previous - 50 milliseconds.
      */

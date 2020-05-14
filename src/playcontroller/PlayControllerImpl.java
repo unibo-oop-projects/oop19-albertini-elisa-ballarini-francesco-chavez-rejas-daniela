@@ -36,7 +36,7 @@ public final class PlayControllerImpl implements PlayController {
     /**
      * Constructor of class PlayControllerImpl.
      * 
-     * @param controllerManager is used to get custom piece and
+     * @param controllerManager is used to get custom pieces and
      *                          the starting level.
      */
     public PlayControllerImpl(final ControllerManager controllerManager) {

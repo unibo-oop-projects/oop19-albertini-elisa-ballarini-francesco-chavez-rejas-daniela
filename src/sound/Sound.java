@@ -13,9 +13,9 @@ public interface Sound {
     void play(String soundName);
 
     /**
-     * Set the sound reproduction enable or disable.
+     * Set the sound reproduction enabled or disabled.
      * 
-     * @param isEnabled It specified if the sound must be enabled or disabled.
+     * @param isEnabled specifies if the sound must be enabled or disabled.
      */
     void setEnable(boolean isEnabled);
 

@@ -156,7 +156,7 @@ public class TestMovements {
         COORDINATES_2_Z.add(new Pair<>(2, 1));
         COORDINATES_2_Z.add(new Pair<>(2, 2));
     }
-    // L piece
+    // T piece
     private static final Set<Pair<Integer, Integer>> COORDINATES_T = new HashSet<>();
     static {
         COORDINATES_T.add(new Pair<>(1, 0));
@@ -185,7 +185,7 @@ public class TestMovements {
         COORDINATES_3_T.add(new Pair<>(1, 0));
         COORDINATES_3_T.add(new Pair<>(2, 1));
     }
-    // CUSTOM piece (piece created by me)
+    // CUSTOM piece (created by me)
     private static final Set<Pair<Integer, Integer>> COORDINATES_CUSTOM = new HashSet<>();
     static {
         COORDINATES_CUSTOM.add(new Pair<>(0, 0));

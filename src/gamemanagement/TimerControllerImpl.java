@@ -22,6 +22,7 @@ public final class TimerControllerImpl implements TimerController {
      */
     public TimerControllerImpl(final PlayController playController) {
         this.playController = playController;
+        // create the action listener for the timer
         final ActionListener taskPerformer = (actionListener) -> {
             this.action();
         };
@@ -55,10 +56,9 @@ public final class TimerControllerImpl implements TimerController {
             // it can't drop down so I place the piece
             this.playController.getGameManagement().placePiece();
         }
-        // check the game is not over
+        // check if the game is not over
         if (!this.playController.getGame().isOver()) {
-            // if user activates accelerated speed or user deactivates accelerated speed, or
-            // the speed changes because of a level up
+            // if current speed is changed I manage it
             if (this.playController.getSpeed().getPause() != this.timer.getDelay()
                     && this.playController.getSpeed().getPause() == Speed.ACCELERATED_SPEED
                     || this.playController.getSpeed().getPause() != timer.getDelay() && this.playController.getSpeed()

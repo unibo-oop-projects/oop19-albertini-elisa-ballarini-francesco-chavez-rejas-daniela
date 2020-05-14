@@ -11,8 +11,8 @@ import sound.Sound;
 import speed.Speed;
 
 /**
- * This class has main methods to start, stop, restart the play. It has also the
- * get methods of the object instantiated.
+ * This class has main methods to start, stop, restart the play. It also permits
+ * to get the main objects created in that class.
  */
 public interface PlayController extends Controller {
 
