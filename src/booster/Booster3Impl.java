@@ -6,7 +6,7 @@ import java.util.Optional;
 import java.util.Set;
 import pair.Pair;
 import piece.Piece;
-import piece.Piece;
+import piece.PieceImpl;
 import piece.Type;
 import playcontroller.PlayController;
 
@@ -34,7 +34,7 @@ public class Booster3Impl implements Booster {
             this.lastPoints = playController.getGame().getScore().getScore();
             final Set<Pair<Integer, Integer>> tempSet = new HashSet<>();
             tempSet.add(new Pair<>(0, 0));
-            final Piece tempBlock = new BlockImpl(Type.CUSTOM, Optional.of(tempSet), Optional.of(Color.BLACK),
+            final Piece tempBlock = new PieceImpl(Type.CUSTOM, Optional.of(tempSet), Optional.of(Color.BLACK),
                     Optional.of(new Pair<>(0, 0)));
             tempBlock.resetPiece();
             playController.getGame().setCurrent(tempBlock);
