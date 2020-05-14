@@ -13,6 +13,10 @@ import pair.Pair;
 import playcontroller.PlayController;
 import playcontroller.PlayControllerImpl;
 
+/**
+ * Test for the Booster1 and Booster2.
+ *
+ */
 public class TestBooster {
     private final ControllerManager controllerManager = new ControllerManagerImpl();
     private final PlayController playController = new PlayControllerImpl(controllerManager);
@@ -100,7 +104,7 @@ public class TestBooster {
     }
 
     /**
-     * Tests the various boosters
+     * Tests the booster1.
      */
     @org.junit.Test
     public void testBooster1() {
@@ -127,6 +131,9 @@ public class TestBooster {
         assertEquals(BOOSTER1TRYBOARD1, this.game.getBoard().getBoard().keySet());
     }
 
+    /**
+     * Tests the booster2.
+     */
     @org.junit.Test
     public void testBooster2() {
         this.game.getCurrent().setCoordinates(BOOSTER2TRYPIECE1);

@@ -89,21 +89,21 @@ public interface TetrisKeyListenerLogics {
     /**
      * Sets the Movements.
      * 
-     * @param movements
+     * @param movements : Movements Object
      */
     void setMovements(Movements movements);
 
     /**
      * Sets the View.
      * 
-     * @param view
+     * @param view : ViewGame Object
      */
     void setView(ViewGame view);
 
     /**
      * Sets the Speed.
      * 
-     * @param speed
+     * @param speed : Speed Object
      */
     void setSpeed(Speed speed);
 }

@@ -13,6 +13,9 @@ import speed.Speed;
 public class TetrisKeyListenerImpl implements TetrisKeyListener {
     private final TetrisKeyListenerLogics logics;
 
+    /**
+     * @param playController : PlayController Object
+     */
     public TetrisKeyListenerImpl(final PlayController playController) {
         this.logics = new TetrisKeyListenerLogicsImpl(playController);
     }

@@ -9,7 +9,7 @@ public interface Booster {
     /**
      * Uses the Booster.
      * 
-     * @param playController
+     * @param playController : The PlayController
      */
     void useBooster(PlayController playController);
 }

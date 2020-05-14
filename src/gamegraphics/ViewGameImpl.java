@@ -20,6 +20,9 @@ public class ViewGameImpl implements ViewGame {
     private final GameMenu gameOverMenu;
     private GamePanel gamePanel;
 
+    /**
+     * @param playController : PlayController Object
+     */
     public ViewGameImpl(final PlayController playController) {
         this.playController = playController;
         this.pauseMenu = new PauseMenuImpl(playController, this);

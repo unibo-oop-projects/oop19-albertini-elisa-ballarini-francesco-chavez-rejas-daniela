@@ -13,6 +13,10 @@ public class PauseMenuImpl implements GameMenu {
     private final PlayController playController;
     private final ViewGame viewGame;
 
+    /**
+     * @param playController : PlayController Object
+     * @param viewGame : ViewGame Object
+     */
     public PauseMenuImpl(final PlayController playController, final ViewGame viewGame) {
         this.playController = playController;
         this.viewGame = viewGame;

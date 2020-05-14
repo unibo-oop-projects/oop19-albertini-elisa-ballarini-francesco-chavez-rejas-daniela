@@ -27,6 +27,11 @@ public class GamePanel extends JPanel {
     private static final int LABELHEIGHT = 20;
     private static final int FONTSIZEMAINLABEL = 24;
     private static final int FONTSIZECONTROLS = 13;
+
+    /**
+     * @param frameDimension : Dimension of the Frame
+     * @param playController : PlayController Object
+     */
     public GamePanel(final Dimension frameDimension, final PlayController playController) {
         final int screenHeight = frameDimension.height;
         final int screenWidth = frameDimension.width;
@@ -96,18 +101,30 @@ public class GamePanel extends JPanel {
         this.addKeyListener(playController.getControls());
     }
 
+    /**
+     * @return TetrisPanel : Panel for the main grid
+     */
     public final TetrisPanel getTetrisPanel() {
         return this.tetrisPanel;
     }
 
+    /**
+     * @return BoxPanel : BoxPanel for the Holdbox
+     */
     public final BoxPanel getHoldbox() {
         return this.holdbox;
     }
 
+    /**
+     * @return BoxPanel : BoxPanel for the Preview Box
+     */
     public final BoxPanel getPreview() {
         return this.preview;
     }
 
+    /**
+     * @return JLabel : JLabel for the Score
+     */
     public final JLabel getScore() {
         return this.score;
     }

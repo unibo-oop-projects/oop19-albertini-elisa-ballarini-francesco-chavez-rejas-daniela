@@ -13,12 +13,18 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
     //X is width, Y is height
     private Pair<Integer, Integer> size;
     //X is rows, Y is cols
-    private Pair<Integer, Integer> nLines;
+    private final Pair<Integer, Integer> nLines;
     //X is boxWidth, Y is boxHeight
     private Pair<Integer, Integer> boxSize;
     private Set<Pair<Integer, Integer>> piece;
     private Color color;
 
+    /**
+     * @param width : Width of the Panel
+     * @param height : Height of the Panel
+     * @param rows : Rows of the Panel
+     * @param cols : Columns of the Panel
+     */
     public GridPanelLogicsImpl(final int width, final int height, final int rows, final int cols) {
         this.size = new Pair<>(width, height);
         this.nLines = new Pair<>(rows, cols);

@@ -12,21 +12,21 @@ public interface TetrisKeyListener extends KeyListener {
     /**
      * Sets the Movements in the KeyListenerLogics.
      * 
-     * @param movements .
+     * @param movements : Movements Object
      */
     void setMovements(Movements movements);
 
     /**
      * Sets the Speed in the KeyListenerLogics.
      * 
-     * @param speed
+     * @param speed : Speed Object
      */
     void setSpeed(Speed speed);
 
     /**
      * Sets the ViewGame in the KeyListenerLogics.
      * 
-     * @param view
+     * @param view : ViewGame Object
      */
     void setView(ViewGame view);
 }

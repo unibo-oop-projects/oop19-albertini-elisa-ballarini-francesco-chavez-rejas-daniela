@@ -10,6 +10,12 @@ public class TetrisPanel extends JPanel {
     private static final long serialVersionUID = 8660098482297818678L;
     private TetrisPanelLogics logics;
 
+    /**
+     * @param width : Width of the Panel
+     * @param height : Height of the Panel
+     * @param rows : Rows of the Panel
+     * @param cols : Columns of the Panel
+     */
     public TetrisPanel(final int width, final int height, final int rows, final int cols) {
         this.logics = new TetrisPanelLogicsImpl(width, height, rows, cols);
     }
@@ -25,10 +31,16 @@ public class TetrisPanel extends JPanel {
         this.logics.drawBoard(g);
     }
 
+    /**
+     * @return logics : Logics of the TetrisPanel
+     */
     public final TetrisPanelLogics getLogics() {
         return this.logics;
     }
 
+    /**
+     * @param logics : Logics of the TetrisPanel
+     */
     public final void setLogics(final TetrisPanelLogics logics) {
         this.logics = logics;
     }

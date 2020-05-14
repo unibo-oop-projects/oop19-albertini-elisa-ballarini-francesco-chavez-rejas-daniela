@@ -8,7 +8,7 @@ public interface GameMenu {
     /**
      * Activates the Menu.
      * 
-     * @param score (integer of the score of the game) 
+     * @param score : Score of the game 
      */
     void activate(int score);
 }

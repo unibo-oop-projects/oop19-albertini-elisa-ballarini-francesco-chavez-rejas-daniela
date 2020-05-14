@@ -30,6 +30,9 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     private static final String SOUNDNAMEPOSITIONING = "movements_sound_1.wav";
     private static final String SOUNDNAMEMOVEMENTS = "movements_sound_2.wav";
 
+    /**
+     * @param playController : PlayController Object
+     */
     public TetrisKeyListenerLogicsImpl(final PlayController playController) {
         this.playController = playController;
         this.sound = this.playController.getSound();

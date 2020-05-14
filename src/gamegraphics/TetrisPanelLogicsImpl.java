@@ -16,6 +16,12 @@ public class TetrisPanelLogicsImpl extends BoxPanelLogicsImpl implements TetrisP
     private Set<Pair<Integer, Integer>> projectionPiece;
     private Color projectionColor;
 
+    /**
+     * @param width : Width of the Panel
+     * @param height : Height of the Panel
+     * @param rows : Rows of the Panel
+     * @param cols : Columns of the Panel
+     */
     public TetrisPanelLogicsImpl(final int width, final int height, final int rows, final int cols) {
         super(width, height, rows, cols);
 

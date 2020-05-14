@@ -12,6 +12,10 @@ public class GameOverMenuImpl implements GameMenu {
     private final PlayController playController;
     private final ViewGame viewGame;
 
+    /**
+     * @param playController : PlayController Object
+     * @param viewGame : ViewGame Object
+     */
     public GameOverMenuImpl(final PlayController playController, final ViewGame viewGame) {
         this.playController = playController;
         this.viewGame = viewGame;

@@ -15,6 +15,10 @@ public class Booster2Impl implements Booster {
 
     private static final int ACTIVATE_BOOSTER_RANGE = 30;
 
+    /**
+     * @param boosterStatus : true if the booster will be usable at the start of the
+     *                      game, false otherwise
+     */
     public Booster2Impl(final boolean boosterStatus) {
         this.boosterStatus = boosterStatus;
         this.lastPoints = 0;
@@ -42,6 +46,9 @@ public class Booster2Impl implements Booster {
         }
     }
 
+    /**
+     * @param currentPoints : total points at the activation of the booster
+     */
     private void controlStatus(final int currentPoints) {
         if (!this.boosterStatus && currentPoints - this.lastPoints >= ACTIVATE_BOOSTER_RANGE) {
             this.boosterStatus = true;
