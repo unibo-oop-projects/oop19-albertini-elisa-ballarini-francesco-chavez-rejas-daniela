@@ -4,6 +4,7 @@ import pair.Pair;
 
 /**
  * Logics Class for the BoxPanel.
+ * 
  */
 public class BoxPanelLogicsImpl extends GridPanelLogicsImpl implements BoxPanelLogics {
     public BoxPanelLogicsImpl(final int width, final int height, final int rows, final int cols) {

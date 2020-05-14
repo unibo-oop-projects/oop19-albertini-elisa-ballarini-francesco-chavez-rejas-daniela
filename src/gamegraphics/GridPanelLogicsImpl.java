@@ -10,8 +10,11 @@ import pair.Pair;
  * Logics Class for the GridPanel.
  */
 public class GridPanelLogicsImpl implements GridPanelLogics {
+    //X is width, Y is height
     private Pair<Integer, Integer> size;
+    //X is rows, Y is cols
     private Pair<Integer, Integer> nLines;
+    //X is boxWidth, Y is boxHeight
     private Pair<Integer, Integer> boxSize;
     private Set<Pair<Integer, Integer>> piece;
     private Color color;
@@ -82,26 +85,22 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
         this.piece = piece;
     }
 
+    @Override
     public final Pair<Integer, Integer> getSize() {
         return this.size;
     }
 
+    @Override
     public final void setSize(final Pair<Integer, Integer> size) {
         this.size = size;
     }
 
+    @Override
     public final Pair<Integer, Integer> getnLines() {
         return this.nLines;
     }
 
-    public final void setnLines(final Pair<Integer, Integer> nLines) {
-        this.nLines = nLines;
-    }
-
-    public final Pair<Integer, Integer> getBoxSize() {
-        return this.boxSize;
-    }
-
+    @Override
     public final void setBoxSize(final Pair<Integer, Integer> boxSize) {
         this.boxSize = boxSize;
     }

@@ -69,15 +69,35 @@ public interface GridPanelLogics {
      */
     void setPiece(Set<Pair<Integer, Integer>> piece);
 
+    /**
+     * Gets the sizes of the Panel.
+     * X is width, Y is height
+     * 
+     * @return Pair<Integer,Integer>>
+     */
     Pair<Integer, Integer> getSize();
 
+    /**
+     * Sets the sizes of the Panel.
+     * X is width, Y is height.
+     * 
+     * @param size
+     */
     void setSize(Pair<Integer, Integer> size);
 
+    /**
+     * Gets the number of lines of the Panel.
+     * X is rows, Y is cols.
+     * 
+     * @return Pair<Integer,Integer>>
+     */
     Pair<Integer, Integer> getnLines();
 
-    void setnLines(Pair<Integer, Integer> nLines);
-
-    Pair<Integer, Integer> getBoxSize();
-
+    /**
+     * Sets the sizes of a box in the Panel.
+     * X is boxWidth, Y is boxHeight.
+     * 
+     * @param boxSize
+     */
     void setBoxSize(Pair<Integer, Integer> boxSize);
 }
