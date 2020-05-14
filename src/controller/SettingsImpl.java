@@ -1,6 +1,5 @@
 package controller;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
@@ -8,6 +7,7 @@ import factories.EnumFactory;
 import level.Levels;
 import manager.ControllerManager;
 import piece.Block;
+import utility.Utils;
 import utility.UtilsPlayer;
 import view.View;
 import view.ViewSettingsImpl;
@@ -27,10 +27,14 @@ public class SettingsImpl implements ControllerSettings {
      */
     public SettingsImpl(final ControllerManager manager) {
         this.manager = manager;
-        System.out.println("[SettingsImpl] azzero il tempCustomList");
-        this.manager.setTempCustom(Optional.empty());
+        this.start();
         this.view = new ViewSettingsImpl(this);
         this.manager.setView(view);
+    }
+
+    private void start() {
+        this.manager.setTempCustom(Optional.empty());
+        this.manager.setSpeed(Utils.getDefaultSpeed());
     }
 
     @Override
