@@ -8,12 +8,18 @@ import playcontroller.PlayController;
 import speed.Speed;
 
 /**
- * This class implements the interface TimerController.
+ * This class implements the interface {@link TimerController}.
  */
 public final class TimerControllerImpl implements TimerController {
     private final PlayController playController;
     private final Timer timer;
 
+    /**
+     * Constructor of class TimerController.
+     * 
+     * @param playController is used to get every objects required by
+     *                       this class.
+     */
     public TimerControllerImpl(final PlayController playController) {
         this.playController = playController;
         final ActionListener taskPerformer = (actionListener) -> {

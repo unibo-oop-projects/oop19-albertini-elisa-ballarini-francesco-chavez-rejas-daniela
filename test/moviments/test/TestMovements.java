@@ -13,7 +13,7 @@ import level.Levels;
 import movements.Movements;
 import movements.MovementsImpl;
 import pair.Pair;
-import piece.BlockImpl;
+import piece.PieceImpl;
 import piece.Type;
 
 /**
@@ -268,7 +268,7 @@ public class TestMovements {
     @org.junit.Test
     public void testFixRotationLeft() {
         // example with piece J
-        this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         // this is the right position
         this.game.getCurrent().setLeft(0);
         assertEquals(0, this.game.getCurrent().getLeft());
@@ -287,7 +287,7 @@ public class TestMovements {
     @org.junit.Test
     public void testFixRotationRight() {
         // example with piece J
-        this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         // right position
         this.game.getCurrent().setLeft(Board.ROWLENGTH - SIZE_2);
         assertEquals(Board.ROWLENGTH - SIZE_2, this.game.getCurrent().getLeft());
@@ -305,7 +305,7 @@ public class TestMovements {
     @org.junit.Test
     public void testFixRotationBottom() {
         // example with piece J
-        this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         // right position
         this.game.getCurrent().setTop(Board.COLLENGTH - SIZE_1);
         assertEquals(Board.COLLENGTH - SIZE_1, this.game.getCurrent().getTop());
@@ -328,7 +328,7 @@ public class TestMovements {
     @org.junit.Test
     public void testRotateClockwiseL() {
         // L piece
-        this.game.setCurrent(new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_L, this.game.getCurrent().getCoordinates());
         this.mov.rotateClockwise();
         assertEquals(COORDINATES_1_L, this.game.getCurrent().getCoordinates());
@@ -349,7 +349,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateClockwiseI() {
-        this.game.setCurrent(new BlockImpl(Type.I, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.I, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_I, this.game.getCurrent().getCoordinates());
         this.mov.rotateClockwise();
         assertEquals(COORDINATES_1_I, this.game.getCurrent().getCoordinates());
@@ -370,7 +370,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateClockwiseS() {
-        this.game.setCurrent(new BlockImpl(Type.S, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.S, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_S, this.game.getCurrent().getCoordinates());
         this.mov.rotateClockwise();
         assertEquals(COORDINATES_1_S, this.game.getCurrent().getCoordinates());
@@ -391,7 +391,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateClockwiseJ() {
-        this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_J, this.game.getCurrent().getCoordinates());
         this.mov.rotateClockwise();
         assertEquals(COORDINATES_1_J, this.game.getCurrent().getCoordinates());
@@ -412,7 +412,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateClockwiseZ() {
-        this.game.setCurrent(new BlockImpl(Type.Z, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.Z, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_Z, this.game.getCurrent().getCoordinates());
         this.mov.rotateClockwise();
         assertEquals(COORDINATES_1_Z, this.game.getCurrent().getCoordinates());
@@ -433,7 +433,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateClockwiseT() {
-        this.game.setCurrent(new BlockImpl(Type.T, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.T, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_T, this.game.getCurrent().getCoordinates());
         this.mov.rotateClockwise();
         assertEquals(COORDINATES_1_T, this.game.getCurrent().getCoordinates());
@@ -454,7 +454,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateClockwiseCUSTOM() {
-        this.game.setCurrent(new BlockImpl(Type.CUSTOM, Optional.of(COORDINATES_CUSTOM), Optional.of(Color.black),
+        this.game.setCurrent(new PieceImpl(Type.CUSTOM, Optional.of(COORDINATES_CUSTOM), Optional.of(Color.black),
                 Optional.of(new Pair<>(1, 1))));
         assertEquals(COORDINATES_CUSTOM, this.game.getCurrent().getCoordinates());
         this.mov.rotateClockwise();
@@ -476,7 +476,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateCounterclockwiseL() {
-        this.game.setCurrent(new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_L, this.game.getCurrent().getCoordinates());
         this.mov.rotateCounterclockwise();
         assertEquals(COORDINATES_3_L, this.game.getCurrent().getCoordinates());
@@ -497,7 +497,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateCounterclockwiseI() {
-        this.game.setCurrent(new BlockImpl(Type.I, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.I, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_I, this.game.getCurrent().getCoordinates());
         this.mov.rotateCounterclockwise();
         assertEquals(COORDINATES_1_I, this.game.getCurrent().getCoordinates());
@@ -518,7 +518,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateCounterclockwiseS() {
-        this.game.setCurrent(new BlockImpl(Type.S, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.S, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_S, this.game.getCurrent().getCoordinates());
         this.mov.rotateCounterclockwise();
         assertEquals(COORDINATES_1_S, this.game.getCurrent().getCoordinates());
@@ -539,7 +539,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateCounterclockwiseJ() {
-        this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_J, this.game.getCurrent().getCoordinates());
         this.mov.rotateCounterclockwise();
         assertEquals(COORDINATES_3_J, this.game.getCurrent().getCoordinates());
@@ -560,7 +560,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateCounterclockwiseZ() {
-        this.game.setCurrent(new BlockImpl(Type.Z, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.Z, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_Z, this.game.getCurrent().getCoordinates());
         this.mov.rotateCounterclockwise();
         assertEquals(COORDINATES_1_Z, this.game.getCurrent().getCoordinates());
@@ -581,7 +581,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateCounterclockwiseT() {
-        this.game.setCurrent(new BlockImpl(Type.T, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.T, Optional.empty(), Optional.empty(), Optional.empty()));
         assertEquals(COORDINATES_T, this.game.getCurrent().getCoordinates());
         this.mov.rotateCounterclockwise();
         assertEquals(COORDINATES_3_T, this.game.getCurrent().getCoordinates());
@@ -602,7 +602,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testRotateCounterclockwiseCUSTOM() {
-        this.game.setCurrent(new BlockImpl(Type.CUSTOM, Optional.of(COORDINATES_CUSTOM), Optional.of(Color.black),
+        this.game.setCurrent(new PieceImpl(Type.CUSTOM, Optional.of(COORDINATES_CUSTOM), Optional.of(Color.black),
                 Optional.of(new Pair<>(1, 1))));
         assertEquals(COORDINATES_CUSTOM, this.game.getCurrent().getCoordinates());
         this.mov.rotateCounterclockwise();

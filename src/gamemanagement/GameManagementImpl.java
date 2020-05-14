@@ -4,13 +4,19 @@ import level.Levels;
 import playcontroller.PlayController;
 
 /**
- * This class implements the interface GameManagement.
+ * This class implements the interface {@link GameManagement}.
  */
 public final class GameManagementImpl implements GameManagement {
     private final PlayController playController;
     private final TimerController timer;
     private Levels currentLevel;
 
+    /**
+     * Constructor of class GameManagementImpl.
+     * 
+     * @param playController is used to get every objects required by
+     *                       this class.
+     */
     public GameManagementImpl(final PlayController playController) {
         this.playController = playController;
         this.timer = new TimerControllerImpl(this.playController);

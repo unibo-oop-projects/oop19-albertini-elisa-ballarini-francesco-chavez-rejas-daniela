@@ -9,11 +9,11 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 
-import gamelogic.Game;
-import gamelogic.GameImpl;
+import gamelogic.GameLogic;
+import gamelogic.GameLogicImpl;
 import level.Levels;
 import pair.Pair;
-import piece.BlockImpl;
+import piece.PieceImpl;
 import piece.Type;
 import projection.Projection;
 import projection.ProjectionImpl;
@@ -40,13 +40,16 @@ public class TestProjection {
         PROJECTION_COORDINATES.add(new Pair<>(0 + TOP, 2 + LEFT));
     }
     private static final Set<Pair<Integer, Integer>> DISABLED_COORDINATES = new HashSet<>();
-    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty());
+    private final GameLogic game = new GameLogicImpl(Levels.LEVEL_1, Optional.empty());
     private final Projection proj = new ProjectionImpl(this.game);
 
+    /**
+     * Set the current piece to a specific one.
+     */
     @org.junit.Before
     public void initProjection() {
         // select piece L
-        this.game.setCurrent(new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
     }
 
     /**

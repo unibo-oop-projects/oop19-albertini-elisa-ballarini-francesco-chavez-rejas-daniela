@@ -4,13 +4,18 @@ import gamelogic.GameLogic;
 import movements.Movements;
 
 /**
- * This class implements the interface Speed.
+ * This class implements the interface {@link Speed}.
  */
 public final class SpeedImpl implements Speed {
     private final GameLogic game;
     private final Movements movements;
     private int currentPause;
 
+    /**
+     * Constructor of class SpeedImpl.
+     * @param game is used to get the current level.
+     * @param movements is used for instant positioning.
+     */
     public SpeedImpl(final GameLogic game, final Movements movements) {
         this.movements = movements;
         this.game = game;

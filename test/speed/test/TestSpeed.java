@@ -3,13 +3,13 @@ package speed.test;
 import static org.junit.Assert.assertEquals;
 
 import java.util.Optional;
-import gamelogic.Game;
-import gamelogic.GameImpl;
+import gamelogic.GameLogic;
+import gamelogic.GameLogicImpl;
 import level.Levels;
 import movements.Movements;
 import movements.MovementsImpl;
-import piece.Block;
-import piece.BlockImpl;
+import piece.Piece;
+import piece.PieceImpl;
 import piece.Type;
 import speed.Speed;
 import speed.SpeedImpl;
@@ -19,7 +19,7 @@ import speed.SpeedImpl;
  */
 public class TestSpeed {
     private static final int TOP = 18;
-    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty());
+    private final GameLogic game = new GameLogicImpl(Levels.LEVEL_1, Optional.empty());
     private final Movements mov = new MovementsImpl(this.game);
     private final Speed speed = new SpeedImpl(this.game, this.mov);
 
@@ -30,10 +30,10 @@ public class TestSpeed {
     @org.junit.Test
     public void testInstantPositioning() {
         // I set the coordinates of a proper piece to be sure of the top value
-        this.game.setCurrent(new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
         this.speed.istantPositioning();
         assertEquals(TOP, this.game.getCurrent().getTop());
-        final Block piece = this.game.getCurrent();
+        final Piece piece = this.game.getCurrent();
         assertEquals(piece, this.game.getCurrent());
     }
 

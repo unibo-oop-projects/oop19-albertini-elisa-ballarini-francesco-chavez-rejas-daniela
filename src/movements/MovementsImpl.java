@@ -11,7 +11,7 @@ import pair.Pair;
 import piece.Piece;
 
 /**
- * This class implements the interface Movements.
+ * This class implements the interface {@link Movements}.
  */
 public final class MovementsImpl implements Movements {
     private final GameLogic game;
@@ -23,6 +23,12 @@ public final class MovementsImpl implements Movements {
     private Piece pieceFixed;
     private boolean isFixed;
 
+    /**
+     * Constructor of class MovementsImpl.
+     * 
+     * @param game is used to get the current piece and to check the
+     *             correctness of the movement applied.
+     */
     public MovementsImpl(final GameLogic game) {
         this.isFixed = false;
         this.game = game;

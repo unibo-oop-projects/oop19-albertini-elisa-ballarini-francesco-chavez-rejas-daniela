@@ -20,7 +20,7 @@ import speed.Speed;
 import speed.SpeedImpl;
 
 /**
- * This class Implements PlayController.
+ * This class Implements {@link PlayController}.
  */
 public final class PlayControllerImpl implements PlayController {
     private final ControllerManager controllerManager;
@@ -33,6 +33,12 @@ public final class PlayControllerImpl implements PlayController {
     private final TetrisKeyListener controls;
     private final ViewGame view;
 
+    /**
+     * Constructor of class PlayControllerImpl.
+     * 
+     * @param controllerManager is used to get custom piece and
+     *                          the starting level.
+     */
     public PlayControllerImpl(final ControllerManager controllerManager) {
         this.controllerManager = controllerManager;
         // create all the objects required for the game implementation

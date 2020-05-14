@@ -10,12 +10,15 @@ import javax.sound.sampled.LineUnavailableException;
 import javax.sound.sampled.UnsupportedAudioFileException;
 
 /**
- * This class implements the interface Sound.
+ * This class implements the interface {@link Sound}.
  */
 public final class SoundImpl implements Sound {
 
     private boolean isEnabled;
 
+    /**
+     * Initializing field.
+     */
     public SoundImpl() {
         this.isEnabled = true;
     }

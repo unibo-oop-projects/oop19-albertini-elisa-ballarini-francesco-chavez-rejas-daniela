@@ -8,13 +8,19 @@ import gamelogic.GameLogic;
 import pair.Pair;
 
 /**
- * This class implements the interface Projection.
+ * This class implements the interface {@link Projection}.
  */
 public final class ProjectionImpl implements Projection {
     private final GameLogic game;
     private int top;
     private boolean isEnabled;
 
+    /**
+     * Constructor of class ProjectionImpl.
+     * 
+     * @param game is used to get the current piece.
+     * 
+     */
     public ProjectionImpl(final GameLogic game) {
         this.game = game;
         this.isEnabled = true;
