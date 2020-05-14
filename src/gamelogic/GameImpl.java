@@ -11,7 +11,7 @@ import piece.Type;
 import level.Levels;
 import pair.Pair;
 
-public class GameImpl implements Game {
+public final class GameImpl implements Game {
 
     private final List<Block> pieceList = new ArrayList<>();
     private int counter;

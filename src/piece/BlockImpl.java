@@ -8,7 +8,7 @@ import pair.Pair;
 import java.awt.Color;
 import java.io.Serializable;
 
-public class BlockImpl implements Block, Serializable {
+public final class BlockImpl implements Block, Serializable {
 
     /**
      * 

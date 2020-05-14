@@ -8,12 +8,12 @@ import pair.Pair;
 public interface Board {
 
     /**
-     * This static variable is the length of the columns
+     * This static variable is the length of the columns.
      */
     int COLLENGTH = 20;
 
     /**
-     * This static variable is the length of the rows
+     * This static variable is the length of the rows.
      */
     int ROWLENGTH = 10;
 
@@ -34,11 +34,11 @@ public interface Board {
     void placePiece();
 
     /**
-     * This method deletes the lines passed in input
+     * This method deletes the lines passed in input.
      * 
-     * @param the rows to delete
+     * @param rows to delete
      */
-    void cancelLines(Set<Integer> lines);
+    void cancelLines(Set<Integer> rows);
 
     /**
      * @return the board
@@ -47,7 +47,7 @@ public interface Board {
 
     /**
      * This method checks if there are lines completed and calls the cancelLines on
-     * them
+     * them.
      */
     void findRowsCompleted();
 

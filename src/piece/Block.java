@@ -9,7 +9,7 @@ public interface Block {
 
     /**
      * This static variable is the size of the side of the square of the drawing
-     * matrix
+     * matrix.
      */
     int MATRIXDIMENSION = 4;
 
@@ -24,31 +24,31 @@ public interface Block {
     Set<Pair<Integer, Integer>> getPosition();
 
     /**
-     * This method sets the distance of the piece from the top of the board
+     * This method sets the distance of the piece from the top of the board.
      * 
-     * @param the new distance from the top side of the board
+     * @param top : the distance of the piece from the top of the board
      */
     void setTop(int top);
 
     /**
-     * This method sets the distance of the piece from the left side of the board
+     * This method sets the distance of the piece from the left side of the board.
      * 
-     * @param the new distance from the left side of the board
+     * @param left : the distance of the piece from the left side of the board 
      */
-    void setLeft(int top);
+    void setLeft(int left);
 
     /**
      * This method sets the new coordinates of the center of the piece referred to
-     * the drawing matrix
+     * the drawing matrix.
      * 
-     * @param the new coordinates of the center of the piece
+     * @param center of the piece in the drawing matrix
      */
     void setCenter(Pair<Integer, Integer> center);
 
     /**
-     * This method redesigns the piece in the drawing matrix
+     * This method redesigns the piece in the drawing matrix.
      * 
-     * @param the new coordinates of the piece in the drawing matrix
+     * @param coordinates of the piece in the drawing matrix
      */
     void setCoordinates(Set<Pair<Integer, Integer>> coordinates);
 
@@ -79,7 +79,7 @@ public interface Block {
     Type getType();
 
     /**
-     * This method brings back the piece to the starting position
+     * This method brings back the piece to the starting position.
      */
     void resetPiece();
 

@@ -5,7 +5,7 @@ import piece.Block;
 public interface HoldBox {
 
     /**
-     * This method hold the current piece and return the last hold one
+     * This method hold the current piece and return the last hold one.
      * 
      * @return the hold piece
      */
@@ -22,7 +22,7 @@ public interface HoldBox {
     boolean canHold();
 
     /**
-     * This method sets the canHold flag
+     * This method sets the canHold flag.
      * 
      * @param bool
      */
@@ -30,7 +30,7 @@ public interface HoldBox {
 
     /**
      * This method is called only for the first hold, it holds the current piece and
-     * sets the next piece as new current
+     * sets the next piece as new current.
      */
     void firstHold();
 

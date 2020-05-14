@@ -8,7 +8,7 @@ import java.util.Set;
 
 import pair.Pair;
 
-public class BoardImpl implements Board {
+public final class BoardImpl implements Board {
 
     private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
     private final Game game;

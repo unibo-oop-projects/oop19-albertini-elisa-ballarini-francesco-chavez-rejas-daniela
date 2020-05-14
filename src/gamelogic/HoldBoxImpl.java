@@ -2,7 +2,7 @@ package gamelogic;
 
 import piece.Block;
 
-public class HoldBoxImpl implements HoldBox {
+public final class HoldBoxImpl implements HoldBox {
 
     private boolean isHolding;
     private boolean canHold = true;

@@ -2,11 +2,11 @@ package gamelogic;
 
 import level.Levels;
 
-public class ScoreImpl implements Score {
+public final class ScoreImpl implements Score {
 
     private int score;
     private int pointsToNextLevel;
-    private final static int LEVELUP = 150;
+    private static final int LEVELUP = 150;
     private Levels level;
 
     public ScoreImpl(final Levels level) {
