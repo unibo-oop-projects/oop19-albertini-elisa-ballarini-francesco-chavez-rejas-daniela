@@ -8,6 +8,10 @@ import java.util.Set;
 
 import pair.Pair;
 
+/**
+ * This class implements the interface {@link Board}.
+ *
+ */
 public final class BoardImpl implements Board {
 
     private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
@@ -15,16 +19,6 @@ public final class BoardImpl implements Board {
 
     public BoardImpl(final GameLogic game) {
         this.game = game;
-    }
-
-    @Override
-    public int getColSize() {
-        return Board.COLLENGTH;
-    }
-
-    @Override
-    public int getRowSize() {
-        return Board.ROWLENGTH;
     }
 
     @Override

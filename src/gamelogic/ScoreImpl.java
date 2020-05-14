@@ -2,6 +2,10 @@ package gamelogic;
 
 import level.Levels;
 
+/**
+ * This class implements the interface {@link Score}.
+ *
+ */
 public final class ScoreImpl implements Score {
 
     private int score;
@@ -9,6 +13,9 @@ public final class ScoreImpl implements Score {
     private static final int LEVELUP = 150;
     private Levels level;
 
+    /**
+     * @param level
+     */
     public ScoreImpl(final Levels level) {
         this.level = level;
         this.pointsToNextLevel = LEVELUP;

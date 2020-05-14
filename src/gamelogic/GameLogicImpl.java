@@ -11,6 +11,10 @@ import piece.Type;
 import level.Levels;
 import pair.Pair;
 
+/**
+ * This class implements the interface {@link GameLogic}.
+ *
+ */
 public final class GameLogicImpl implements GameLogic {
 
     private final List<Piece> pieceList = new ArrayList<>();
@@ -88,8 +92,8 @@ public final class GameLogicImpl implements GameLogic {
     @Override
     public boolean isLegalPosition(final Set<Pair<Integer, Integer>> piece) {
         for (final Pair<Integer, Integer> i : piece) {
-            if (this.board.getBoard().containsKey(i) || i.getX() >= this.board.getColSize() || i.getY() < 0
-                    || i.getY() >= this.board.getRowSize() || this.gameOver) {
+            if (this.board.getBoard().containsKey(i) || i.getX() >= Board.COLLENGTH || i.getY() < 0
+                    || i.getY() >= Board.ROWLENGTH || this.gameOver) {
                 return false;
             }
         }

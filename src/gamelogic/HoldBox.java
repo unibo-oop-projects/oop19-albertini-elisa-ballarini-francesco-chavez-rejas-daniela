@@ -2,6 +2,10 @@ package gamelogic;
 
 import piece.Piece;
 
+/**
+ * This interface models the hold box, it keeps track of what is currently hold and if the hold is available.
+ *
+ */
 public interface HoldBox {
 
     /**
@@ -24,7 +28,7 @@ public interface HoldBox {
     /**
      * This method sets the canHold flag.
      * 
-     * @param bool
+     * @param bool , true if now the hold is avaiable, otherwise false
      */
     void setCanHold(boolean bool);
 

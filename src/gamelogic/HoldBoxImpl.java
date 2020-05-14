@@ -2,6 +2,10 @@ package gamelogic;
 
 import piece.Piece;
 
+/**
+ * This class implements the interface {@link HoldBox}.
+ *
+ */
 public final class HoldBoxImpl implements HoldBox {
 
     private boolean isHolding;

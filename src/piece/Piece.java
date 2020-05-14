@@ -5,6 +5,10 @@ import java.util.Set;
 import pair.Pair;
 import java.awt.Color;
 
+/**
+ * This interface models the pieces, it draws it, keeps track of his position and changes it.
+ *
+ */
 public interface Piece {
 
     /**

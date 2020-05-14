@@ -5,6 +5,11 @@ import java.util.Set;
 import java.util.Map;
 import pair.Pair;
 
+/**
+ * This interface models the board, it saves the position of the obstacles, checks if there is any completed row and eventually 
+ * delete those and moves the rest of the obstacles.
+ *
+ */
 public interface Board {
 
     /**
@@ -18,18 +23,8 @@ public interface Board {
     int ROWLENGTH = 10;
 
     /**
-     * @return the length of the columns
-     */
-    int getColSize();
-
-    /**
-     * @return the length of the rows
-     */
-    int getRowSize();
-
-    /*
      * This method saves the coordinates of the current on the board as a new
-     * obstacle
+     * obstacle.
      */
     void placePiece();
 

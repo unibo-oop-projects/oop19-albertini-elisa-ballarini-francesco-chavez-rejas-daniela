@@ -17,6 +17,10 @@ import level.Levels;
 import pair.Pair;
 import piece.Type;
 
+/**
+ * This class tests if the logics works properly.
+ *
+ */
 public class TestLogic {
     private final GameLogic game = new GameLogicImpl(Levels.LEVEL_1, Optional.empty());
     private final Score score = this.game.getScore();

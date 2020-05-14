@@ -8,6 +8,10 @@ import pair.Pair;
 import java.awt.Color;
 import java.io.Serializable;
 
+/**
+ * This class implements the interface {@link Piece}.
+ *
+ */
 public final class PieceImpl implements Piece, Serializable {
 
     /**
@@ -22,6 +26,12 @@ public final class PieceImpl implements Piece, Serializable {
     private final Type type;
     private final Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
 
+    /**
+     * @param type : the type of the piece.
+     * @param form : if the type is custom, it's the form of the piece in the drawing matrix.
+     * @param color : if the type is custom, is the color of the piece.
+     * @param center : if the piece is custom, it's the coordinate in the drawing matrix that the piece consider as center for rotate.
+     */
     public PieceImpl(final Type type, final Optional<Set<Pair<Integer, Integer>>> form, final Optional<Color> color,
             final Optional<Pair<Integer, Integer>> center) {
         this.type = type;

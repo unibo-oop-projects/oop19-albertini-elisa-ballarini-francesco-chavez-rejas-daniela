@@ -5,6 +5,10 @@ import java.util.Set;
 import piece.Piece;
 import pair.Pair;
 
+/**
+ * This interface models the logic of the game, it's responsible of the game over's 
+ * control, the management of the randomization of the pieces and the checks for collisions.
+ */
 public interface GameLogic {
 
     /**
