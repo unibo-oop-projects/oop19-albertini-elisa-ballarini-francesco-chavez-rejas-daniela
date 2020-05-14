@@ -1,5 +1,7 @@
 package gamegraphics;
 
+import pair.Pair;
+
 /**
  * Logics Class for the BoxPanel.
  */
@@ -12,10 +14,11 @@ public class BoxPanelLogicsImpl extends GridPanelLogicsImpl implements BoxPanelL
     @Override
     public final void lowerDimensions() {
         // Makes width and height slightly lower
-        this.width = this.width - (this.width / 10);
-        this.height = this.height - (this.height / 10);
+        this.setSize(new Pair<Integer, Integer>(this.getSize().getX() - (this.getSize().getX() / 10),
+                this.getSize().getY() - (this.getSize().getY() / 10)));
+
         this.cancelProtrusion();
-        this.boxHeight = this.height / this.rows;
-        this.boxWidth = this.width / this.cols;
+        this.setBoxSize(new Pair<Integer, Integer>(this.getSize().getY() / this.getnLines().getX(),
+                this.getSize().getX() / this.getnLines().getY()));
     }
 }

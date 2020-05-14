@@ -64,4 +64,16 @@ public interface GridPanelLogics {
      * @param piece
      */
     void setPiece(Set<Pair<Integer, Integer>> piece);
+
+    Pair<Integer, Integer> getSize();
+
+    void setSize(Pair<Integer, Integer> size);
+
+    Pair<Integer, Integer> getnLines();
+
+    void setnLines(Pair<Integer, Integer> nLines);
+
+    Pair<Integer, Integer> getBoxSize();
+
+    void setBoxSize(Pair<Integer, Integer> boxSize);
 }
