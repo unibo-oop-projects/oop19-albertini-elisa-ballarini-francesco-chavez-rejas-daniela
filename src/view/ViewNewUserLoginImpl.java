@@ -87,7 +87,7 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
 
         final JLabel userLabel = new JLabel("User name: ");
         this.colorsAndFontMinorLabel(userLabel);
-        GridBagConstraints gbcLblNewLabel1 = new GridBagConstraints();
+        final GridBagConstraints gbcLblNewLabel1 = new GridBagConstraints();
         gbcLblNewLabel1.anchor = GridBagConstraints.EAST;
         gbcLblNewLabel1.insets = new Insets(0, 0, 5, 5);
         gbcLblNewLabel1.gridx = 0;
@@ -129,7 +129,7 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
         gbcpasswordField.gridy = 3;
         pCenter.add(passwordField, gbcpasswordField);
 
-        final JLabel lblNewLabel6 = new JLabel("New label");
+        final JLabel lblNewLabel6 = new JLabel("New label1");
         this.setIconLabel(lblNewLabel6);
         final GridBagConstraints gbcLblNewLabel6 = new GridBagConstraints();
         gbcLblNewLabel6.anchor = GridBagConstraints.WEST;
@@ -156,7 +156,7 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
         pCenter.add(countryField, gbcTextField1);
         countryField.setColumns(10);
 
-        final JLabel lblNewLabel7 = new JLabel("New label");
+        final JLabel lblNewLabel7 = new JLabel("New label2");
         this.setIconLabel(lblNewLabel7);
         final GridBagConstraints gbcLblNewLabel7 = new GridBagConstraints();
         gbcLblNewLabel7.anchor = GridBagConstraints.WEST;
@@ -183,7 +183,7 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
         pCenter.add(ageField, gbcTextField2);
         ageField.setColumns(10);
 
-        final JLabel lblNewLabel8 = new JLabel("New label");
+        final JLabel lblNewLabel8 = new JLabel("New label3");
         this.setIconLabel(lblNewLabel8);
         final GridBagConstraints gbcLblNewLabel8 = new GridBagConstraints();
         gbcLblNewLabel8.anchor = GridBagConstraints.WEST;
@@ -222,8 +222,8 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
         gbcBtnNewButton1.gridy = 7;
         pCenter.add(btnMenu, gbcBtnNewButton1);
 
-        Component verticalGlue1 = Box.createVerticalGlue();
-        GridBagConstraints gbcVerticalGlue1 = new GridBagConstraints();
+        final Component verticalGlue1 = Box.createVerticalGlue();
+        final GridBagConstraints gbcVerticalGlue1 = new GridBagConstraints();
         gbcVerticalGlue1.insets = new Insets(0, 0, 0, 5);
         gbcVerticalGlue1.gridx = 1;
         gbcVerticalGlue1.gridy = 8;
@@ -280,7 +280,7 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
     @Override
     public final void paintComponent(final Graphics g) {
 
-        final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
+        final Image background = new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg")).getImage();
         g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
 
     }
@@ -299,7 +299,6 @@ public class ViewNewUserLoginImpl extends JPanel implements View {
         component.setFont(tempFont);
     }
 
-    // TODO Set icon image and mouseListener
     private void setIconLabel(final JLabel component) {
         component.setForeground(Color.BLACK);
     }

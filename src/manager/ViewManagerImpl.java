@@ -3,6 +3,8 @@ package manager;
 import java.awt.BorderLayout;
 import java.awt.Toolkit;
 import java.beans.PropertyVetoException;
+
+import javax.swing.ImageIcon;
 import javax.swing.JDesktopPane;
 import javax.swing.JFrame;
 import javax.swing.JInternalFrame;
@@ -21,7 +23,7 @@ public class ViewManagerImpl implements ViewManager {
     private static final int PROPORTION_SIZE = 5;
 
     private final JFrame frame;
-    private final JDesktopPane desktop;
+//    private final JDesktopPane desktop;
     private final JInternalFrame background;
 
     /**
@@ -31,11 +33,14 @@ public class ViewManagerImpl implements ViewManager {
         this.frame = new JFrame();
         this.frame.setSize(SCREEN_WIDTH * 3 / PROPORTION_SIZE, SCREEN_HEIGHT * 4 / PROPORTION_SIZE);
         this.frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        this.frame.setIconImage(new ImageIcon(ClassLoader.getSystemResource("TetrisLogo.png")).getImage());
+        this.frame.setTitle("TETRIS");
         this.frame.setLocationRelativeTo(null);
         this.frame.setLayout(new BorderLayout());
-        this.desktop = new JDesktopPane();
-        this.frame.setContentPane(this.desktop);
-        this.desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
+//        this.desktop = new JDesktopPane();
+        final JDesktopPane desktop = new JDesktopPane();
+        this.frame.setContentPane(desktop);
+        desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);
         this.background = new JInternalFrame("", false, false, false);
         this.frame.getContentPane().add(this.background);
         try {

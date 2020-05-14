@@ -155,7 +155,7 @@ public class ViewLoginImpl extends JPanel implements View {
     @Override
     public final void paintComponent(final Graphics g) {
 
-        final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
+        final Image background = new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg")).getImage();
         g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
 
     }

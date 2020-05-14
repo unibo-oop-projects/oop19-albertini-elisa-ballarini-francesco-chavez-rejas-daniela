@@ -51,14 +51,8 @@ public interface ControllerManager {
      */
     Optional<Player> getPlayer();
 
-///**
-//* @param newBlock: new piece that can be used during the game by he user if he is no logged.
-//*/
-//void setTempCustom(Block newBlock);
-
     /**
-     * @return a list of pieces that has been made run time by the user. //TODO is
-     *         correct the description?
+     * @return Optional of the list of custom pieces that will be used during the game.
      */
     Optional<List<Block>> getTempCustom();
 
@@ -68,7 +62,7 @@ public interface ControllerManager {
     void initRtCustomList();
 
     /**
-     * @return the current list of run-time pieces made byt the user.
+     * @return the current list of run-time pieces made by the user.
      */
     Optional<List<Block>> getRtCustom();
 
@@ -79,9 +73,4 @@ public interface ControllerManager {
      */
     void setTempCustom(Optional<List<Block>> gameStartList);
 
-///**
-//* If there are custom piece lists not empty this method add all the elements present on a new list
-//* that can be used during the game if the user choose the option.
-//*/
-//void mergeCustom();
 }

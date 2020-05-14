@@ -5,7 +5,6 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
-//import java.awt.Color;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Image;
@@ -13,7 +12,6 @@ import java.awt.Image;
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JComponent;
-//import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -64,7 +62,7 @@ public class ViewUserLoginImpl extends JPanel implements View {
         gblPCenter.rowWeights = new double[] { 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0, Double.MIN_VALUE };
         pCenter.setLayout(gblPCenter);
 
-        Component verticalGlue = Box.createVerticalGlue();
+        final Component verticalGlue = Box.createVerticalGlue();
         final GridBagConstraints gbcVerticalGlue = new GridBagConstraints();
         gbcVerticalGlue.insets = new Insets(0, 0, 5, 5);
         gbcVerticalGlue.gridx = 0;
@@ -148,8 +146,8 @@ public class ViewUserLoginImpl extends JPanel implements View {
         gbcMenuButton.gridy = 6;
         pCenter.add(menuButton, gbcMenuButton);
 
-        Component verticalGlue1 = Box.createVerticalGlue();
-        GridBagConstraints gbcVerticalGlue1 = new GridBagConstraints();
+        final Component verticalGlue1 = Box.createVerticalGlue();
+        final GridBagConstraints gbcVerticalGlue1 = new GridBagConstraints();
         gbcVerticalGlue1.insets = new Insets(0, 0, 0, 5);
         gbcVerticalGlue1.gridx = 0;
         gbcVerticalGlue1.gridy = 7;
@@ -190,7 +188,7 @@ public class ViewUserLoginImpl extends JPanel implements View {
 
     private void backMainMenu() {
         if (this.controllerLogin.getPlayer().isEmpty()) {
-            int choice = JOptionPane.showConfirmDialog(null, "Come back to main menu?\n" + "You have not logged yet.",
+            final int choice = JOptionPane.showConfirmDialog(null, "Come back to main menu?\n" + "You have not logged yet.",
                     "Main Menu", JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
             if (choice == 0) {
                 this.controllerLogin.backToMenu();
@@ -222,7 +220,7 @@ public class ViewUserLoginImpl extends JPanel implements View {
     @Override
     public final void paintComponent(final Graphics g) {
 
-        final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
+        final Image background = new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg")).getImage();
         g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
 
     }

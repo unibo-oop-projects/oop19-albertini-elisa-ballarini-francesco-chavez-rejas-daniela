@@ -41,17 +41,6 @@ public final class UtilsPlayer {
     }
 
     /**
-     * Method that return the name of the JSON file of the specific player from the
-     * database of the players in the application.
-     * 
-     * @param playerName : the name of the player to look for.
-     * @return : the name of the JSON file of the player.
-     */
-    public static String getJSONPlayerFile(final String playerName) {
-        return playerName + ".json";
-    }
-
-    /**
      * @param writePlayer : player that will be written on a JSON file.
      */
     public static void writeJSON(final Player writePlayer) {
@@ -90,18 +79,16 @@ public final class UtilsPlayer {
      */
     public static Player readPlayerFromJSON(final String namePlayer) {
 
-        ObjectMapper mapper = registerJdkModuleAndGetMapper();
+        final ObjectMapper mapper = registerJdkModuleAndGetMapper();
 
         /**
          * Read object from file
          */
-        Player player = null; // FIXME check if there is another way to initialize player
+        Player player = null; // TODO check if there is another way to initialize player
         try {
-            // FIXME Carica file tramite ClassLoader. qualcosa (vedi lab08)
             player = mapper.readValue(new File(PATH_PLAYERS_FOLDER + namePlayer + ".json"), PlayerImpl.class);
-            System.out.println("[Utils.Player]Leggo nel try player:" + player);
             return player;
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
         return player;
@@ -111,16 +98,6 @@ public final class UtilsPlayer {
     private static void initFolderInRes(final String folder) {
         final File correctPath = new File("." + FS + "res" + FS + folder);
         correctPath.mkdirs();
-    }
-
-    /**
-     * @param folder   : name of the folder in which will be the research.
-     * @param fileName : the file name to research.
-     * @return : true if the file is present, false otherwise.
-     */
-    public static boolean isFilePresent(final String folder, final String fileName) {
-        final File checkPresent = new File(folder + FS + fileName);
-        return checkPresent.exists();
     }
 
     /**
@@ -152,7 +129,7 @@ public final class UtilsPlayer {
      * @return the map sorted.
      */
     public static Map<String, Integer> sortByValueDesc(final Map<String, Integer> map) {
-        List<Map.Entry<String, Integer>> list = new LinkedList<>(map.entrySet());
+        final List<Map.Entry<String, Integer>> list = new LinkedList<>(map.entrySet());
         Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
             @Override
             public int compare(final Map.Entry<String, Integer> o1, final Map.Entry<String, Integer> o2) {
@@ -160,8 +137,8 @@ public final class UtilsPlayer {
             }
         });
 
-        Map<String, Integer> result = new LinkedHashMap<>();
-        for (Map.Entry<String, Integer> entry : list) {
+        final Map<String, Integer> result = new LinkedHashMap<>();
+        for (final Map.Entry<String, Integer> entry : list) {
             result.put(entry.getKey(), entry.getValue());
         }
         return result;

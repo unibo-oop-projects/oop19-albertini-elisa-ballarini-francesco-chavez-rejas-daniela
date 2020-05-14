@@ -38,7 +38,6 @@ public class ViewMainMenuImpl extends JPanel implements View {
      */
     public ViewMainMenuImpl(final ControllerMainMenu controllerMainMenu) {
         this.controller = controllerMainMenu;
-        System.out.println("[ViewMainMenuImpl] inizializzo controller");
     }
 
     @Override
@@ -48,7 +47,7 @@ public class ViewMainMenuImpl extends JPanel implements View {
         final JPanel center = new JPanel(new GridBagLayout());
         center.setOpaque(false);
         this.add(center, BorderLayout.CENTER);
-        Icon imageTitle = new ImageIcon(ClassLoader.getSystemResource("TetrisLogo.png"));
+        final Icon imageTitle = new ImageIcon(ClassLoader.getSystemResource("TetrisLogo.png"));
         final JLabel title = new JLabel(imageTitle);
         this.add(title, BorderLayout.NORTH);
         final JPanel centralButtons = new JPanel(new GridBagLayout());
@@ -122,7 +121,7 @@ public class ViewMainMenuImpl extends JPanel implements View {
     @Override
     public final void paintComponent(final Graphics g) {
 
-        final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg"))).getImage();
+        final Image background = new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg")).getImage();
         g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
 
     }

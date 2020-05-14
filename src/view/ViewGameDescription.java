@@ -46,19 +46,19 @@ public class ViewGameDescription extends JPanel implements View {
     public final void initView(final Dimension frameDimension) {
         setLayout(new BorderLayout(0, 0));
 
-        JLabel lblDescriptionOfThe = new JLabel("DESCRIPTION OF THE GAME APPLICATION", JLabel.CENTER);
+        final JLabel lblDescriptionOfThe = new JLabel("DESCRIPTION OF THE GAME APPLICATION", JLabel.CENTER);
         add(lblDescriptionOfThe, BorderLayout.NORTH);
 
-        JTextArea descriptionArea = new JTextArea();
+        final JTextArea descriptionArea = new JTextArea();
 
-        JScrollPane scroll = new JScrollPane(descriptionArea);
+        final JScrollPane scroll = new JScrollPane(descriptionArea);
         add(scroll, BorderLayout.CENTER);
 
-        JButton btnBack = new JButton("BACK");
+        final JButton btnBack = new JButton("BACK");
         btnBack.addActionListener(e -> this.controller.setController(EnumFactory.MENU));
         add(btnBack, BorderLayout.SOUTH);
 
-        BufferedReader buffer = new BufferedReader(
+        final BufferedReader buffer = new BufferedReader(
                 new InputStreamReader(ClassLoader.getSystemResourceAsStream("tetrisDescription.txt")));
 
         try {
@@ -68,6 +68,8 @@ public class ViewGameDescription extends JPanel implements View {
         } catch (IOException e) {
             e.printStackTrace();
         }
+
+        descriptionArea.setEditable(false);
     }
 
 }

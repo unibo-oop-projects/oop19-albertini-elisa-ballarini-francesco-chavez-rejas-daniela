@@ -31,13 +31,6 @@ public class Pair<X, Y> implements Serializable {
         this.y = y;
     }
 
-    // TODO Controllare non ci siano problemi avendo solo il costruttore JSON
-//  public Pair(X x, Y y) {
-//      super();
-//      this.x = x;
-//      this.y = y;
-//  }
-
     /**
      * @return a generic that contains the first element of the pair.
      */

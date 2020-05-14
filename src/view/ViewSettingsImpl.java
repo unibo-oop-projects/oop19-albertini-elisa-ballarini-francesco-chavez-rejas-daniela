@@ -53,7 +53,7 @@ public class ViewSettingsImpl extends JPanel implements View {
         final JPanel pCenter = new JPanel();
         pCenter.setBackground(Color.CYAN);
         add(pCenter, BorderLayout.CENTER);
-        GridBagLayout gblCenter = new GridBagLayout();
+        final GridBagLayout gblCenter = new GridBagLayout();
         gblCenter.columnWidths = new int[] { 0, 0, 0 };
         gblCenter.rowHeights = new int[] { 0, 0, 0, 0, 0, 0, 0, 0, 0 };
         gblCenter.columnWeights = new double[] { 1.0, 1.0, Double.MIN_VALUE };
@@ -100,7 +100,7 @@ public class ViewSettingsImpl extends JPanel implements View {
             checkCustomBox.setLabel("no custom pieces present to be used");
             checkCustomBox.setEnabled(false);
         }
-        GridBagConstraints gbcCheckBoxCustom = new GridBagConstraints();
+        final GridBagConstraints gbcCheckBoxCustom = new GridBagConstraints();
         gbcCheckBoxCustom.anchor = GridBagConstraints.WEST;
         gbcCheckBoxCustom.insets = new Insets(0, 0, 5, 0);
         gbcCheckBoxCustom.gridx = 1;
@@ -109,7 +109,7 @@ public class ViewSettingsImpl extends JPanel implements View {
 
         final JLabel lblStartSpeed = new JLabel("start speed");
         this.colorsAndFontMinorLabel(lblStartSpeed);
-        GridBagConstraints gbcLabelStartSpeed = new GridBagConstraints();
+        final GridBagConstraints gbcLabelStartSpeed = new GridBagConstraints();
         gbcLabelStartSpeed.insets = new Insets(0, 0, 5, 5);
         gbcLabelStartSpeed.anchor = GridBagConstraints.EAST;
         gbcLabelStartSpeed.gridx = 0;
@@ -123,7 +123,7 @@ public class ViewSettingsImpl extends JPanel implements View {
             j++;
         }
         listStartSpeed.addActionListener(e -> {
-            int chosenLevel = listStartSpeed.getSelectedIndex() + 1;
+            final int chosenLevel = listStartSpeed.getSelectedIndex() + 1;
             switch (chosenLevel) {
             case 1:
                 controllerSettings.setStartLevel(Levels.LEVEL_1);
@@ -226,7 +226,7 @@ public class ViewSettingsImpl extends JPanel implements View {
     @Override
     public final void paintComponent(final Graphics g) {
 
-        final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg"))).getImage();
+        final Image background = new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg")).getImage();
         g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
 
     }

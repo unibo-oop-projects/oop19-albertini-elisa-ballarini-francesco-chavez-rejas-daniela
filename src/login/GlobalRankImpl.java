@@ -85,7 +85,7 @@ public class GlobalRankImpl implements GlobalRank {
     }
 
     private Map<String, Integer> readRankFromFile() {
-        ObjectMapper mapper = registerJdkModuleAndGetMapper();
+        final ObjectMapper mapper = registerJdkModuleAndGetMapper();
 
         /**
          * Read object from file
@@ -93,9 +93,8 @@ public class GlobalRankImpl implements GlobalRank {
         GlobalRank rank = null;
         try {
             rank = mapper.readValue(new File(RANK_PATH + FILE_RANK_NAME + ".json"), GlobalRankImpl.class);
-            System.out.println("[GlobalRank]Leggo il global rank:" + rank);
             return rank.getRank();
-        } catch (Exception e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
         return rank.getRank();

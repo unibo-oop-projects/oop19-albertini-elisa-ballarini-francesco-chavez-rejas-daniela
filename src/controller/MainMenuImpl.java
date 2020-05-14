@@ -15,7 +15,6 @@ import view.ViewMainMenuImpl;
  */
 public class MainMenuImpl implements ControllerMainMenu {
 
-//    private ViewMainMenu view;
     private final ControllerManager manager;
 
     /**
@@ -23,9 +22,7 @@ public class MainMenuImpl implements ControllerMainMenu {
      */
     public MainMenuImpl(final ControllerManager controllerManager) {
         this.manager = controllerManager;
-//        this.view = new ViewMainMenuImpl(this);
         this.manager.setView(new ViewMainMenuImpl(this));
-        System.out.println("[MainMenuImpl] tentativo ti settare la view");
     }
 
     @Override

@@ -18,9 +18,9 @@ public interface ControllerProfile extends Controller {
      * 
      * @param newCountry : a string of the new country input.
      * @param newAge : an int of the new age input.
-//     * @throws IllegalArgumentException : all parameter have to be present and age has to be major of zero.
+     * @throws IllegalArgumentException : all parameter have to be present and age has to be major of zero.
      */
-    void saveChanges(String newCountry, int newAge); //throws IllegalArgumentException;
+    void saveChanges(String newCountry, int newAge);
 
     /**
      * Method that logs out the current player that is logged in.

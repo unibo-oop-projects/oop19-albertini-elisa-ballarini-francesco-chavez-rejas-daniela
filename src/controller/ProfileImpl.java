@@ -5,7 +5,6 @@ import java.util.Optional;
 import login.Player;
 import manager.ControllerManager;
 import view.ViewProfileImpl;
-import view.View;
 
 /**
  * Class that implements {@linkplain ControllerProfile}.
@@ -14,7 +13,6 @@ import view.View;
  */
 public class ProfileImpl implements ControllerProfile {
 
-    private final View viewProfile;
     private final ControllerManager manager;
     private final Player currentPlayer;
 
@@ -22,11 +20,9 @@ public class ProfileImpl implements ControllerProfile {
      * @param manager : controller manager of the application.
      */
     public ProfileImpl(final ControllerManager manager) {
-//        super(manager);
         this.manager = manager;
         this.currentPlayer = this.manager.getPlayer().get();
-        this.viewProfile = new ViewProfileImpl(this);
-        this.manager.setView(viewProfile);
+        this.manager.setView(new ViewProfileImpl(this));
     }
 
     @Override

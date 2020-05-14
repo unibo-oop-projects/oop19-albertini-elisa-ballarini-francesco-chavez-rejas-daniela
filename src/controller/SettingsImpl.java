@@ -9,7 +9,6 @@ import manager.ControllerManager;
 import piece.Block;
 import utility.Utils;
 import utility.UtilsPlayer;
-import view.View;
 import view.ViewSettingsImpl;
 
 /**
@@ -19,7 +18,6 @@ import view.ViewSettingsImpl;
  */
 public class SettingsImpl implements ControllerSettings {
 
-    private final View view;
     private final ControllerManager manager;
 
     /**
@@ -28,8 +26,7 @@ public class SettingsImpl implements ControllerSettings {
     public SettingsImpl(final ControllerManager manager) {
         this.manager = manager;
         this.start();
-        this.view = new ViewSettingsImpl(this);
-        this.manager.setView(view);
+        this.manager.setView(new ViewSettingsImpl(this));
     }
 
     private void start() {
@@ -79,10 +76,7 @@ public class SettingsImpl implements ControllerSettings {
 
     @Override
     public final boolean checkCustomsPresent() {
-        if (this.getCustomList().isEmpty()) {
-            return false;
-        }
-        return true;
+        return this.getCustomList().isPresent();
     }
 
 }

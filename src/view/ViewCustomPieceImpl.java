@@ -31,14 +31,14 @@ import pair.Pair;
  */
 public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
 
-    private ControllerCustomPiece controller;
+    private final ControllerCustomPiece controller;
 
     private static final long serialVersionUID = 1L;
     private static final Color DEFAULT_COLOR_GRID = Color.WHITE;
     private static final Color DEFAULT_COLOR = Color.PINK;
     private static final int SIZEGRID = 4;
     private static final int SIZE_LABEL = 15;
-    private Map<JButton, Pair<Integer, Integer>> squares;
+    private final Map<JButton, Pair<Integer, Integer>> squares;
     private JLabel labelColor;
 
     /**
@@ -62,8 +62,8 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
         buttons.setLayout(new java.awt.GridLayout(SIZEGRID, SIZEGRID, 0, 0));
         for (int i = 0; i < SIZEGRID; i++) {
             for (int j = 0; j < SIZEGRID; j++) {
-                JButton jb = new JButton();
-                Pair<Integer, Integer> pair = new Pair<>(i, j);
+                final JButton jb = new JButton();
+                final Pair<Integer, Integer> pair = new Pair<>(i, j);
                 jb.addActionListener(e -> {
                     this.controller.hit(pair);
                     this.draw();
@@ -79,10 +79,10 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
         cnst.gridy = 0;
         cnst.insets = new Insets(3, 3, 3, 3);
         cnst.fill = GridBagConstraints.BOTH;
-        Component glueArea = Box.createGlue();
+        final Component glueArea = Box.createGlue();
         pEastInternal.add(glueArea, cnst);
         cnst.gridy++;
-        Component rigidVerticaArea = Box.createRigidArea(rigidAreaDim);
+        final Component rigidVerticaArea = Box.createRigidArea(rigidAreaDim);
         pEastInternal.add(rigidVerticaArea, cnst);
         cnst.gridy++;
         final JLabel colorLabel = new JLabel("Current color choice");
@@ -96,13 +96,13 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
         this.labelColor.setOpaque(true);
         pEastInternal.add(this.labelColor, cnst);
         cnst.gridy++;
-        Component rigidVerticaArea2 = Box.createRigidArea(rigidAreaDim);
+        final Component rigidVerticaArea2 = Box.createRigidArea(rigidAreaDim);
         pEastInternal.add(rigidVerticaArea2, cnst);
         cnst.gridy++;
         final JButton colorButton = new JButton("COLOR");
         colorButton.addActionListener(e -> {
             Color changeColor = labelColor.getBackground();
-            Color c = JColorChooser.showDialog(null, "Choose your color", DEFAULT_COLOR);
+            final Color c = JColorChooser.showDialog(null, "Choose your color", DEFAULT_COLOR);
             if (c != null) {
                 changeColor = new Color(c.getRGB());
             } else {
@@ -120,16 +120,16 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
         saveButton.addActionListener(e -> this.controller.saveAttempt());
         pEastInternal.add(saveButton, cnst);
         cnst.gridy++;
-        JButton clearButton = new JButton("RESET");
+        final JButton clearButton = new JButton("RESET");
         clearButton.addActionListener(e -> {
             this.controller.clearData();
             this.start();
         });
         pEastInternal.add(clearButton, cnst);
         cnst.gridy++;
-        JButton backButton = new JButton("BACK TO MAIN MENU");
+        final JButton backButton = new JButton("BACK TO MAIN MENU");
         backButton.addActionListener(e -> {
-            int choice = JOptionPane.showConfirmDialog(null, "Come back to main menu?", "Main Menu",
+            final int choice = JOptionPane.showConfirmDialog(null, "Come back to main menu?", "Main Menu",
                     JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
             if (choice == 0) {
                 this.controller.backToMenu();
@@ -141,16 +141,16 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
         pCentre.add(pEast, BorderLayout.EAST);
         add(pCentre, BorderLayout.CENTER);
 
-        Component rigidAreaN = Box.createRigidArea(rigidAreaDim);
+        final Component rigidAreaN = Box.createRigidArea(rigidAreaDim);
         add(rigidAreaN, BorderLayout.NORTH);
 
-        Component rigidAreaS = Box.createRigidArea(rigidAreaDim);
+        final Component rigidAreaS = Box.createRigidArea(rigidAreaDim);
         add(rigidAreaS, BorderLayout.SOUTH);
 
-        Component rigidAreaW = Box.createRigidArea(rigidAreaDim);
+        final Component rigidAreaW = Box.createRigidArea(rigidAreaDim);
         add(rigidAreaW, BorderLayout.WEST);
 
-        Component rigidAreaE = Box.createRigidArea(rigidAreaDim);
+        final Component rigidAreaE = Box.createRigidArea(rigidAreaDim);
         add(rigidAreaE, BorderLayout.EAST);
 
         this.draw();
@@ -189,7 +189,7 @@ public class ViewCustomPieceImpl extends JPanel implements ViewCustomPiece {
     @Override
     public final void paintComponent(final Graphics g) {
 
-        Image img = new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg")).getImage();
+        final Image img = new ImageIcon(ClassLoader.getSystemResource("backgroundStartGUI1.jpg")).getImage();
         g.drawImage(img, 0, 0, this.getWidth(), this.getHeight(), this);
 
     }

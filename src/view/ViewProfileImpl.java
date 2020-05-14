@@ -119,7 +119,7 @@ public class ViewProfileImpl extends JPanel implements View {
 
         this.txtEt = new JTextField();
         this.txtEt.setText(String.valueOf(this.currentPlayer.getAge()));
-        GridBagConstraints gbcTxtEt = new GridBagConstraints();
+        final GridBagConstraints gbcTxtEt = new GridBagConstraints();
         gbcTxtEt.anchor = GridBagConstraints.WEST;
         gbcTxtEt.insets = new Insets(0, 0, 5, 0);
         gbcTxtEt.gridx = 1;
@@ -138,7 +138,7 @@ public class ViewProfileImpl extends JPanel implements View {
 
         this.txtPaese = new JTextField();
         this.txtPaese.setText(this.currentPlayer.getCountry());
-        GridBagConstraints gbcTxtPaese = new GridBagConstraints();
+        final GridBagConstraints gbcTxtPaese = new GridBagConstraints();
         gbcTxtPaese.anchor = GridBagConstraints.WEST;
         gbcTxtPaese.insets = new Insets(0, 0, 5, 0);
         gbcTxtPaese.gridx = 1;
@@ -171,7 +171,7 @@ public class ViewProfileImpl extends JPanel implements View {
 
         final JLabel lblRankPosition = new JLabel("rank position: ");
         this.colorsAndFontMinorLabel(lblRankPosition);
-        GridBagConstraints gbcLblRankPosition = new GridBagConstraints();
+        final GridBagConstraints gbcLblRankPosition = new GridBagConstraints();
         gbcLblRankPosition.anchor = GridBagConstraints.EAST;
         gbcLblRankPosition.insets = new Insets(0, 0, 5, 5);
         gbcLblRankPosition.gridx = 0;
@@ -180,7 +180,7 @@ public class ViewProfileImpl extends JPanel implements View {
 
         this.txtRankfield = new JTextField();
         this.txtRankfield.setText(String.valueOf(UtilsPlayer.getRankPosition(this.currentPlayer.getName())));
-        GridBagConstraints gbcTxtRankfield = new GridBagConstraints();
+        final GridBagConstraints gbcTxtRankfield = new GridBagConstraints();
         gbcTxtRankfield.anchor = GridBagConstraints.WEST;
         gbcTxtRankfield.insets = new Insets(0, 0, 5, 0);
         gbcTxtRankfield.gridx = 1;
@@ -189,10 +189,10 @@ public class ViewProfileImpl extends JPanel implements View {
         txtRankfield.setColumns(10);
 
         final JLabel lblFirstInRank = new JLabel("1^ GLOBAL RANK POSITION: "
-                + String.valueOf(UtilsPlayer.getFirstInRank().getY()) + " " + UtilsPlayer.getFirstInRank().getX());
+                + UtilsPlayer.getFirstInRank().getY() + " " + UtilsPlayer.getFirstInRank().getX());
         lblFirstInRank.setFont(new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 40));
         lblFirstInRank.setForeground(Color.RED);
-        GridBagConstraints gbcLblNewLabel = new GridBagConstraints();
+        final GridBagConstraints gbcLblNewLabel = new GridBagConstraints();
         gbcLblNewLabel.gridwidth = 2;
         gbcLblNewLabel.insets = new Insets(0, 0, 5, 5);
         gbcLblNewLabel.gridx = 0;
@@ -226,8 +226,8 @@ public class ViewProfileImpl extends JPanel implements View {
         gbcBtnMenu.gridy = 9;
         pCenter.add(menuButton, gbcBtnMenu);
 
-        Component verticalGlue3 = Box.createVerticalGlue();
-        GridBagConstraints gbcVerticalGlue3 = new GridBagConstraints();
+        final Component verticalGlue3 = Box.createVerticalGlue();
+        final GridBagConstraints gbcVerticalGlue3 = new GridBagConstraints();
         gbcVerticalGlue3.gridwidth = 2;
         gbcVerticalGlue3.gridx = 0;
         gbcVerticalGlue3.gridy = 10;
@@ -301,7 +301,7 @@ public class ViewProfileImpl extends JPanel implements View {
     @Override
     public final void paintComponent(final Graphics g) {
 
-        final Image background = (new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg"))).getImage();
+        final Image background = new ImageIcon(ClassLoader.getSystemResource("backgroundLogin.jpg")).getImage();
         g.drawImage(background, 0, 0, this.getWidth(), this.getHeight(), this);
 
     }
