@@ -1,13 +1,12 @@
 package sound;
 
 /**
- * This class has methods to reproduce a sound and to enable and disable sounds
- * reproduction.
+ * This class has methods to reproduce a sound and to enable and disable it.
  */
 public interface Sound {
 
     /**
-     * Reproduces the sound specified by the parameter.
+     * Reproduces the sound specified by its name.
      * 
      * @param soundName specifies the name of the proper sound to reproduce.
      */
@@ -16,8 +15,7 @@ public interface Sound {
     /**
      * Set the sound reproduction enable or disable.
      * 
-     * @param isEnabled
-     * It specified if the sound must be enabled or disabled.
+     * @param isEnabled It specified if the sound must be enabled or disabled.
      */
     void setEnable(boolean isEnabled);
 

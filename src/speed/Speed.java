@@ -4,30 +4,28 @@ package speed;
  * This interface defines an object of type "Speed" meant to manage the quantity
  * of milliseconds the piece must wait before drop down. In the case of "instant
  * positioning" the object has a different implementation: it uses
- * Movement.dropDown() to drop down the piece until it can be. This implementation
+ * Movement.dropDown() to move the piece until it can. This implementation
  * eliminates the delay that would be caused by a timer delay of 0 milliseconds.
  */
 public interface Speed {
 
     /**
-     * This static variables is used to set pause when the player chooses
-     * "accelerated speed".
+     * This static variables represent the delay of "accelerated speed".
      */
     int ACCELERATED_SPEED = 200;
 
     /**
-     * Initializes currentPause with the speed associated to the current
-     * level.
+     * Initializes currentPause with the speed associated to the current level.
      */
     void setSpeedToCurrentLevel();
 
     /**
-     * Sets the quantity of milliseconds equal to ACCELERATED_SPEED.
+     * Sets currentPause equal to ACCELERATED_SPEED.
      */
     void acceleratedSpeed();
 
     /**
-     * Lowers the piece until it could.
+     * Places the piece dropping down it until it can.
      */
     void istantPositioning();
 

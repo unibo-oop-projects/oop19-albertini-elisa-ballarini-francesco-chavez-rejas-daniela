@@ -2,10 +2,10 @@ package movements;
 
 /**
  * This class implements all the methods to move safety all the kind of pieces
- * (the classic ones and the custom ones). In particular, the rotation is
- * applied directly on the coordinates of the piece using the center, so, if a
- * piece has a not symmetric center, the piece could rotate in two different way
- * for clockwise and counterclockwise rotation.
+ * (the classic ones and the custom ones). In particular, the piece rotates
+ * around it's center in two different ways: clockwise and counterclockwise; the
+ * piece translate in two direction: to the left and to the right; the piece
+ * drop down.
  */
 public interface Movements {
 

@@ -27,8 +27,8 @@ public final class ProjectionImpl implements Projection {
         // set for new coordinates
         final Set<Pair<Integer, Integer>> newCoordinates = new HashSet<>();
         // calculate the new coordinates with the current left and the new top
-        this.game.getCurrent().getCoordinates().forEach(coord -> newCoordinates.add(
-                new Pair<>(coord.getX() + top, coord.getY() + this.game.getCurrent().getLeft())));
+        this.game.getCurrent().getCoordinates().forEach(coord -> newCoordinates
+                .add(new Pair<>(coord.getX() + top, coord.getY() + this.game.getCurrent().getLeft())));
         return newCoordinates;
     }
 
@@ -48,8 +48,7 @@ public final class ProjectionImpl implements Projection {
 
     @Override
     public Color getColor() {
-        return new Color(this.game.getCurrent().getColor().getRed(),
-                this.game.getCurrent().getColor().getGreen(),
+        return new Color(this.game.getCurrent().getColor().getRed(), this.game.getCurrent().getColor().getGreen(),
                 this.game.getCurrent().getColor().getBlue(), TRANSPARENCY);
     }
 

@@ -238,7 +238,7 @@ public class TestMovements {
     private final Movements mov = new MovementsImpl(this.game);
 
     /**
-     * Tests the movement to the right. I test just the left of the piece.
+     * Tests the movement to the right. I test just the left of a random piece.
      */
     @org.junit.Test
     public void testMoveRight() {
@@ -250,7 +250,7 @@ public class TestMovements {
     }
 
     /**
-     * Tests the movement to the left. I test just the left of the piece.
+     * Tests the movement to the left. I test just the left of a random piece.
      */
     @org.junit.Test
     public void testMoveLeft() {
@@ -267,6 +267,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testFixRotationLeft() {
+        // example with piece J
         this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         // this is the right position
         this.game.getCurrent().setLeft(0);
@@ -285,6 +286,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testFixRotationRight() {
+        // example with piece J
         this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         // right position
         this.game.getCurrent().setLeft(Board.ROWLENGTH - SIZE_2);
@@ -302,6 +304,7 @@ public class TestMovements {
      */
     @org.junit.Test
     public void testFixRotationBottom() {
+        // example with piece J
         this.game.setCurrent(new BlockImpl(Type.J, Optional.empty(), Optional.empty(), Optional.empty()));
         // right position
         this.game.getCurrent().setTop(Board.COLLENGTH - SIZE_1);
@@ -311,7 +314,7 @@ public class TestMovements {
     }
 
     /**
-     * Tests the drop down. I test just the top of the piece.
+     * Tests the drop down. I test just the top of a random piece.
      */
     @org.junit.Test
     public void testDropDown() {

@@ -29,7 +29,7 @@ public class TestSpeed {
      */
     @org.junit.Test
     public void testInstantPositioning() {
-        //I set the coordinates of a proper piece to be sure of the top value
+        // I set the coordinates of a proper piece to be sure of the top value
         this.game.setCurrent(new BlockImpl(Type.L, Optional.empty(), Optional.empty(), Optional.empty()));
         this.speed.istantPositioning();
         assertEquals(TOP, this.game.getCurrent().getTop());

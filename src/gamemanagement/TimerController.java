@@ -1,9 +1,9 @@
 package gamemanagement;
 
 /**
- * This class is the controller of the timing of the game. It defines the
- * mechanics of the game in relationship with the time. It creates a Swing Timer
- * to manage the flow of the game and has the main method to control it.
+ * This class is the controller of the play timing. It defines the mechanics of
+ * the game in relationship with the time. It creates a Swing Timer to manage
+ * the flow of action and has the main methods to control it.
  */
 public interface TimerController {
 

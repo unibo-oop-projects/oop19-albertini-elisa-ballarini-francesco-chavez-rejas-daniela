@@ -22,7 +22,7 @@ public final class GameManagementImpl implements GameManagement {
         // draw the piece
         this.playController.getView().drawPiece(this.playController.getGame().getCurrent().getPosition(),
                 this.playController.getGame().getCurrent().getColor());
-        // Initializing the playground
+        // initializing the playground
         this.initPlaygroud();
         this.timer.start();
     }
@@ -44,9 +44,9 @@ public final class GameManagementImpl implements GameManagement {
         this.timer.stop();
         // sound
         this.playController.getSound().play("game_over_sound.wav");
-        // game over view
+        // game over menu
         this.playController.getView().gameOverMenu(this.playController.getGame().getScore().getScore());
-        // if the player is present I set the score 
+        // if the player is present I set the score
         if (this.playController.getManager().getPlayer().isPresent()) {
             this.playController.getManager().getPlayer().get()
                     .setBestScore(this.playController.getGame().getScore().getScore());
@@ -58,7 +58,7 @@ public final class GameManagementImpl implements GameManagement {
         this.timer.stop();
         this.resumePlay();
     }
- 
+
     /*
      * Control if there is level up, in that case it plays a sound.
      */
@@ -75,7 +75,7 @@ public final class GameManagementImpl implements GameManagement {
     public void eliminationRow() {
         // redraw the board
         this.playController.getView().drawBoard(this.playController.getGame().getBoard().getBoard());
-        //level up sound
+        // level up sound
         this.levelUp();
         // initializing the playground
         this.initPlaygroud();

@@ -90,16 +90,16 @@ public final class MovementsImpl implements Movements {
             this.game.getCurrent().getCoordinates()
                     .forEach(coord -> newCoordinates.add(new Pair<>(
                             coord.getY() + this.game.getCurrent().getCenter().getX()
-                                    - this.game.getCurrent().getCenter().getY(),
+                            - this.game.getCurrent().getCenter().getY(),
                             this.game.getCurrent().getCenter().getX() + this.game.getCurrent().getCenter().getY()
-                                    - coord.getX())));
+                            - coord.getX())));
         } else {
             this.game.getCurrent().getCoordinates()
                     .forEach(coord -> newCoordinates.add(new Pair<>(
                             this.game.getCurrent().getCenter().getX() + this.game.getCurrent().getCenter().getY()
-                                    - coord.getY(),
+                            - coord.getY(),
                             coord.getX() + this.game.getCurrent().getCenter().getY()
-                                    - this.game.getCurrent().getCenter().getX())));
+                            - this.game.getCurrent().getCenter().getX())));
         }
         // set new coordinates
         this.game.getCurrent().setCoordinates(newCoordinates);

@@ -19,9 +19,7 @@ public interface Projection {
      * Calculates the new Projection.
      * 
      * @return the coordinates of the projection of the piece on the playground. In
-     *         case the projection is enabled it returns an empty set. It is because
-     *         the draw method doesn't has a function to clean the projection so,
-     *         when it is disabled, it will draw an empty set.
+     *         case the projection is disabled it returns an empty set.
      */
     Set<Pair<Integer, Integer>> newProjection();
 
@@ -36,8 +34,7 @@ public interface Projection {
     /**
      * Sets the projection enable or disable.
      * 
-     * @param isEnabled 
-     * It specified if the projection must be enabled or disabled.
+     * @param isEnabled It specified if the projection must be enabled or disabled.
      */
     void setEnable(boolean isEnabled);
 

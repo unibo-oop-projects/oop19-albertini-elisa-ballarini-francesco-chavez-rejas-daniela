@@ -12,7 +12,7 @@ import speed.Speed;
 
 /**
  * This class has main methods to start, stop, restart the play. It has also the
- * get method of every object created.
+ * get methods of the object instantiated.
  */
 public interface PlayController extends Controller {
 
@@ -22,12 +22,12 @@ public interface PlayController extends Controller {
     void stop();
 
     /**
-     * Resume the game.
+     * Resumes the game.
      */
     void resume();
 
     /**
-     * Restart the game.
+     * Restarts the game.
      */
     void restart();
 
