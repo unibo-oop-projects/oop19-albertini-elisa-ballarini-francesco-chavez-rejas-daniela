@@ -4,12 +4,7 @@ import java.awt.Color;
 import java.io.File;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.LinkedHashMap;
-import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -22,7 +17,6 @@ import login.GlobalRank;
 import login.GlobalRankImpl;
 import login.Player;
 import login.PlayerImpl;
-import pair.Pair;
 import piece.Block;
 import piece.BlockImpl;
 import piece.Type;
@@ -45,7 +39,7 @@ public final class UtilsPlayer {
      */
     public static void writeJSON(final Player writePlayer) {
 
-        initFolderInRes(PLAYERS_FOLDER_NAME);
+        Utils.initFolderInRes(PLAYERS_FOLDER_NAME);
 
         final ObjectMapper mapper = registerJdkModuleAndGetMapper();
         mapper.setSerializationInclusion(Include.NON_NULL);
@@ -95,11 +89,6 @@ public final class UtilsPlayer {
 
     }
 
-    private static void initFolderInRes(final String folder) {
-        final File correctPath = new File("." + FS + "res" + FS + folder);
-        correctPath.mkdirs();
-    }
-
     /**
      * @param playerName : the name of the player to search for in the database.
      * @return true if the player is present, false otherwise.
@@ -120,51 +109,6 @@ public final class UtilsPlayer {
                 .add(new BlockImpl(Type.CUSTOM, Optional.of(e.getCoords().stream().collect(Collectors.toSet())),
                         Optional.of(new Color(e.getColor())), Optional.of(e.getCenter()))));
         return blockList;
-    }
-
-    /**
-     * Method that sort in a descending order a Map<String, Integer> by value.
-     * 
-     * @param map : the unsorted map.
-     * @return the map sorted.
-     */
-    public static Map<String, Integer> sortByValueDesc(final Map<String, Integer> map) {
-        final List<Map.Entry<String, Integer>> list = new LinkedList<>(map.entrySet());
-        Collections.sort(list, new Comparator<Map.Entry<String, Integer>>() {
-            @Override
-            public int compare(final Map.Entry<String, Integer> o1, final Map.Entry<String, Integer> o2) {
-                return o2.getValue().compareTo(o1.getValue());
-            }
-        });
-
-        final Map<String, Integer> result = new LinkedHashMap<>();
-        for (final Map.Entry<String, Integer> entry : list) {
-            result.put(entry.getKey(), entry.getValue());
-        }
-        return result;
-    }
-
-    /**
-     * Method to get the position of a player by his name.
-     * 
-     * @param name : the name of the player.
-     * @return the position in the global rank.
-     */
-    public static int getRankPosition(final String name) {
-        final GlobalRank tempRank = new GlobalRankImpl();
-        System.out.println("[GlobalRankImpl] actual rank: \n" + tempRank);
-        final List<String> tempList = new ArrayList<>(tempRank.getRank().keySet());
-        System.out.println("[GlobalRankImpl] name: " + name + ", position: " + tempList.indexOf(name) + 1);
-        return tempList.indexOf(name) + 1;
-    }
-
-    /**
-     * @return a pair that contains the name and the score of the first in the global rank.
-     */
-    public static Pair<String, Integer> getFirstInRank() {
-        final GlobalRank tempRank = new GlobalRankImpl();
-        final String firstPlaceName = new ArrayList<>(tempRank.getRank().keySet()).get(0);
-        return new Pair<>(firstPlaceName, tempRank.getRank().get(firstPlaceName));
     }
 
 }

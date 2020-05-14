@@ -6,6 +6,7 @@ import controller.ControllerProfile;
 import controller.ProfileImpl;
 import login.Player;
 import utility.UtilsPlayer;
+import utility.UtilsRank;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
@@ -179,7 +180,7 @@ public class ViewProfileImpl extends JPanel implements View {
         pCenter.add(lblRankPosition, gbcLblRankPosition);
 
         this.txtRankfield = new JTextField();
-        this.txtRankfield.setText(String.valueOf(UtilsPlayer.getRankPosition(this.currentPlayer.getName())));
+        this.txtRankfield.setText(String.valueOf(UtilsRank.getRankPosition(this.currentPlayer.getName())));
         final GridBagConstraints gbcTxtRankfield = new GridBagConstraints();
         gbcTxtRankfield.anchor = GridBagConstraints.WEST;
         gbcTxtRankfield.insets = new Insets(0, 0, 5, 0);
@@ -188,8 +189,8 @@ public class ViewProfileImpl extends JPanel implements View {
         pCenter.add(txtRankfield, gbcTxtRankfield);
         txtRankfield.setColumns(10);
 
-        final JLabel lblFirstInRank = new JLabel("1^ GLOBAL RANK POSITION: "
-                + UtilsPlayer.getFirstInRank().getY() + " " + UtilsPlayer.getFirstInRank().getX());
+        final JLabel lblFirstInRank = new JLabel("GLOBAL RANK FIRST POSITION: "
+                + UtilsRank.getFirstInRank().getY() + " " + UtilsRank.getFirstInRank().getX());
         lblFirstInRank.setFont(new Font(Font.MONOSPACED, Font.PLAIN, this.frameDim.height / 40));
         lblFirstInRank.setForeground(Color.RED);
         final GridBagConstraints gbcLblNewLabel = new GridBagConstraints();
