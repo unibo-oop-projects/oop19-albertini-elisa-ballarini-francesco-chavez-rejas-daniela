@@ -6,6 +6,10 @@ import java.util.Set;
 import pair.Pair;
 import view.View;
 
+/**
+ * Interface for the ViewGame.
+ *
+ */
 public interface ViewGame extends View {
     /**
      * Opens the Pause Menu and waits until it closes.

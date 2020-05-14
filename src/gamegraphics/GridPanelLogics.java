@@ -5,6 +5,10 @@ import java.awt.Graphics;
 import java.util.Set;
 import pair.Pair;
 
+/**
+ * Interface for the Logics for the GridPanel.
+ *
+ */
 public interface GridPanelLogics {
     /** 
      * Creates all the lines.

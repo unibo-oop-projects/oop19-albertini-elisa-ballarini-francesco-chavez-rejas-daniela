@@ -13,6 +13,10 @@ import projection.Projection;
 import sound.Sound;
 import speed.Speed;
 
+/**
+ * Logics of the TetrisKeyListener.
+ *
+ */
 public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     private final Game game;
     private final Projection projection;
@@ -23,8 +27,8 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     private Speed speed;
     private Movements movements;
 
-    private static String soundNamePositioning = "movements_sound_1.wav";
-    private static String soundNameMovements = "movements_sound_2.wav";
+    private static final String SOUNDNAMEPOSITIONING = "movements_sound_1.wav";
+    private static final String SOUNDNAMEMOVEMENTS = "movements_sound_2.wav";
 
     public TetrisKeyListenerLogicsImpl(final PlayController playController) {
         this.playController = playController;
@@ -45,7 +49,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
             this.movements.moveLeft();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
             this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-            this.sound.play(soundNameMovements);
+            this.sound.play(SOUNDNAMEMOVEMENTS);
         }
     }
 
@@ -55,7 +59,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
             this.movements.moveRight();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
             this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-            this.sound.play(soundNameMovements);
+            this.sound.play(SOUNDNAMEMOVEMENTS);
         }
     }
 
@@ -65,7 +69,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
             this.movements.rotateClockwise();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
             this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-            this.sound.play(soundNameMovements);
+            this.sound.play(SOUNDNAMEMOVEMENTS);
         }
     }
 
@@ -75,7 +79,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
             this.movements.rotateCounterclockwise();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
             this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
-            this.sound.play(soundNameMovements);
+            this.sound.play(SOUNDNAMEMOVEMENTS);
         }
     }
 
@@ -87,7 +91,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
             this.view.drawProjection(this.projection.newProjection(), this.projection.getColor());
             this.view.drawPreview(this.game.getNext().getCoordinates(), this.game.getNext().getColor());
-            this.sound.play(soundNameMovements);
+            this.sound.play(SOUNDNAMEMOVEMENTS);
         }
     }
 
@@ -108,7 +112,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
             this.speed.istantPositioning();
             this.playController.getGameManagement().placePiece();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
-            this.sound.play(soundNamePositioning);
+            this.sound.play(SOUNDNAMEPOSITIONING);
         }
     }
 

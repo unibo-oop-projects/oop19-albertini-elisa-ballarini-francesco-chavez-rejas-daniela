@@ -7,6 +7,10 @@ import java.util.Set;
 import pair.Pair;
 import playcontroller.PlayController;
 
+/**
+ * Booster1: Cancels all lines with 80% or more blocks in it.
+ * 
+ */
 public class Booster1Impl implements Booster {
     private boolean boosterStatus;
     private int lastPoints;

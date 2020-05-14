@@ -4,7 +4,7 @@ import java.awt.Graphics;
 import javax.swing.JPanel;
 
 /**
- * Special GridPanel used for the main game grid.
+ * Special JPanel used for the main game grid.
  */
 public class TetrisPanel extends JPanel {
     private static final long serialVersionUID = 8660098482297818678L;

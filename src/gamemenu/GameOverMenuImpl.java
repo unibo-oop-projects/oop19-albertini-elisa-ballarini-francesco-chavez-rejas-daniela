@@ -4,6 +4,10 @@ import javax.swing.JOptionPane;
 import gamegraphics.ViewGame;
 import playcontroller.PlayController;
 
+/**
+ * Implementation of the GameMenu for the GameOver.
+ *
+ */
 public class GameOverMenuImpl implements GameMenu {
     private final PlayController playController;
     private final ViewGame viewGame;

@@ -5,6 +5,10 @@ import javax.swing.JOptionPane;
 import gamegraphics.ViewGame;
 import playcontroller.PlayController;
 
+/**
+ * Implmentation of GameMenu for the Pause.
+ *
+ */
 public class PauseMenuImpl implements GameMenu {
     private final PlayController playController;
     private final ViewGame viewGame;

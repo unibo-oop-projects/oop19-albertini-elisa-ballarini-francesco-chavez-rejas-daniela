@@ -5,6 +5,10 @@ import java.util.Set;
 import pair.Pair;
 import playcontroller.PlayController;
 
+/**
+ * Booster2: Cancels the top line.
+ *
+ */
 public class Booster2Impl implements Booster {
     private boolean boosterStatus;
     private int lastPoints;

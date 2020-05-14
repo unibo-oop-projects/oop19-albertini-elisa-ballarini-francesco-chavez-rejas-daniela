@@ -6,7 +6,7 @@ import movements.Movements;
 import speed.Speed;
 
 /**
- *
+ * Interface for the TetrisKeyListener.
  */
 public interface TetrisKeyListener extends KeyListener {
     /**
@@ -19,14 +19,14 @@ public interface TetrisKeyListener extends KeyListener {
     /**
      * Sets the Speed in the KeyListenerLogics.
      * 
-     * @param speed 
+     * @param speed
      */
     void setSpeed(Speed speed);
 
     /**
      * Sets the ViewGame in the KeyListenerLogics.
      * 
-     * @param view 
+     * @param view
      */
     void setView(ViewGame view);
 }

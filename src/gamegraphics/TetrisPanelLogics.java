@@ -6,6 +6,10 @@ import java.util.Map;
 import java.util.Set;
 import pair.Pair;
 
+/**
+ * Interface for the Logics for the TetrisPanel.
+ *
+ */
 public interface TetrisPanelLogics extends GridPanelLogics {
     /**
      * Draws the Board (the Map containing all the already fallen pieces).

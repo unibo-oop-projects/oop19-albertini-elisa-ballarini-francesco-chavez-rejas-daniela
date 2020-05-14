@@ -8,6 +8,10 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import playcontroller.PlayController;
 
+/**
+ * Panel for the Game. It's the main Panel of ViewGame.
+ *
+ */
 public class GamePanel extends JPanel {
     private static final long serialVersionUID = -4822496451606533191L;
     private final TetrisPanel tetrisPanel;
