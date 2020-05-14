@@ -118,9 +118,7 @@ public final class UtilsRank {
      */
     public static int getRankPosition(final String name) {
         final GlobalRank tempRank = new GlobalRankImpl();
-        System.out.println("[GlobalRankImpl] actual rank: \n" + tempRank);
         final List<String> tempList = new ArrayList<>(tempRank.getRank().keySet());
-        System.out.println("[GlobalRankImpl] name: " + name + ", position: " + tempList.indexOf(name) + 1);
         return tempList.indexOf(name) + 1;
     }
 
