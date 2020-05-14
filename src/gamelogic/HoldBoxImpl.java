@@ -1,21 +1,21 @@
 package gamelogic;
 
-import piece.Block;
+import piece.Piece;
 
 public final class HoldBoxImpl implements HoldBox {
 
     private boolean isHolding;
     private boolean canHold = true;
-    private Block hold;
-    private final Game game;
+    private Piece hold;
+    private final GameLogic game;
 
-    public HoldBoxImpl(final Game game) {
+    public HoldBoxImpl(final GameLogic game) {
         this.game = game;
     }
 
     @Override
-    public Block hold() {
-        final Block tmp = this.hold.duplicate();
+    public Piece hold() {
+        final Piece tmp = this.hold.duplicate();
         this.hold = this.game.getCurrent().duplicate();
         this.hold.resetPiece();
         return tmp;

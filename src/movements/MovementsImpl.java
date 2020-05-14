@@ -6,24 +6,24 @@ import java.util.Optional;
 import java.util.Set;
 
 import gamelogic.Board;
-import gamelogic.Game;
+import gamelogic.GameLogic;
 import pair.Pair;
-import piece.Block;
+import piece.Piece;
 
 /**
  * This class implements the interface Movements.
  */
 public final class MovementsImpl implements Movements {
-    private final Game game;
+    private final GameLogic game;
     /*
      * These fields are use to revert the fix for the empty columns.
      */
     private int fixEmptyCol;
     private int leftBeforeFix;
-    private Block pieceFixed;
+    private Piece pieceFixed;
     private boolean isFixed;
 
-    public MovementsImpl(final Game game) {
+    public MovementsImpl(final GameLogic game) {
         this.isFixed = false;
         this.game = game;
     }
@@ -301,14 +301,14 @@ public final class MovementsImpl implements Movements {
         final int fixX;
         final int fixY;
         // in this case X are over size
-        if (maxX > (Block.MATRIXDIMENSION - 1)) {
-            fixX = maxX - (Block.MATRIXDIMENSION - 1);
+        if (maxX > (Piece.MATRIXDIMENSION - 1)) {
+            fixX = maxX - (Piece.MATRIXDIMENSION - 1);
         } else {
             fixX = 0;
         }
         // in this case Y are over size
-        if (maxY > (Block.MATRIXDIMENSION - 1)) {
-            fixY = maxY - (Block.MATRIXDIMENSION - 1);
+        if (maxY > (Piece.MATRIXDIMENSION - 1)) {
+            fixY = maxY - (Piece.MATRIXDIMENSION - 1);
         } else {
             fixY = 0;
         }

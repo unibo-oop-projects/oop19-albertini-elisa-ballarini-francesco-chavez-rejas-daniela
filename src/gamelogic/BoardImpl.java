@@ -11,9 +11,9 @@ import pair.Pair;
 public final class BoardImpl implements Board {
 
     private final Map<Pair<Integer, Integer>, Color> board = new HashMap<>();
-    private final Game game;
+    private final GameLogic game;
 
-    public BoardImpl(final Game game) {
+    public BoardImpl(final GameLogic game) {
         this.game = game;
     }
 

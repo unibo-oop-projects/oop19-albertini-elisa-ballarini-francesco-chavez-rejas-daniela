@@ -5,33 +5,33 @@ import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 import java.util.Set;
-import piece.Block;
-import piece.BlockImpl;
+import piece.Piece;
+import piece.PieceImpl;
 import piece.Type;
 import level.Levels;
 import pair.Pair;
 
-public final class GameImpl implements Game {
+public final class GameLogicImpl implements GameLogic {
 
-    private final List<Block> pieceList = new ArrayList<>();
+    private final List<Piece> pieceList = new ArrayList<>();
     private int counter;
-    private Block current;
-    private Block next;
+    private Piece current;
+    private Piece next;
     private boolean gameOver;
     private final Board board = new BoardImpl(this);
     private final HoldBox holdBox = new HoldBoxImpl(this);
     private final Score score;
 
-    public GameImpl(final Levels level, final Optional<List<Block>> customList) {
+    public GameLogicImpl(final Levels level, final Optional<List<Piece>> customList) {
         this.score = new ScoreImpl(level);
         for (final var i : Type.values()) {
             if (i != Type.CUSTOM) {
-                this.pieceList.add(new BlockImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
+                this.pieceList.add(new PieceImpl(i, Optional.empty(), Optional.empty(), Optional.empty()));
             }
         }
         if (!customList.isEmpty()) {
             for (final var e : customList.get()) {
-                this.pieceList.add(new BlockImpl(e.getType(), Optional.of(e.getCoordinates()),
+                this.pieceList.add(new PieceImpl(e.getType(), Optional.of(e.getCoordinates()),
                         Optional.of(e.getColor()), Optional.of(e.getCenter())));
             }
         }
@@ -66,12 +66,12 @@ public final class GameImpl implements Game {
     }
 
     @Override
-    public Block getCurrent() {
+    public Piece getCurrent() {
         return this.current;
     }
 
     @Override
-    public Block getNext() {
+    public Piece getNext() {
         return this.next;
     }
 
@@ -133,7 +133,7 @@ public final class GameImpl implements Game {
     }
 
     @Override
-    public void setCurrent(final Block block) {
+    public void setCurrent(final Piece block) {
         this.current = block;
     }
 

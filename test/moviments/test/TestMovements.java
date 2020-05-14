@@ -7,8 +7,8 @@ import java.util.HashSet;
 import java.util.Optional;
 import java.util.Set;
 import gamelogic.Board;
-import gamelogic.Game;
-import gamelogic.GameImpl;
+import gamelogic.GameLogic;
+import gamelogic.GameLogicImpl;
 import level.Levels;
 import movements.Movements;
 import movements.MovementsImpl;
@@ -234,7 +234,7 @@ public class TestMovements {
         COORDINATES_3_CUSTOM.add(new Pair<>(3, 1));
         COORDINATES_3_CUSTOM.add(new Pair<>(3, 2));
     }
-    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty());
+    private final GameLogic game = new GameLogicImpl(Levels.LEVEL_1, Optional.empty());
     private final Movements mov = new MovementsImpl(this.game);
 
     /**

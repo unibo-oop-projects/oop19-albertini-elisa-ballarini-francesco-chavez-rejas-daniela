@@ -6,7 +6,7 @@ import java.util.Set;
 import booster.Booster;
 import booster.Booster1Impl;
 import booster.Booster2Impl;
-import gamelogic.Game;
+import gamelogic.GameLogic;
 import manager.ControllerManager;
 import manager.ControllerManagerImpl;
 import pair.Pair;
@@ -16,7 +16,7 @@ import playcontroller.PlayControllerImpl;
 public class TestBooster {
     private final ControllerManager controllerManager = new ControllerManagerImpl();
     private final PlayController playController = new PlayControllerImpl(controllerManager);
-    private final Game game = this.playController.getGame();
+    private final GameLogic game = this.playController.getGame();
     private final Booster booster1 = new Booster1Impl(true);
     private final Booster booster2 = new Booster2Impl(true);
 

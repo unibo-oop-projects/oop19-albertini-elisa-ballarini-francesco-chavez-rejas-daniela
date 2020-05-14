@@ -8,7 +8,7 @@ import pair.Pair;
 import java.awt.Color;
 import java.io.Serializable;
 
-public final class BlockImpl implements Block, Serializable {
+public final class PieceImpl implements Piece, Serializable {
 
     /**
      * 
@@ -22,7 +22,7 @@ public final class BlockImpl implements Block, Serializable {
     private final Type type;
     private final Set<Pair<Integer, Integer>> coordinates = new HashSet<>();
 
-    public BlockImpl(final Type type, final Optional<Set<Pair<Integer, Integer>>> form, final Optional<Color> color,
+    public PieceImpl(final Type type, final Optional<Set<Pair<Integer, Integer>>> form, final Optional<Color> color,
             final Optional<Pair<Integer, Integer>> center) {
         this.type = type;
         switch (type) {
@@ -164,12 +164,12 @@ public final class BlockImpl implements Block, Serializable {
     }
 
     @Override
-    public Block duplicate() {
-        Block clone;
+    public Piece duplicate() {
+        Piece clone;
         if (!this.type.equals(Type.CUSTOM)) {
-            clone = new BlockImpl(this.type, Optional.empty(), Optional.empty(), Optional.empty());
+            clone = new PieceImpl(this.type, Optional.empty(), Optional.empty(), Optional.empty());
         } else {
-            clone = new BlockImpl(this.type, Optional.of(this.startingPosition), Optional.of(this.color),
+            clone = new PieceImpl(this.type, Optional.of(this.startingPosition), Optional.of(this.color),
                     Optional.of(this.center));
         }
         return clone;

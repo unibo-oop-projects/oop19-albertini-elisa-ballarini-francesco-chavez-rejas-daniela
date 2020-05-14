@@ -6,7 +6,7 @@ import java.util.Optional;
 import factories.EnumFactory;
 import level.Levels;
 import manager.ControllerManager;
-import piece.Block;
+import piece.Piece;
 import utility.Utils;
 import utility.UtilsPlayer;
 import view.ViewSettingsImpl;
@@ -54,8 +54,8 @@ public class SettingsImpl implements ControllerSettings {
         this.manager.setTempCustom(this.getCustomList());
     }
 
-    private Optional<List<Block>> getCustomList() {
-        Optional<List<Block>> tempList = Optional.empty();
+    private Optional<List<Piece>> getCustomList() {
+        Optional<List<Piece>> tempList = Optional.empty();
 
         if (this.manager.getPlayer().isPresent()) {
             if (this.manager.getPlayer().get().getCustomPiece().isPresent()) {

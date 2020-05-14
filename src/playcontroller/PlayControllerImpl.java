@@ -5,8 +5,8 @@ import controls.TetrisKeyListenerImpl;
 import factories.EnumFactory;
 import gamegraphics.ViewGame;
 import gamegraphics.ViewGameImpl;
-import gamelogic.Game;
-import gamelogic.GameImpl;
+import gamelogic.GameLogic;
+import gamelogic.GameLogicImpl;
 import gamemanagement.GameManagement;
 import gamemanagement.GameManagementImpl;
 import manager.ControllerManager;
@@ -25,7 +25,7 @@ import speed.SpeedImpl;
 public final class PlayControllerImpl implements PlayController {
     private final ControllerManager controllerManager;
     private final Sound sound;
-    private final Game game;
+    private final GameLogic game;
     private final Movements movements;
     private final Speed speed;
     private final GameManagement gameManagement;
@@ -37,7 +37,7 @@ public final class PlayControllerImpl implements PlayController {
         this.controllerManager = controllerManager;
         // create all the objects required for the game implementation
         this.sound = new SoundImpl();
-        this.game = new GameImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
+        this.game = new GameLogicImpl(this.controllerManager.getSpeedLevel(), this.controllerManager.getTempCustom());
         this.movements = new MovementsImpl(this.game);
         this.speed = new SpeedImpl(this.game, this.movements);
         this.gameManagement = new GameManagementImpl(this);
@@ -80,7 +80,7 @@ public final class PlayControllerImpl implements PlayController {
     }
 
     @Override
-    public Game getGame() {
+    public GameLogic getGame() {
         return this.game;
     }
 

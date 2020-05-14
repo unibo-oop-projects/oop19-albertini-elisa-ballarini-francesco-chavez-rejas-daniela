@@ -7,7 +7,7 @@ import java.util.Set;
 
 import login.Player;
 import pair.Pair;
-import piece.Block;
+import piece.Piece;
 
 /**
  * Interface for the model part of the creation of a custom piece in the
@@ -59,7 +59,7 @@ public interface CustomPieceModel {
      * @param checkList : list of actual custom pieces to use during the game.
      * @return true if the custom piece the user is going to save is not present in the actual list of custom pieces, false otherwise.
      */
-    boolean isUnique(Optional<List<Block>> checkList);
+    boolean isUnique(Optional<List<Piece>> checkList);
 
     /**
      * Method that saves in a temporary list a new custom piece that can be used
@@ -68,7 +68,7 @@ public interface CustomPieceModel {
      * @param rtList : the temporary list in which will be save the new custom piece,
      *                it can be empty if the user has not add any custom piece.
      */
-    void saveRtPiece(Optional<List<Block>> rtList);
+    void saveRtPiece(Optional<List<Piece>> rtList);
 
     /**
      * Method that saves permanently in the logged user's JSON file a new custom

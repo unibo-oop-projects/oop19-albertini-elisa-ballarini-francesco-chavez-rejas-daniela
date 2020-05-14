@@ -12,7 +12,7 @@ import view.ViewCustomPieceImpl;
 import model.CustomPieceModel;
 import model.CustomPieceModelImpl;
 import pair.Pair;
-import piece.Block;
+import piece.Piece;
 import utility.UtilsPlayer;
 
 /**
@@ -57,7 +57,7 @@ public class CustomPieceImpl implements ControllerCustomPiece {
     public final void saveAttempt() {
         if (this.isTypeCorrect()) {
             if (this.manager.getPlayer().isPresent()) {
-                final Optional<List<Block>> temp;
+                final Optional<List<Piece>> temp;
                 if (this.manager.getPlayer().get().getCustomPiece().isPresent()) {
                     temp = Optional.of(UtilsPlayer.getBlockList(this.manager.getPlayer().get().getCustomPiece().get()));
                 } else {

@@ -5,7 +5,7 @@ import booster.Booster1Impl;
 import booster.Booster2Impl;
 import booster.Booster3Impl;
 import gamegraphics.ViewGame;
-import gamelogic.Game;
+import gamelogic.GameLogic;
 import movements.Movements;
 import piece.Type;
 import playcontroller.PlayController;
@@ -18,7 +18,7 @@ import speed.Speed;
  *
  */
 public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
-    private final Game game;
+    private final GameLogic game;
     private final Projection projection;
     private final Sound sound;
     private final PlayController playController;

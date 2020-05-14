@@ -1,6 +1,6 @@
 package gamelogic;
 
-import piece.Block;
+import piece.Piece;
 
 public interface HoldBox {
 
@@ -9,7 +9,7 @@ public interface HoldBox {
      * 
      * @return the hold piece
      */
-    Block hold();
+    Piece hold();
 
     /**
      * @return true if a piece is hold, otherwise return false

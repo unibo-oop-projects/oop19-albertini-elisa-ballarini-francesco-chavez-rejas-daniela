@@ -5,7 +5,7 @@ import java.util.Set;
 import pair.Pair;
 import java.awt.Color;
 
-public interface Block {
+public interface Piece {
 
     /**
      * This static variable is the size of the side of the square of the drawing
@@ -86,6 +86,6 @@ public interface Block {
     /**
      * @return a clone of the piece
      */
-    Block duplicate();
+    Piece duplicate();
 
 }

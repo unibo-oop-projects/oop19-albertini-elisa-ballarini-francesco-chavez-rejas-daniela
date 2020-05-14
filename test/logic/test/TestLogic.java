@@ -9,8 +9,8 @@ import java.util.Optional;
 import java.util.Set;
 
 import gamelogic.Board;
-import gamelogic.Game;
-import gamelogic.GameImpl;
+import gamelogic.GameLogic;
+import gamelogic.GameLogicImpl;
 import gamelogic.HoldBox;
 import gamelogic.Score;
 import level.Levels;
@@ -18,7 +18,7 @@ import pair.Pair;
 import piece.Type;
 
 public class TestLogic {
-    private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty());
+    private final GameLogic game = new GameLogicImpl(Levels.LEVEL_1, Optional.empty());
     private final Score score = this.game.getScore();
     private final HoldBox holdBox = this.game.getHoldBox();
     private final Board board = this.game.getBoard();

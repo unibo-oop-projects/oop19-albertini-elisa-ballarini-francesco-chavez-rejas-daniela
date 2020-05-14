@@ -13,12 +13,12 @@ import org.junit.Test;
 
 import booster.Booster;
 import booster.Booster3Impl;
-import gamelogic.Game;
+import gamelogic.GameLogic;
 import manager.ControllerManager;
 import manager.ControllerManagerImpl;
 import pair.Pair;
-import piece.Block;
-import piece.BlockImpl;
+import piece.Piece;
+import piece.Piece;
 import piece.Type;
 import playcontroller.PlayController;
 import playcontroller.PlayControllerImpl;
@@ -29,7 +29,7 @@ import playcontroller.PlayControllerImpl;
 public class TestBooster3 {
     private final ControllerManager controllerManager = new ControllerManagerImpl();
     private final PlayController playController = new PlayControllerImpl(controllerManager);
-    private final Game game = this.playController.getGame();
+    private final GameLogic game = this.playController.getGame();
     private final Booster booster3 = new Booster3Impl(true);
 
     private static final Set<Pair<Integer, Integer>> TEST_SET = new HashSet<>();
@@ -37,7 +37,7 @@ public class TestBooster3 {
     static {
         TEST_SET.add(TEST_CENTER);
     }
-    private final Block testBlock = new BlockImpl(Type.CUSTOM, Optional.of(TEST_SET), Optional.of(Color.BLACK),
+    private final Piece testBlock = new BlockImpl(Type.CUSTOM, Optional.of(TEST_SET), Optional.of(Color.BLACK),
             Optional.of(TEST_CENTER));
 
     /**

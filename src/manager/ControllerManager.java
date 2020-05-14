@@ -8,7 +8,7 @@ import java.util.Optional;
 import factories.EnumFactory;
 import level.Levels;
 import login.Player;
-import piece.Block;
+import piece.Piece;
 import view.View;
 
 /**
@@ -54,7 +54,7 @@ public interface ControllerManager {
     /**
      * @return Optional of the list of custom pieces that will be used during the game.
      */
-    Optional<List<Block>> getTempCustom();
+    Optional<List<Piece>> getTempCustom();
 
     /**
      * Method that initializes the run time list of custom pieces.
@@ -64,13 +64,13 @@ public interface ControllerManager {
     /**
      * @return the current list of run-time pieces made by the user.
      */
-    Optional<List<Block>> getRtCustom();
+    Optional<List<Piece>> getRtCustom();
 
     /**
      * Method that update the list of custom pieces made by the user that will be used during the game.
      * 
      * @param gameStartList : the current list that will be updated.
      */
-    void setTempCustom(Optional<List<Block>> gameStartList);
+    void setTempCustom(Optional<List<Piece>> gameStartList);
 
 }

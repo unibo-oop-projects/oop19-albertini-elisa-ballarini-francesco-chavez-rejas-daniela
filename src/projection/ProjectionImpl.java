@@ -4,18 +4,18 @@ import java.awt.Color;
 import java.util.HashSet;
 import java.util.Set;
 
-import gamelogic.Game;
+import gamelogic.GameLogic;
 import pair.Pair;
 
 /**
  * This class implements the interface Projection.
  */
 public final class ProjectionImpl implements Projection {
-    private final Game game;
+    private final GameLogic game;
     private int top;
     private boolean isEnabled;
 
-    public ProjectionImpl(final Game game) {
+    public ProjectionImpl(final GameLogic game) {
         this.game = game;
         this.isEnabled = true;
     }

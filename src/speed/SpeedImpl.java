@@ -1,17 +1,17 @@
 package speed;
 
-import gamelogic.Game;
+import gamelogic.GameLogic;
 import movements.Movements;
 
 /**
  * This class implements the interface Speed.
  */
 public final class SpeedImpl implements Speed {
-    private final Game game;
+    private final GameLogic game;
     private final Movements movements;
     private int currentPause;
 
-    public SpeedImpl(final Game game, final Movements movements) {
+    public SpeedImpl(final GameLogic game, final Movements movements) {
         this.movements = movements;
         this.game = game;
         // speed equals to the speed associated to the current level

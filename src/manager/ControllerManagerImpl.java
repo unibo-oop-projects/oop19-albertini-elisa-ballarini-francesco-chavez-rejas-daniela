@@ -9,7 +9,7 @@ import factories.EnumFactory;
 import factories.FactoryController;
 import level.Levels;
 import login.Player;
-import piece.Block;
+import piece.Piece;
 import utility.Utils;
 import view.View;
 
@@ -22,8 +22,8 @@ public class ControllerManagerImpl implements ControllerManager {
     private Levels speed = Utils.getDefaultSpeed();
     private final ViewManager viewManager;
     private Optional<Player> player;
-    private Optional<List<Block>> tempCustom;
-    private Optional<List<Block>> rtCustom;
+    private Optional<List<Piece>> tempCustom;
+    private Optional<List<Piece>> rtCustom;
 
     /**
      * 
@@ -67,7 +67,7 @@ public class ControllerManagerImpl implements ControllerManager {
     }
 
     @Override
-    public final Optional<List<Block>> getTempCustom() {
+    public final Optional<List<Piece>> getTempCustom() {
         return this.tempCustom;
     }
 
@@ -77,12 +77,12 @@ public class ControllerManagerImpl implements ControllerManager {
     }
 
     @Override
-    public final Optional<List<Block>> getRtCustom() {
+    public final Optional<List<Piece>> getRtCustom() {
         return this.rtCustom;
     }
 
     @Override
-    public final void setTempCustom(final Optional<List<Block>> gameStartList) {
+    public final void setTempCustom(final Optional<List<Piece>> gameStartList) {
         this.tempCustom = gameStartList;
     }
 

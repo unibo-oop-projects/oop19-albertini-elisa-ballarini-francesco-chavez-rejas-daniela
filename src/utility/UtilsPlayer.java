@@ -17,8 +17,8 @@ import login.GlobalRank;
 import login.GlobalRankImpl;
 import login.Player;
 import login.PlayerImpl;
-import piece.Block;
-import piece.BlockImpl;
+import piece.Piece;
+import piece.PieceImpl;
 import piece.Type;
 
 /**
@@ -101,12 +101,12 @@ public final class UtilsPlayer {
      * @param changeList : the list to convert to a list of Block objects.
      * @return : the list converted.
      */
-    public static List<Block> getBlockList(final List<Custom> changeList) {
+    public static List<Piece> getBlockList(final List<Custom> changeList) {
 
-        final List<Block> blockList = new ArrayList<>();
+        final List<Piece> blockList = new ArrayList<>();
 
         changeList.forEach(e -> blockList
-                .add(new BlockImpl(Type.CUSTOM, Optional.of(e.getCoords().stream().collect(Collectors.toSet())),
+                .add(new PieceImpl(Type.CUSTOM, Optional.of(e.getCoords().stream().collect(Collectors.toSet())),
                         Optional.of(new Color(e.getColor())), Optional.of(e.getCenter()))));
         return blockList;
     }

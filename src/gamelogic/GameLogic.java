@@ -2,20 +2,20 @@ package gamelogic;
 
 import java.util.Set;
 
-import piece.Block;
+import piece.Piece;
 import pair.Pair;
 
-public interface Game {
+public interface GameLogic {
 
     /**
      * @return the current piece
      */
-    Block getCurrent();
+    Piece getCurrent();
 
     /**
      * @return the next piece
      */
-    Block getNext();
+    Piece getNext();
 
     /**
      * @return the object board
@@ -66,6 +66,6 @@ public interface Game {
      * 
      * @param piece to set as new current
      */
-    void setCurrent(Block piece);
+    void setCurrent(Piece piece);
 
 }

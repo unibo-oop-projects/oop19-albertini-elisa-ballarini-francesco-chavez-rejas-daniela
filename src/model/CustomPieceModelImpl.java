@@ -14,8 +14,8 @@ import login.Custom;
 import login.CustomImpl;
 import login.Player;
 import pair.Pair;
-import piece.Block;
-import piece.BlockImpl;
+import piece.Piece;
+import piece.Piece;
 import piece.Type;
 
 /**
@@ -70,12 +70,12 @@ public class CustomPieceModelImpl implements CustomPieceModel {
     }
 
     @Override
-    public final boolean isUnique(final Optional<List<Block>> checkList) {
+    public final boolean isUnique(final Optional<List<Piece>> checkList) {
 
         if (checkList.isEmpty()) {
             return true;
         }
-        final Block temp = this.getBlockCostumPiece();
+        final Piece temp = this.getBlockCostumPiece();
 
         return !checkList.get().stream().filter(b -> b.getCoordinates().size() == temp.getCoordinates().size())
                 .anyMatch(b -> b.getCoordinates().stream().allMatch(c -> temp.getCoordinates().contains(c)));
@@ -95,8 +95,8 @@ public class CustomPieceModelImpl implements CustomPieceModel {
         return new Pair<>(xCenter, yCenter);
     }
 
-    private Block getBlockCostumPiece() {
-        Block customBlock;
+    private Piece getBlockCostumPiece() {
+        Piece customBlock;
         Set<Pair<Integer, Integer>> fixedCoordinates = new HashSet<>();
 
         final int minX = this.hitSquares.stream().map(x -> x.getX()).min(Comparator.naturalOrder()).get();
@@ -117,7 +117,7 @@ public class CustomPieceModelImpl implements CustomPieceModel {
     }
 
     @Override
-    public final void saveRtPiece(final Optional<List<Block>> tempList) {
+    public final void saveRtPiece(final Optional<List<Piece>> tempList) {
         tempList.get().add(this.getBlockCostumPiece());
     }
 

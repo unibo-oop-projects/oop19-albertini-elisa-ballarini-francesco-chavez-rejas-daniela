@@ -3,7 +3,7 @@ package playcontroller;
 import controller.Controller;
 import controls.TetrisKeyListener;
 import gamegraphics.ViewGame;
-import gamelogic.Game;
+import gamelogic.GameLogic;
 import gamemanagement.GameManagement;
 import movements.Movements;
 import projection.Projection;
@@ -39,7 +39,7 @@ public interface PlayController extends Controller {
     /**
      * @return object game
      */
-    Game getGame();
+    GameLogic getGame();
 
     /**
      * @return object movements
