@@ -46,7 +46,7 @@ public final class TimerControllerImpl implements TimerController {
             // sound
             this.playController.getSound().play("movements_sound_1.wav");
         } else {
-            // it doesn't move so I place the piece
+            // it can't drop down so I place the piece
             this.playController.getGameManagement().placePiece();
         }
         // check the game is not over

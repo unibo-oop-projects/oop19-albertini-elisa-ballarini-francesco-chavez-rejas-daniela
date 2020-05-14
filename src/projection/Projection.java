@@ -34,17 +34,17 @@ public interface Projection {
     Color getColor();
 
     /**
-     * Sets the sound reproduction enable or disable.
+     * Sets the projection enable or disable.
      * 
      * @param isEnabled 
-     * It specified if the sound must be enabled or disabled.
+     * It specified if the projection must be enabled or disabled.
      */
     void setEnable(boolean isEnabled);
 
     /**
-     * Check if sound is enabled.
+     * Check if projection is enabled.
      * 
-     * @return true if sound is enabled, otherwise it returns false.
+     * @return true if projection is enabled, otherwise it returns false.
      */
     boolean isEnabled();
 }

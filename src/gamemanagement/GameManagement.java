@@ -2,42 +2,42 @@ package gamemanagement;
 
 /**
  * This class models the game management of some particular events such as the change of speed, the place
- * of a piece, game over and the elimination of a row. It also create the Timer
+ * of a piece, game over and the elimination of a row. It also create the TimerController
  * and has the methods to control the game (start, stop and resume).
  */
 public interface GameManagement {
     /**
-     * Starts the timer.
+     * Starts the game.
      */
     void startPlay();
 
     /**
-     * Stops the timer.
+     * Stops the game.
      */
     void stopPlay();
 
     /**
-     * Resumes the game (restart the timer).
+     * Resumes the game.
      */
     void resumePlay();
 
     /**
-     * Defines the management of a game over.
+     * Manages the game over.
      */
     void gameOver();
 
     /**
-     * Defines the management of speed change.
+     * Manages speed change.
      */
     void speedChange();
 
     /**
-     * Defines the management of the elimination of rows.
+     * Manages the elimination of rows.
      */
     void eliminationRow();
 
     /**
-     * Defines the management of a placed piece.
+     * Manages a placed piece.
      */
     void placePiece();
 }

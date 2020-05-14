@@ -64,13 +64,13 @@ public final class MovementsImpl implements Movements {
     }
 
     /*
-     * The algorithm used to rotate clockwise is: new_x= old_y + center_x -
+     * The algorithm used to rotate clockwise is: new_x = old_y + center_x -
      * center_y; new_y = center_x + center_y - old_x. The algorithm used to rotate
      * counterclockwise is: new_x = centre_x + centre_y - old_y; new_y = old_x +
      * center_y - centre_x. The method controls also the coordinates (x and y)
      * doesn't became negative, major than the matrix size (in that case they are
-     * fixed), it also cancels the empty columns. If the piece is straight on the
-     * left, or right wall, on the bottom or straight to dead pieces fixes are
+     * fixed) and it also cancels the empty columns. If the piece is straight on the
+     * left or right wall, on the bottom or straight to dead pieces, fixes are
      * applied to allow the rotation. The method sets the new coordinates only if
      * they are legal.
      * 
@@ -274,6 +274,7 @@ public final class MovementsImpl implements Movements {
      * rotates. This fix is applied just in case the piece is the same.
      */
     private void revertFixEmptyCol() {
+        // if must revert and the piece is the same of the other
         if (this.isFixed && this.pieceFixed.equals(this.game.getCurrent())) {
             final int fix;
             // in case the left changed
@@ -417,8 +418,9 @@ public final class MovementsImpl implements Movements {
     }
 
     /*
-     * Shifts the piece of a factor "direction". The parameter used is direction:
-     * the factor of translation.
+     * Shifts the piece of a factor "direction".
+     * 
+     * The parameter used is direction: the factor of translation.
      */
     private void move(final int direction) {
         // in case the movement is not legal I save the old left

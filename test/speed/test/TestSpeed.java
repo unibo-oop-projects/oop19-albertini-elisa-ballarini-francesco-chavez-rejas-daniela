@@ -18,7 +18,6 @@ import speed.SpeedImpl;
  * This class tests methods of class Speed.
  */
 public class TestSpeed {
-    private static final int PAUSE = 1000;
     private static final int TOP = 18;
     private final Game game = new GameImpl(Levels.LEVEL_1, Optional.empty());
     private final Movements mov = new MovementsImpl(this.game);
@@ -44,7 +43,7 @@ public class TestSpeed {
     @org.junit.Test
     public void testInitPause() {
         this.speed.setSpeedToCurrentLevel();
-        assertEquals(PAUSE, this.speed.getPause());
+        assertEquals(Levels.LEVEL_1.getSpeed(), this.speed.getPause());
     }
 
     /**

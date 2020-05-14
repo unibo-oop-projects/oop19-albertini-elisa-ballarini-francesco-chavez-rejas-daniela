@@ -38,7 +38,7 @@ public class TestLevel {
     }
 
     /**
-     * Tests the method getNextLevel. In particular the next level of level 10 must be level 10.
+     * Tests the method getNextLevel(). In particular the next level of level 10 must be level 10.
      */
     @org.junit.Test
     public void testNextLevel() {

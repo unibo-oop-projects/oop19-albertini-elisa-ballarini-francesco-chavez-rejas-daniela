@@ -39,7 +39,7 @@ public enum Levels {
             // return that level
             return levels[this.ordinal() + 1];
         } else {
-            // after the last level it would return the last level
+            // after the last level it would return always the last level
             return levels[levels.length - 1];
         }
     }

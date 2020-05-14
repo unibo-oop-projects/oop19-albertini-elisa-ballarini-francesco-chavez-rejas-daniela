@@ -17,9 +17,7 @@ import piece.BlockImpl;
 import piece.Type;
 
 /**
- * This class tests methods of class Movements. To test specific pieces I set
- * coordinates and center in the current piece because I cannot assign which it
- * will be (it's randomized).
+ * This class tests methods of class Movements.
  */
 public class TestMovements {
     private static final int SIZE_1 = 2;
@@ -27,7 +25,7 @@ public class TestMovements {
     private static final int EXPECTED_LEFT = 4;
     private static final int EXPECTED_TOP = 0;
     // sets with coordinates of the rotated pieces
-    // J piece
+    // L piece
     private static final Set<Pair<Integer, Integer>> COORDINATES_L = new HashSet<>();
     static {
         COORDINATES_L.add(new Pair<>(1, 0));
@@ -85,7 +83,7 @@ public class TestMovements {
         COORDINATES_3_I.add(new Pair<>(2, 2));
         COORDINATES_3_I.add(new Pair<>(2, 3));
     }
-    // L piece
+    // J piece
     private static final Set<Pair<Integer, Integer>> COORDINATES_J = new HashSet<>();
     static {
         COORDINATES_J.add(new Pair<>(0, 0));
@@ -187,7 +185,7 @@ public class TestMovements {
         COORDINATES_3_T.add(new Pair<>(1, 0));
         COORDINATES_3_T.add(new Pair<>(2, 1));
     }
-    // CUSTOM piece
+    // CUSTOM piece (piece created by me)
     private static final Set<Pair<Integer, Integer>> COORDINATES_CUSTOM = new HashSet<>();
     static {
         COORDINATES_CUSTOM.add(new Pair<>(0, 0));
@@ -240,7 +238,7 @@ public class TestMovements {
     private final Movements mov = new MovementsImpl(this.game);
 
     /**
-     * Tests the movement to the right.
+     * Tests the movement to the right. I test just the left of the piece.
      */
     @org.junit.Test
     public void testMoveRight() {
@@ -252,7 +250,7 @@ public class TestMovements {
     }
 
     /**
-     * Tests the movement to the left.
+     * Tests the movement to the left. I test just the left of the piece.
      */
     @org.junit.Test
     public void testMoveLeft() {
@@ -264,7 +262,7 @@ public class TestMovements {
     }
 
     /**
-     * Tests the fix for the piece rotates on the left wall (it is shifted to the
+     * Tests the fix for rotation on the left wall (it is shifted to the
      * right).
      */
     @org.junit.Test
@@ -282,7 +280,7 @@ public class TestMovements {
     }
 
     /**
-     * Test the fix for the piece rotates on the right wall (it is shifted to the
+     * Test the fix for rotation on the right wall (it is shifted to the
      * left).
      */
     @org.junit.Test
@@ -300,7 +298,7 @@ public class TestMovements {
     }
 
     /**
-     * Test the fix for the piece rotates on the bottom.
+     * Test the fix for rotation on the bottom.
      */
     @org.junit.Test
     public void testFixRotationBottom() {
@@ -313,7 +311,7 @@ public class TestMovements {
     }
 
     /**
-     * Tests the drop down.
+     * Tests the drop down. I test just the top of the piece.
      */
     @org.junit.Test
     public void testDropDown() {
