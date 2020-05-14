@@ -8,60 +8,62 @@ import view.View;
 
 public interface ViewGame extends View {
     /**
-     * Opens the Pause Menu and waits until it closes
+     * Opens the Pause Menu and waits until it closes.
      * 
+     * @param score
      */
     void pauseMenu(int score);
 
     /**
-     * Opens the GameOver Menu and waits until it closes
+     * Opens the GameOver Menu and waits until it closes.
      * 
+     * @param score
      */
     void gameOverMenu(int score);
 
     /**
-     * Sets the Score of the Score Label
+     * Sets the Score of the Score Label.
      * 
-     * @param score (integer of the score)
+     * @param score
      */
     void setScore(int score);
 
     /**
-     * Draws the Piece on the main grid
+     * Draws the Piece on the main grid.
      * 
-     * @param piece (Set of Pair<Integer,Integer)
-     * @param color (Color of the piece)
+     * @param piece
+     * @param color
      */
     void drawPiece(Set<Pair<Integer, Integer>> piece, Color color);
 
     /**
-     * Draws the Projection of the Piece on the main grid
+     * Draws the Projection of the Piece on the main grid.
      * 
-     * @param piece (Set of Pair<Integer,Integer)
-     * @param color (Color of the projection)
+     * @param piece
+     * @param color
      */
     void drawProjection(Set<Pair<Integer, Integer>> piece, Color color);
 
     /**
-     * Draws the board on the main grid
+     * Draws the board on the main grid.
      * 
      * @param board (Map of Pair<Integer,Integer> (keys) and Color (values)
      */
     void drawBoard(Map<Pair<Integer, Integer>, Color> board);
 
     /**
-     * Draws the Piece on the Holdbox
+     * Draws the Piece on the Holdbox.
      * 
-     * @param piece (Set of Pair<Integer,Integer)
-     * @param color (Color of the piece)
+     * @param piece
+     * @param color
      */
     void drawHoldbox(Set<Pair<Integer, Integer>> piece, Color color);
 
     /**
-     * Draws the Piece on the Preview Box
+     * Draws the Piece on the Preview Box.
      * 
-     * @param piece (Set of Pair<Integer,Integer)
-     * @param color (Color of the piece)
+     * @param piece
+     * @param color
      */
     void drawPreview(Set<Pair<Integer, Integer>> piece, Color color);
 }

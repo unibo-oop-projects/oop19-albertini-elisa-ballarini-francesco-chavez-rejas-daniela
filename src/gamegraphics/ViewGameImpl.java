@@ -12,12 +12,12 @@ import pair.Pair;
 import playcontroller.PlayController;
 
 /**
- * View for when the Game runs
+ * View for when the Game runs.
  */
 public class ViewGameImpl implements ViewGame {
-    final private PlayController playController;
-    final private GameMenu pauseMenu;
-    final private GameMenu gameOverMenu;
+    private final PlayController playController;
+    private final GameMenu pauseMenu;
+    private final GameMenu gameOverMenu;
     private GamePanel gamePanel;
 
     public ViewGameImpl(final PlayController playController) {
@@ -27,61 +27,61 @@ public class ViewGameImpl implements ViewGame {
     }
 
     @Override
-    public void pauseMenu(final int score) {
+    public final void pauseMenu(final int score) {
         this.pauseMenu.activate(score);
     }
 
     @Override
-    public void gameOverMenu(final int score) {
+    public final void gameOverMenu(final int score) {
         this.gameOverMenu.activate(score);
     }
 
     @Override
-    public void setScore(final int score) {
-        this.gamePanel.getScore().setText("<html>Score: <br>" + score+"</html>");
+    public final void setScore(final int score) {
+        this.gamePanel.getScore().setText("<html>Score: <br>" + score + "</html>");
     }
 
     @Override
-    public void drawPiece(final Set<Pair<Integer, Integer>> piece, final Color color) {
+    public final void drawPiece(final Set<Pair<Integer, Integer>> piece, final Color color) {
         this.gamePanel.getTetrisPanel().getLogics().setPiece(piece);
         this.gamePanel.getTetrisPanel().getLogics().setColor(color);
         this.gamePanel.getTetrisPanel().repaint();
     }
 
     @Override
-    public void drawProjection(final Set<Pair<Integer, Integer>> piece, final Color color) {
+    public final void drawProjection(final Set<Pair<Integer, Integer>> piece, final Color color) {
         this.gamePanel.getTetrisPanel().getLogics().setProjection(piece);
         this.gamePanel.getTetrisPanel().getLogics().setProjectionColor(color);
         this.gamePanel.getTetrisPanel().repaint();
     }
 
     @Override
-    public void drawBoard(final Map<Pair<Integer, Integer>, Color> board) {
+    public final void drawBoard(final Map<Pair<Integer, Integer>, Color> board) {
         this.gamePanel.getTetrisPanel().getLogics().setBoard(board);
         this.gamePanel.getTetrisPanel().repaint();
     }
 
     @Override
-    public void drawHoldbox(final Set<Pair<Integer, Integer>> piece, final Color color) {
+    public final void drawHoldbox(final Set<Pair<Integer, Integer>> piece, final Color color) {
         this.gamePanel.getHoldbox().getLogics().setPiece(piece);
         this.gamePanel.getHoldbox().getLogics().setColor(color);
         this.gamePanel.getHoldbox().repaint();
     }
 
     @Override
-    public void drawPreview(final Set<Pair<Integer, Integer>> piece, final Color color) {
+    public final void drawPreview(final Set<Pair<Integer, Integer>> piece, final Color color) {
         this.gamePanel.getPreview().getLogics().setPiece(piece);
         this.gamePanel.getPreview().getLogics().setColor(color);
         this.gamePanel.getPreview().repaint();
     }
 
     @Override
-    public JPanel getMainPanel() {
+    public final JPanel getMainPanel() {
         return this.gamePanel;
     }
 
     @Override
-    public void initView(final Dimension frameDimension) {
+    public final void initView(final Dimension frameDimension) {
         this.gamePanel = new GamePanel(frameDimension, this.playController);
     }
 }

@@ -8,58 +8,58 @@ import pair.Pair;
 
 public interface TetrisPanelLogics extends GridPanelLogics {
     /**
-     * Draws the Board (the Map containing all the already fallen pieces)
+     * Draws the Board (the Map containing all the already fallen pieces).
      * 
      * @param g (Graphics)
      */
     void drawBoard(Graphics g);
 
     /**
-     * Draws the Projection of the falling Piece
+     * Draws the Projection of the falling Piece.
      * 
      * @param g (Graphics)
      */
     void drawProjection(Graphics g);
 
     /**
-     * Gets the Board (the Map containing all the already fallen pieces)
+     * Gets the Board (the Map containing all the already fallen pieces).
      * 
      * @return board (Map of Pair<Integer,Integer> as keys and Color as values)
      */
     Map<Pair<Integer, Integer>, Color> getBoard();
 
     /**
-     * Gets the set of the Projection
+     * Gets the set of the Projection.
      * 
      * @return projectionPiete (Set of Pair<Integer,Integer> of the projection)
      */
     Set<Pair<Integer, Integer>> getProjectionPiece();
 
     /**
-     * Gets the Color of the Projection
+     * Gets the Color of the Projection.
      * 
      * @return color (of the projection)
      */
     Color getProjectionColor();
 
     /**
-     * Sets the Board (the Map containing all the already fallen pieces)
+     * Sets the Board (the Map containing all the already fallen pieces).
      * 
      * @param board (Map of Pair<Integer,Integer> as keys and Color as values)
      */
     void setBoard(Map<Pair<Integer, Integer>, Color> board);
 
     /**
-     * Sets the Set for the Projection of the falling Piece
+     * Sets the Set for the Projection of the falling Piece.
      * 
-     * @param projectionPiete (Set of Pair<Integer,Integer> of the projection)
+     * @param projectionPiece
      */
     void setProjection(Set<Pair<Integer, Integer>> projectionPiece);
 
     /**
-     * Sets the Color for the Projection of the falling Piece
+     * Sets the Color for the Projection of the falling Piece.
      * 
-     * @param color (of the projection)
+     * @param projectionColor
      */
     void setProjectionColor(Color projectionColor);
 }

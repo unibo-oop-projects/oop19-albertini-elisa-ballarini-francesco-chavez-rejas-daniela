@@ -6,8 +6,8 @@ import gamegraphics.ViewGame;
 import playcontroller.PlayController;
 
 public class PauseMenuImpl implements GameMenu {
-    final private PlayController playController;
-    final private ViewGame viewGame;
+    private final PlayController playController;
+    private final ViewGame viewGame;
 
     public PauseMenuImpl(final PlayController playController, final ViewGame viewGame) {
         this.playController = playController;
@@ -15,7 +15,7 @@ public class PauseMenuImpl implements GameMenu {
     }
 
     @Override
-    public void activate(final int score) {
+    public final void activate(final int score) {
         this.playController.stop(); // Stops the Timer for the Pause
 
         final JCheckBox checkAudio = new JCheckBox("Mute Audio");

@@ -5,8 +5,8 @@ import gamegraphics.ViewGame;
 import playcontroller.PlayController;
 
 public class GameOverMenuImpl implements GameMenu {
-    final private PlayController playController;
-    final private ViewGame viewGame;
+    private final PlayController playController;
+    private final ViewGame viewGame;
 
     public GameOverMenuImpl(final PlayController playController, final ViewGame viewGame) {
         this.playController = playController;
@@ -14,7 +14,7 @@ public class GameOverMenuImpl implements GameMenu {
     }
 
     @Override
-    public void activate(final int score) {
+    public final void activate(final int score) {
         final String[] options = { "Quit to Main Menu", "Restart" };
         final int optionSelected = JOptionPane.showOptionDialog(viewGame.getMainPanel(),
                 "Game Over\nYour Score is:" + score, "Game Over", JOptionPane.DEFAULT_OPTION,

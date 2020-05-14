@@ -4,7 +4,7 @@ import java.awt.Graphics;
 import javax.swing.JPanel;
 
 /**
- * Special GridPanel used for the main game grid
+ * Special GridPanel used for the main game grid.
  */
 public class TetrisPanel extends JPanel {
     private static final long serialVersionUID = 8660098482297818678L;
@@ -15,7 +15,7 @@ public class TetrisPanel extends JPanel {
     }
 
     @Override
-    public void paint(final Graphics g) { // Paint Method that gets called with repaint()
+    public final void paint(final Graphics g) { // Paint Method that gets called with repaint()
         super.paint(g);
 
         this.logics.paintLines(g);
@@ -25,11 +25,11 @@ public class TetrisPanel extends JPanel {
         this.logics.drawBoard(g);
     }
 
-    public TetrisPanelLogics getLogics() {
+    public final TetrisPanelLogics getLogics() {
         return this.logics;
     }
 
-    public void setLogics(final TetrisPanelLogics logics) {
+    public final void setLogics(final TetrisPanelLogics logics) {
         this.logics = logics;
     }
 }

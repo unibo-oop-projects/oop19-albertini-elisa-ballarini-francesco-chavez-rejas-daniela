@@ -7,7 +7,7 @@ import playcontroller.PlayController;
 import speed.Speed;
 
 /**
- * KeyListener for the Game
+ * KeyListener for the Game.
  * 
  */
 public class TetrisKeyListenerImpl implements TetrisKeyListener {
@@ -22,7 +22,7 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
     }
 
     @Override
-    public void keyPressed(final KeyEvent e) {
+    public final void keyPressed(final KeyEvent e) {
         // LEFT MOVEMENT
         if (e.getKeyCode() == KeyEvent.VK_A || e.getKeyCode() == KeyEvent.VK_LEFT) {
             this.logics.moveLeft();
@@ -71,13 +71,13 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
         }
         //BOOSTER 3
         // When pressed, deletes the first row from the button
-        if(e.getKeyCode() == KeyEvent.VK_3) {
+        if (e.getKeyCode() == KeyEvent.VK_3) {
             this.logics.switchPiece();
         }
     }
 
     @Override
-    public void keyReleased(final KeyEvent e) {
+    public final void keyReleased(final KeyEvent e) {
         // END ACCELERATION
         if (e.getKeyCode() == KeyEvent.VK_S || e.getKeyCode() == KeyEvent.VK_DOWN) {
             this.logics.endAcceleration();
@@ -85,17 +85,17 @@ public class TetrisKeyListenerImpl implements TetrisKeyListener {
     }
 
     @Override
-    public void setMovements(final Movements movements) {
+    public final void setMovements(final Movements movements) {
         this.logics.setMovements(movements);
     }
 
     @Override
-    public void setView(final ViewGame view) {
+    public final void setView(final ViewGame view) {
         this.logics.setView(view);
     }
 
     @Override
-    public void setSpeed(final Speed speed) {
+    public final void setSpeed(final Speed speed) {
         this.logics.setSpeed(speed);
     }
 }

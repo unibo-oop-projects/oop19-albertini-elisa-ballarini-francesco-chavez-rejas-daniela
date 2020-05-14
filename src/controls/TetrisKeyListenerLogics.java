@@ -79,7 +79,7 @@ public interface TetrisKeyListenerLogics {
      * 
      */
     void cancelTopLine();
-    
+
     /**
      * Uses the booster 3: switch the current piece on the board of the game with a
      * 1x1 piece.
@@ -105,5 +105,5 @@ public interface TetrisKeyListenerLogics {
      * 
      * @param speed 
      */
-    void setSpeed(Speed speed);  
+    void setSpeed(Speed speed);
 }

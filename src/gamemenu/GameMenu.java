@@ -1,10 +1,10 @@
 package gamemenu;
 
-public interface GameMenu{
+public interface GameMenu {
     /**
-     * Activates the Menu
+     * Activates the Menu.
      * 
      * @param score (integer of the score of the game) 
      */
-    void activate(final int score);
+    void activate(int score);
 }

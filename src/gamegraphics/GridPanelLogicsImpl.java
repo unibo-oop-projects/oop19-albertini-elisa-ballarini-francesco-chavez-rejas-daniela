@@ -7,14 +7,14 @@ import java.util.Set;
 import pair.Pair;
 
 /**
- * Logics Class for the GridPanel
+ * Logics Class for the GridPanel.
  */
 public class GridPanelLogicsImpl implements GridPanelLogics {
     protected int height, width;
     protected int rows, cols;
     protected int boxHeight, boxWidth;
-    protected Set<Pair<Integer, Integer>> piece;
-    protected Color color;
+    private Set<Pair<Integer, Integer>> piece;
+    private Color color;
 
     public GridPanelLogicsImpl(final int width, final int height, final int rows, final int cols) {
         this.width = width;
@@ -30,7 +30,7 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
     }
 
     @Override
-    public void paintLines(final Graphics g) {
+    public final void paintLines(final Graphics g) {
         for (int i = 0; i <= this.rows; i++) { // Draws the game rows
             g.drawLine(0, i * this.boxHeight, this.width, i * this.boxHeight);
         }
@@ -51,14 +51,14 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
     }
 
     @Override
-    public void fillBlock(final int x, final int y, final Color color, final Graphics g) {
+    public final void fillBlock(final int x, final int y, final Color color, final Graphics g) {
         g.setColor(color);
         g.fillRect((y) * this.boxWidth + 1, // +1 and -1 are used to avoid coloring the lines
                 (x) * this.boxHeight + 1, this.boxWidth - 1, this.boxHeight - 1);
     }
 
     @Override
-    public void drawPiece(final Graphics g) {
+    public final void drawPiece(final Graphics g) {
         // It draws the piece
         for (final Pair<Integer, Integer> coordinate : this.getPiece()) {
             this.fillBlock(coordinate.getX(), coordinate.getY(), this.getColor(), g);
@@ -66,22 +66,22 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
     }
 
     @Override
-    public Color getColor() {
+    public final Color getColor() {
         return this.color;
     }
 
     @Override
-    public void setColor(final Color color) {
+    public final void setColor(final Color color) {
         this.color = color;
     }
 
     @Override
-    public Set<Pair<Integer, Integer>> getPiece() {
+    public final Set<Pair<Integer, Integer>> getPiece() {
         return this.piece;
     }
 
     @Override
-    public void setPiece(final Set<Pair<Integer, Integer>> piece) {
+    public final void setPiece(final Set<Pair<Integer, Integer>> piece) {
         this.piece = piece;
     }
 }

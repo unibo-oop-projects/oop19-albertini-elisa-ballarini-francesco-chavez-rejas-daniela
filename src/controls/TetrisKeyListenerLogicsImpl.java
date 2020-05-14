@@ -14,17 +14,17 @@ import sound.Sound;
 import speed.Speed;
 
 public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
-    final private Game game;
-    final private Projection projection;
-    final private Sound sound;
-    final private PlayController playController;
-    final private Booster booster1, booster2, booster3;
+    private final Game game;
+    private final Projection projection;
+    private final Sound sound;
+    private final PlayController playController;
+    private final Booster booster1, booster2, booster3;
     private ViewGame view;
     private Speed speed;
     private Movements movements;
 
-    static private String soundNamePositioning = "movements_sound_1.wav";
-    static private String soundNameMovements = "movements_sound_2.wav";
+    private static String soundNamePositioning = "movements_sound_1.wav";
+    private static String soundNameMovements = "movements_sound_2.wav";
 
     public TetrisKeyListenerLogicsImpl(final PlayController playController) {
         this.playController = playController;
@@ -40,7 +40,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
-    public void moveLeft() {
+    public final void moveLeft() {
         if (this.view != null) {
             this.movements.moveLeft();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
@@ -50,7 +50,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
-    public void moveRight() {
+    public final void moveRight() {
         if (this.view != null) {
             this.movements.moveRight();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
@@ -60,7 +60,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
-    public void rotateClockwise() {
+    public final void rotateClockwise() {
         if (this.game.getCurrent().getType() != Type.O && this.view != null) {
             this.movements.rotateClockwise();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
@@ -70,7 +70,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
-    public void rotateCounterClockwise() {
+    public final void rotateCounterClockwise() {
         if (this.game.getCurrent().getType() != Type.O && this.view != null) {
             this.movements.rotateCounterclockwise();
             this.view.drawPiece(this.game.getCurrent().getPosition(), this.game.getCurrent().getColor());
@@ -80,7 +80,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
-    public void useHoldbox() {
+    public final void useHoldbox() {
         if (this.game.getHoldBox().canHold() && this.view != null) {
             this.view.drawHoldbox(this.game.getCurrent().getCoordinates(), this.game.getCurrent().getColor());
             this.game.hold();
@@ -92,17 +92,17 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
-    public void beginAcceleration() {
+    public final void beginAcceleration() {
         this.speed.acceleratedSpeed();
     }
 
     @Override
-    public void endAcceleration() {
+    public final void endAcceleration() {
         this.speed.setSpeedToCurrentLevel();
     }
 
     @Override
-    public void instantPositioning() {
+    public final void instantPositioning() {
         if (this.view != null) {
             this.playController.stop();
             this.speed.istantPositioning();
@@ -113,7 +113,7 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
-    public void muteVolume() {
+    public final void muteVolume() {
         if (this.sound.isEnabled()) {
             this.sound.setEnable(false);
         } else {
@@ -122,45 +122,45 @@ public class TetrisKeyListenerLogicsImpl implements TetrisKeyListenerLogics {
     }
 
     @Override
-    public void pauseGame() {
+    public final void pauseGame() {
         if (this.view != null) {
             this.view.pauseMenu(this.game.getScore().getScore());
         }
     }
 
     @Override
-    public void cancelMultipleLines() {
+    public final void cancelMultipleLines() {
         if (this.view != null) {
             this.booster1.useBooster(this.playController);
         }
     }
 
     @Override
-    public void cancelTopLine() {
+    public final void cancelTopLine() {
         if (this.view != null) {
             this.booster2.useBooster(this.playController);
         }
     }
 
     @Override
-    public void switchPiece() {
+    public final void switchPiece() {
         if (this.view != null) {
             this.booster3.useBooster(this.playController);
         }
     }
 
     @Override
-    public void setMovements(final Movements movements) {
+    public final void setMovements(final Movements movements) {
         this.movements = movements;
     }
 
     @Override
-    public void setView(final ViewGame view) {
+    public final void setView(final ViewGame view) {
         this.view = view;
     }
 
     @Override
-    public void setSpeed(final Speed speed) {
+    public final void setSpeed(final Speed speed) {
         this.speed = speed;
     }
 }
