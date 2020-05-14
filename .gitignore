@@ -1,6 +1,7 @@
 bin/
 doc/
 res/Players/
+res/Rank/
 *.log
 *.pdf
 *.ser
