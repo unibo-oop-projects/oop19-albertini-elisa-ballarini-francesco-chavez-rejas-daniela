@@ -15,7 +15,7 @@ public class Booster1Impl implements Booster {
     private boolean boosterStatus;
     private int lastPoints;
 
-    private static final int ACTIVATE_BOOSTER_RANGE = 750;
+    private static final int ACTIVATE_BOOSTER_RANGE = 80;
 
     public Booster1Impl(final boolean boosterStatus) {
         this.boosterStatus = boosterStatus;

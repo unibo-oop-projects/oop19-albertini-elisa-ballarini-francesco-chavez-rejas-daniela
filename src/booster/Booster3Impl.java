@@ -16,7 +16,7 @@ import playcontroller.PlayController;
  */
 public class Booster3Impl implements Booster {
 
-    private static final int ACTIVATE_BOOSTER_RANGE = 500;
+    private static final int ACTIVATE_BOOSTER_RANGE = 50;
     private int lastPoints;
     private boolean status;
 

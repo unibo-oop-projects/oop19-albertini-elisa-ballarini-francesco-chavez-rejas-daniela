@@ -13,7 +13,7 @@ public class Booster2Impl implements Booster {
     private boolean boosterStatus;
     private int lastPoints;
 
-    private static final int ACTIVATE_BOOSTER_RANGE = 250;
+    private static final int ACTIVATE_BOOSTER_RANGE = 30;
 
     public Booster2Impl(final boolean boosterStatus) {
         this.boosterStatus = boosterStatus;
