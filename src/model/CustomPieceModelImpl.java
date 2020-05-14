@@ -15,7 +15,7 @@ import login.CustomImpl;
 import login.Player;
 import pair.Pair;
 import piece.Piece;
-import piece.Piece;
+import piece.PieceImpl;
 import piece.Type;
 
 /**
@@ -110,7 +110,7 @@ public class CustomPieceModelImpl implements CustomPieceModel {
         } else {
             fixedCoordinates = this.hitSquares;
         }
-        customBlock = new BlockImpl(Type.CUSTOM, Optional.of(fixedCoordinates), Optional.of(this.currentColor),
+        customBlock = new PieceImpl(Type.CUSTOM, Optional.of(fixedCoordinates), Optional.of(this.currentColor),
                 Optional.of(this.getCenter(fixedCoordinates)));
 
         return customBlock;

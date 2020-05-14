@@ -18,7 +18,7 @@ import manager.ControllerManager;
 import manager.ControllerManagerImpl;
 import pair.Pair;
 import piece.Piece;
-import piece.Piece;
+import piece.PieceImpl;
 import piece.Type;
 import playcontroller.PlayController;
 import playcontroller.PlayControllerImpl;
@@ -37,7 +37,7 @@ public class TestBooster3 {
     static {
         TEST_SET.add(TEST_CENTER);
     }
-    private final Piece testBlock = new BlockImpl(Type.CUSTOM, Optional.of(TEST_SET), Optional.of(Color.BLACK),
+    private final Piece testBlock = new PieceImpl(Type.CUSTOM, Optional.of(TEST_SET), Optional.of(Color.BLACK),
             Optional.of(TEST_CENTER));
 
     /**
@@ -60,7 +60,7 @@ public class TestBooster3 {
     public void testUse() {
 
         this.booster3.useBooster(playController);
-        this.game.setCurrent(new BlockImpl(Type.I, Optional.empty(), Optional.empty(), Optional.empty()));
+        this.game.setCurrent(new PieceImpl(Type.I, Optional.empty(), Optional.empty(), Optional.empty()));
         this.booster3.useBooster(playController);
 
         assertNotSame(this.testBlock, this.game.getCurrent());
