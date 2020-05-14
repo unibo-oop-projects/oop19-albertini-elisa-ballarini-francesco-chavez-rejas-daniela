@@ -4,6 +4,7 @@ import java.util.HashMap;
 import java.util.HashSet;
 import java.util.Map;
 import java.util.Set;
+import gamelogic.Board;
 import pair.Pair;
 import playcontroller.PlayController;
 
@@ -34,8 +35,9 @@ public class Booster1Impl implements Booster {
             // Value: rowNumber, Key: number of blocks in that row
             final Map<Integer, Integer> repetitionInRow = new HashMap<>();
 
+            playController.getGame().getBoard();
             // Initialize the Map for each row
-            for (int i = 0; i < playController.getGame().getBoard().getColSize(); i++) {
+            for (int i = 0; i < Board.COLLENGTH; i++) {
                 repetitionInRow.put(i, 0);
             }
             // Each block in put in the repetition map
@@ -46,7 +48,8 @@ public class Booster1Impl implements Booster {
             // This Set will contain all the rowNumber of the rows with 80% or more blocks
             final Set<Integer> rowsToDelete = new HashSet<>();
             for (final int rowNumber : repetitionInRow.keySet()) {
-                if (repetitionInRow.get(rowNumber) >= ((playController.getGame().getBoard().getRowSize() / 10) * 8)) {
+                playController.getGame().getBoard();
+                if (repetitionInRow.get(rowNumber) >= ((Board.ROWLENGTH / 10) * 8)) {
                     rowsToDelete.add(rowNumber);
                 }
             }
