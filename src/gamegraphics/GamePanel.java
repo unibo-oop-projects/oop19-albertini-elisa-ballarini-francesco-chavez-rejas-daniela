@@ -72,11 +72,11 @@ public class GamePanel extends JPanel {
         // Creates the controls Label
         final JLabel controls = new JLabel(
                 "<html><b>CONTROLS</b><br><br>○ <b>PAUSE GAME</b><br>• Press ESC button<br><br>"
-                        + "○ <b>SHIFT RIGHT</b><br>• Press → button<br>• Press D button<br>"
-                        + "○ <b>SHIFT LEFT</b><br>• Press ← button<br>• Press A button<br>"
+                        + "○ <b>SHIFT RIGHT</b><br>• Press D button<br>"
+                        + "○ <b>SHIFT LEFT</b><br>• Press A button<br>"
                         + "○ <b>ROTATE COUNTERCLOCKWISE</b><br>• Press Q button<br>"
-                        + "○ <b>ROTATE CLOCKWISE</b><br>• Press E button<br><br>○ <b>HOLDBOX</b><br>• Press ↑button <br>"
-                        + "• Press W button<br><br>○ <b>ACCELERATED SPEED</b><br>• Hold ↓button  <br>"
+                        + "○ <b>ROTATE CLOCKWISE</b><br>• Press E button<br><br>○ <b>HOLDBOX</b><br>"
+                        + "• Press W button<br><br>○ <b>ACCELERATED SPEED</b><br>"
                         + "• Hold S button<br>" + "○ <b>INSTANT POSITIONING</b><br>• Press SPACE<br><br>"
                         + "○ <b>USE \"CANCEL LINES WITH 8 BLOCKS\" BOOSTER</b><br>• Press 1 button<br>"
                         + "○ <b>USE \"CANCEL FIRST LINE\" BOOSTER</b><br>• Press 2 button<br>"
