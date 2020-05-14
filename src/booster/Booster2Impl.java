@@ -2,6 +2,8 @@ package booster;
 
 import java.util.HashSet;
 import java.util.Set;
+
+import gamelogic.Board;
 import pair.Pair;
 import playcontroller.PlayController;
 
@@ -29,8 +31,9 @@ public class Booster2Impl implements Booster {
         this.controlStatus(playController.getGame().getScore().getScore());
         if (this.boosterStatus) {
             this.lastPoints = playController.getGame().getScore().getScore();
+            playController.getGame().getBoard();
             // By default, it tries to cancel the higher row
-            int rowNumber = playController.getGame().getBoard().getColSize() - 1;
+            int rowNumber = Board.COLLENGTH - 1;
             // For each block, if it's in a row lower than rowNumber, the rowNumber gets
             // updated
             for (final Pair<Integer, Integer> coordinate : playController.getGame().getBoard().getBoard().keySet()) {

@@ -25,8 +25,8 @@ public class TetrisPanelLogicsImpl extends BoxPanelLogicsImpl implements TetrisP
     public TetrisPanelLogicsImpl(final int width, final int height, final int rows, final int cols) {
         super(width, height, rows, cols);
 
-        this.board = new HashMap<Pair<Integer, Integer>, Color>();
-        this.projectionPiece = new HashSet<Pair<Integer, Integer>>();
+        this.board = new HashMap<>();
+        this.projectionPiece = new HashSet<>();
         this.projectionColor = null;
     }
 

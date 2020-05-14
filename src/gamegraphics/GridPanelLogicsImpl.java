@@ -30,7 +30,7 @@ public class GridPanelLogicsImpl implements GridPanelLogics {
         this.nLines = new Pair<>(rows, cols);
         this.boxSize = new Pair<>(this.size.getY() / this.nLines.getX(),
                 this.size.getX() / this.nLines.getY());
-        this.piece = new HashSet<Pair<Integer, Integer>>();
+        this.piece = new HashSet<>();
         this.color = null;
         this.cancelProtrusion();
     }
