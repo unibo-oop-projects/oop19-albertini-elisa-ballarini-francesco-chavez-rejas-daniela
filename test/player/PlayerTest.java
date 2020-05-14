@@ -23,6 +23,8 @@ import utility.UtilsPlayer;
  */
 public class PlayerTest {
 
+    private static final int NUMBER1_PAIR = 4;
+    private static final int NUMBER2_PAIR = 5;
     private final Player testP = new PlayerImpl("Pippo", "pluto", "paperino", 32);
 
     /**
@@ -30,9 +32,9 @@ public class PlayerTest {
      */
     @Test
     public void testCustomPieces() {
-        List<Custom> tempList = new ArrayList<>();
-        Pair<Integer, Integer> center = new Pair<>(4, 5);
-        List<Pair<Integer, Integer>> tempCoords = new ArrayList<>();
+        final List<Custom> tempList = new ArrayList<>();
+        final Pair<Integer, Integer> center = new Pair<>(NUMBER1_PAIR, NUMBER2_PAIR);
+        final List<Pair<Integer, Integer>> tempCoords = new ArrayList<>();
         tempCoords.add(new Pair<>(4, 4));
         tempCoords.add(center);
 
@@ -72,7 +74,7 @@ public class PlayerTest {
     @Test
     public void testReadPlayerFromJSON() {
 
-        Player testPEqual = UtilsPlayer.readPlayerFromJSON(this.testP.getName());
+        final Player testPEqual = UtilsPlayer.readPlayerFromJSON(this.testP.getName());
 
         assertEquals(this.testP.toString(), testPEqual.toString());
     }
