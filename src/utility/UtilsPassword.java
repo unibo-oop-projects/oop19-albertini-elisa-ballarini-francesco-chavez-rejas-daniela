@@ -10,7 +10,7 @@ import javax.crypto.SecretKeyFactory;
 import javax.crypto.spec.PBEKeySpec;
 
 /**
- *
+ * Utility class to authenticate the credentials of an existing user.
  */
 public final class UtilsPassword {
 

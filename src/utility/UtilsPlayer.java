@@ -22,7 +22,7 @@ import piece.PieceImpl;
 import piece.Type;
 
 /**
- *
+ * Utility class of {@link Player}.
  */
 public final class UtilsPlayer {
 
@@ -78,7 +78,7 @@ public final class UtilsPlayer {
         /**
          * Read object from file
          */
-        Player player = null; // TODO check if there is another way to initialize player
+        Player player = null; 
         try {
             player = mapper.readValue(new File(PATH_PLAYERS_FOLDER + namePlayer + ".json"), PlayerImpl.class);
             return player;

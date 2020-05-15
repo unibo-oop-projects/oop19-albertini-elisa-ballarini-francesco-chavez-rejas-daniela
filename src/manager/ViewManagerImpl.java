@@ -13,8 +13,8 @@ import javax.swing.plaf.basic.BasicInternalFrameUI;
 import view.View;
 
 /**
- * 
- *
+ * Class implementation of {@link ViewManager}.
+ * @see ViewManager.
  */
 public class ViewManagerImpl implements ViewManager {
 
@@ -23,7 +23,6 @@ public class ViewManagerImpl implements ViewManager {
     private static final int PROPORTION_SIZE = 5;
 
     private final JFrame frame;
-//    private final JDesktopPane desktop;
     private final JInternalFrame background;
 
     /**
@@ -37,7 +36,6 @@ public class ViewManagerImpl implements ViewManager {
         this.frame.setTitle("TETRIS");
         this.frame.setLocationRelativeTo(null);
         this.frame.setLayout(new BorderLayout());
-//        this.desktop = new JDesktopPane();
         final JDesktopPane desktop = new JDesktopPane();
         this.frame.setContentPane(desktop);
         desktop.setDragMode(JDesktopPane.OUTLINE_DRAG_MODE);

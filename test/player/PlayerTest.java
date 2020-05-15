@@ -19,7 +19,7 @@ import pair.Pair;
 import utility.UtilsPlayer;
 
 /**
- *
+ * Test class of a player.
  */
 public class PlayerTest {
 

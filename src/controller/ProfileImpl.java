@@ -42,7 +42,6 @@ public class ProfileImpl implements ControllerProfile {
                 this.currentPlayer.setCountry(newCountry);
                 this.currentPlayer.setAge(newAge);
                 this.currentPlayer.writeOnFile();
-                System.out.println("[ProfileImpl] sovrascritto player");
             }
         }
     }

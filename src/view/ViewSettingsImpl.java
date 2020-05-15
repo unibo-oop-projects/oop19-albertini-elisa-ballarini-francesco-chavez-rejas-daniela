@@ -23,7 +23,7 @@ import level.Levels;
 import java.awt.Insets;
 
 /**
- *
+ * Implementation of {@link View} to show the menu of the settings.
  */
 public class ViewSettingsImpl extends JPanel implements View {
 
@@ -172,7 +172,6 @@ public class ViewSettingsImpl extends JPanel implements View {
         this.colorsAndFontButton(btnStart);
         btnStart.addActionListener(e -> {
             if (checkCustomBox.getState()) { 
-                System.out.println("[ViewSttingsImpl] added custom to tempList");
                 this.controllerSettings.setCustomList();
             }
             this.controllerSettings.chageController(EnumFactory.GAME);

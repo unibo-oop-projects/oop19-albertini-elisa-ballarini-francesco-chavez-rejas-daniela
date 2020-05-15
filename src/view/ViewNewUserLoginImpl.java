@@ -32,7 +32,7 @@ import javax.swing.Box;
 import javax.swing.ImageIcon;
 
 /**
- *
+ * Implements the {@link View} to show the graphic of a new user registration.
  */
 public class ViewNewUserLoginImpl extends JPanel implements View {
 

@@ -53,7 +53,6 @@ public class LoginImpl implements ControllerLogin {
 
     @Override
     public final void tryLog(final String checkUsername, final String checkPassword) {
-        System.out.println("[LogImpl] chiamo tryLog");
         if (UtilsPlayer.isPlayerInDatabes(checkUsername)) {
             final Player checkPlayer = UtilsPlayer.readPlayerFromJSON(checkUsername);
             try {

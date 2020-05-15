@@ -37,7 +37,7 @@ public interface ControllerLogin extends Controller {
      * @param newCountry : the country of the user.
      * @param age        : the age of the user.
      */
-    void createPlayer(String newName, String password, String newCountry, int age); // throws IllegalStateException;
+    void createPlayer(String newName, String password, String newCountry, int age);
 
     /**
      * @return an optional that can contain the current player if he has done the

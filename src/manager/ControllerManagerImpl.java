@@ -13,8 +13,8 @@ import utility.Utils;
 import view.View;
 
 /**
- * 
- *
+ * Class implementation of {@link ControllerManager}.
+ * @see ControllerManager.
  */
 public class ControllerManagerImpl implements ControllerManager {
 

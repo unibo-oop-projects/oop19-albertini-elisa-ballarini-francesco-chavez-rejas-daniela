@@ -28,7 +28,7 @@ import java.awt.Component;
 import javax.swing.Box;
 
 /**
- *
+ * Implementation of {@link View} to show the graphic of the login of a existing player.
  */
 public class ViewUserLoginImpl extends JPanel implements View {
 

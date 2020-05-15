@@ -102,7 +102,6 @@ public class CustomPieceImpl implements ControllerCustomPiece {
                         || this.getSquares().contains(new Pair<>(p.getX() + 1, p.getY()))
                         || this.getSquares().contains(new Pair<>(p.getX(), p.getY() - 1))
                         || this.getSquares().contains(new Pair<>(p.getX(), p.getY() + 1)))) {
-                    System.out.println("if of wrongs");
                     wrongs.add(p);
                 }
             });
