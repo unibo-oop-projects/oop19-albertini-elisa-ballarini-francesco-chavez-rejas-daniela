@@ -5,7 +5,6 @@ import javax.swing.JPanel;
 import controller.ControllerProfile;
 import controller.ProfileImpl;
 import login.Player;
-import utility.UtilsPlayer;
 import utility.UtilsRank;
 
 import java.awt.BorderLayout;

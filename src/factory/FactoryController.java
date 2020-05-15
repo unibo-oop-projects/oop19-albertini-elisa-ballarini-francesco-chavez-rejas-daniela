@@ -1,4 +1,4 @@
-package factories;
+package factory;
 
 import controller.Controller;
 import controller.CustomPieceImpl;

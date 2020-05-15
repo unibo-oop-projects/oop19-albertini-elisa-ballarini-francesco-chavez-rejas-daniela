@@ -18,7 +18,7 @@ import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import controller.ControllerSettings;
-import factories.EnumFactory;
+import factory.EnumFactory;
 import level.Levels;
 import java.awt.Insets;
 

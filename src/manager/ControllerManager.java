@@ -3,9 +3,7 @@ package manager;
 import java.util.List;
 import java.util.Optional;
 
-//import java.io.File;
-
-import factories.EnumFactory;
+import factory.EnumFactory;
 import level.Levels;
 import login.Player;
 import piece.Piece;

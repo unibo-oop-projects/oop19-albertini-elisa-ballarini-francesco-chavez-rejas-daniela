@@ -13,7 +13,7 @@ import java.awt.BorderLayout;
 import javax.swing.JLabel;
 import javax.swing.JTextArea;
 
-import factories.EnumFactory;
+import factory.EnumFactory;
 
 import javax.swing.JButton;
 

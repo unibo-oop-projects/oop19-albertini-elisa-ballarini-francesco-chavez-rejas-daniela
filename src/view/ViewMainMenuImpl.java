@@ -18,7 +18,7 @@ import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.UIManager;
 import controller.ControllerMainMenu;
-import factories.EnumFactory;
+import factory.EnumFactory;
 
 /**
  * Class that implements {@link View} and that is the view of the main menu of

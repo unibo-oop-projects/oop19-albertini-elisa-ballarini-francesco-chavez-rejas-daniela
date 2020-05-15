@@ -1,4 +1,4 @@
-package factories;
+package factory;
 
 /**
  * Enum of types of controllers that can be created during the application.

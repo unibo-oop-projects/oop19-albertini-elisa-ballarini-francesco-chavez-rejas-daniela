@@ -3,7 +3,7 @@ package controller;
 import java.util.List;
 import java.util.Optional;
 
-import factories.EnumFactory;
+import factory.EnumFactory;
 import level.Levels;
 import manager.ControllerManager;
 import piece.Piece;

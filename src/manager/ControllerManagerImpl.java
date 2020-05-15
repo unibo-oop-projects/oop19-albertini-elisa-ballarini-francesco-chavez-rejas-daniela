@@ -4,9 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-//import controller.Controller;
-import factories.EnumFactory;
-import factories.FactoryController;
+import factory.EnumFactory;
+import factory.FactoryController;
 import level.Levels;
 import login.Player;
 import piece.Piece;

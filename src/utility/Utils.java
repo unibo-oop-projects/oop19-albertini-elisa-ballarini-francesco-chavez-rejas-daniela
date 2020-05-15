@@ -2,7 +2,7 @@ package utility;
 
 import java.io.File;
 
-import factories.EnumFactory;
+import factory.EnumFactory;
 import level.Levels;
 
 /**

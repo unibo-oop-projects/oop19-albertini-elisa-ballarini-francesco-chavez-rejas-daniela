@@ -2,7 +2,7 @@ package playcontroller;
 
 import controls.TetrisKeyListener;
 import controls.TetrisKeyListenerImpl;
-import factories.EnumFactory;
+import factory.EnumFactory;
 import gamegraphics.ViewGame;
 import gamegraphics.ViewGameImpl;
 import gamelogic.GameLogic;

@@ -1,6 +1,6 @@
 package controller;
 
-import factories.EnumFactory;
+import factory.EnumFactory;
 import level.Levels;
 
 /**

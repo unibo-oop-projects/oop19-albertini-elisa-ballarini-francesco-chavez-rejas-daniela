@@ -2,7 +2,7 @@ package controller;
 
 import java.util.Optional;
 
-import factories.EnumFactory;
+import factory.EnumFactory;
 import login.Player;
 
 /**
