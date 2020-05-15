@@ -32,31 +32,16 @@ public class TetrisPanelLogicsImpl extends BoxPanelLogicsImpl implements TetrisP
 
     @Override
     public final void drawBoard(final Graphics g) {
-        for (final Pair<Integer, Integer> coordinate : this.getBoard().keySet()) {
-            this.fillBlock(coordinate.getX(), coordinate.getY(), this.getBoard().get(coordinate), g);
+        for (final Pair<Integer, Integer> coordinate : this.board.keySet()) {
+            this.fillBlock(coordinate.getX(), coordinate.getY(), this.board.get(coordinate), g);
         }
     }
 
     @Override
     public final void drawProjection(final Graphics g) {
-        for (final Pair<Integer, Integer> coordinate : this.getProjectionPiece()) {
-            this.fillBlock(coordinate.getX(), coordinate.getY(), this.getProjectionColor(), g);
+        for (final Pair<Integer, Integer> coordinate : this.projectionPiece) {
+            this.fillBlock(coordinate.getX(), coordinate.getY(), this.projectionColor, g);
         }
-    }
-
-    @Override
-    public final Map<Pair<Integer, Integer>, Color> getBoard() {
-        return this.board;
-    }
-
-    @Override
-    public final Set<Pair<Integer, Integer>> getProjectionPiece() {
-        return this.projectionPiece;
-    }
-
-    @Override
-    public final Color getProjectionColor() {
-        return this.projectionColor;
     }
 
     @Override

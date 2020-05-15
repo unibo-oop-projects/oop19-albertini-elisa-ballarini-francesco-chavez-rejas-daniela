@@ -8,7 +8,7 @@ import javax.swing.JPanel;
  */
 public class TetrisPanel extends JPanel {
     private static final long serialVersionUID = 8660098482297818678L;
-    private TetrisPanelLogics logics;
+    private final TetrisPanelLogics logics;
 
     /**
      * @param width : Width of the Panel
@@ -36,12 +36,5 @@ public class TetrisPanel extends JPanel {
      */
     public final TetrisPanelLogics getLogics() {
         return this.logics;
-    }
-
-    /**
-     * @param logics : Logics of the TetrisPanel
-     */
-    public final void setLogics(final TetrisPanelLogics logics) {
-        this.logics = logics;
     }
 }

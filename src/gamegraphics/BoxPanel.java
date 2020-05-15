@@ -8,7 +8,7 @@ import javax.swing.JPanel;
  */
 public class BoxPanel extends JPanel {
     private static final long serialVersionUID = 6793749186342883858L;
-    private BoxPanelLogics logics; // Logics for the BoxPanel
+    private final BoxPanelLogics logics; // Logics for the BoxPanel
 
     /**
      * @param width : Width of the Panel
@@ -33,12 +33,5 @@ public class BoxPanel extends JPanel {
      */
     public final BoxPanelLogics getLogics() {
         return this.logics;
-    }
-
-    /**
-     * @param logics : Logics of the BoxPanel
-     */
-    public final void setLogics(final BoxPanelLogics logics) {
-        this.logics = logics;
     }
 }
