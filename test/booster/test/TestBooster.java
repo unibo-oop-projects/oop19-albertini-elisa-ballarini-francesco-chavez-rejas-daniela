@@ -48,19 +48,6 @@ public class TestBooster {
         BOOSTER2TRYBOARD1.add(new Pair<>(19, 4));
     }
 
-    private static final Set<Pair<Integer, Integer>> TRYBOARD3 = new HashSet<>();
-    static {
-        TRYBOARD3.add(new Pair<>(19, 0));
-        TRYBOARD3.add(new Pair<>(19, 1));
-        TRYBOARD3.add(new Pair<>(19, 2));
-        TRYBOARD3.add(new Pair<>(19, 3));
-        TRYBOARD3.add(new Pair<>(19, 4));
-        TRYBOARD3.add(new Pair<>(19, 5));
-        TRYBOARD3.add(new Pair<>(19, 6));
-        TRYBOARD3.add(new Pair<>(19, 7));
-        TRYBOARD3.add(new Pair<>(19, 8));
-    }
-
     private static final Set<Pair<Integer, Integer>> BOOSTER1TRYPIECE1 = new HashSet<>();
     static {
         BOOSTER1TRYPIECE1.add(new Pair<>(0, 0));

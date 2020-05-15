@@ -19,7 +19,7 @@ public class GamePanel extends JPanel {
     private final BoxPanel holdbox;
     private final JLabel score;
 
-    private static String textFont = "Verdana";
+    private static final String TEXTFONT = "Verdana";
     private static final int ROWSNUMBER = 20;
     private static final int COLUMNSNUMBER = 10;
     //All these dimensions are in function of the screenHeight
@@ -49,7 +49,7 @@ public class GamePanel extends JPanel {
         // Creates the Label for the Preview Box
         final JLabel previewLabel = new JLabel("Next Piece", JLabel.LEFT);
         previewLabel.setPreferredSize(new Dimension(screenHeight / 4, screenHeight / LABELHEIGHT));
-        previewLabel.setFont(new Font(textFont, Font.BOLD, FONTSIZEMAINLABEL));
+        previewLabel.setFont(new Font(TEXTFONT, Font.BOLD, FONTSIZEMAINLABEL));
         sidebar.add(previewLabel);
 
         // Creates the Panel for the Preview Box
@@ -60,7 +60,7 @@ public class GamePanel extends JPanel {
         // Creates the Label for the Holdbox
         final JLabel holdboxLabel = new JLabel("Holdbox", JLabel.LEFT);
         holdboxLabel.setPreferredSize(new Dimension(screenHeight / 4, screenHeight / LABELHEIGHT));
-        holdboxLabel.setFont(new Font(textFont, Font.BOLD, FONTSIZEMAINLABEL));
+        holdboxLabel.setFont(new Font(TEXTFONT, Font.BOLD, FONTSIZEMAINLABEL));
         sidebar.add(holdboxLabel);
 
         // Creates the Panel for the Holdbox
@@ -71,7 +71,7 @@ public class GamePanel extends JPanel {
         // Creates the Label for the score
         this.score = new JLabel("Score:", JLabel.LEFT);
         this.score.setPreferredSize(new Dimension(screenHeight / 4, screenHeight / 10));
-        this.score.setFont(new Font(textFont, Font.BOLD, FONTSIZEMAINLABEL));
+        this.score.setFont(new Font(TEXTFONT, Font.BOLD, FONTSIZEMAINLABEL));
         sidebar.add(this.score);
 
         // Creates the controls Label
@@ -88,7 +88,7 @@ public class GamePanel extends JPanel {
                         + "○ <b>USE \"SWITCH WITH MINI-PIECE\" BOOSTER</b><br>• Press 3 button<br></html>",
                 JLabel.LEFT);
         controls.setPreferredSize(new Dimension(screenWidth - (screenHeight / 2) - (screenHeight / 4), screenHeight));
-        controls.setFont(new Font(textFont, Font.PLAIN, FONTSIZECONTROLS));
+        controls.setFont(new Font(TEXTFONT, Font.PLAIN, FONTSIZECONTROLS));
 
         // Adds the TetrisPanel, the Sidebar and the Controls to this JPanel
         this.setLayout(new BorderLayout(0, 0));
