@@ -77,6 +77,7 @@ public final class PlayControllerImpl implements PlayController {
     @Override
     public void restart() {
         this.stop();
+        // back to the settings menu
         this.controllerManager.setController(EnumFactory.SETTINGS);
     }
 

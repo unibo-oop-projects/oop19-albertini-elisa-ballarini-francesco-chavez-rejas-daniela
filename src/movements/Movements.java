@@ -3,7 +3,7 @@ package movements;
 /**
  * This class implements all the methods to move safety all the kind of pieces
  * (the classic ones and the custom ones). In particular, the piece rotates
- * around it's center in two different ways: clockwise and counterclockwise. It
+ * around its center in two different ways: clockwise and counterclockwise. It
  * also translates in two direction: to the left and to the right and drops
  * down.
  */

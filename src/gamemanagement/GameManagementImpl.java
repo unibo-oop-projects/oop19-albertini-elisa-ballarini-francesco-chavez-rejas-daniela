@@ -92,7 +92,7 @@ public final class GameManagementImpl implements GameManagement {
         this.timer.stop();
         // notify the death of the piece to the game
         this.playController.getGame().placePiece();
-        // row elimination
+        // rows elimination
         this.eliminationRow();
         // initialing the speed
         this.playController.getSpeed().setSpeedToCurrentLevel();

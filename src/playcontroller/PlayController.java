@@ -12,7 +12,7 @@ import speed.Speed;
 
 /**
  * This class has main methods to start, stop, restart the play. It also permits
- * to get the main objects created in that class.
+ * to get its private fields.
  */
 public interface PlayController extends Controller {
 
@@ -32,42 +32,42 @@ public interface PlayController extends Controller {
     void restart();
 
     /**
-     * @return object sound
+     * @return sound.
      */
     Sound getSound();
 
     /**
-     * @return object game
+     * @return game.
      */
     GameLogic getGame();
 
     /**
-     * @return object movements
+     * @return movements.
      */
     Movements getMovements();
 
     /**
-     * @return object speed
+     * @return speed.
      */
     Speed getSpeed();
 
     /**
-     * @return object timerManager
+     * @return timerManager.
      */
     GameManagement getGameManagement();
 
     /**
-     * @return object projection
+     * @return projection.
      */
     Projection getProjection();
 
     /**
-     * @return object controls
+     * @return controls.
      */
     TetrisKeyListener getControls();
 
     /**
-     * @return object view
+     * @return view.
      */
     ViewGame getView();
 }

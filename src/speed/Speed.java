@@ -5,7 +5,7 @@ package speed;
  * of milliseconds the piece must wait before drop down. In the case of "instant
  * positioning" the object has a different implementation: it uses
  * Movement.dropDown() to move the piece until it can. This implementation
- * eliminates the delay that would be caused by a timer delay of 0 milliseconds.
+ * eliminates the lag that would be caused by a timer delay of 0 milliseconds.
  */
 public interface Speed {
 

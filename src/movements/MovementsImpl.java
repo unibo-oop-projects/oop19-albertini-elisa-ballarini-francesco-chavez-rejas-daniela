@@ -218,7 +218,7 @@ public final class MovementsImpl implements Movements {
         }
         // at least one of the two must be different from 0
         if (fixX != 0 || fixY != 0) {
-            // all the coordinates, even the center, are translated to transform all the
+            // all the coordinates, even the center, are translated to change all the
             // negative coordinates in positive
             // fix center
             this.game.getCurrent().setCenter(new Pair<>(this.game.getCurrent().getCenter().getX() + fixX,
@@ -242,7 +242,7 @@ public final class MovementsImpl implements Movements {
         final int minY = this.minY();
         // in this case there are some empty column I fix coordinates and center to
         // eliminate them, and fix the left
-        // increasing it by the quantity of empty row to not "see" the fix
+        // increasing it by the quantity of empty rows to not "see" the fix
         if (minY > 0) {
             // this function save all the useful field to roll back the fix applied on the
             // left
@@ -263,9 +263,9 @@ public final class MovementsImpl implements Movements {
     }
 
     /*
-     * Saves all the parameters useful to revert the fix.
-     * 
-     * The parameter used is minY (the corrective factor used in the fix).
+     * Saves all the parameters useful to revert the fix. 
+     * The parameter used is minY
+     * (the corrective factor used in the fix).
      */
     private void usedFixEmptyCol(final int minY) {
         this.isFixed = true;
