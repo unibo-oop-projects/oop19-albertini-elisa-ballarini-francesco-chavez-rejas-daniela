@@ -1,4 +1,4 @@
-package moviments.test;
+package movements.test;
 
 import static org.junit.Assert.assertEquals;
 
