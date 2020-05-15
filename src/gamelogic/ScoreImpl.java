@@ -29,7 +29,7 @@ public final class ScoreImpl implements Score {
         }
         this.score = this.score + points;
         this.pointsToNextLevel = this.pointsToNextLevel - points;
-        while (this.pointsToNextLevel < 0) {
+        while (this.pointsToNextLevel <= 0) {
             if (!this.level.getNextLevel().equals(this.level)) {
                 this.level = this.level.getNextLevel();
             }
