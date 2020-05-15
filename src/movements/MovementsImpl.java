@@ -113,7 +113,7 @@ public final class MovementsImpl implements Movements {
         this.fixCoordinatesIfNecessary();
         // check the new position is legal
         if (!this.game.isCurrentLegal()) {
-            // fix coordinates (rotation prevented by the bottom or by the left or right
+            // fix coordinates (rotation by the bottom or by the left or right
             // wall or dead piece)
             this.fixIfCurrentIsNotLegal(oldLeft);
         }
@@ -423,7 +423,8 @@ public final class MovementsImpl implements Movements {
     }
 
     /*
-     * Shifts the piece of a factor "direction". The parameter used is direction:
+     * Shifts the piece of a factor "direction". 
+     * The parameter used is direction:
      * the factor of translation.
      */
     private void move(final int direction) {
