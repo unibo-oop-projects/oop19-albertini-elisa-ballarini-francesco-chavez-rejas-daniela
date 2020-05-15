@@ -98,7 +98,7 @@ public class TestLogic {
     }
 
     /**
-     * Tests class Score.
+     * Tests class Score, the score system and the level up.
      */
     @org.junit.Test
     public void testScore() {
@@ -120,7 +120,7 @@ public class TestLogic {
     }
 
     /**
-     * Tests the class HoldBox.
+     * Tests the class HoldBox and the rules it needs to follow. 
      */
     @org.junit.Test
     public void testHoldBox() {
@@ -142,7 +142,7 @@ public class TestLogic {
     }
 
     /**
-     * Tests the class Board.
+     * Tests the class Board, the checks on the rows completed, their elimination and the adaptation of the board after that.
      */
     @org.junit.Test
     public void testBoard() {
@@ -172,7 +172,7 @@ public class TestLogic {
     }
 
     /**
-     * Tests the class GameImpl.
+     * Tests the class GameImpl, the game over and the collisions.
      */
     @org.junit.Test
     public void testGameImpl() {
