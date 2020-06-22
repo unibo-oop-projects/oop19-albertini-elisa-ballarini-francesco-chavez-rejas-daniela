@@ -54,7 +54,6 @@ public class Pair<X, Y> implements Serializable {
         return result;
     }
 
-    @SuppressWarnings("rawtypes")
     @Override
     public final boolean equals(final Object obj) {
         if (this == obj) {
