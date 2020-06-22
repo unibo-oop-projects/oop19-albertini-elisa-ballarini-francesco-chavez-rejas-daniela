@@ -8,3 +8,5 @@ res/Rank/
 /.metadata/
 
 /target/
+build/
+.gradle/
